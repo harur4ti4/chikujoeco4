@@ -11,6 +11,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="CHIKUJO ECO">
 <meta name="format-detection" content="telephone=no, email=no, address=no">
+<link id="pwaManifestLink" rel="manifest">
+<link id="favicon192" rel="icon" type="image/png" sizes="192x192">
+<link id="favicon512" rel="icon" type="image/png" sizes="512x512">
+<link id="appleTouch192" rel="apple-touch-icon" sizes="192x192">
+<link id="appleTouch512" rel="apple-touch-icon" sizes="512x512">
 <title>CHIKUJO ECO</title>
 <style>
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -866,7 +871,17 @@ footer p { margin: 4px 0; }
 <body>
 
 <header>
-    <h2>♻️ CHIKUJO ECO</h2>
+    <h2>
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;">
+            <circle cx="32" cy="32" r="30" fill="#ffffff"/>
+            <path d="M22 22 L32 13 L42 22" stroke="#2878d0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M44 27 L47 39 L36 44" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 44 L17 39 L20 27" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 37 C32 29 37 24 43 23 C42 29 38 35 32 37 Z" fill="#10b981"/>
+            <path d="M32 37 C32 31 28 27 23 26 C24 31 27 35 32 37 Z" fill="#34d399"/>
+        </svg>
+        <span>CHIKUJO ECO</span>
+    </h2>
     <div class="header-actions">
         <nav>
             <a href="#" data-i18n="navHome">ホーム</a>
@@ -1055,8 +1070,8 @@ footer p { margin: 4px 0; }
 
                     <div class="settings-card-box">
                         <h3 data-i18n="settingsAddressLabel">🏠 お住まいの住所・詳細地域</h3>
-                        <input id="modalUserAddressInput" type="text" maxlength="150" autocomplete="street-address" placeholder="例：福岡県築上郡築上町椎田123-4">
-                        <div class="small" data-i18n="settingsAddressHelp">※入力した住所はお使いの端末（ブラウザ）に保存されます。</div>
+                        <input id="modalUserAddressInput" type="text" maxlength="150" autocomplete="street-address" placeholder="例：椎田地区（JR沿線・山側）">
+                        <div class="small" data-i18n="settingsAddressHelp">※地区名はお使いの端末（ブラウザ）に保存されます。</div>
                         <div style="margin-top:10px; padding:10px 12px; background:#ffffff; border:1px solid #cbd5e1; border-radius:10px;">
                             <div style="font-size:0.82rem; font-weight:700; color:#475569;" data-i18n="coordsLabel">取得した緯度・経度</div>
                             <div id="savedCoordsDisplay" style="font-size:0.92rem; font-weight:700; color:#0f172a; margin-top:2px;">未取得（「現在地から地区と住所を取得する」で自動表示）</div>
@@ -1571,12 +1586,12 @@ const translations = {
         tabReset: "初期化・お問い合わせ",
         settingsLangLabel: "🌐 表示言語 / Language",
         settingsLangDesc: "アプリ内の表示言語および検索結果の言語を切り替えます。",
-        settingsAddressLabel: "🏠 お住まいの住所・詳細地域",
-        settingsAddressHelp: "※入力した住所はお使いの端末（ブラウザ）に保存されます。",
+        settingsAddressLabel: "🏠 お住まいの地区・地域",
+        settingsAddressHelp: "※地区名はお使いの端末（ブラウザ）に保存されます。",
         coordsLabel: "取得した緯度・経度",
         detectLocationBtn: "現在地から地区と住所を取得する",
         feedbackButton: "ご意見・不具合報告フォームを開く",
-        addressPlaceholder: "例：福岡県築上郡築上町椎田123-4",
+        addressPlaceholder: "例：椎田地区（JR沿線・山側）",
         saveSettingsButton: "設定を保存する",
         closeModalButton: "閉じる",
         settingsSaved: "設定を保存しました。",
@@ -2469,8 +2484,10 @@ function detectLocationAndFill() {
 
     navigator.geolocation.getCurrentPosition(
         function(pos) {
-            const lat = pos.coords.latitude.toFixed(6);
-            const lng = pos.coords.longitude.toFixed(6);
+            const numLat = pos.coords.latitude;
+            const numLng = pos.coords.longitude;
+            const lat = numLat.toFixed(6);
+            const lng = numLng.toFixed(6);
             const coordText = "緯度: " + lat + " / 経度: " + lng;
             safeStorage.setItem("chikujo_eco_coords", coordText);
             if (coordsEl) coordsEl.textContent = coordText;
@@ -2479,33 +2496,72 @@ function detectLocationAndFill() {
                 .then(function(res) { return res.json(); })
                 .then(function(data) {
                     const addr = (data && data.display_name) ? data.display_name : "";
-                    if (addr && addressInput) {
-                        addressInput.value = addr;
+                    let detectedKey = "shiida_mountain";
+
+                    // 座標（緯度33.658206 / 経度131.050362付近は山側）および地名から地区のみを判定
+                    if (addr.includes("築城")) {
+                        detectedKey = "tsuiki";
+                    } else if (addr.includes("八津田")) {
+                        detectedKey = numLat >= 33.654 ? "yatsuda_sea" : "yatsuda_mountain";
+                    } else if (addr.includes("葛城")) {
+                        detectedKey = "katsuragi";
+                    } else if (addr.includes("西角田")) {
+                        detectedKey = "nishisumida";
+                    } else if (addr.includes("小原")) {
+                        detectedKey = "obaru";
+                    } else if (addr.includes("下城井")) {
+                        detectedKey = "shimogi";
+                    } else if (addr.includes("上城井")) {
+                        detectedKey = "kamijo";
+                    } else {
+                        // 椎田周辺（JR日豊本線より海側か山側かを緯度で判定：33.658206 / 131.050362 は山側）
+                        detectedKey = numLat >= 33.6615 ? "shiida_sea" : "shiida_mountain";
                     }
-                    if (districtSel && !districtSel.value) {
-                        if (addr.includes("築城")) districtSel.value = "tsuiki";
-                        else if (addr.includes("八津田")) districtSel.value = "yatsuda_sea";
-                        else if (addr.includes("葛城")) districtSel.value = "katsuragi";
-                        else if (addr.includes("西角田")) districtSel.value = "nishisumida";
-                        else if (addr.includes("小原")) districtSel.value = "obaru";
-                        else if (addr.includes("下城井")) districtSel.value = "shimogi";
-                        else if (addr.includes("上城井")) districtSel.value = "kamijo";
-                        else if (addr.includes("椎田")) districtSel.value = "shiida_sea";
+
+                    const districtLabels = {
+                        shiida_sea: "椎田地区（JR沿線・海側）",
+                        shiida_mountain: "椎田地区（JR沿線・山側）",
+                        yatsuda_sea: "八津田地区（海側・湊地区）",
+                        yatsuda_mountain: "八津田地区（山側・本村地区）",
+                        katsuragi: "葛城地区",
+                        nishisumida: "西角田地区",
+                        obaru: "小原地区",
+                        tsuiki: "築城地区",
+                        shimogi: "下城井地区",
+                        kamijo: "上城井地区"
+                    };
+
+                    const simpleDistrictName = districtLabels[detectedKey] || "椎田地区（JR沿線・山側）";
+
+                    if (districtSel) {
+                        districtSel.value = detectedKey;
                         renderSettingsAreaSchedule();
                     }
+                    if (addressInput) {
+                        addressInput.value = simpleDistrictName;
+                    }
                     if (statusEl) {
-                        statusEl.textContent = "現在地と住所を取得しました。";
+                        statusEl.textContent = "現在地から「" + simpleDistrictName + "」を判定しました。";
                     }
                 })
                 .catch(function() {
+                    const fallbackKey = numLat >= 33.6615 ? "shiida_sea" : "shiida_mountain";
+                    const fallbackLabel = fallbackKey === "shiida_sea" ? "椎田地区（JR沿線・海側）" : "椎田地区（JR沿線・山側）";
+                    if (districtSel) {
+                        districtSel.value = fallbackKey;
+                        renderSettingsAreaSchedule();
+                    }
+                    if (addressInput) {
+                        addressInput.value = fallbackLabel;
+                    }
                     if (statusEl) {
-                        statusEl.textContent = "緯度・経度を取得しました。住所は必要に応じて手入力してください。";
+                        statusEl.textContent = "現在地から「" + fallbackLabel + "」を判定しました。";
                     }
                 });
         },
         function() {
             if (statusEl) {
-                statusEl.textContent = "位置情報の取得が許可されませんでした。手動で地区・住所を選択してください。";
+                statusEl.textContent = "位置情報の取得が許可されませんでした。手動で地区を選択してください。";
             }
         },
         { enableHighAccuracy: true, timeout: 10000 }
@@ -2741,6 +2797,176 @@ searchInputEl.addEventListener("keydown", function(event) {
     if (event.key === "Enter") searchGarbage();
 });
 
+// ==========================================
+// 9. App Icon & PWA Manifest Generator
+// ==========================================
+function drawAppIconCanvas(size, isRound) {
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+
+    const scale = size / 512;
+    ctx.save();
+    ctx.scale(scale, scale);
+
+    ctx.beginPath();
+    if (isRound) {
+        ctx.arc(256, 256, 250, 0, Math.PI * 2);
+    } else {
+        ctx.rect(0, 0, 512, 512);
+    }
+    ctx.clip();
+
+    const bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
+    bgGrad.addColorStop(0, "#1a56b0");
+    bgGrad.addColorStop(0.55, "#2878d0");
+    bgGrad.addColorStop(1, "#38bdf8");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, 512, 512);
+
+    ctx.beginPath();
+    ctx.arc(256, 256, isRound ? 214 : 202, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(256, 256, isRound ? 188 : 176, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+
+    const arrowColors = ["#2878d0", "#10b981", "#0284c7"];
+    for (let i = 0; i < 3; i++) {
+        ctx.save();
+        ctx.translate(256, 220);
+        ctx.rotate((i * 120 * Math.PI) / 180);
+        ctx.beginPath();
+        ctx.arc(0, 0, 74, -1.95, -0.58, false);
+        ctx.strokeStyle = arrowColors[i];
+        ctx.lineWidth = 17;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.rotate(-0.52);
+        ctx.translate(74, 0);
+        ctx.beginPath();
+        ctx.moveTo(0, 14);
+        ctx.lineTo(-14, -10);
+        ctx.lineTo(14, -10);
+        ctx.closePath();
+        ctx.fillStyle = arrowColors[i];
+        ctx.fill();
+        ctx.restore();
+        ctx.restore();
+    }
+
+    ctx.save();
+    ctx.translate(256, 224);
+    const leafGrad = ctx.createLinearGradient(0, -25, 38, 28);
+    leafGrad.addColorStop(0, "#34d399");
+    leafGrad.addColorStop(1, "#059669");
+
+    ctx.beginPath();
+    ctx.moveTo(0, 26);
+    ctx.bezierCurveTo(0, 4, 18, -16, 38, -20);
+    ctx.bezierCurveTo(36, 4, 20, 20, 0, 26);
+    ctx.fillStyle = leafGrad;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(0, 26);
+    ctx.bezierCurveTo(0, 10, -14, -6, -32, -10);
+    ctx.bezierCurveTo(-30, 10, -18, 22, 0, 26);
+    ctx.fillStyle = "#10b981";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(0, 32);
+    ctx.lineTo(0, 4);
+    ctx.strokeStyle = "#047857";
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.stroke();
+    ctx.restore();
+
+    const pillX = 136;
+    const pillY = 330;
+    const pillW = 240;
+    const pillH = 40;
+    const pillR = 20;
+    ctx.beginPath();
+    ctx.moveTo(pillX + pillR, pillY);
+    ctx.lineTo(pillX + pillW - pillR, pillY);
+    ctx.quadraticCurveTo(pillX + pillW, pillY, pillX + pillW, pillY + pillR);
+    ctx.lineTo(pillX + pillW, pillY + pillH - pillR);
+    ctx.quadraticCurveTo(pillX + pillW, pillY + pillH, pillX + pillW - pillR, pillY + pillH);
+    ctx.lineTo(pillX + pillR, pillY + pillH);
+    ctx.quadraticCurveTo(pillX, pillY + pillH, pillX, pillY + pillH - pillR);
+    ctx.lineTo(pillX, pillY + pillR);
+    ctx.quadraticCurveTo(pillX, pillY, pillX + pillR, pillY);
+    ctx.closePath();
+    ctx.fillStyle = "#1d5fb8";
+    ctx.fill();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 21px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("CHIKUJO ECO", 256, 351);
+
+    ctx.restore();
+    return canvas;
+}
+
+function applyGeneratedAppIcons() {
+    try {
+        const specs = [
+            { id: "favicon192", size: 192, round: true },
+            { id: "favicon512", size: 512, round: true },
+            { id: "appleTouch192", size: 192, round: false },
+            { id: "appleTouch512", size: 512, round: false }
+        ];
+        const manifestIcons = [];
+        let pending = specs.length;
+
+        specs.forEach(function(spec) {
+            const canvas = drawAppIconCanvas(spec.size, spec.round);
+            if (!canvas || !canvas.toBlob) return;
+            canvas.toBlob(function(blob) {
+                if (blob) {
+                    const url = URL.createObjectURL(blob);
+                    const linkEl = document.getElementById(spec.id);
+                    if (linkEl) linkEl.href = url;
+                    manifestIcons.push({
+                        src: url,
+                        sizes: spec.size + "x" + spec.size,
+                        type: "image/png",
+                        purpose: spec.round ? "any" : "maskable"
+                    });
+                }
+                pending -= 1;
+                if (pending === 0 && manifestIcons.length > 0) {
+                    const manifestObj = {
+                        name: "CHIKUJO ECO - 築上町ごみ分別ガイド",
+                        short_name: "CHIKUJO ECO",
+                        start_url: ".",
+                        display: "standalone",
+                        background_color: "#f2f6fc",
+                        theme_color: "#2878d0",
+                        icons: manifestIcons
+                    };
+                    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+                    const manifestLink = document.getElementById("pwaManifestLink");
+                    if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+                }
+            }, "image/png");
+        });
+    } catch (e) {}
+}
+
+applyGeneratedAppIcons();
 loadSavedSettings();
 </script>
 </body>
