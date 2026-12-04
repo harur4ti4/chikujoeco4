@@ -6,6 +6,7 @@
 <title>CHIKUJO ECO｜福岡県築上町 ごみ分別・収集日ガイド</title>
 <link id="dynamicFavicon" rel="icon" type="image/png">
 <link id="dynamicAppleIcon" rel="apple-touch-icon">
+<link id="dynamicManifest" rel="manifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -330,6 +331,7 @@
     gap: 10px;
     width: 100%;
     max-width: 100%;
+    box-sizing: border-box;
   }
   .result-header {
     display: flex;
@@ -479,6 +481,135 @@
     display: flex;
     justify-content: flex-end;
     flex-shrink: 0;
+  }
+
+  /* App Install Guide Trigger & Fullscreen Modal */
+  .install-guide-banner-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+    border: 1.5px solid #93c5fd;
+    color: #1d4ed8;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .install-guide-banner-btn:hover {
+    background: #dbeafe;
+    border-color: #60a5fa;
+  }
+  #installGuideModal {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    z-index: 2600;
+    display: none;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+  #installGuideModal.open {
+    display: flex;
+  }
+  .install-modal-header {
+    background: linear-gradient(135deg, #155ab6 0%, #2563eb 100%);
+    color: #ffffff;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .install-modal-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .install-modal-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    flex: 1;
+    background: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .install-os-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .install-os-tab {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #1e293b;
+    border-radius: 999px;
+    padding: 8px 15px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .install-os-tab.active {
+    background: #1d63b8;
+    border-color: #1d63b8;
+    color: #ffffff;
+  }
+  .install-device-card {
+    background: #ffffff;
+    border: 1.5px solid #bfdbfe;
+    border-left: 5px solid #1d63b8;
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .install-device-card h4 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #1d4ed8;
+  }
+  .install-steps-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.92rem;
+    color: #1e293b;
+    line-height: 1.6;
+  }
+  .install-direct-box {
+    background: #ecfdf5;
+    border: 1.5px solid #6ee7b7;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .install-now-btn {
+    background: #059669;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .install-now-btn:hover {
+    background: #047857;
   }
 
   .result-bag {
@@ -1427,6 +1558,15 @@
   <main>
     <!-- Search Card -->
     <section class="card" id="searchSection">
+      <button type="button" class="install-guide-banner-btn" id="openInstallGuideBtn" onclick="openInstallGuideModal('all')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span id="openInstallGuideBtnText">アプリのインストールのしかた（iPhone・Android・Windows・Mac・iPad・ChromeOS対応）</span>
+      </button>
+
       <h2 class="search-title"><span id="searchHeadingText">ごみ・家電の名前から検索</span></h2>
       <p class="search-sub-desc" id="searchSubDescText">捨てたいごみの名前を入力してください。日本語・English・한국어・中文の検索に対応しています。</p>
 
@@ -1622,6 +1762,18 @@
 
   <!-- Centered Footer -->
   <footer>© 2026 CHIKUJO ECO</footer>
+
+  <!-- App Installation Guide Modal -->
+  <div id="installGuideModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" onclick="if(event.target===this) closeInstallGuideModal()">
+    <div class="install-modal-header">
+      <h3 id="installModalTitle">アプリのインストールのしかた</h3>
+      <button type="button" class="settings-top-close" id="installModalTopCloseBtn" onclick="closeInstallGuideModal()" aria-label="閉じる">✕</button>
+    </div>
+    <div class="install-modal-body" id="installModalBodyContent"></div>
+    <div class="box-modal-footer">
+      <button type="button" class="btn-close-compact" id="installModalCloseBtn" onclick="closeInstallGuideModal()">閉じる</button>
+    </div>
+  </div>
 
   <!-- Collection Box Locations Modal -->
   <div id="boxLocationsModal" role="dialog" aria-modal="true" aria-labelledby="boxModalTitle" onclick="if(event.target===this) closeBoxLocationsModal()">
@@ -1897,685 +2049,339 @@
 
 <script>
 // ============================================================
-// 1. State Persistence Helper (Safe across iframe & reload)
+// 1. Safe Storage Wrapper & Core District / Garbage Data
 // ============================================================
 const appStateStore = (function() {
-  let memory = {};
-  try {
-    if (window.name && window.name.startsWith("CHIKUJO_ECO:")) {
-      memory = JSON.parse(window.name.slice("CHIKUJO_ECO:".length)) || {};
-    }
-  } catch (e) {
-    memory = {};
-  }
-  function persist() {
-    try {
-      window.name = "CHIKUJO_ECO:" + JSON.stringify(memory);
-    } catch (e) {}
-  }
+  const mem = {};
   return {
-    getItem: function(key) {
-      return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : null;
+    getItem: function(k) {
+      try {
+        return window.localStorage ? window.localStorage.getItem(k) : (mem[k] || null);
+      } catch (e) {
+        return mem[k] || null;
+      }
     },
-    setItem: function(key, val) {
-      memory[key] = String(val);
-      persist();
+    setItem: function(k, v) {
+      mem[k] = String(v);
+      try {
+        if (window.localStorage) window.localStorage.setItem(k, String(v));
+      } catch (e) {}
     },
     clearAll: function() {
-      memory = {};
-      persist();
+      Object.keys(mem).forEach(k => delete mem[k]);
+      try {
+        if (window.localStorage) {
+          ["chikujo_eco_district", "chikujo_eco_address", "chikujo_eco_lang", "chikujo_eco_fontsize", "chikujo_eco_alarms", "chikujo_eco_coords"].forEach(k => window.localStorage.removeItem(k));
+        }
+      } catch (e) {}
     }
   };
 })();
 
-// ============================================================
-// 2. Dynamic App Icon & Favicon Generator (Canvas)
-// ============================================================
-function generateAppIcons() {
-  try {
-    const canvas = document.createElement("canvas");
-    canvas.width = 128;
-    canvas.height = 128;
-    const ctx = canvas.getContext("2d");
+const districtSchedules = {
+  shiida_sea: { name: "椎田地区（JR沿線・海側）", burnable: "月曜日・木曜日" },
+  shiida_mountain: { name: "椎田地区（JR沿線・山側）", burnable: "火曜日・金曜日" },
+  tsuiki: { name: "築城地区", burnable: "月曜日・木曜日" }
+};
 
-    const grad = ctx.createLinearGradient(0, 0, 128, 128);
-    grad.addColorStop(0, "#16a34a");
-    grad.addColorStop(1, "#0d9488");
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.roundRect(0, 0, 128, 128, 28);
-    ctx.fill();
+const districtDefaultCoords = {
+  shiida_sea: [33.6435, 131.0558],
+  shiida_mountain: [33.6315, 131.0445],
+  tsuiki: [33.6662, 131.0285]
+};
 
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath();
-    ctx.arc(64, 54, 28, 0, Math.PI * 2);
-    ctx.fill();
+const garbageDatabase = [
+  {
+    names: { ja: "ペットボトル", en: "PET Bottle", ko: "페트병", zh: "塑料瓶" },
+    keywords: ["ペットボトル", "pet", "bottle", "페트병", "塑料瓶", "飲料ボトル"],
+    catClass: "cat-burnable",
+    catLabel: { ja: "可燃性ごみ（または店頭回収）", en: "Burnable / Store Box", ko: "가연성 쓰레기(또는 매장 회수)", zh: "可燃性垃圾（或商店回收）" },
+    bag: { ja: "青色または乳白色の指定袋", en: "Green or Milky-White Designated Bag", ko: "초록색 또는 유백색 지정 봉투", zh: "绿色或乳白色指定垃圾袋" },
+    howto: { ja: "キャップとラベルを外し、中を軽く洗いつぶしてから出してください。", en: "Remove cap and label, rinse lightly, and crush before disposal.", ko: "뚜껑과 라벨을 제거하고 내부를 가볍게 헹군 뒤 찌그러뜨려 배출해 주세요.", zh: "取下瓶盖和标签，内部轻轻冲洗并压扁后投放。" },
+    note: { ja: "※スーパーなどの店頭回収ボックスも利用できます。", en: "*Supermarket recycling boxes can also be used.", ko: "※슈퍼마켓 등의 매장 회수함도 이용할 수 있습니다.", zh: "※也可以使用超市等处的店内回收箱。" },
+    isBoxItem: false
+  },
+  {
+    names: { ja: "生ごみ・野菜くず", en: "Food Waste / Kitchen Scraps", ko: "음식물 쓰레기・채소 찌꺼기", zh: "厨余垃圾・菜叶" },
+    keywords: ["生ごみ", "なまごみ", "野菜", "果物", "food", "kitchen", "음식물", "厨余"],
+    catClass: "cat-burnable",
+    catLabel: { ja: "可燃性ごみ", en: "Burnable Garbage", ko: "가연성 쓰레기", zh: "可燃性垃圾" },
+    bag: { ja: "緑色袋・赤文字の指定袋（可燃性ごみ用）", en: "Green Bag / Red Text (Burnable)", ko: "초록색 봉투・빨간 글씨 지정 봉투", zh: "绿袋・红字指定垃圾袋" },
+    howto: { ja: "水気をよく切ってから指定袋に入れて出してください。", en: "Drain excess water thoroughly before putting in the designated bag.", ko: "물기를 충분히 뺀 후 지정 봉투에 넣어 배출해 주세요.", zh: "沥干水分后再放入指定垃圾袋投放。" },
+    note: { ja: "※食用油は紙や布に吸わせるか凝固剤で固めて出してください。", en: "*Soak cooking oil into paper/cloth or solidify before disposal.", ko: "※식용유는 종이나 천에 흡수시키거나 응고제로 굳혀 배출해 주세요.", zh: "※食用油请用纸或布吸干，或用凝固剂固化后丢弃。" },
+    isBoxItem: false
+  },
+  {
+    names: { ja: "飲料缶・缶詰（飲食料用の缶）", en: "Beverage & Food Cans", ko: "음료캔・통조림캔", zh: "饮料罐・食品罐头" },
+    keywords: ["缶", "かん", "アルミ缶", "スチール缶", "缶詰", "can", "캔", "易拉罐", "罐头"],
+    catClass: "cat-can",
+    catLabel: { ja: "不燃性ごみ（飲食料用の缶）", en: "Non-Burnable (Cans)", ko: "불연성 쓰레기(음식료용 캔)", zh: "不可燃垃圾（饮食料用易拉罐）" },
+    bag: { ja: "透明袋・緑文字の指定袋（缶類用）", en: "Clear Bag / Green Text (Cans)", ko: "투명 봉투・초록 글씨 지정 봉투", zh: "透明袋・绿字指定垃圾袋" },
+    howto: { ja: "中身を空にして水洗いし、つぶさずにそのまま指定袋へ入れてください。", en: "Empty, rinse with water, and place in the designated bag without crushing.", ko: "내용물을 비우고 물로 헹군 뒤 찌그러뜨리지 말고 지정 봉투에 넣어 주세요.", zh: "倒空内容物并用水冲洗，不要压扁，直接放入指定垃圾袋。" },
+    note: { ja: "※スプレー缶・カセットボンベ・塗料缶は「その他類」です。", en: "*Spray cans, gas cartridges, and paint cans go in 'Other Non-Burnables'.", ko: "※스프레이 캔・부탄가스 캔・페인트 캔은 '기타류'입니다.", zh: "※喷雾罐、卡式炉气罐、油漆罐属于“其他类”。" },
+    isBoxItem: false
+  },
+  {
+    names: { ja: "飲料びん・ジャムびん（飲食料用のびん）", en: "Beverage & Food Glass Bottles", ko: "음료병・잼병(음식료용 병)", zh: "饮料瓶・果酱瓶（饮食料用玻璃瓶）" },
+    keywords: ["びん", "瓶", "ガラスびん", "酒びん", "ジャム", "bottle", "glass", "병", "玻璃瓶"],
+    catClass: "cat-bottle",
+    catLabel: { ja: "不燃性ごみ（飲食料用のびん）", en: "Non-Burnable (Bottles)", ko: "불연성 쓰레기(음식료용 병)", zh: "不可燃垃圾（饮食料用玻璃瓶）" },
+    bag: { ja: "透明袋・赤文字の指定袋（びん類用）", en: "Clear Bag / Red Text (Bottles)", ko: "투명 봉투・빨간 글씨 지정 봉투", zh: "透明袋・红字指定垃圾袋" },
+    howto: { ja: "キャップを外し、中を水洗いして指定袋に入れて出してください。", en: "Remove caps, rinse inside with water, and put in the designated bag.", ko: "뚜껑을 제거하고 내부를 물로 헹군 뒤 지정 봉투에 넣어 배출해 주세요.", zh: "取下瓶盖，内部用水冲洗后放入指定垃圾袋。" },
+    note: { ja: "※割れたびん・化粧品のびん・耐熱ガラスは「その他類」です。", en: "*Broken bottles, cosmetic bottles, and heat-resistant glass go in 'Other'.", ko: "※깨진 병・화장품 병・내열 유리는 '기타류'입니다.", zh: "※碎玻璃瓶、化妆品瓶、耐热玻璃属于“其他类”。" },
+    isBoxItem: false
+  },
+  {
+    names: { ja: "傘（かさ）", en: "Umbrella", ko: "우산", zh: "雨伞" },
+    keywords: ["傘", "かさ", "ビニール傘", "umbrella", "우산", "雨伞"],
+    catClass: "cat-other",
+    catLabel: { ja: "不燃性ごみ（その他類）", en: "Non-Burnable (Other)", ko: "불연성 쓰레기(기타류)", zh: "不可燃垃圾（其他类）" },
+    bag: { ja: "黄色袋・黒文字の指定袋（その他類用）", en: "Yellow Bag / Black Text (Other)", ko: "노란색 봉투・검정 글씨 지정 봉투", zh: "黄袋・黑字指定垃圾袋" },
+    howto: { ja: "指定袋に入る場合はそのまま入れ、はみ出す場合は袋の口を結んで出してください。", en: "Place in the designated bag and tie the opening securely.", ko: "지정 봉투에 넣어 봉투 입구를 묶어 배출해 주세요.", zh: "放入指定垃圾袋并系紧袋口后投放。" },
+    note: { ja: "※骨組みと布を無理に分解する必要はありません。", en: "*No need to separate the metal frame from the fabric.", ko: "※살대와 천을 무리하게 분리할 필요는 없습니다.", zh: "※无需强行拆解伞骨与伞布。" },
+    isBoxItem: false
+  },
+  {
+    names: { ja: "モバイルバッテリー・小型充電式電池", en: "Mobile Battery / Small Rechargeable Battery", ko: "보조배터리・소형 충전식 전지", zh: "充电宝・小型充电电池" },
+    keywords: ["モバイルバッテリー", "バッテリー", "充電式電池", "リチウム", "mobile battery", "battery", "보조배터리", "배터리", "充电宝", "电池"],
+    catClass: "cat-harmful",
+    catLabel: { ja: "有害ごみ・回収ボックス", en: "Harmful / Collection Box", ko: "유해 쓰레기・회수함", zh: "有害垃圾・回收箱" },
+    bag: { ja: "指定袋には入れず、町内設置の回収ボックスへ", en: "Do NOT put in garbage bags; bring to a Collection Box", ko: "지정 봉투에 넣지 말고 마을 내 설치된 회수함으로", zh: "请勿放入垃圾袋，请投放到町内设置的回收箱" },
+    howto: { ja: "端子部分に絶縁テープ（セロハンテープ等）を貼り、回収ボックスへ持ち込んでください。", en: "Cover terminals with insulating/cellophane tape and drop into a collection box.", ko: "단자 부분에 절연 테이프(셀로판테이프 등)를 붙인 후 회수함에 넣어 주세요.", zh: "用绝缘胶带（透明胶带等）贴住电极端子后投入回收箱。" },
+    note: { ja: "※収集車や清掃センターでの火災原因になるため、絶対にごみ袋へ混ぜないでください。", en: "*Never mix into garbage bags as it causes fires in collection trucks.", ko: "※수거 차량 및 소각장 화재의 원인이 되므로 절대 쓰레기봉투에 섞지 마세요.", zh: "※混入垃圾袋会导致垃圾车或处理厂起火，严禁放入垃圾袋。" },
+    isBoxItem: true
+  },
+  {
+    names: { ja: "乾電池（アルカリ・マンガン）", en: "Dry Cell Batteries", ko: "건전지(알카라인・망간)", zh: "干电池（碱性・碳性）" },
+    keywords: ["乾電池", "電池", "アルカリ", "マンガン", "dry battery", "건전지", "干电池"],
+    catClass: "cat-harmful",
+    catLabel: { ja: "有害ごみ・回収ボックス", en: "Harmful / Collection Box", ko: "유해 쓰레기・회수함", zh: "有害垃圾・回收箱" },
+    bag: { ja: "町内設置の回収ボックスへ持ち込み", en: "Bring to a Town Collection Box", ko: "마을 내 설치된 회수함으로 반입", zh: "送至町内设置的回收箱" },
+    howto: { ja: "電極（＋・－）にテープを貼って絶縁し、回収ボックスへ入れてください。", en: "Tape the (+/-) terminals and place in a collection box.", ko: "전극(+/-)에 테이프를 붙여 절연한 뒤 회수함에 넣어 주세요.", zh: "用胶带贴住正负极（+/-）绝缘后放入回收箱。" },
+    note: { ja: "※ボタン電池は販売店の回収缶へお持ちください。", en: "*Take button cell batteries to retail store collection cans.", ko: "※단추형 전지는 판매점의 회수통에 넣어 주세요.", zh: "※纽扣电池请送至销售店的回收罐。" },
+    isBoxItem: true
+  },
+  {
+    names: { ja: "小型家電（スマホ・ドライヤー・Alexa・ゲーム機等）", en: "Small Home Appliances (Smartphone, Hair Dryer, Alexa, etc.)", ko: "소형 가전(스마트폰・드라이어・Alexa・게임기 등)", zh: "小型家电（手机・吹风机・Alexa・游戏机等）" },
+    keywords: ["小型家電", "スマホ", "携帯電話", "ドライヤー", "alexa", "アレクサ", "ゲーム機", "充電器", "ケーブル", "smartphone", "dryer", "스마트폰", "드라이어", "手机", "吹风机"],
+    catClass: "cat-harmful",
+    catLabel: { ja: "小型家電・回収ボックス", en: "Small Appliance / Collection Box", ko: "소형 가전・회수함", zh: "小型家电・回收箱" },
+    bag: { ja: "町内5施設の小型家電回収ボックスへ", en: "Drop into Small Appliance Collection Boxes (5 Facilities)", ko: "마을 내 5개 시설의 소형 가전 회수함으로", zh: "投入町内5处设施的小型家电回收箱" },
+    howto: { ja: "投入口（縦15cm×横30cm）に入る小型家電は、個人情報データを消去してボックスへ入れてください。", en: "Erase personal data and drop appliances fitting the 15cm x 30cm slot into the box.", ko: "투입구(세로 15cm×가로 30cm)에 들어가는 소형 가전은 개인정보 삭제 후 회수함에 넣어 주세요.", zh: "能放入投入口（高15cm×宽30cm）的小型家电，请清除个人信息后投入回收箱。" },
+    note: { ja: "※投入口に入らないものは不燃性ごみ（その他類）または粗大ごみになります。", en: "*Items too large for the slot go to Non-Burnable (Other) or Bulky Garbage.", ko: "※투입구에 들어가지 않는 물건은 불연성 쓰레기(기타류) 또는 대형 쓰레기로 배출합니다.", zh: "※放不进投入口的物品请按不可燃垃圾（其他类）或大件垃圾处理。" },
+    isBoxItem: true
+  },
+  {
+    names: { ja: "テレビ・冷蔵庫・洗濯機・エアコン（家電4品目）", en: "TV, Refrigerator, Washing Machine, Air Conditioner", ko: "텔레비전・냉장고・세탁기・에어컨(가전 4품목)", zh: "电视・冰箱・洗衣机・空调（家电4品类）" },
+    keywords: ["テレビ", "tv", "冷蔵庫", "冷凍庫", "洗濯機", "乾燥機", "エアコン", "クーラー", "fridge", "refrigerator", "washing", "air conditioner", "텔레비전", "냉장고", "세탁기", "에어컨", "电视", "冰箱", "洗衣机", "空调"],
+    catClass: "cat-recycle",
+    catLabel: { ja: "家電リサイクル法対象品（町では収集不可）", en: "Home Appliance Recycling Law (Not Collected by Town)", ko: "가전 재활용법 대상 품목(마을 수거 불가)", zh: "家电回收法对象品（町政府不予收集）" },
+    bag: { ja: "指定ごみ袋は使用不可（販売店または指定引取場所へ）", en: "Designated bags cannot be used (Contact retailer or designated site)", ko: "지정 봉투 사용 불가(판매점 또는 지정 인수 장소로)", zh: "不可使用指定垃圾袋（请联系销售店或送至指定回收点）" },
+    howto: { ja: "購入した販売店、または買い替え先の販売店に引き取りを依頼してください（リサイクル料金＋収集運搬料金が必要です）。", en: "Request pickup from the retailer where purchased or buying a replacement (recycling & transport fees apply).", ko: "구입한 판매점 또는 새로 구입하는 판매점에 수거를 의뢰해 주세요(재활용 요금+수집 운반 요금 필요).", zh: "请委托购买时的销售店或换购新机的销售店回收（需支付回收费及搬运费）。" },
+    note: { ja: "※販売店が不明な場合は、郵便局で家電リサイクル券を購入し指定引取場所へ持ち込んでください。", en: "*If retailer is unknown, purchase a recycling ticket at the post office and bring to a designated site.", ko: "※판매점을 알 수 없는 경우 우체국에서 가전 재활용권을 구입해 지정 인수 장소로 반입해 주세요.", zh: "※如不清楚原销售店，请在邮局购买家电回收券后自行送至指定回收点。" },
+    isBoxItem: false
+  },
+  {
+    names: { ja: "机・椅子・タンス・布団（粗大ごみ）", en: "Desk, Chair, Chest, Futon (Bulky Garbage)", ko: "책상・의자・장롱・이불(대형 쓰레기)", zh: "桌子・椅子・衣柜・被褥（大件垃圾）" },
+    keywords: ["机", "つくえ", "椅子", "いす", "タンス", "ソファ", "ベッド", "布団", "ふとん", "自転車", "粗大ごみ", "desk", "chair", "table", "bulky", "책상", "의자", "이불", "桌子", "椅子", "被子", "大件垃圾"],
+    catClass: "cat-bulky",
+    catLabel: { ja: "粗大ごみ（処理シール貼付）", en: "Bulky Garbage (Sticker Required)", ko: "대형 쓰레기(처리 스티커 부착)", zh: "大件垃圾（需贴处理贴纸）" },
+    bag: { ja: "粗大ごみ処理シール（1枚54円）を貼付", en: "Attach Bulky Waste Disposal Sticker (54 JPY each)", ko: "대형 쓰레기 처리 스티커(1장 54엔) 부착", zh: "粘贴大件垃圾处理贴纸（每张54日元）" },
+    howto: { ja: "町内の指定販売店で処理シールを購入し、品目ごとの必要枚数を貼って地区の収集日朝8時30分までに出してください。", en: "Buy stickers at designated town stores, attach required sheets, and put out by 8:30 AM on collection day.", ko: "마을 내 지정 판매점에서 처리 스티커를 구입해 필요 매수를 붙인 뒤 수거일 오전 8시 30분까지 배출해 주세요.", zh: "在町内指定销售店购买处理贴纸，按要求张数贴好后于收集日早上8点30分前放到指定地点。" },
+    note: { ja: "※清掃センターへ直接自己搬入することも可能です。", en: "*You can also haul bulky waste directly to the Chikujo Town Cleaning Center.", ko: "※청소센터로 직접 반입할 수도 있습니다.", zh: "※也可以自行直接运送至筑上町清扫中心。" },
+    isBoxItem: false
+  },
+  {
+    names: { ja: "陶器・便器・ブロック・土砂（収集不可・適正処理困難物）", en: "Toilet Bowl, Concrete Blocks, Soil (Not Collected)", ko: "도자기・변기・블록・토사(수거 불가)", zh: "陶瓷・马桶・砖块・泥土（不予收集）" },
+    keywords: ["便器", "トイレ", "ブロック", "レンガ", "土", "砂", "タイヤ", "バッテリー", "消火器", "toilet", "tire", "변기", "타이어", "马桶", "轮胎"],
+    catClass: "cat-recycle",
+    catLabel: { ja: "町では収集できないもの", en: "Not Collected by Town", ko: "마을에서 수거할 수 없는 품목", zh: "町政府无法收集的物品" },
+    bag: { ja: "指定ごみ袋は使用不可（販売店・専門処理業者へ相談）", en: "Designated bags cannot be used (Consult retailer or specialist)", ko: "지정 봉투 사용 불가(판매점・전문 처리업체 상담)", zh: "不可使用指定垃圾袋（请咨询销售店或专业处理机构）" },
+    howto: { ja: "購入した販売店、施工業者、または許可を受けた専門の処理業者へ引き取りを依頼してください。", en: "Contact the retailer, contractor, or licensed disposal company for proper disposal.", ko: "구입한 판매점, 시공업체 또는 허가받은 전문 처리업체에 수거를 의뢰해 주세요.", zh: "请委托原销售店、施工单位或具有资质的专业处理机构进行回收。" },
+    note: { ja: "※ごみステーションや清掃センターには出せません。", en: "*Cannot be placed at garbage stations or brought to the Cleaning Center.", ko: "※쓰레기 배출장이나 청소센터에는 배출할 수 없습니다.", zh: "※不可投放在垃圾收集点或送往清扫中心。" },
+    isBoxItem: false
+  }
+];
 
-    ctx.fillStyle = "#0d9488";
-    ctx.font = "bold 32px sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("♻", 64, 56);
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "800 18px sans-serif";
-    ctx.fillText("ECO", 64, 102);
-
-    const dataUrl = canvas.toDataURL("image/png");
-    const fav = document.getElementById("dynamicFavicon");
-    const apple = document.getElementById("dynamicAppleIcon");
-    const logoImg = document.getElementById("headerLogoImg");
-    if (fav) fav.href = dataUrl;
-    if (apple) apple.href = dataUrl;
-    if (logoImg) logoImg.src = dataUrl;
-  } catch (e) {}
+function getCurrentLang() {
+  const hidden = document.getElementById("modalSettingsLanguageSelect");
+  const code = (hidden && hidden.value) || appStateStore.getItem("chikujo_eco_lang") || "ja";
+  return uiTranslations[code] ? code : "ja";
 }
 
 // ============================================================
-// 3. Garbage Sorting Database (Multilingual)
+// 2. Dynamic App Icon & Favicon Generator (Canvas - Circle Icon & PWA Manifest)
 // ============================================================
-const garbageData = [
-  {
-    name: "ペットボトル",
-    i18n: {
-      en: {
-        name: "PET Bottle",
-        category: "Burnable Garbage (or Store Recycling)",
-        bag: "Blue or Milky-White Designated Bag",
-        howTo: "Remove the cap and label, rinse lightly inside, and flatten before disposal.",
-        note: "*Supermarket and store collection boxes can also be used."
-      },
-      ko: {
-        name: "페트병",
-        category: "가연성 쓰레기(또는 매장 수거)",
-        bag: "파란색 또는 유백색 지정 봉투",
-        howTo: "뚜껑과 라벨을 떼어내고 안을 가볍게 씻은 뒤 찌그러뜨려 배출해 주세요.",
-        note: "※마트 등의 매장 수거함도 이용할 수 있습니다."
-      },
-      zh: {
-        name: "塑料瓶（PET瓶）",
-        category: "可燃性垃圾（或商店回收）",
-        bag: "蓝色或乳白色指定垃圾袋",
-        howTo: "请取下瓶盖和标签，内部用水轻洗并压扁后丢弃。",
-        note: "※也可投入超市等门店的回收箱。"
-      }
-    },
-    keywords: ["ペットボトル", "ぺっとぼとる", "petボトル", "pet bottle", "plastic bottle", "페트병", "塑料瓶"],
-    category: "可燃性ごみ（または店頭回収）",
-    catClass: "cat-burnable",
-    bag: "青色または乳白色の指定袋",
-    howTo: "キャップとラベルを外し、中を軽く洗いつぶしてから出してください。",
-    note: "※スーパーなどの店頭回収ボックスも利用できます。"
-  },
-  {
-    name: "テレビ（液晶・プラズマ・ブラウン管）",
-    i18n: {
-      en: {
-        name: "Television (LCD / Plasma / CRT)",
-        category: "Home Appliance Recycling Law Item",
-        bag: "Not collected by town (Contact retailer or post office)",
-        howTo: "Ask the store where you bought it or are buying a replacement to collect it, or bring it to a designated collection site with a recycling ticket.",
-        note: "*A home appliance recycling fee and transportation fee are required."
-      },
-      ko: {
-        name: "텔레비전(LCD・플라즈마・브라운관)",
-        category: "가전 재활용법 대상 품목",
-        bag: "마을에서 수거하지 않음(판매점・우체국 등으로)",
-        howTo: "구입한 판매점 또는 새로 구입하는 판매점에 수거를 의뢰하거나, 우체국에서 가전 재활용권을 구입해 지정 인수 장소로 반입해 주세요.",
-        note: "※가전 재활용 요금 및 수집 운반 요금이 필요합니다."
-      },
-      zh: {
-        name: "电视机（液晶・等离子・显像管）",
-        category: "家电回收法对象品类",
-        bag: "町内不予收集（请联系销售店或邮局）",
-        howTo: "请委托购买门店或换购门店回收，或在邮局购买家电回收券后送至指定回收点。",
-        note: "※需另外支付家电回收费及搬运费。"
-      }
-    },
-    keywords: ["テレビ", "てれび", "tv", "液晶テレビ", "ブラウン管テレビ", "텔레비전", "电视", "电视机"],
-    category: "家電リサイクル法対象品目",
-    catClass: "cat-recycle",
-    bag: "町では収集しません（販売店・郵便局等へ）",
-    howTo: "購入した販売店または買い替え先の販売店へ引き取りを依頼するか、郵便局で家電リサイクル券を購入して指定引取場所へ持ち込んでください。",
-    note: "※家電リサイクル料金および収集運搬料金が必要になります。"
-  },
-  {
-    name: "冷蔵庫・冷凍庫",
-    i18n: {
-      en: {
-        name: "Refrigerator / Freezer",
-        category: "Home Appliance Recycling Law Item",
-        bag: "Not collected by town (Contact retailer or post office)",
-        howTo: "Empty the inside completely, request pickup from the retailer, or bring it to a designated site with a post office recycling ticket.",
-        note: "*Subject to the Home Appliance Recycling Law and cannot be placed at town garbage stations."
-      },
-      ko: {
-        name: "냉장고・냉동고",
-        category: "가전 재활용법 대상 품목",
-        bag: "마을에서 수거하지 않음(판매점・우체국 등으로)",
-        howTo: "안의 내용물을 모두 비운 뒤 판매점에 수거를 의뢰하거나, 우체국에서 재활용권을 구입해 지정 인수 장소로 반입해 주세요.",
-        note: "※가전 재활용법 대상 품목이므로 마을 쓰레기 집하장에는 배출할 수 없습니다."
-      },
-      zh: {
-        name: "冰箱・冰柜",
-        category: "家电回收法对象品类",
-        bag: "町内不予收集（请联系销售店或邮局）",
-        howTo: "请清空内部物品后委托销售店回收，或在邮局购买回收券后送至指定回收点。",
-        note: "※属于家电回收法对象品类，不可投放到町内垃圾收集点。"
-      }
-    },
-    keywords: ["冷蔵庫", "れいぞうこ", "冷凍庫", "fridge", "refrigerator", "냉장고", "冰箱"],
-    category: "家電リサイクル法対象品目",
-    catClass: "cat-recycle",
-    bag: "町では収集しません（販売店・郵便局等へ）",
-    howTo: "中身を空にしてから販売店へ引き取りを依頼するか、郵便局で家電リサイクル券を購入して指定引取場所へ搬入してください。",
-    note: "※家電リサイクル法対象品目のため、町のごみ集積所には出せません。"
-  },
-  {
-    name: "洗濯機・衣類乾燥機",
-    i18n: {
-      en: {
-        name: "Washing Machine / Clothes Dryer",
-        category: "Home Appliance Recycling Law Item",
-        bag: "Not collected by town (Contact retailer or post office)",
-        howTo: "Drain water completely, request pickup from the retailer, or bring it to a designated collection site with a recycling ticket.",
-        note: "*Subject to the Home Appliance Recycling Law and cannot be placed at town garbage stations."
-      },
-      ko: {
-        name: "세탁기・의류건조기",
-        category: "가전 재활용법 대상 품목",
-        bag: "마을에서 수거하지 않음(판매점・우체국 등으로)",
-        howTo: "물기를 완전히 뺀 뒤 판매점에 수거를 의뢰하거나, 우체국에서 가전 재활용권을 구입해 지정 인수 장소로 반입해 주세요.",
-        note: "※가전 재활용법 대상 품목이므로 마을 쓰레기 집하장에는 배출할 수 없습니다."
-      },
-      zh: {
-        name: "洗衣机・干衣机",
-        category: "家电回收法对象品类",
-        bag: "町内不予收集（请联系销售店或邮局）",
-        howTo: "请排干内部积水后委托销售店回收，或在邮局购买回收券后送至指定回收点。",
-        note: "※属于家电回收法对象品类，不可投放到町内垃圾收集点。"
-      }
-    },
-    keywords: ["洗濯機", "せんたくき", "衣類乾燥機", "washing machine", "세탁기", "洗衣机"],
-    category: "家電リサイクル法対象品目",
-    catClass: "cat-recycle",
-    bag: "町では収集しません（販売店・郵便局等へ）",
-    howTo: "水抜きをしてから販売店へ引き取りを依頼するか、郵便局で家電リサイクル券を購入して指定引取場所へ持ち込んでください。",
-    note: "※家電リサイクル法対象品目のため、町のごみ集積所には出せません。"
-  },
-  {
-    name: "エアコン",
-    i18n: {
-      en: {
-        name: "Air Conditioner",
-        category: "Home Appliance Recycling Law Item",
-        bag: "Not collected by town (Contact retailer or post office)",
-        howTo: "Consult your retailer including removal work, or bring it to a designated collection site with a recycling ticket.",
-        note: "*Subject to the Home Appliance Recycling Law and cannot be placed at town garbage stations."
-      },
-      ko: {
-        name: "에어컨",
-        category: "가전 재활용법 대상 품목",
-        bag: "마을에서 수거하지 않음(판매점・우체국 등으로)",
-        howTo: "철거 공사를 포함해 판매점에 수거를 의뢰하거나, 우체국에서 가전 재활용권을 구입해 지정 인수 장소로 반입해 주세요.",
-        note: "※가전 재활용법 대상 품목이므로 마을 쓰레기 집하장에는 배출할 수 없습니다."
-      },
-      zh: {
-        name: "空调",
-        category: "家电回收法对象品类",
-        bag: "町内不予收集（请联系销售店或邮局）",
-        howTo: "包括拆卸工程在内请咨询销售店回收，或在邮局购买回收券后送至指定回收点。",
-        note: "※属于家电回收法对象品类，不可投放到町内垃圾收集点。"
-      }
-    },
-    keywords: ["エアコン", "えあこん", "クーラー", "air conditioner", "에어컨", "空调"],
-    category: "家電リサイクル法対象品目",
-    catClass: "cat-recycle",
-    bag: "町では収集しません（販売店・郵便局等へ）",
-    howTo: "取り外し工事を含め販売店へ引き取りを依頼するか、郵便局で家電リサイクル券を購入して指定引取場所へ搬入してください。",
-    note: "※家電リサイクル法対象品目のため、町のごみ集積所には出せません。"
-  },
-  {
-    name: "モバイルバッテリー・小型充電式電池",
-    hasCollectionBox: true,
-    i18n: {
-      en: {
-        name: "Mobile Battery / Small Rechargeable Battery",
-        category: "Hazardous Waste / Collection Box",
-        bag: "Do NOT put in regular trash (Collection Box)",
-        howTo: "Tape the metal terminals to insulate them, and place them in collection boxes at Town Hall or JBRC partner stores.",
-        note: "*To prevent garbage truck fires, never put in burnable or other non-burnable bags."
-      },
-      ko: {
-        name: "보조배터리・소형 충전식 전지",
-        category: "유해 쓰레기・수거함",
-        bag: "일반 쓰레기로 배출 금지(회수함 투입)",
-        howTo: "단자 부분에 테이프를 붙여 절연한 뒤 지쿠조마치 역장이나 JBRC 협력점의 수거함에 넣어 주세요.",
-        note: "※수거 차량 화재 방지를 위해 가연성 쓰레기나 기타류 봉투에는 절대 넣지 마세요."
-      },
-      zh: {
-        name: "充电宝・小型充电电池",
-        category: "有害垃圾・回收箱",
-        bag: "请勿混入普通垃圾（投入专用回收箱）",
-        howTo: "请用胶带贴住金属电极进行绝缘后，投入筑上町政府或JBRC合作门店的回收箱。",
-        note: "※为防止垃圾清运车起火，切勿放入可燃垃圾或其他类垃圾袋中。"
-      }
-    },
-    keywords: ["モバイルバッテリー", "もばいるばってりー", "充電池", "小型充電式電池", "リチウムイオン電池", "電子タバコ", "携帯扇風機", "シェーバー", "power bank", "battery", "보조배터리", "充电宝", "锂电池"],
-    category: "有害ごみ・回収ボックス",
-    catClass: "cat-harmful",
-    bag: "通常ごみに出さない（回収ボックスへ）",
-    howTo: "端子部分にテープを貼って絶縁し、築上町役場やJBRC協力店の回収ボックスへ入れてください。",
-    note: "※収集車の火災防止のため、可燃ごみ・その他類の袋には絶対に入れないでください。"
-  },
-  {
-    name: "乾電池（アルカリ・マンガン）",
-    hasCollectionBox: true,
-    i18n: {
-      en: {
-        name: "Dry Cell Batteries (Alkaline / Manganese)",
-        category: "Other Non-Burnables (or Collection Box)",
-        bag: "Yellow Designated Bag (or Town Hall Collection Box)",
-        howTo: "Put dry cell batteries in the yellow designated bag for 'Other Non-Burnables' or place them in Town Hall collection boxes.",
-        note: "*Do not mix button cells or rechargeable batteries; take those to store or Town Hall collection boxes."
-      },
-      ko: {
-        name: "건전지(알카라인・망간)",
-        category: "기타류(또는 수거함)",
-        bag: "노란색 지정 봉투(또는 역장 등의 수거함)",
-        howTo: "노란색 지정 봉투에 넣어 '기타류' 수거일에 배출하거나 역장 등의 수거함에 넣어 주세요.",
-        note: "※단추형 전지나 충전식 전지는 섞지 말고 판매점・역장의 수거함으로 배출해 주세요."
-      },
-      zh: {
-        name: "干电池（碱性・碳性）",
-        category: "其他类（或回收箱）",
-        bag: "黄色指定垃圾袋（或町政府等回收箱）",
-        howTo: "请放入黄色指定垃圾袋在“其他类”收集日丢弃，或投入町政府等处的回收箱。",
-        note: "※纽扣电池和充电电池请勿混入，请投放到销售店或町政府的回收箱。"
-      }
-    },
-    keywords: ["乾電池", "かんでんち", "電池", "アルカリ乾電池", "マンガン乾電池", "アルカリ電池", "マンガン電池", "dry cell", "건전지", "干电池"],
-    category: "その他類（または回収ボックス）",
-    catClass: "cat-other",
-    bag: "黄色の指定袋（または役場等の回収ボックス）",
-    howTo: "黄色の指定袋に入れて「その他類」の収集日に出すか、役場等の回収ボックスへ入れてください。",
-    note: "※ボタン電池や充電式電池は混ぜず、販売店・役場の回収ボックスへ出してください。"
-  },
-  {
-    name: "傘（ビニール傘・折り畳み傘）",
-    i18n: {
-      en: {
-        name: "Umbrella (Vinyl / Folding Umbrella)",
-        category: "Other Non-Burnables",
-        bag: "Yellow Designated Bag",
-        howTo: "Place inside the yellow designated bag and tie the opening securely before putting it out.",
-        note: "*For long umbrellas that do not fit fully, tie the bag opening with the handle sticking out, or tie multiple umbrellas together."
-      },
-      ko: {
-        name: "우산(비닐우산・접이식 우산)",
-        category: "기타류",
-        bag: "노란색 지정 봉투",
-        howTo: "노란색 지정 봉투에 넣고 입구를 잘 묶어 '기타류' 수거일에 배출해 주세요.",
-        note: "※지정 봉투에 다 들어가지 않는 긴 우산은 입구를 묶은 상태에서 손잡이가 나와도 되며, 여러 개일 경우 끈으로 묶어 주세요."
-      },
-      zh: {
-        name: "雨伞（塑料伞・折叠伞）",
-        category: "其他类",
-        bag: "黄色指定垃圾袋",
-        howTo: "请放入黄色指定垃圾袋并扎紧袋口后，在“其他类”收集日丢弃。",
-        note: "※装不进指定袋的长柄伞，扎紧袋口后伞柄露在外面也可以；多把雨伞请用绳子捆在一起。"
-      }
-    },
-    keywords: ["傘", "かさ", "ビニール傘", "折り畳み傘", "umbrella", "우산", "雨伞"],
-    category: "その他類",
-    catClass: "cat-other",
-    bag: "黄色の指定袋",
-    howTo: "黄色の指定袋に入れ、袋の口を縛って「その他類」の収集日に出してください。",
-    note: "※指定袋に入らない長い傘は口を縛った上で柄がはみ出しても構いません。複数本ある場合はひもで束ねてください。"
-  },
-  {
-    name: "机・テーブル・椅子（家具類）",
-    i18n: {
-      en: {
-        name: "Desk / Table / Chair (Furniture)",
-        category: "Bulky Garbage",
-        bag: "Bulky Garbage Disposal Sticker (54 JPY each)",
-        howTo: "Attach a 54-yen bulky garbage sticker in a visible spot and put it out by 8:30 AM on the district bulky garbage day.",
-        note: "*Purchase bulky garbage stickers (54 JPY) at designated stores in Chikujo Town beforehand."
-      },
-      ko: {
-        name: "책상・테이블・의자(가구류)",
-        category: "대형 쓰레기",
-        bag: "대형 쓰레기 처리 스티커(1장 54엔)",
-        howTo: "잘 보이는 곳에 대형 쓰레기 스티커(54엔)를 붙인 뒤 수거일 오전 8시 30분까지 배출해 주세요.",
-        note: "※대형 쓰레기 스티커는 지쿠조마치 내 취급점에서 미리 구입해 주세요."
-      },
-      zh: {
-        name: "桌子・餐桌・椅子（家具类）",
-        category: "大件垃圾",
-        bag: "大件垃圾处理贴纸（每张54日元）",
-        howTo: "请在醒目位置贴上大件垃圾贴纸（54日元），于收集日早上8点30分前搬出。",
-        note: "※大件垃圾贴纸请提前在筑上町内指定代售点购买。"
-      }
-    },
-    keywords: ["机", "つくえ", "テーブル", "椅子", "いす", "desk", "table", "chair", "책상", "의자", "桌子", "椅子"],
-    category: "粗大ごみ",
-    catClass: "cat-bulky",
-    bag: "粗大ごみ処理シール（1枚54円）",
-    howTo: "見やすい位置に粗大ごみシール（54円）を貼り、収集日の朝8時30分までに出してください。",
-    note: "※粗大ごみシールは町内の取扱店であらかじめご購入ください。"
-  },
-  {
-    name: "飲食料用の缶（アルミ缶・スチール缶）",
-    i18n: {
-      en: {
-        name: "Beverage & Food Cans (Aluminum / Steel)",
-        category: "Beverage/Food Cans",
-        bag: "Clear Designated Bag with Green Text",
-        howTo: "Rinse the inside lightly with water and place in the green-lettered bag without crushing.",
-        note: "*Spray cans, gas canisters, and non-food cans (paint cans, etc.) go to 'Other Non-Burnables' without puncturing."
-      },
-      ko: {
-        name: "음식료용 캔(알루미늄 캔・스틸 캔)",
-        category: "음식료용 캔",
-        bag: "투명 봉투・초록 글씨 지정 봉투",
-        howTo: "안을 가볍게 물로 헹군 뒤 찌그러뜨리지 말고 초록색 글씨 지정 봉투에 넣어 배출해 주세요.",
-        note: "※스프레이 캔・부탄가스 및 음식료용 이외의 캔은 구멍을 뚫지 말고 '기타류'로 배출하세요."
-      },
-      zh: {
-        name: "饮食料用易拉罐（铝罐・铁罐）",
-        category: "饮食料用易拉罐",
-        bag: "透明袋・绿字指定垃圾袋",
-        howTo: "请用水轻洗内部，不要压扁，直接放入绿字指定袋中丢弃。",
-        note: "※喷雾罐、卡式炉气罐及非饮食料用罐头请勿打孔，投入“其他类”。"
-      }
-    },
-    keywords: ["缶", "かん", "空き缶", "アルミ缶", "スチール缶", "缶詰", "can", "캔", "음료캔", "罐", "易拉罐"],
-    category: "飲食料用の缶",
-    catClass: "cat-can",
-    bag: "透明袋・緑文字の指定袋",
-    howTo: "中を軽く水洗いし、つぶさずに緑文字の指定袋に入れて出してください。",
-    note: "※スプレー缶・カセットボンベや飲食料用以外の缶は、穴を開けずに「その他類」へ出してください。"
-  },
-  {
-    name: "飲食料用のびん（ガラスびん）",
-    i18n: {
-      en: {
-        name: "Beverage & Food Glass Bottles",
-        category: "Beverage/Food Bottles",
-        bag: "Clear Designated Bag with Red Text",
-        howTo: "Remove caps, rinse the inside with water, and place in the red-lettered bag.",
-        note: "*Broken glass, cosmetic bottles, and heat-resistant glass go to 'Other Non-Burnables (Yellow Bag)'."
-      },
-      ko: {
-        name: "음식료용 병(유리병)",
-        category: "음식료용 병",
-        bag: "투명 봉투・빨간 글씨 지정 봉투",
-        howTo: "뚜껑을 떼어내고 안을 물로 헹군 뒤 빨간색 글씨 지정 봉투에 넣어 배출해 주세요.",
-        note: "※깨진 병・화장품 병・내열 유리는 '기타류(노란색 봉투)'로 배출하세요."
-      },
-      zh: {
-        name: "饮食料用玻璃瓶",
-        category: "饮食料用玻璃瓶",
-        bag: "透明袋・红字指定垃圾袋",
-        howTo: "请取下瓶盖，用水洗净内部后放入红字指定袋中丢弃。",
-        note: "※碎玻璃瓶、化妆品瓶及耐热玻璃请放入“其他类（黄色袋）”。"
-      }
-    },
-    keywords: ["びん", "瓶", "ガラスびん", "空きびん", "ジャムびん", "bottle", "glass bottle", "유리병", "병", "玻璃瓶", "瓶子"],
-    category: "飲食料用のびん",
-    catClass: "cat-bottle",
-    bag: "透明袋・赤文字の指定袋",
-    howTo: "キャップを外し、中を水洗いして赤文字の指定袋に入れて出してください。",
-    note: "※割れたびん・化粧品のびん・耐熱ガラスは「その他類（黄色袋）」へ出してください。"
-  },
-  {
-    name: "ティッシュ・生ごみ・衣類・プラスチック容器",
-    i18n: {
-      en: {
-        name: "Tissues / Food Waste / Clothes / Plastic Packaging",
-        category: "Burnable Garbage",
-        bag: "Green Designated Bag with Red Text (50L / 25L / 15L)",
-        howTo: "Drain moisture thoroughly from food waste and tie the designated bag tightly before disposal.",
-        note: "*Clean reusable clothes can also be put out on 'Recyclables & Old Paper' collection days."
-      },
-      ko: {
-        name: "티슈・음식물 쓰레기・의류・플라스틱 용기",
-        category: "가연성 쓰레기",
-        bag: "초록색 봉투・빨간 글씨 지정 봉투(대・소・특소)",
-        howTo: "음식물 쓰레기는 물기를 충분히 뺀 뒤 지정 봉투에 넣어 입구를 단단히 묶어 배출해 주세요.",
-        note: "※깨끗한 재활용 의류는 '자원물・폐지' 수거일에도 배출할 수 있습니다."
-      },
-      zh: {
-        name: "纸巾・厨余垃圾・衣物・塑料包装容器",
-        category: "可燃性垃圾",
-        bag: "绿袋・红字指定垃圾袋（大・小・特小）",
-        howTo: "厨余垃圾请充分沥干水分后放入指定垃圾袋并扎紧袋口丢弃。",
-        note: "※干净的可再利用衣物也可在“资源物・旧纸”收集日投放。"
-      }
-    },
-    keywords: ["ティッシュ", "てぃっしゅ", "紙くず", "生ごみ", "衣類", "プラスチック製容器包装", "tissue", "food waste", "티슈", "음식물쓰레기", "纸巾", "厨余垃圾"],
-    category: "可燃性ごみ",
-    catClass: "cat-burnable",
-    bag: "緑袋・赤文字の指定袋（大・小・特小）",
-    howTo: "生ごみは十分に水切りをしてから指定袋に入れ、口をしっかり縛って出してください。",
-    note: "※きれいな再利用できる衣類は「資源物・古紙」の収集日にも出せます。"
-  },
-  {
-    name: "便器・温水洗浄便座（ウォシュレット）",
-    i18n: {
-      en: {
-        name: "Toilet Bowl / Bidet Toilet Seat (Washlet)",
-        category: "Bulky Garbage (or Contractor Disposal)",
-        bag: "Bulky Garbage Sticker (Contractor handles remodeling waste)",
-        howTo: "For self-replaced toilet seats, detach from the toilet, attach a bulky garbage sticker, and put out on bulky garbage day.",
-        note: "*Fixtures removed by renovation contractors are industrial waste and must be disposed of by the contractor."
-      },
-      ko: {
-        name: "변기・온수세정변좌(비데)",
-        category: "대형 쓰레기(시공업체 처리 대상일 수 있음)",
-        bag: "대형 쓰레기 처리 스티커(업체 시공분은 시공업체 처리)",
-        howTo: "개인이 교체한 비데・변좌는 분리한 뒤 대형 쓰레기 스티커(54엔)를 붙여 대형 쓰레기 수거일에 배출해 주세요.",
-        note: "※리모델링 공사 등으로 업체가 철거한 변기는 산업폐기물이므로 시공업체에 처리를 의뢰해 주세요."
-      },
-      zh: {
-        name: "马桶・智能马桶盖",
-        category: "大件垃圾（装修施工拆除需由施工方处理）",
-        bag: "大件垃圾处理贴纸（装修公司拆除的由施工方处理）",
-        howTo: "个人自行更换的智能马桶盖等请拆卸后贴上大件垃圾贴纸（54日元），于大件垃圾收集日搬出。",
-        note: "※因装修工程等由施工方拆除的马桶属于工业废弃物，请委托施工方处理。"
-      }
-    },
-    keywords: ["便器", "べんき", "トイレ", "ウォシュレット", "toilet", "변기", "马桶"],
-    category: "粗大ごみ（施工業者処分の場合あり）",
-    catClass: "cat-bulky",
-    bag: "粗大ごみ処理シール（リフォーム業者施工分は業者処理）",
-    howTo: "個人で交換した便座等は取り外してから粗大ごみシール（54円）を貼り、粗大ごみの収集日に出してください。",
-    note: "※リフォーム工事等で業者が取り外した便器は産業廃棄物となるため、施工業者へ処分を依頼してください。"
-  },
-  {
-    name: "Alexa・スマートスピーカー・小型家電（スマホ・PC・ドライヤー）",
-    hasCollectionBox: true,
-    i18n: {
-      en: {
-        name: "Alexa / Smart Speaker / Small Appliances (Phone, PC, Dryer)",
-        category: "Used Small Home Appliances",
-        bag: "Small Appliance Collection Box (or Yellow Designated Bag)",
-        howTo: "Erase personal data and remove batteries before placing into small appliance collection boxes at Town Hall or branch offices.",
-        note: "*Items that do not fit in the collection box slot can be disposed of in the yellow designated bag."
-      },
-      ko: {
-        name: "Alexa・스마트 스피커・소형 가전(스마트폰・PC・드라이어)",
-        category: "폐소형 가전",
-        bag: "소형 가전 수거함 투입(또는 노란색 지정 봉투)",
-        howTo: "개인정보를 삭제하고 건전지・배터리를 분리한 뒤 지쿠조마치 역장이나 지소 등의 소형 가전 수거함에 투입해 주세요.",
-        note: "※수거함 투입구에 들어가지 않는 크기는 노란색 지정 봉투('기타류')로 배출할 수 있습니다."
-      },
-      zh: {
-        name: "Alexa・智能音箱・小型家电（手机・电脑・吹风机）",
-        category: "废旧小型家电",
-        bag: "投入小型家电回收箱（或黄色指定垃圾袋）",
-        howTo: "请清除个人信息并取出电池后，投入筑上町政府或支所等处的小型家电回收箱。",
-        note: "※放不进回收箱投入口的尺寸可使用黄色指定垃圾袋按“其他类”丢弃。"
-      }
-    },
-    keywords: ["alexa", "アレクサ", "あれくさ", "スマートスピーカー", "ノートパソコン", "スマホ", "携帯電話", "スマートフォン", "小型ゲーム機", "dvdプレイヤー", "cdプレイヤー", "mdプレイヤー", "ビデオカメラ", "補聴器", "電動ひげそり", "電動歯ブラシ", "ドライヤー", "ヘアードライヤー", "ヘアーアイロン", "ケーブル", "充電器", "小型家電", "使用済小型家電", "smart speaker", "laptop", "smartphone", "스마트스피커", "노트북", "스마트폰", "智能音箱", "笔记本电脑", "手机"],
-    category: "使用済小型家電",
-    catClass: "cat-other",
-    bag: "小型家電回収ボックスへ投入（または黄色の指定袋）",
-    howTo: "個人情報を消去し、電池・バッテリーを外した上で、築上町役場や支所等の小型家電回収ボックスへ投入してください。",
-    note: "※回収ボックスの投入口に入らない大きさのものは、黄色の指定袋（「その他類」）でも出せます。"
+function createCircleIconDataUrl(size) {
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const half = size / 2;
+  const radius = size * 0.48;
+
+  ctx.clearRect(0, 0, size, size);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(half, half, radius, 0, Math.PI * 2);
+  ctx.closePath();
+  ctx.clip();
+
+  const grad = ctx.createLinearGradient(0, 0, size, size);
+  grad.addColorStop(0, "#16a34a");
+  grad.addColorStop(1, "#0d9488");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(half, size * 0.42, size * 0.22, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#0d9488";
+  ctx.font = `bold ${Math.round(size * 0.25)}px sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("♻", half, size * 0.435);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `800 ${Math.round(size * 0.14)}px sans-serif`;
+  ctx.fillText("ECO", half, size * 0.80);
+  ctx.restore();
+
+  return canvas.toDataURL("image/png");
+}
+
+function generateAppIcons() {
+  try {
+    const icon128 = createCircleIconDataUrl(128);
+    const icon192 = createCircleIconDataUrl(192);
+    const icon512 = createCircleIconDataUrl(512);
+
+    const fav = document.getElementById("dynamicFavicon");
+    const apple = document.getElementById("dynamicAppleIcon");
+    const logoImg = document.getElementById("headerLogoImg");
+    if (fav) fav.href = icon128;
+    if (apple) apple.href = icon192;
+    if (logoImg) logoImg.src = icon128;
+
+    const manifestObj = {
+      name: "CHIKUJO ECO｜築上町ごみ分別ガイド",
+      short_name: "CHIKUJO ECO",
+      description: "福岡県築上町のごみ分別検索・収集曜日・指定ごみ袋ガイドアプリ",
+      start_url: "./",
+      display: "standalone",
+      background_color: "#f1f5f9",
+      theme_color: "#155ab6",
+      icons: [
+        { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
+        { src: icon512, sizes: "512x512", type: "image/png", purpose: "any" }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+    const manifestUrl = URL.createObjectURL(manifestBlob);
+    const manifestLink = document.getElementById("dynamicManifest");
+    if (manifestLink) manifestLink.href = manifestUrl;
+  } catch (e) {}
+}
+
+window.deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", function(e) {
+  e.preventDefault();
+  window.deferredInstallPrompt = e;
+});
+
+async function triggerDirectPwaInstall() {
+  if (window.deferredInstallPrompt) {
+    try {
+      window.deferredInstallPrompt.prompt();
+      await window.deferredInstallPrompt.userChoice;
+      window.deferredInstallPrompt = null;
+    } catch (e) {}
   }
-];
+}
 
 // ============================================================
-// 4. District Schedules & Year-End/New-Year Data
+// 3. Search Logic & Result Rendering
 // ============================================================
-const districtSchedules = {
-  shiida_sea: {
-    name: "椎田地区（JR沿線・海側）",
-    days: [
-      { label: "可燃性ごみ", day: "月曜日・木曜日", bg: "#dbeafe", color: "#1e40af" },
-      { label: "その他類", day: "木曜日", bg: "#fef3c7", color: "#92400e" },
-      { label: "飲食料用の缶", day: "月曜日", bg: "#d1fae5", color: "#065f46" },
-      { label: "飲食料用のびん", day: "月曜日", bg: "#fee2e2", color: "#991b1b" },
-      { label: "資源物・古紙", day: "木曜日", bg: "#ccfbf1", color: "#115e59" },
-      { label: "粗大ごみ", day: "第3水曜日", bg: "#f3e8ff", color: "#6b21a8" }
-    ]
-  },
-  shiida_mountain: {
-    name: "椎田地区（JR沿線・山側）",
-    days: [
-      { label: "可燃性ごみ", day: "火曜日・金曜日", bg: "#dbeafe", color: "#1e40af" },
-      { label: "その他類", day: "金曜日", bg: "#fef3c7", color: "#92400e" },
-      { label: "飲食料用の缶", day: "火曜日", bg: "#d1fae5", color: "#065f46" },
-      { label: "飲食料用のびん", day: "火曜日", bg: "#fee2e2", color: "#991b1b" },
-      { label: "資源物・古紙", day: "金曜日", bg: "#ccfbf1", color: "#115e59" },
-      { label: "粗大ごみ", day: "第3水曜日", bg: "#f3e8ff", color: "#6b21a8" }
-    ]
-  },
-  tsuiki: {
-    name: "築城地区",
-    days: [
-      { label: "可燃性ごみ", day: "月曜日・木曜日", bg: "#dbeafe", color: "#1e40af" },
-      { label: "その他類", day: "水曜日", bg: "#fef3c7", color: "#92400e" },
-      { label: "飲食料用の缶", day: "水曜日", bg: "#d1fae5", color: "#065f46" },
-      { label: "飲食料用のびん", day: "水曜日", bg: "#fee2e2", color: "#991b1b" },
-      { label: "資源物・古紙", day: "水曜日", bg: "#ccfbf1", color: "#115e59" },
-      { label: "粗大ごみ", day: "第2水曜日", bg: "#f3e8ff", color: "#6b21a8" }
-    ]
-  }
-};
-
-const newYearData = [
-  {
-    district: "椎田地区（JR沿線・海側）",
-    items: [
-      { name: "可燃性ごみ", last: "12月29日（火）", first: "1月5日（火）から通常収集" },
-      { name: "飲食料用の缶", last: "12月28日（月）", first: "1月4日（月）から通常収集" },
-      { name: "飲食料用のびん", last: "12月28日（月）", first: "1月4日（月）から通常収集" },
-      { name: "その他類", last: "12月24日（木）", first: "1月7日（木）から通常収集" },
-      { name: "資源物・古紙", last: "12月24日（木）", first: "1月7日（木）から通常収集" },
-      { name: "粗大ごみ", last: "12月16日（水）", first: "1月20日（水）から通常収集" }
-    ]
-  },
-  {
-    district: "椎田地区（JR沿線・山側）",
-    items: [
-      { name: "可燃性ごみ", last: "12月28日（月）", first: "1月4日（月）から通常収集" },
-      { name: "飲食料用の缶", last: "12月29日（火）", first: "1月5日（火）から通常収集" },
-      { name: "飲食料用のびん", last: "12月29日（火）", first: "1月5日（火）から通常収集" },
-      { name: "その他類", last: "12月25日（金）", first: "1月8日（金）から通常収集" },
-      { name: "資源物・古紙", last: "12月25日（金）", first: "1月8日（金）から通常収集" },
-      { name: "粗大ごみ", last: "12月2日〜23日（水）", first: "1月6日〜27日（水）から通常収集" }
-    ]
-  },
-  {
-    district: "築城地区",
-    items: [
-      { name: "可燃性ごみ", last: "12月29日（火）", first: "1月5日（火）から通常収集" },
-      { name: "飲食料用の缶", last: "12月24日（木）", first: "1月7日（木）から通常収集" },
-      { name: "飲食料用のびん", last: "12月16日（水）", first: "1月6日（水）から通常収集" },
-      { name: "その他類", last: "12月28日（月）", first: "1月4日（月）から通常収集" },
-      { name: "資源物・古紙", last: "12月28日（月）", first: "1月4日（月）から通常収集" },
-      { name: "粗大ごみ", last: "12月23日（水）", first: "1月27日（水）から通常収集" }
-    ]
-  }
-];
-
-// ============================================================
-// 5. Search Engine (Supports Multiple Delimiters)
-// ============================================================
-function performSearch(queryStr) {
-  const grid = document.getElementById("resultsGrid");
-  const statusEl = document.getElementById("searchStatusText");
+function performSearch(rawQuery) {
+  const query = (rawQuery || "").trim();
   const clearBtn = document.getElementById("clearSearchBtn");
-  if (!grid || !statusEl) return;
+  const statusEl = document.getElementById("searchStatusText");
+  const gridEl = document.getElementById("resultsGrid");
+  if (!gridEl) return;
+
+  if (clearBtn) {
+    clearBtn.style.display = query.length > 0 ? "flex" : "none";
+  }
 
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
 
-  const trimmed = (queryStr || "").trim();
-  if (clearBtn) {
-    clearBtn.style.display = trimmed.length > 0 ? "flex" : "none";
-  }
-
-  if (!trimmed) {
-    statusEl.textContent = "";
-    grid.innerHTML = "";
+  if (!query) {
+    if (statusEl) statusEl.textContent = "";
+    gridEl.innerHTML = "";
     return;
   }
 
-  const tokens = trimmed
-    .split(/[\s、,，/／・]+/)
-    .map(t => t.trim().toLowerCase())
+  const tokens = query
+    .split(/[\s、,，/／]+/)
+    .map(s => s.trim().toLowerCase())
     .filter(Boolean);
 
-  const filtered = garbageData.filter(item => {
-    const i18nTexts = item.i18n
-      ? Object.values(item.i18n).map(v => `${v.name} ${v.category} ${v.bag} ${v.note}`).join(" ")
-      : "";
-    const haystack = (
-      item.name + " " +
-      item.keywords.join(" ") + " " +
-      item.category + " " +
-      item.bag + " " +
-      item.note + " " +
-      i18nTexts
-    ).toLowerCase();
-    return tokens.some(tok => haystack.includes(tok));
+  const matched = garbageDatabase.filter(item => {
+    const searchable = [
+      item.names.ja,
+      item.names.en,
+      item.names.ko,
+      item.names.zh,
+      ...(item.keywords || [])
+    ].join(" ").toLowerCase();
+    return tokens.some(tok => searchable.includes(tok));
   });
 
-  statusEl.textContent = t.searchStatusFmt.replace("{query}", trimmed).replace("{count}", filtered.length);
+  if (statusEl) {
+    statusEl.textContent = t.searchStatusFmt
+      .replace("{query}", query)
+      .replace("{count}", String(matched.length));
+  }
 
-  if (filtered.length === 0) {
-    grid.innerHTML = `
+  if (matched.length === 0) {
+    gridEl.innerHTML = `
       <div class="result-card">
-        <h3 class="result-name">${t.searchNoMatchTitle}</h3>
-        <p class="result-note">${t.searchNoMatchDesc}</p>
+        <div class="result-header">
+          <h3 class="result-name">${t.searchNoMatchTitle}</h3>
+        </div>
+        <p class="result-howto">${t.searchNoMatchDesc}</p>
       </div>
     `;
     return;
   }
 
-  grid.innerHTML = filtered.map(item => {
-    const loc = (item.i18n && item.i18n[lang]) || item;
-    const boxBtnHtml = item.hasCollectionBox
+  gridEl.innerHTML = matched.map(item => {
+    const title = item.names[lang] || item.names.ja;
+    const cat = item.catLabel[lang] || item.catLabel.ja;
+    const bag = item.bag[lang] || item.bag.ja;
+    const howto = item.howto[lang] || item.howto.ja;
+    const note = item.note[lang] || item.note.ja;
+    const boxBtnHtml = item.isBoxItem
       ? `<button type="button" class="box-loc-btn" onclick="openBoxLocationsModal()">${t.viewBoxLocationsBtn}</button>`
       : "";
+
     return `
-      <div class="result-card">
+      <article class="result-card">
         <div class="result-header">
-          <h3 class="result-name">${loc.name}</h3>
+          <h3 class="result-name">${title}</h3>
           <div class="result-badge-group">
-            <span class="cat-badge ${item.catClass}">${loc.category}</span>
+            <span class="cat-badge ${item.catClass}">${cat}</span>
             ${boxBtnHtml}
           </div>
         </div>
-        <div class="result-bag">${t.resultBagPrefix}${loc.bag}</div>
-        <p class="result-howto">${t.resultHowToPrefix}${loc.howTo}</p>
-        <p class="result-note">${loc.note}</p>
-      </div>
+        <div class="result-bag">${t.resultBagPrefix}${bag}</div>
+        <p class="result-howto">${t.resultHowToPrefix}${howto}</p>
+        <p class="result-note">${note}</p>
+      </article>
     `;
   }).join("");
 }
@@ -2583,10 +2389,9 @@ function performSearch(queryStr) {
 function quickSearch(term) {
   const input = document.getElementById("searchInput");
   if (input) {
-    input.value = term || "";
-    input.focus();
+    input.value = term;
+    performSearch(term);
   }
-  performSearch(term || "");
 }
 
 function triggerManualSearch() {
@@ -2594,33 +2399,9 @@ function triggerManualSearch() {
   performSearch(input ? input.value : "");
 }
 
-function openSettingsModal(initialTab) {
-  const modal = document.getElementById("settingsModal");
-  if (!modal) return;
-  modal.classList.add("open");
-  if (initialTab) {
-    switchSettingsTab(initialTab);
-  }
-  setTimeout(refreshDistrictMapSize, 60);
-}
-
-function closeSettingsModal() {
-  const modal = document.getElementById("settingsModal");
-  if (modal) modal.classList.remove("open");
-  toggleResetConfirm(false);
-}
-
-function toggleSettingsSidebar() {
-  const sidebar = document.getElementById("settingsSidebar");
-  const toggleBtn = document.getElementById("settingsSidebarToggleBtn");
-  if (!sidebar) return;
-  const isCollapsed = sidebar.classList.toggle("collapsed");
-  if (toggleBtn) {
-    toggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
-  }
-  setTimeout(refreshDistrictMapSize, 60);
-}
-
+// ============================================================
+// 4. Modals: Collection Box Locations & App Install Guide
+// ============================================================
 function openBoxLocationsModal() {
   const modal = document.getElementById("boxLocationsModal");
   const bodyEl = document.getElementById("boxModalBodyContent");
@@ -2630,16 +2411,15 @@ function openBoxLocationsModal() {
 
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
-
   if (titleEl) titleEl.textContent = t.boxModalTitle;
   if (closeBtn) closeBtn.textContent = t.close;
 
   const headersHtml = t.boxTableHeaders.map(h => `<th>${h}</th>`).join("");
   const rowsHtml = t.boxLocations.map(row => `
     <tr>
-      <td style="font-weight:800;">${row.facility}</td>
+      <td><strong>${row.facility}</strong></td>
       <td>${row.address}</td>
-      <td style="font-weight:700; color:#0f766e;">${row.spot}</td>
+      <td>${row.spot}</td>
     </tr>
   `).join("");
 
@@ -2652,7 +2432,6 @@ function openBoxLocationsModal() {
       </table>
     </div>
   `;
-
   modal.classList.add("open");
 }
 
@@ -2661,44 +2440,154 @@ function closeBoxLocationsModal() {
   if (modal) modal.classList.remove("open");
 }
 
+window.selectedInstallOsFilter = "all";
+
+function openInstallGuideModal(filterKey) {
+  const modal = document.getElementById("installGuideModal");
+  if (!modal) return;
+  if (filterKey) {
+    window.selectedInstallOsFilter = filterKey;
+  }
+  renderInstallGuideModal();
+  modal.classList.add("open");
+}
+
+function closeInstallGuideModal() {
+  const modal = document.getElementById("installGuideModal");
+  if (modal) modal.classList.remove("open");
+}
+
+function selectInstallOsFilter(key) {
+  window.selectedInstallOsFilter = key;
+  renderInstallGuideModal();
+}
+
+function renderInstallGuideModal() {
+  const bodyEl = document.getElementById("installModalBodyContent");
+  const titleEl = document.getElementById("installModalTitle");
+  const closeBtn = document.getElementById("installModalCloseBtn");
+  if (!bodyEl) return;
+
+  const lang = getCurrentLang();
+  const t = uiTranslations[lang] || uiTranslations.ja;
+  if (titleEl) titleEl.textContent = t.installModalTitle;
+  if (closeBtn) closeBtn.textContent = t.close;
+
+  const activeFilter = window.selectedInstallOsFilter || "all";
+  const tabsHtml = t.installOsTabs.map(tab => `
+    <button type="button" class="install-os-tab ${activeFilter === tab.key ? "active" : ""}" onclick="selectInstallOsFilter('${tab.key}')">${tab.label}</button>
+  `).join("");
+
+  const directInstallHtml = window.deferredInstallPrompt ? `
+    <div class="install-direct-box">
+      <div style="font-weight:800; color:#065f46; font-size:0.92rem;">${t.installDirectAvailableText}</div>
+      <button type="button" class="install-now-btn" onclick="triggerDirectPwaInstall()">${t.installDirectBtnText}</button>
+    </div>
+  ` : "";
+
+  const visibleDevices = activeFilter === "all"
+    ? t.installDevices
+    : t.installDevices.filter(d => d.key === activeFilter);
+
+  const cardsHtml = visibleDevices.map(dev => `
+    <div class="install-device-card">
+      <h4>${dev.title}</h4>
+      <ol class="install-steps-list">
+        ${dev.steps.map(s => `<li>${s}</li>`).join("")}
+      </ol>
+    </div>
+  `).join("");
+
+  bodyEl.innerHTML = `
+    <div class="box-all-supported-banner">${t.installIntroBanner}</div>
+    ${directInstallHtml}
+    <div class="install-os-tabs">${tabsHtml}</div>
+    ${cardsHtml}
+  `;
+}
+
+// ============================================================
+// 5. Settings Modal, Sidebar Toggle, Tables & Schedules
+// ============================================================
+function openSettingsModal(tabKey) {
+  const modal = document.getElementById("settingsModal");
+  if (!modal) return;
+  modal.classList.add("open");
+  if (tabKey) switchSettingsTab(tabKey);
+  if (window.mlitMapInstance) {
+    setTimeout(() => window.mlitMapInstance.invalidateSize(), 120);
+  }
+}
+
+function closeSettingsModal() {
+  const modal = document.getElementById("settingsModal");
+  if (modal) modal.classList.remove("open");
+}
+
+function toggleSettingsSidebar() {
+  const sidebar = document.getElementById("settingsSidebar");
+  const btn = document.getElementById("settingsSidebarToggleBtn");
+  if (!sidebar) return;
+  const collapsed = sidebar.classList.toggle("collapsed");
+  if (btn) btn.setAttribute("aria-expanded", String(!collapsed));
+  if (window.mlitMapInstance) {
+    setTimeout(() => window.mlitMapInstance.invalidateSize(), 120);
+  }
+}
+
+function switchSettingsTab(tabKey) {
+  document.querySelectorAll(".settings-nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-tab") === tabKey);
+  });
+  document.querySelectorAll(".settings-tab-panel").forEach(panel => {
+    panel.classList.toggle("active", panel.id === "settingsTab-" + tabKey);
+  });
+  if (tabKey === "region" && window.mlitMapInstance) {
+    setTimeout(() => window.mlitMapInstance.invalidateSize(), 120);
+  }
+}
+
 function updateMainDistrictSummary(districtKey) {
   const pill = document.getElementById("headerDistrictPill");
   if (!pill) return;
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
   const key = districtSchedules[districtKey] ? districtKey : "shiida_sea";
-  const districtName = (t.districts && t.districts[key]) || districtSchedules[key].name;
-  pill.textContent = `${districtName}｜${t.checkDaysPill}`;
+  const dName = (t.districts && t.districts[key]) || districtSchedules[key].name;
+  pill.textContent = `${dName}｜${t.checkDaysPill}`;
 }
 
 function renderSettingsAreaSchedule() {
   const sel = document.getElementById("settingsDistrictSelect");
-  const grid = document.getElementById("areaDaysGrid");
-  const heading = document.getElementById("scheduleTabHeading");
-  const districtKey = (sel && districtSchedules[sel.value]) ? sel.value : "shiida_sea";
+  const headingEl = document.getElementById("scheduleTabHeading");
+  const gridEl = document.getElementById("areaDaysGrid");
+  if (!gridEl) return;
+
+  const districtKey = (sel && sel.value) || appStateStore.getItem("chikujo_eco_district") || "shiida_sea";
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
-  const baseSchedule = districtSchedules[districtKey];
-  const districtName = (t.districts && t.districts[districtKey]) || baseSchedule.name;
+  const dName = (t.districts && t.districts[districtKey]) || districtSchedules[districtKey].name;
+  const days = (t.scheduleDays && t.scheduleDays[districtKey]) || t.scheduleDays.shiida_sea;
 
-  updateMainDistrictSummary(districtKey);
-
-  if (heading) {
-    heading.textContent = t.scheduleHeadingFmt.replace("{district}", districtName);
+  if (headingEl) {
+    headingEl.textContent = t.scheduleHeadingFmt.replace("{district}", dName);
   }
-  if (!grid) return;
 
-  const localizedDays = (t.scheduleDays && t.scheduleDays[districtKey]) || [];
-  grid.innerHTML = baseSchedule.days.map((item, idx) => {
-    const label = (t.itemNames && t.itemNames[idx]) || item.label;
-    const dayText = localizedDays[idx] || item.day;
-    return `
-      <div class="area-day-card">
-        <div class="area-day-label">${label}</div>
-        <span class="area-day-pill" style="background:${item.bg}; color:${item.color};">${dayText}</span>
-      </div>
-    `;
-  }).join("");
+  const pillStyles = [
+    "background:#dbeafe; color:#1e40af;",
+    "background:#fef3c7; color:#92400e;",
+    "background:#d1fae5; color:#065f46;",
+    "background:#fee2e2; color:#991b1b;",
+    "background:#ccfbf1; color:#115e59;",
+    "background:#f3e8ff; color:#6b21a8;"
+  ];
+
+  gridEl.innerHTML = t.itemNames.map((itemName, idx) => `
+    <div class="area-day-card">
+      <div class="area-day-label">${itemName}</div>
+      <span class="area-day-pill" style="${pillStyles[idx % pillStyles.length]}">${days[idx] || ""}</span>
+    </div>
+  `).join("");
 }
 
 function renderBagPricesTable() {
@@ -2707,7 +2596,8 @@ function renderBagPricesTable() {
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
 
-  const pillClasses = [
+  const headersHtml = t.bagPriceHeaders.map(h => `<th>${h}</th>`).join("");
+  const typeClasses = [
     "bagprice-type-burnable",
     "bagprice-type-burnable",
     "bagprice-type-burnable",
@@ -2717,18 +2607,16 @@ function renderBagPricesTable() {
     "bagprice-type-bulky"
   ];
 
-  const headersHtml = t.bagPriceHeaders.map(h => `<th>${h}</th>`).join("");
   const rowsHtml = t.bagPriceRows.map((row, idx) => {
-    const dividerClass = (idx === 3 || idx === 4 || idx === 5 || idx === 6) ? "bagprice-group-divider" : "";
-    const pillClass = pillClasses[idx] || "bagprice-type-burnable";
+    const divider = (idx === 3 || idx === 4 || idx === 5 || idx === 6) ? ' class="bagprice-group-divider"' : "";
     return `
-      <tr class="${dividerClass}">
-        <td><span class="bagprice-type-pill ${pillClass}">${row.type}</span></td>
-        <td style="font-weight:700;">${row.size}</td>
+      <tr${divider}>
+        <td><span class="bagprice-type-pill ${typeClasses[idx] || "bagprice-type-burnable"}">${row.type}</span></td>
+        <td>${row.size}</td>
         <td>${row.color}</td>
         <td class="bagprice-num">${row.unitPrice}</td>
         <td><span class="bagprice-set-badge">${row.setPrice}</span></td>
-        <td style="white-space:normal; min-width:220px;">${row.items}</td>
+        <td>${row.items}</td>
       </tr>
     `;
   }).join("");
@@ -2747,28 +2635,16 @@ function renderNewYearSchedule() {
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
   const districtKeys = ["shiida_sea", "shiida_mountain", "tsuiki"];
-  const pillClasses = [
-    "bagprice-type-burnable",
-    "bagprice-type-can",
-    "bagprice-type-bottle",
-    "bagprice-type-other",
-    "bagprice-type-paper",
-    "bagprice-type-bulky"
-  ];
-  const itemOrderIndices = [0, 2, 3, 1, 4, 5];
 
-  const headersHtml = t.nyTableHeaders.map(h => `<th>${h}</th>`).join("");
-
-  container.innerHTML = districtKeys.map((dKey, dIdx) => {
-    const districtTitle = (t.districts && t.districts[dKey]) || newYearData[dIdx].district;
-    const rowsData = (t.nyDates && t.nyDates[dKey]) || newYearData[dIdx].items;
-    const rowsHtml = rowsData.map((entry, idx) => {
-      const nameIdx = itemOrderIndices[idx];
-      const itemLabel = (t.itemNames && t.itemNames[nameIdx]) || newYearData[dIdx].items[idx].name;
-      const pillClass = pillClasses[idx] || "bagprice-type-burnable";
+  container.innerHTML = districtKeys.map(dKey => {
+    const dTitle = t.districts[dKey];
+    const rows = t.nyDates[dKey] || [];
+    const headersHtml = t.nyTableHeaders.map(h => `<th>${h}</th>`).join("");
+    const rowsHtml = t.itemNames.map((itemName, idx) => {
+      const entry = rows[idx] || { last: "-", first: "-" };
       return `
         <tr>
-          <td><span class="bagprice-type-pill ${pillClass}">${itemLabel}</span></td>
+          <td><strong>${itemName}</strong></td>
           <td><span class="ny-badge-last">${entry.last}</span></td>
           <td><span class="ny-badge-first">${entry.first}</span></td>
         </tr>
@@ -2777,7 +2653,7 @@ function renderNewYearSchedule() {
 
     return `
       <div class="ny-district-block">
-        <h4 class="ny-district-title">${districtTitle}</h4>
+        <h4 class="ny-district-title">${dTitle}</h4>
         <div class="ny-table-wrap">
           <table class="ny-table">
             <thead><tr>${headersHtml}</tr></thead>
@@ -2789,43 +2665,9 @@ function renderNewYearSchedule() {
   }).join("");
 }
 
-function switchSettingsTab(tabName) {
-  document.querySelectorAll(".settings-nav-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
-  });
-  document.querySelectorAll(".settings-tab-panel").forEach(panel => {
-    panel.classList.toggle("active", panel.id === "settingsTab-" + tabName);
-  });
-  if (tabName === "region") {
-    setTimeout(refreshDistrictMapSize, 60);
-  }
-}
-
-function onDistrictSelectChange() {
-  const sel = document.getElementById("settingsDistrictSelect");
-  const addrInput = document.getElementById("modalUserAddressInput");
-  if (!sel) return;
-  const lang = getCurrentLang();
-  const t = uiTranslations[lang] || uiTranslations.ja;
-  const localizedDistrict = (t.districts && t.districts[sel.value]) || (districtSchedules[sel.value] || districtSchedules.shiida_sea).name;
-  if (addrInput) addrInput.value = localizedDistrict;
-  const dCoords = districtDefaultCoords[sel.value] || districtDefaultCoords.shiida_sea;
-  if (window.mlitMapInstance && !appStateStore.getItem("chikujo_eco_coords")) {
-    window.mlitMapInstance.setView(dCoords, 14);
-  }
-  renderSettingsAreaSchedule();
-}
-// ... existing code ... -->
-const districtDefaultCoords = {
-  shiida_sea: [33.6435, 131.0645],
-  shiida_mountain: [33.6285, 131.0580],
-  tsuiki: [33.6635, 131.0315]
-};
-
-window.mlitMapInstance = null;
-window.mlitUserBlueMarker = null;
-window.mlitUserAccuracyCircle = null;
-
+// ============================================================
+// 6. MLIT / GSI Map & Geolocation
+// ============================================================
 function initDistrictMap() {
   const mapEl = document.getElementById("mlitDistrictMap");
   if (!mapEl || typeof L === "undefined" || window.mlitMapInstance) return;
@@ -2835,131 +2677,108 @@ function initDistrictMap() {
 
   const map = L.map("mlitDistrictMap", {
     center: initialCenter,
-    zoom: 14,
+    zoom: 13,
+    minZoom: 2,
+    maxZoom: 18,
     zoomControl: true
   });
 
   L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png", {
     attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土交通省 国土地理院</a>',
+    minZoom: 2,
     maxZoom: 18
   }).addTo(map);
 
   window.mlitMapInstance = map;
-
-  // 地図上の任意地点クリックでも緯度・経度を取得し青い◯を表示
-  map.on("click", function(e) {
-    const lat = e.latlng.lat;
-    const lng = e.latlng.lng;
-    applyCoordinateLocation(lat, lng, false);
-  });
+  window.mlitUserMarker = null;
 
   const savedCoords = appStateStore.getItem("chikujo_eco_coords");
   if (savedCoords && savedCoords.includes(",")) {
-    const parts = savedCoords.split(",");
-    const lat = parseFloat(parts[0]);
-    const lng = parseFloat(parts[1]);
-    if (!isNaN(lat) && !isNaN(lng)) {
-      updateUserBlueCircleOnMap(lat, lng, true);
+    const parts = savedCoords.split(",").map(Number);
+    if (!isNaN(parts[0]) && !isNaN(parts[1])) {
+      updateMapUserLocation(parts[0], parts[1], false);
     }
   }
 }
 
-function refreshDistrictMapSize() {
-  if (!window.mlitMapInstance) {
-    initDistrictMap();
-  }
-  if (window.mlitMapInstance) {
-    window.mlitMapInstance.invalidateSize();
-  }
-}
-
-function updateUserBlueCircleOnMap(lat, lng, recenter) {
-  if (!window.mlitMapInstance) {
-    initDistrictMap();
-  }
+function updateMapUserLocation(lat, lng, panToPoint) {
   if (!window.mlitMapInstance || typeof L === "undefined") return;
-
-  const latlng = [lat, lng];
-  if (window.mlitUserAccuracyCircle) {
-    window.mlitUserAccuracyCircle.setLatLng(latlng);
-  } else {
-    window.mlitUserAccuracyCircle = L.circle(latlng, {
-      radius: 90,
-      color: "#2563eb",
-      weight: 1.5,
-      fillColor: "#3b82f6",
-      fillOpacity: 0.16
-    }).addTo(window.mlitMapInstance);
+  if (window.mlitUserMarker) {
+    window.mlitMapInstance.removeLayer(window.mlitUserMarker);
   }
-
-  if (window.mlitUserBlueMarker) {
-    window.mlitUserBlueMarker.setLatLng(latlng);
-  } else {
-    const blueIcon = L.divIcon({
-      className: "",
-      html: '<div class="blue-gps-dot"></div>',
-      iconSize: [20, 20],
-      iconAnchor: [10, 10]
-    });
-    window.mlitUserBlueMarker = L.marker(latlng, { icon: blueIcon }).addTo(window.mlitMapInstance);
-  }
-
-  if (recenter) {
-    window.mlitMapInstance.setView(latlng, 15);
+  const blueIcon = L.divIcon({
+    className: "",
+    html: '<div class="blue-gps-dot" aria-label="現在地"></div>',
+    iconSize: [20, 20],
+    iconAnchor: [10, 10]
+  });
+  window.mlitUserMarker = L.marker([lat, lng], { icon: blueIcon }).addTo(window.mlitMapInstance);
+  if (panToPoint) {
+    window.mlitMapInstance.setView([lat, lng], 14);
   }
 }
 
-function applyCoordinateLocation(lat, lng, showBannerFlag) {
-  const coordBox = document.getElementById("geoCoordDisplay");
+function onDistrictSelectChange() {
+  const sel = document.getElementById("settingsDistrictSelect");
+  const addrInput = document.getElementById("modalUserAddressInput");
+  const districtKey = sel ? sel.value : "shiida_sea";
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
 
-  let detectedKey = "shiida_sea";
-  if (lng < 131.045) {
-    detectedKey = "tsuiki";
-  } else if (lat < 33.635) {
-    detectedKey = "shiida_mountain";
-  } else {
-    detectedKey = "shiida_sea";
+  if (addrInput) {
+    addrInput.value = (t.districts && t.districts[districtKey]) || "";
   }
-
-  const info = districtSchedules[detectedKey];
-  const districtName = (t.districts && t.districts[detectedKey]) || info.name;
-  const sel = document.getElementById("settingsDistrictSelect");
-  const addrInput = document.getElementById("modalUserAddressInput");
-  if (sel) sel.value = detectedKey;
-  if (addrInput) addrInput.value = districtName;
-
-  appStateStore.setItem("chikujo_eco_district", detectedKey);
-  appStateStore.setItem("chikujo_eco_address", districtName);
-  appStateStore.setItem("chikujo_eco_coords", `${lat.toFixed(6)},${lng.toFixed(6)}`);
-
-  if (coordBox) {
-    coordBox.innerHTML = `<strong>${t.coordTitle}</strong><br>${t.coordResultFmt.replace("{lat}", lat.toFixed(6)).replace("{lng}", lng.toFixed(6)).replace("{district}", districtName)}`;
-  }
-
-  updateUserBlueCircleOnMap(lat, lng, true);
   renderSettingsAreaSchedule();
+  updateMainDistrictSummary(districtKey);
 
-  if (showBannerFlag) {
-    showInAppBanner(t.geoSuccessTitle, t.geoSuccessBody.replace("{district}", districtName));
+  if (window.mlitMapInstance && districtDefaultCoords[districtKey]) {
+    window.mlitMapInstance.setView(districtDefaultCoords[districtKey], 13);
   }
+}
+
+function classifyDistrictByCoords(lat, lng) {
+  if (lng < 131.036) return "tsuiki";
+  if (lat >= 33.638) return "shiida_sea";
+  return "shiida_mountain";
 }
 
 function detectDistrictByGeo() {
-  const coordBox = document.getElementById("geoCoordDisplay");
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
+  const coordBox = document.getElementById("geoCoordDisplay");
+
   if (!navigator.geolocation) {
     showInAppBanner(t.geoUnsupportedTitle, t.geoUnsupportedBody);
     return;
   }
+
   if (coordBox) {
     coordBox.innerHTML = `<strong>${t.coordTitle}</strong><br>${t.coordFetching}`;
   }
+
   navigator.geolocation.getCurrentPosition(
     function(pos) {
-      applyCoordinateLocation(pos.coords.latitude, pos.coords.longitude, true);
+      const lat = Number(pos.coords.latitude.toFixed(5));
+      const lng = Number(pos.coords.longitude.toFixed(5));
+      const detectedKey = classifyDistrictByCoords(lat, lng);
+      const districtLabel = (t.districts && t.districts[detectedKey]) || districtSchedules[detectedKey].name;
+
+      const sel = document.getElementById("settingsDistrictSelect");
+      const addrInput = document.getElementById("modalUserAddressInput");
+      if (sel) sel.value = detectedKey;
+      if (addrInput) addrInput.value = districtLabel;
+
+      appStateStore.setItem("chikujo_eco_coords", `${lat},${lng}`);
+      appStateStore.setItem("chikujo_eco_district", detectedKey);
+      appStateStore.setItem("chikujo_eco_address", districtLabel);
+
+      if (coordBox) {
+        coordBox.innerHTML = `<strong>${t.coordTitle}</strong><br>${t.coordResultFmt.replace("{lat}", lat).replace("{lng}", lng).replace("{district}", districtLabel)}`;
+      }
+      updateMapUserLocation(lat, lng, true);
+      renderSettingsAreaSchedule();
+      updateMainDistrictSummary(detectedKey);
+      showInAppBanner(t.geoSuccessTitle, t.geoSuccessBody.replace("{district}", districtLabel));
     },
     function() {
       if (coordBox) {
@@ -2967,12 +2786,12 @@ function detectDistrictByGeo() {
       }
       showInAppBanner(t.geoErrorTitle, t.geoErrorBody);
     },
-    { enableHighAccuracy: true, timeout: 8000 }
+    { enableHighAccuracy: true, timeout: 10000 }
   );
 }
 
 // ============================================================
-// 7. 24-Hour Scheduled Notifications (Prev/Same Day + Sound + OS)
+// 7. Push Notifications & Scheduled Reminders
 // ============================================================
 window.selectedNotifyDayType = "prev";
 window.scheduledAlarms = [];
@@ -2984,34 +2803,34 @@ function initNotificationControls() {
   if (hourSel && hourSel.options.length === 0) {
     for (let h = 0; h < 24; h++) {
       const opt = document.createElement("option");
-      const str = String(h).padStart(2, "0");
-      opt.value = str;
-      opt.textContent = str;
-      if (h === 21) opt.selected = true;
+      opt.value = String(h).padStart(2, "0");
+      opt.textContent = String(h).padStart(2, "0");
+      if (h === 20) opt.selected = true;
       hourSel.appendChild(opt);
     }
   }
   if (minSel && minSel.options.length === 0) {
     for (let m = 0; m < 60; m++) {
       const opt = document.createElement("option");
-      const str = String(m).padStart(2, "0");
-      opt.value = str;
-      opt.textContent = str;
-      if (m === 0) opt.selected = true;
+      opt.value = String(m).padStart(2, "0");
+      opt.textContent = String(m).padStart(2, "0");
       minSel.appendChild(opt);
     }
   }
 
   try {
-    const saved = appStateStore.getItem("chikujo_eco_alarms");
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed)) window.scheduledAlarms = parsed;
-    }
+    const saved = JSON.parse(appStateStore.getItem("chikujo_eco_alarms") || "[]");
+    if (Array.isArray(saved)) window.scheduledAlarms = saved;
   } catch (e) {
     window.scheduledAlarms = [];
   }
   renderAlarmList();
+}
+
+function persistAlarms() {
+  try {
+    appStateStore.setItem("chikujo_eco_alarms", JSON.stringify(window.scheduledAlarms));
+  } catch (e) {}
 }
 
 function selectNotifyDayType(type) {
@@ -3022,23 +2841,16 @@ function selectNotifyDayType(type) {
   if (sameBtn) sameBtn.classList.toggle("active", window.selectedNotifyDayType === "same");
 }
 
-function persistAlarms() {
-  appStateStore.setItem("chikujo_eco_alarms", JSON.stringify(window.scheduledAlarms));
-}
-
 function addScheduledAlarm() {
   const hourSel = document.getElementById("alarmHourSelect");
   const minSel = document.getElementById("alarmMinuteSelect");
-  const h = hourSel ? hourSel.value : "21";
-  const m = minSel ? minSel.value : "00";
-  const timeStr = `${h}:${m}`;
+  const timeStr = `${(hourSel && hourSel.value) || "20"}:${(minSel && minSel.value) || "00"}`;
   const dayType = window.selectedNotifyDayType || "prev";
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
   const dayLabel = dayType === "prev" ? t.prevDay : t.sameDay;
 
-  const exists = window.scheduledAlarms.some(a => a.dayType === dayType && a.time === timeStr);
-  if (exists) {
+  if (window.scheduledAlarms.some(a => a.dayType === dayType && a.time === timeStr)) {
     showInAppBanner(t.alarmDupTitle, t.alarmDupBody.replace("{day}", dayLabel).replace("{time}", timeStr));
     return;
   }
@@ -3047,14 +2859,14 @@ function addScheduledAlarm() {
     try { Notification.requestPermission(); } catch (e) {}
   }
 
-  window.scheduledAlarms.push({ dayType: dayType, time: timeStr });
+  window.scheduledAlarms.push({ dayType, time: timeStr });
   persistAlarms();
   renderAlarmList();
   showInAppBanner(t.alarmAddedTitle, t.alarmAddedBody.replace("{day}", dayLabel).replace("{time}", timeStr));
 }
 
-function removeScheduledAlarm(idx) {
-  window.scheduledAlarms.splice(idx, 1);
+function removeScheduledAlarm(index) {
+  window.scheduledAlarms.splice(index, 1);
   persistAlarms();
   renderAlarmList();
 }
@@ -3065,16 +2877,16 @@ function renderAlarmList() {
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
 
-  if (!window.scheduledAlarms || window.scheduledAlarms.length === 0) {
-    container.innerHTML = `<div class="small" style="padding:10px; background:#f8fafc; border-radius:10px; border:1px dashed #cbd5e1;">${t.alarmEmptyText}</div>`;
+  if (!window.scheduledAlarms.length) {
+    container.innerHTML = `<p class="small">${t.alarmEmptyText}</p>`;
     return;
   }
 
   container.innerHTML = window.scheduledAlarms.map((alarm, idx) => {
-    const dayLabel = alarm.dayType === "prev" ? t.prevDay : t.sameDay;
+    const label = alarm.dayType === "prev" ? t.prevDay : t.sameDay;
     return `
       <div class="alarm-item">
-        <span>【${dayLabel}】 ${alarm.time}</span>
+        <span>${label} ${alarm.time}</span>
         <button type="button" class="alarm-del-btn" onclick="removeScheduledAlarm(${idx})">${t.deleteBtn}</button>
       </div>
     `;
@@ -3090,78 +2902,63 @@ function playNotificationChime() {
     const gain = ctx.createGain();
     osc.type = "sine";
     osc.frequency.setValueAtTime(880, ctx.currentTime);
-    osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.16);
-    gain.gain.setValueAtTime(0.14, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+    osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.14);
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.42);
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start();
-    osc.stop(ctx.currentTime + 0.55);
-  } catch (e) {}
-}
-
-function triggerSystemNotification(title, body) {
-  showInAppBanner(title, body);
-  playNotificationChime();
-  try {
-    if ("Notification" in window) {
-      if (Notification.permission === "granted") {
-        new Notification(title, { body: body });
-      } else if (Notification.permission !== "denied") {
-        Notification.requestPermission().then(perm => {
-          if (perm === "granted") new Notification(title, { body: body });
-        });
-      }
-    }
+    osc.stop(ctx.currentTime + 0.45);
   } catch (e) {}
 }
 
 function sendTestNotification() {
-  const districtKey = document.getElementById("settingsDistrictSelect").value || "shiida_sea";
-  const info = districtSchedules[districtKey] || districtSchedules.shiida_sea;
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
-  const districtName = (t.districts && t.districts[districtKey]) || info.name;
-  const burnableDay = (t.scheduleDays && t.scheduleDays[districtKey] && t.scheduleDays[districtKey][0]) || info.days[0].day;
-  const dayLabel = window.selectedNotifyDayType === "prev" ? t.testPrevReminder : t.testSameReminder;
-  triggerSystemNotification(
-    t.testNotifyTitle.replace("{day}", dayLabel),
-    t.testNotifyBody.replace("{district}", districtName).replace("{burnable}", burnableDay)
-  );
+  const sel = document.getElementById("settingsDistrictSelect");
+  const districtKey = (sel && sel.value) || appStateStore.getItem("chikujo_eco_district") || "shiida_sea";
+  const dName = (t.districts && t.districts[districtKey]) || districtSchedules[districtKey].name;
+  const burnableDays = (t.scheduleDays && t.scheduleDays[districtKey] && t.scheduleDays[districtKey][0]) || districtSchedules[districtKey].burnable;
+  const dayReminder = window.selectedNotifyDayType === "prev" ? t.testPrevReminder : t.testSameReminder;
+
+  const title = t.testNotifyTitle.replace("{day}", dayReminder);
+  const body = t.testNotifyBody.replace("{district}", dName).replace("{burnable}", burnableDays);
+
+  playNotificationChime();
+  showInAppBanner(title, body);
+
+  if ("Notification" in window) {
+    if (Notification.permission === "granted") {
+      try { new Notification(title, { body }); } catch (e) {}
+    } else if (Notification.permission === "default") {
+      try {
+        Notification.requestPermission().then(perm => {
+          if (perm === "granted") new Notification(title, { body });
+        });
+      } catch (e) {}
+    }
+  }
 }
 
 function checkScheduledAlarms() {
-  if (!window.scheduledAlarms || window.scheduledAlarms.length === 0) return;
+  if (!window.scheduledAlarms.length) return;
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, "0");
   const mm = String(now.getMinutes()).padStart(2, "0");
-  const currentTime = `${hh}:${mm}`;
-  const minuteKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${currentTime}`;
+  const currentHM = `${hh}:${mm}`;
+  const minuteKey = `${now.toDateString()}_${currentHM}`;
   if (window.lastTriggeredMinuteKey === minuteKey) return;
 
-  const matched = window.scheduledAlarms.filter(a => a.time === currentTime);
+  const matched = window.scheduledAlarms.filter(a => a.time === currentHM);
   if (matched.length > 0) {
     window.lastTriggeredMinuteKey = minuteKey;
-    const districtKey = document.getElementById("settingsDistrictSelect").value || "shiida_sea";
-    const info = districtSchedules[districtKey] || districtSchedules.shiida_sea;
-    matched.forEach(m => {
-      const prefix = m.dayType === "prev" ? "【明日のごみ収集】" : "【本日のごみ収集】";
-      triggerSystemNotification(
-        `${prefix} ${info.name}`,
-        `設定時刻（${m.time}）になりました。${info.name}の収集区分（可燃：${info.days[0].day}）をご確認ください。`
-      );
-    });
+    sendTestNotification();
   }
 }
 
 // ============================================================
-// 8. Language & Font Size Switching
+// 8. Multi-Language Translations & Switching
 // ============================================================
-function getCurrentLang() {
-  const hidden = document.getElementById("modalSettingsLanguageSelect");
-  return (hidden && hidden.value) || appStateStore.getItem("chikujo_eco_lang") || "ja";
-}
-
 const uiTranslations = {
   ja: {
     home: "ホーム",
@@ -3169,6 +2966,79 @@ const uiTranslations = {
     bags: "袋の色",
     settings: "設定",
     close: "閉じる",
+    openInstallGuideBtnText: "アプリのインストールのしかた（iPhone・Android・Windows・Mac・iPad・ChromeOS対応）",
+    installModalTitle: "アプリのインストールのしかた",
+    installIntroBanner: "スマートフォンやパソコンのホーム画面・デスクトップに丸い「CHIKUJO ECO」アイコンを追加して、アプリのようにすぐ開けます。",
+    installDirectAvailableText: "お使いのブラウザから直接アプリとしてインストールできます。",
+    installDirectBtnText: "今すぐアプリをインストール",
+    installOsTabs: [
+      { key: "all", label: "すべて表示" },
+      { key: "iphone", label: "iPhone" },
+      { key: "ipad", label: "iPad" },
+      { key: "android", label: "Android" },
+      { key: "windows", label: "Windows" },
+      { key: "mac", label: "Mac" },
+      { key: "chromeos", label: "ChromeOS" }
+    ],
+    installDevices: [
+      {
+        key: "iphone",
+        title: "iPhone（Safari / Chrome）でのインストール方法",
+        steps: [
+          "Safari（またはChrome）でこのページを開きます。",
+          "画面下部（または右上）にある「共有」ボタン（四角から上向き矢印が出ているアイコン）をタップします。",
+          "メニューを下にスクロールし、「ホーム画面に追加」をタップします。",
+          "丸い「CHIKUJO ECO」アイコンと名前を確認し、右上の「追加」をタップするとホーム画面に追加されます。"
+        ]
+      },
+      {
+        key: "ipad",
+        title: "iPad（Safari / Chrome）でのインストール方法",
+        steps: [
+          "Safari（またはChrome）でこのページを開きます。",
+          "画面右上のアドレスバー横にある「共有」ボタン（四角から上向き矢印のアイコン）をタップします。",
+          "表示された一覧から「ホーム画面に追加」をタップします。",
+          "右上の「追加」をタップすると、ホーム画面に丸いアイコンが追加されます。"
+        ]
+      },
+      {
+        key: "android",
+        title: "Android（Chrome / Edge）でのインストール方法",
+        steps: [
+          "Google Chrome（またはMicrosoft Edge）でこのページを開きます。",
+          "画面右上のメニューボタン（「⋮」または「…」）をタップします。",
+          "「アプリをインストール」または「ホーム画面に追加」をタップします。",
+          "確認画面で「インストール」をタップすると、ホーム画面やアプリ一覧に丸いアイコンが追加されます。"
+        ]
+      },
+      {
+        key: "windows",
+        title: "Windows（Chrome / Edge）でのインストール方法",
+        steps: [
+          "Google Chrome または Microsoft Edge でこのページを開きます。",
+          "アドレスバーの右端にある「インストール」アイコン（パソコンに下向き矢印、または「＋」マーク）をクリックします。見つからない場合は右上の「⋮」→「保存して共有」→「ページをアプリとしてインストール」を選びます。",
+          "「インストール」をクリックすると、デスクトップやスタートメニューに丸い「CHIKUJO ECO」アイコンが作成されます。"
+        ]
+      },
+      {
+        key: "mac",
+        title: "Mac（Safari / Chrome / Edge）でのインストール方法",
+        steps: [
+          "【Safariの場合】上部メニューバーの「ファイル」→「Dockに追加」をクリックし、「追加」を押すとDockに丸いアイコンが追加されます。",
+          "【Chrome / Edgeの場合】アドレスバー右端の「インストール」アイコン、または右上「⋮」→「保存して共有」→「ページをアプリとしてインストール」をクリックします。",
+          "「インストール」を押すと、アプリケーションフォルダやLaunchpadからアプリとして起動できます。"
+        ]
+      },
+      {
+        key: "chromeos",
+        title: "ChromeOS（Chromebook）でのインストール方法",
+        steps: [
+          "Chromebook の Chrome ブラウザでこのページを開きます。",
+          "アドレスバーの右端にある「インストール」アイコンをクリックするか、右上の「⋮」メニューから「保存して共有」→「ページをアプリとしてインストール」を選択します。",
+          "「インストール」をクリックすると、シェルフ（下のバー）やアプリランチャーに丸い「CHIKUJO ECO」アイコンが追加されます。"
+        ]
+      }
+    ],
     hero: "ごみを正しく分別して、きれいな築上町にしよう！",
     checkDaysPill: "収集曜日を確認する",
     searchHeading: "ごみ・家電の名前から検索",
@@ -3370,6 +3240,79 @@ const uiTranslations = {
     bags: "Bag Colors",
     settings: "Settings",
     close: "Close",
+    openInstallGuideBtnText: "How to Install the App (iPhone, Android, Windows, Mac, iPad, ChromeOS)",
+    installModalTitle: "How to Install the App",
+    installIntroBanner: "Add the circular 'CHIKUJO ECO' icon to your phone's home screen or computer desktop to launch it like a native app.",
+    installDirectAvailableText: "You can install this page directly as an app from your browser.",
+    installDirectBtnText: "Install App Now",
+    installOsTabs: [
+      { key: "all", label: "All Devices" },
+      { key: "iphone", label: "iPhone" },
+      { key: "ipad", label: "iPad" },
+      { key: "android", label: "Android" },
+      { key: "windows", label: "Windows" },
+      { key: "mac", label: "Mac" },
+      { key: "chromeos", label: "ChromeOS" }
+    ],
+    installDevices: [
+      {
+        key: "iphone",
+        title: "iPhone (Safari / Chrome)",
+        steps: [
+          "Open this page in Safari (or Chrome).",
+          "Tap the 'Share' button (square with an upward arrow) at the bottom or top right of the screen.",
+          "Scroll down the menu and tap 'Add to Home Screen'.",
+          "Confirm the circular 'CHIKUJO ECO' icon and tap 'Add' in the top right."
+        ]
+      },
+      {
+        key: "ipad",
+        title: "iPad (Safari / Chrome)",
+        steps: [
+          "Open this page in Safari (or Chrome).",
+          "Tap the 'Share' button next to the address bar at the top right.",
+          "Select 'Add to Home Screen' from the menu.",
+          "Tap 'Add' to place the circular icon on your iPad Home Screen."
+        ]
+      },
+      {
+        key: "android",
+        title: "Android (Chrome / Edge)",
+        steps: [
+          "Open this page in Google Chrome (or Microsoft Edge).",
+          "Tap the menu icon ('⋮' or '...') in the top right corner.",
+          "Tap 'Install app' or 'Add to Home screen'.",
+          "Tap 'Install' to add the circular icon to your Home Screen and app drawer."
+        ]
+      },
+      {
+        key: "windows",
+        title: "Windows (Chrome / Edge)",
+        steps: [
+          "Open this page in Google Chrome or Microsoft Edge.",
+          "Click the 'Install' icon on the right side of the address bar, or open the top-right menu ('⋮') -> 'Save and share' -> 'Install page as app'.",
+          "Click 'Install' to create a circular 'CHIKUJO ECO' shortcut on your Desktop and Start Menu."
+        ]
+      },
+      {
+        key: "mac",
+        title: "Mac (Safari / Chrome / Edge)",
+        steps: [
+          "[Safari] Click 'File' in the top menu bar -> 'Add to Dock', then click 'Add'.",
+          "[Chrome / Edge] Click the 'Install' icon in the address bar, or click '⋮' -> 'Save and share' -> 'Install page as app'.",
+          "Click 'Install' to launch CHIKUJO ECO from your Dock, Launchpad, or Applications folder."
+        ]
+      },
+      {
+        key: "chromeos",
+        title: "ChromeOS (Chromebook)",
+        steps: [
+          "Open this page in the Chrome browser on your Chromebook.",
+          "Click the 'Install' icon in the address bar, or click '⋮' -> 'Save and share' -> 'Install page as app'.",
+          "Click 'Install' to add the circular icon to your Shelf and App Launcher."
+        ]
+      }
+    ],
     hero: "Sort your garbage properly to keep Chikujo Town clean!",
     checkDaysPill: "Check Collection Days",
     searchHeading: "Search by Garbage / Appliance Name",
@@ -3571,6 +3514,79 @@ const uiTranslations = {
     bags: "봉투 색상",
     settings: "설정",
     close: "닫기",
+    openInstallGuideBtnText: "앱 설치 방법(iPhone・Android・Windows・Mac・iPad・ChromeOS 지원)",
+    installModalTitle: "앱 설치 방법",
+    installIntroBanner: "스마트폰 홈 화면이나 PC 바탕화면에 둥근 'CHIKUJO ECO' 아이콘을 추가해 앱처럼 바로 실행할 수 있습니다.",
+    installDirectAvailableText: "현재 브라우저에서 바로 앱으로 설치할 수 있습니다.",
+    installDirectBtnText: "지금 앱 설치하기",
+    installOsTabs: [
+      { key: "all", label: "전체 보기" },
+      { key: "iphone", label: "iPhone" },
+      { key: "ipad", label: "iPad" },
+      { key: "android", label: "Android" },
+      { key: "windows", label: "Windows" },
+      { key: "mac", label: "Mac" },
+      { key: "chromeos", label: "ChromeOS" }
+    ],
+    installDevices: [
+      {
+        key: "iphone",
+        title: "iPhone(Safari / Chrome) 설치 방법",
+        steps: [
+          "Safari(또는 Chrome)에서 이 페이지를 엽니다.",
+          "화면 하단(또는 오른쪽 상단)의 '공유' 버튼(네모에 위쪽 화살표 아이콘)을 탭합니다.",
+          "메뉴를 아래로 스크롤하여 '홈 화면에 추가'를 탭합니다.",
+          "둥근 'CHIKUJO ECO' 아이콘을 확인하고 오른쪽 상단의 '추가'를 탭합니다."
+        ]
+      },
+      {
+        key: "ipad",
+        title: "iPad(Safari / Chrome) 설치 방법",
+        steps: [
+          "Safari(또는 Chrome)에서 이 페이지를 엽니다.",
+          "화면 오른쪽 상단 주소창 옆의 '공유' 버튼을 탭합니다.",
+          "목록에서 '홈 화면에 추가'를 탭합니다.",
+          "오른쪽 상단의 '추가'를 탭하면 홈 화면에 둥근 아이콘이 추가됩니다."
+        ]
+      },
+      {
+        key: "android",
+        title: "Android(Chrome / Edge) 설치 방법",
+        steps: [
+          "Google Chrome(또는 Microsoft Edge)에서 이 페이지를 엽니다.",
+          "오른쪽 상단의 메뉴 버튼('⋮' 또는 '...')을 탭합니다.",
+          "'앱 설치' 또는 '홈 화면에 추가'를 탭합니다.",
+          "확인 창에서 '설치'를 탭하면 홈 화면과 앱 목록에 둥근 아이콘이 추가됩니다."
+        ]
+      },
+      {
+        key: "windows",
+        title: "Windows(Chrome / Edge) 설치 방법",
+        steps: [
+          "Google Chrome 또는 Microsoft Edge에서 이 페이지를 엽니다.",
+          "주소창 오른쪽 끝의 '설치' 아이콘을 클릭하거나, 오른쪽 상단 '⋮' → '저장 및 공유' → '페이지를 앱으로 설치'를 선택합니다.",
+          "'설치'를 클릭하면 바탕화면과 시작 메뉴에 둥근 'CHIKUJO ECO' 아이콘이 생성됩니다."
+        ]
+      },
+      {
+        key: "mac",
+        title: "Mac(Safari / Chrome / Edge) 설치 방법",
+        steps: [
+          "[Safari] 상단 메뉴 막대의 '파일' → 'Dock에 추가'를 클릭한 뒤 '추가'를 누릅니다.",
+          "[Chrome / Edge] 주소창 오른쪽 끝의 '설치' 아이콘 또는 오른쪽 상단 '⋮' → '저장 및 공유' → '페이지를 앱으로 설치'를 클릭합니다.",
+          "'설치'를 누르면 Dock이나 Launchpad에서 앱으로 실행할 수 있습니다."
+        ]
+      },
+      {
+        key: "chromeos",
+        title: "ChromeOS(Chromebook) 설치 방법",
+        steps: [
+          "Chromebook의 Chrome 브라우저에서 이 페이지를 엽니다.",
+          "주소창 오른쪽 끝의 '설치' 아이콘을 클릭하거나 오른쪽 상단 '⋮' → '저장 및 공유' → '페이지를 앱으로 설치'를 선택합니다.",
+          "'설치'를 클릭하면 셸(하단 바)과 앱 런처에 둥근 아이콘이 추가됩니다."
+        ]
+      }
+    ],
     hero: "쓰레기를 올바르게 분리배출하여 깨끗한 지쿠조마치를 만들어요!",
     checkDaysPill: "수거 요일 확인하기",
     searchHeading: "쓰레기・가전제품 이름으로 검색",
@@ -3772,6 +3788,79 @@ const uiTranslations = {
     bags: "垃圾袋颜色",
     settings: "设置",
     close: "关闭",
+    openInstallGuideBtnText: "应用安装方法（支持 iPhone・Android・Windows・Mac・iPad・ChromeOS）",
+    installModalTitle: "应用安装方法",
+    installIntroBanner: "将圆形的“CHIKUJO ECO”图标添加到手机主屏幕或电脑桌面，即可像原生应用一样快速打开。",
+    installDirectAvailableText: "您可以直接通过当前浏览器将本页面安装为应用。",
+    installDirectBtnText: "立即安装应用",
+    installOsTabs: [
+      { key: "all", label: "全部显示" },
+      { key: "iphone", label: "iPhone" },
+      { key: "ipad", label: "iPad" },
+      { key: "android", label: "Android" },
+      { key: "windows", label: "Windows" },
+      { key: "mac", label: "Mac" },
+      { key: "chromeos", label: "ChromeOS" }
+    ],
+    installDevices: [
+      {
+        key: "iphone",
+        title: "iPhone（Safari / Chrome）安装方法",
+        steps: [
+          "使用 Safari（或 Chrome）打开本页面。",
+          "点击屏幕底部（或右上角）的“共享”按钮（方框带向上箭头的图标）。",
+          "向下滑动菜单，点击“添加到主屏幕”。",
+          "确认圆形的“CHIKUJO ECO”图标后，点击右上角的“添加”即可。"
+        ]
+      },
+      {
+        key: "ipad",
+        title: "iPad（Safari / Chrome）安装方法",
+        steps: [
+          "使用 Safari（或 Chrome）打开本页面。",
+          "点击屏幕右上角地址栏旁边的“共享”按钮。",
+          "在弹出的菜单中选择“添加到主屏幕”。",
+          "点击右上角的“添加”，主屏幕上即会出现圆形图标。"
+        ]
+      },
+      {
+        key: "android",
+        title: "Android（Chrome / Edge）安装方法",
+        steps: [
+          "使用 Google Chrome（或 Microsoft Edge）打开本页面。",
+          "点击右上角的菜单按钮（“⋮”或“…”）。",
+          "点击“安装应用”或“添加到主屏幕”。",
+          "在确认窗口中点击“安装”，圆形图标即会添加到主屏幕和应用列表中。"
+        ]
+      },
+      {
+        key: "windows",
+        title: "Windows（Chrome / Edge）安装方法",
+        steps: [
+          "使用 Google Chrome 或 Microsoft Edge 打开本页面。",
+          "点击地址栏右侧的“安装”图标，或点击右上角“⋮”→“保存并分享”→“将页面安装为应用”。",
+          "点击“安装”后，桌面和开始菜单中会生成圆形的“CHIKUJO ECO”图标。"
+        ]
+      },
+      {
+        key: "mac",
+        title: "Mac（Safari / Chrome / Edge）安装方法",
+        steps: [
+          "【Safari】点击顶部菜单栏的“文件”→“添加到程序坞”，然后点击“添加”。",
+          "【Chrome / Edge】点击地址栏右侧的“安装”图标，或点击右上角“⋮”→“保存并分享”→“将页面安装为应用”。",
+          "点击“安装”后，即可从程序坞或启动台直接启动应用。"
+        ]
+      },
+      {
+        key: "chromeos",
+        title: "ChromeOS（Chromebook）安装方法",
+        steps: [
+          "在 Chromebook 的 Chrome 浏览器中打开本页面。",
+          "点击地址栏右侧的“安装”图标，或点击右上角“⋮”→“保存并分享”→“将页面安装为应用”。",
+          "点击“安装”后，任务栏（Shelf）和应用启动器中会添加圆形图标。"
+        ]
+      }
+    ],
     hero: "正确分类垃圾，共建美丽筑上町！",
     checkDaysPill: "查看收集星期",
     searchHeading: "按垃圾・家电名称搜索",
@@ -3985,6 +4074,7 @@ function selectLanguageOption(lang) {
     navSearchText: t.search,
     navBagsText: t.bags,
     btnSettingsText: t.settings,
+    openInstallGuideBtnText: t.openInstallGuideBtnText,
     heroCatchphraseText: t.hero,
     searchHeadingText: t.searchHeading,
     searchSubDescText: t.searchSub,
@@ -4131,6 +4221,7 @@ function selectLanguageOption(lang) {
   renderBagPricesTable();
   renderNewYearSchedule();
   renderAlarmList();
+  updateMainDistrictSummary(code);
   if (searchInputEl && searchInputEl.value.trim()) {
     performSearch(searchInputEl.value);
   }
