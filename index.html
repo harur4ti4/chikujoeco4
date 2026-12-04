@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
   :root {
     --primary: #1d63b8;
@@ -799,6 +801,39 @@
     padding: 10px 12px;
     font-size: 0.84rem;
     color: #1e3a8a;
+  }
+  .mlit-map-wrap {
+    margin-top: 12px;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid #93c5fd;
+    background: #e2e8f0;
+  }
+  #mlitDistrictMap {
+    width: 100%;
+    height: 270px;
+    z-index: 1;
+  }
+  .mlit-map-caption {
+    background: #f8fafc;
+    border-top: 1px solid #cbd5e1;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .blue-gps-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2563eb;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.28), 0 2px 6px rgba(15, 23, 42, 0.35);
   }
 
   /* Area Collection Days Grid (Colorful Eco Theme) */
@@ -1656,6 +1691,13 @@
               <strong>取得した緯度・経度</strong><br>
               未取得（「現在地から地区と住所を取得する」で自動表示）
             </div>
+            <div class="mlit-map-wrap">
+              <div id="mlitDistrictMap" aria-label="築上町 地図（国土交通省 国土地理院）"></div>
+              <div class="mlit-map-caption">
+                <span id="mlitMapLegendText">青い◯：現在地（GPS・緯度経度取得位置）</span>
+                <span id="mlitMapSourceText">地図協力：国土交通省 国土地理院（地理院タイル）</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1802,12 +1844,20 @@
             </div>
 
             <div class="license-box">
-              <h4 id="lic6Title">6. Google フォーム（Google Forms）</h4>
+              <h4 id="lic8Title">6. 国土交通省 国土地理院（地理院タイル・地図協力）</h4>
+              <p class="small" id="lic8Desc">用途：地域・住所設定画面における築上町周辺の地図表示。出典：国土地理院ウェブサイト（地理院タイル・標準地図）。</p>
+              <div>
+                <a class="official-link" id="lic8Link1" href="https://maps.gsi.go.jp/" target="_blank" rel="noopener noreferrer">国土交通省 国土地理院：地理院地図</a>
+              </div>
+            </div>
+
+            <div class="license-box">
+              <h4 id="lic6Title">7. Google フォーム（Google Forms）</h4>
               <p class="small" id="lic6Desc">用途：アプリに関するお問い合わせ・ご意見受付フォームの提供。<br>提供元：Google LLC.</p>
             </div>
 
             <div class="license-box">
-              <h4 id="lic7Title">7. CHIKUJO ECO アプリケーション本体</h4>
+              <h4 id="lic7Title">8. CHIKUJO ECO アプリケーション本体</h4>
               <p class="small" id="lic7Desc">著作権：© 2026 CHIKUJO ECO. アプリ内のグラフィックおよびUI構成は独自制作物です。</p>
             </div>
           </div>
@@ -2551,6 +2601,7 @@ function openSettingsModal(initialTab) {
   if (initialTab) {
     switchSettingsTab(initialTab);
   }
+  setTimeout(refreshDistrictMapSize, 60);
 }
 
 function closeSettingsModal() {
@@ -2567,14 +2618,14 @@ function toggleSettingsSidebar() {
   if (toggleBtn) {
     toggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
   }
+  setTimeout(refreshDistrictMapSize, 60);
 }
 
 function openBoxLocationsModal() {
   const modal = document.getElementById("boxLocationsModal");
-  const titleEl = document.getElementById("boxModalTitle");
   const bodyEl = document.getElementById("boxModalBodyContent");
+  const titleEl = document.getElementById("boxModalTitle");
   const closeBtn = document.getElementById("boxModalCloseBtn");
-  const topCloseBtn = document.getElementById("boxModalTopCloseBtn");
   if (!modal || !bodyEl) return;
 
   const lang = getCurrentLang();
@@ -2582,28 +2633,22 @@ function openBoxLocationsModal() {
 
   if (titleEl) titleEl.textContent = t.boxModalTitle;
   if (closeBtn) closeBtn.textContent = t.close;
-  if (topCloseBtn) topCloseBtn.setAttribute("aria-label", t.close);
+
+  const headersHtml = t.boxTableHeaders.map(h => `<th>${h}</th>`).join("");
+  const rowsHtml = t.boxLocations.map(row => `
+    <tr>
+      <td style="font-weight:800;">${row.facility}</td>
+      <td>${row.address}</td>
+      <td style="font-weight:700; color:#0f766e;">${row.spot}</td>
+    </tr>
+  `).join("");
 
   bodyEl.innerHTML = `
     <div class="box-all-supported-banner">${t.boxAllSupportedNote}</div>
     <div class="box-loc-table-wrap">
       <table class="box-loc-table">
-        <thead>
-          <tr>
-            <th>${t.boxTableHeaders[0]}</th>
-            <th>${t.boxTableHeaders[1]}</th>
-            <th>${t.boxTableHeaders[2]}</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${t.boxLocations.map(row => `
-            <tr>
-              <td style="font-weight:800;">${row.facility}</td>
-              <td>${row.address}</td>
-              <td style="font-weight:700; color:#0f766e;">${row.spot}</td>
-            </tr>
-          `).join("")}
-        </tbody>
+        <thead><tr>${headersHtml}</tr></thead>
+        <tbody>${rowsHtml}</tbody>
       </table>
     </div>
   `;
@@ -2616,66 +2661,44 @@ function closeBoxLocationsModal() {
   if (modal) modal.classList.remove("open");
 }
 
-function switchSettingsTab(tabName) {
-  document.querySelectorAll(".settings-nav-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
-  });
-  document.querySelectorAll(".settings-tab-panel").forEach(panel => {
-    panel.classList.toggle("active", panel.id === "settingsTab-" + tabName);
-  });
-}
-
-function onDistrictSelectChange() {
-  const sel = document.getElementById("settingsDistrictSelect");
-  const addrInput = document.getElementById("modalUserAddressInput");
-  if (!sel) return;
+function updateMainDistrictSummary(districtKey) {
+  const pill = document.getElementById("headerDistrictPill");
+  if (!pill) return;
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
-  const localizedDistrict = (t.districts && t.districts[sel.value]) || (districtSchedules[sel.value] || districtSchedules.shiida_sea).name;
-  if (addrInput) addrInput.value = localizedDistrict;
-  renderSettingsAreaSchedule();
+  const key = districtSchedules[districtKey] ? districtKey : "shiida_sea";
+  const districtName = (t.districts && t.districts[key]) || districtSchedules[key].name;
+  pill.textContent = `${districtName}｜${t.checkDaysPill}`;
 }
 
 function renderSettingsAreaSchedule() {
   const sel = document.getElementById("settingsDistrictSelect");
-  const key = sel ? sel.value : "shiida_sea";
-  const info = districtSchedules[key] || districtSchedules.shiida_sea;
+  const grid = document.getElementById("areaDaysGrid");
+  const heading = document.getElementById("scheduleTabHeading");
+  const districtKey = (sel && districtSchedules[sel.value]) ? sel.value : "shiida_sea";
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
-  const districtName = (t.districts && t.districts[key]) || info.name;
+  const baseSchedule = districtSchedules[districtKey];
+  const districtName = (t.districts && t.districts[districtKey]) || baseSchedule.name;
 
-  const heading = document.getElementById("scheduleTabHeading");
+  updateMainDistrictSummary(districtKey);
+
   if (heading) {
     heading.textContent = t.scheduleHeadingFmt.replace("{district}", districtName);
   }
+  if (!grid) return;
 
-  const grid = document.getElementById("areaDaysGrid");
-  if (grid) {
-    grid.innerHTML = info.days.map((d, idx) => {
-      const labelText = (t.itemNames && t.itemNames[idx]) || d.label;
-      const dayText = (t.scheduleDays && t.scheduleDays[key] && t.scheduleDays[key][idx]) || d.day;
-      return `
-        <div class="area-day-card">
-          <div class="area-day-label">${labelText}</div>
-          <span class="area-day-pill" style="background:${d.bg}; color:${d.color};">${dayText}</span>
-        </div>
-      `;
-    }).join("");
-  }
-
-  updateMainDistrictSummary(key);
-}
-
-function updateMainDistrictSummary(districtKey) {
-  const info = districtSchedules[districtKey] || districtSchedules.shiida_sea;
-  const lang = getCurrentLang();
-  const t = uiTranslations[lang] || uiTranslations.ja;
-  const localizedDefaultName = (t.districts && t.districts[districtKey]) || info.name;
-  const savedAddr = appStateStore.getItem("chikujo_eco_address");
-  const isKnownDefaultName = !savedAddr || Object.values(uiTranslations).some(tr => tr.districts && Object.values(tr.districts).includes(savedAddr));
-  const customLabel = isKnownDefaultName ? localizedDefaultName : savedAddr;
-  const pill = document.getElementById("headerDistrictPill");
-  if (pill) pill.textContent = `${customLabel}｜${t.checkDaysPill}`;
+  const localizedDays = (t.scheduleDays && t.scheduleDays[districtKey]) || [];
+  grid.innerHTML = baseSchedule.days.map((item, idx) => {
+    const label = (t.itemNames && t.itemNames[idx]) || item.label;
+    const dayText = localizedDays[idx] || item.day;
+    return `
+      <div class="area-day-card">
+        <div class="area-day-label">${label}</div>
+        <span class="area-day-pill" style="background:${item.bg}; color:${item.color};">${dayText}</span>
+      </div>
+    `;
+  }).join("");
 }
 
 function renderBagPricesTable() {
@@ -2683,11 +2706,8 @@ function renderBagPricesTable() {
   if (!container) return;
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
-  const headers = t.bagPriceHeaders;
-  const rows = t.bagPriceRows;
-  if (!headers || !rows) return;
 
-  const typeClasses = [
+  const pillClasses = [
     "bagprice-type-burnable",
     "bagprice-type-burnable",
     "bagprice-type-burnable",
@@ -2696,27 +2716,27 @@ function renderBagPricesTable() {
     "bagprice-type-bottle",
     "bagprice-type-bulky"
   ];
-  const isGroupStart = [false, false, false, true, false, false, true];
+
+  const headersHtml = t.bagPriceHeaders.map(h => `<th>${h}</th>`).join("");
+  const rowsHtml = t.bagPriceRows.map((row, idx) => {
+    const dividerClass = (idx === 3 || idx === 4 || idx === 5 || idx === 6) ? "bagprice-group-divider" : "";
+    const pillClass = pillClasses[idx] || "bagprice-type-burnable";
+    return `
+      <tr class="${dividerClass}">
+        <td><span class="bagprice-type-pill ${pillClass}">${row.type}</span></td>
+        <td style="font-weight:700;">${row.size}</td>
+        <td>${row.color}</td>
+        <td class="bagprice-num">${row.unitPrice}</td>
+        <td><span class="bagprice-set-badge">${row.setPrice}</span></td>
+        <td style="white-space:normal; min-width:220px;">${row.items}</td>
+      </tr>
+    `;
+  }).join("");
 
   container.innerHTML = `
     <table class="bagprice-table">
-      <thead>
-        <tr>
-          ${headers.map((h, i) => `<th${i === 3 ? ' style="text-align:right;"' : ''}>${h}</th>`).join("")}
-        </tr>
-      </thead>
-      <tbody>
-        ${rows.map((r, idx) => `
-          <tr${isGroupStart[idx] ? ' class="bagprice-group-divider"' : ''}>
-            <td><span class="bagprice-type-pill ${typeClasses[idx] || ''}">${r.type}</span></td>
-            <td style="white-space:nowrap; font-weight:800; color:#1e293b;">${r.size}</td>
-            <td style="font-weight:700;">${r.color}</td>
-            <td class="bagprice-num">${r.unitPrice}</td>
-            <td style="white-space:nowrap;"><span class="bagprice-set-badge">${r.setPrice}</span></td>
-            <td>${r.items}</td>
-          </tr>
-        `).join("")}
-      </tbody>
+      <thead><tr>${headersHtml}</tr></thead>
+      <tbody>${rowsHtml}</tbody>
     </table>
   `;
 }
@@ -2727,9 +2747,7 @@ function renderNewYearSchedule() {
   const lang = getCurrentLang();
   const t = uiTranslations[lang] || uiTranslations.ja;
   const districtKeys = ["shiida_sea", "shiida_mountain", "tsuiki"];
-  const headers = t.nyTableHeaders || ["ごみの種類", "年末最終収集日", "年始収集開始日"];
-
-  const itemClasses = [
+  const pillClasses = [
     "bagprice-type-burnable",
     "bagprice-type-can",
     "bagprice-type-bottle",
@@ -2737,44 +2755,195 @@ function renderNewYearSchedule() {
     "bagprice-type-paper",
     "bagprice-type-bulky"
   ];
-  const nameIndexMap = [0, 2, 3, 1, 4, 5];
+  const itemOrderIndices = [0, 2, 3, 1, 4, 5];
 
-  container.innerHTML = newYearData.map((block, bIdx) => {
-    const dKey = districtKeys[bIdx];
-    const dTitle = (t.districts && t.districts[dKey]) || block.district;
+  const headersHtml = t.nyTableHeaders.map(h => `<th>${h}</th>`).join("");
+
+  container.innerHTML = districtKeys.map((dKey, dIdx) => {
+    const districtTitle = (t.districts && t.districts[dKey]) || newYearData[dIdx].district;
+    const rowsData = (t.nyDates && t.nyDates[dKey]) || newYearData[dIdx].items;
+    const rowsHtml = rowsData.map((entry, idx) => {
+      const nameIdx = itemOrderIndices[idx];
+      const itemLabel = (t.itemNames && t.itemNames[nameIdx]) || newYearData[dIdx].items[idx].name;
+      const pillClass = pillClasses[idx] || "bagprice-type-burnable";
+      return `
+        <tr>
+          <td><span class="bagprice-type-pill ${pillClass}">${itemLabel}</span></td>
+          <td><span class="ny-badge-last">${entry.last}</span></td>
+          <td><span class="ny-badge-first">${entry.first}</span></td>
+        </tr>
+      `;
+    }).join("");
+
     return `
       <div class="ny-district-block">
-        <h4 class="ny-district-title">${dTitle}</h4>
+        <h4 class="ny-district-title">${districtTitle}</h4>
         <div class="ny-table-wrap">
           <table class="ny-table">
-            <thead>
-              <tr>
-                <th>${headers[0]}</th>
-                <th>${headers[1]}</th>
-                <th>${headers[2]}</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${block.items.map((it, iIdx) => {
-                const mappedIdx = nameIndexMap[iIdx];
-                const itemName = (t.itemNames && t.itemNames[mappedIdx]) || it.name;
-                const nyLocalized = t.nyDates && t.nyDates[dKey] && t.nyDates[dKey][iIdx];
-                const lastStr = nyLocalized ? nyLocalized.last : it.last;
-                const firstStr = nyLocalized ? nyLocalized.first : it.first;
-                return `
-                  <tr>
-                    <td><span class="bagprice-type-pill ${itemClasses[iIdx] || ''}">${itemName}</span></td>
-                    <td><span class="ny-badge-last">${lastStr}</span></td>
-                    <td><span class="ny-badge-first">${firstStr}</span></td>
-                  </tr>
-                `;
-              }).join("")}
-            </tbody>
+            <thead><tr>${headersHtml}</tr></thead>
+            <tbody>${rowsHtml}</tbody>
           </table>
         </div>
       </div>
     `;
   }).join("");
+}
+
+function switchSettingsTab(tabName) {
+  document.querySelectorAll(".settings-nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+  });
+  document.querySelectorAll(".settings-tab-panel").forEach(panel => {
+    panel.classList.toggle("active", panel.id === "settingsTab-" + tabName);
+  });
+  if (tabName === "region") {
+    setTimeout(refreshDistrictMapSize, 60);
+  }
+}
+
+function onDistrictSelectChange() {
+  const sel = document.getElementById("settingsDistrictSelect");
+  const addrInput = document.getElementById("modalUserAddressInput");
+  if (!sel) return;
+  const lang = getCurrentLang();
+  const t = uiTranslations[lang] || uiTranslations.ja;
+  const localizedDistrict = (t.districts && t.districts[sel.value]) || (districtSchedules[sel.value] || districtSchedules.shiida_sea).name;
+  if (addrInput) addrInput.value = localizedDistrict;
+  const dCoords = districtDefaultCoords[sel.value] || districtDefaultCoords.shiida_sea;
+  if (window.mlitMapInstance && !appStateStore.getItem("chikujo_eco_coords")) {
+    window.mlitMapInstance.setView(dCoords, 14);
+  }
+  renderSettingsAreaSchedule();
+}
+// ... existing code ... -->
+const districtDefaultCoords = {
+  shiida_sea: [33.6435, 131.0645],
+  shiida_mountain: [33.6285, 131.0580],
+  tsuiki: [33.6635, 131.0315]
+};
+
+window.mlitMapInstance = null;
+window.mlitUserBlueMarker = null;
+window.mlitUserAccuracyCircle = null;
+
+function initDistrictMap() {
+  const mapEl = document.getElementById("mlitDistrictMap");
+  if (!mapEl || typeof L === "undefined" || window.mlitMapInstance) return;
+
+  const savedDistrict = appStateStore.getItem("chikujo_eco_district") || "shiida_sea";
+  const initialCenter = districtDefaultCoords[savedDistrict] || districtDefaultCoords.shiida_sea;
+
+  const map = L.map("mlitDistrictMap", {
+    center: initialCenter,
+    zoom: 14,
+    zoomControl: true
+  });
+
+  L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png", {
+    attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土交通省 国土地理院</a>',
+    maxZoom: 18
+  }).addTo(map);
+
+  window.mlitMapInstance = map;
+
+  // 地図上の任意地点クリックでも緯度・経度を取得し青い◯を表示
+  map.on("click", function(e) {
+    const lat = e.latlng.lat;
+    const lng = e.latlng.lng;
+    applyCoordinateLocation(lat, lng, false);
+  });
+
+  const savedCoords = appStateStore.getItem("chikujo_eco_coords");
+  if (savedCoords && savedCoords.includes(",")) {
+    const parts = savedCoords.split(",");
+    const lat = parseFloat(parts[0]);
+    const lng = parseFloat(parts[1]);
+    if (!isNaN(lat) && !isNaN(lng)) {
+      updateUserBlueCircleOnMap(lat, lng, true);
+    }
+  }
+}
+
+function refreshDistrictMapSize() {
+  if (!window.mlitMapInstance) {
+    initDistrictMap();
+  }
+  if (window.mlitMapInstance) {
+    window.mlitMapInstance.invalidateSize();
+  }
+}
+
+function updateUserBlueCircleOnMap(lat, lng, recenter) {
+  if (!window.mlitMapInstance) {
+    initDistrictMap();
+  }
+  if (!window.mlitMapInstance || typeof L === "undefined") return;
+
+  const latlng = [lat, lng];
+  if (window.mlitUserAccuracyCircle) {
+    window.mlitUserAccuracyCircle.setLatLng(latlng);
+  } else {
+    window.mlitUserAccuracyCircle = L.circle(latlng, {
+      radius: 90,
+      color: "#2563eb",
+      weight: 1.5,
+      fillColor: "#3b82f6",
+      fillOpacity: 0.16
+    }).addTo(window.mlitMapInstance);
+  }
+
+  if (window.mlitUserBlueMarker) {
+    window.mlitUserBlueMarker.setLatLng(latlng);
+  } else {
+    const blueIcon = L.divIcon({
+      className: "",
+      html: '<div class="blue-gps-dot"></div>',
+      iconSize: [20, 20],
+      iconAnchor: [10, 10]
+    });
+    window.mlitUserBlueMarker = L.marker(latlng, { icon: blueIcon }).addTo(window.mlitMapInstance);
+  }
+
+  if (recenter) {
+    window.mlitMapInstance.setView(latlng, 15);
+  }
+}
+
+function applyCoordinateLocation(lat, lng, showBannerFlag) {
+  const coordBox = document.getElementById("geoCoordDisplay");
+  const lang = getCurrentLang();
+  const t = uiTranslations[lang] || uiTranslations.ja;
+
+  let detectedKey = "shiida_sea";
+  if (lng < 131.045) {
+    detectedKey = "tsuiki";
+  } else if (lat < 33.635) {
+    detectedKey = "shiida_mountain";
+  } else {
+    detectedKey = "shiida_sea";
+  }
+
+  const info = districtSchedules[detectedKey];
+  const districtName = (t.districts && t.districts[detectedKey]) || info.name;
+  const sel = document.getElementById("settingsDistrictSelect");
+  const addrInput = document.getElementById("modalUserAddressInput");
+  if (sel) sel.value = detectedKey;
+  if (addrInput) addrInput.value = districtName;
+
+  appStateStore.setItem("chikujo_eco_district", detectedKey);
+  appStateStore.setItem("chikujo_eco_address", districtName);
+  appStateStore.setItem("chikujo_eco_coords", `${lat.toFixed(6)},${lng.toFixed(6)}`);
+
+  if (coordBox) {
+    coordBox.innerHTML = `<strong>${t.coordTitle}</strong><br>${t.coordResultFmt.replace("{lat}", lat.toFixed(6)).replace("{lng}", lng.toFixed(6)).replace("{district}", districtName)}`;
+  }
+
+  updateUserBlueCircleOnMap(lat, lng, true);
+  renderSettingsAreaSchedule();
+
+  if (showBannerFlag) {
+    showInAppBanner(t.geoSuccessTitle, t.geoSuccessBody.replace("{district}", districtName));
+  }
 }
 
 function detectDistrictByGeo() {
@@ -2790,33 +2959,7 @@ function detectDistrictByGeo() {
   }
   navigator.geolocation.getCurrentPosition(
     function(pos) {
-      const lat = pos.coords.latitude;
-      const lng = pos.coords.longitude;
-      let detectedKey = "shiida_sea";
-      if (lng < 131.045) {
-        detectedKey = "tsuiki";
-      } else if (lat < 33.635) {
-        detectedKey = "shiida_mountain";
-      } else {
-        detectedKey = "shiida_sea";
-      }
-
-      const info = districtSchedules[detectedKey];
-      const districtName = (t.districts && t.districts[detectedKey]) || info.name;
-      const sel = document.getElementById("settingsDistrictSelect");
-      const addrInput = document.getElementById("modalUserAddressInput");
-      if (sel) sel.value = detectedKey;
-      if (addrInput) addrInput.value = districtName;
-
-      appStateStore.setItem("chikujo_eco_district", detectedKey);
-      appStateStore.setItem("chikujo_eco_address", districtName);
-      appStateStore.setItem("chikujo_eco_coords", `${lat.toFixed(6)},${lng.toFixed(6)}`);
-
-      if (coordBox) {
-        coordBox.innerHTML = `<strong>${t.coordTitle}</strong><br>${t.coordResultFmt.replace("{lat}", lat.toFixed(6)).replace("{lng}", lng.toFixed(6)).replace("{district}", districtName)}`;
-      }
-      renderSettingsAreaSchedule();
-      showInAppBanner(t.geoSuccessTitle, t.geoSuccessBody.replace("{district}", districtName));
+      applyCoordinateLocation(pos.coords.latitude, pos.coords.longitude, true);
     },
     function() {
       if (coordBox) {
@@ -3110,6 +3253,8 @@ const uiTranslations = {
     coordFetching: "現在地を取得しています...",
     coordResultFmt: "緯度: {lat} / 経度: {lng}（判定：{district}）",
     coordError: "取得できませんでした（位置情報の許可を確認してください）",
+    mlitMapLegendText: "青い◯：現在地（GPS・緯度経度取得位置）",
+    mlitMapSourceText: "地図協力：国土交通省 国土地理院（地理院タイル）",
     scheduleHeadingFmt: "{district} - 収集区分の曜日（公式スケジュール）",
     scheduleTabDesc: "通常期の収集曜日一覧です。収集日の朝8時30分までに指定場所へお出しください。",
     scheduleTabNote: "※上記は自治会・地区単位の定常スケジュールです。祝日等に伴う振替収集は町の最新カレンダーをご確認ください。",
@@ -3183,10 +3328,13 @@ const uiTranslations = {
     lic4Desc: "用途：家電リサイクル法対象4品目（テレビ・冷蔵庫・洗濯機・エアコン）の排出手続き案内。",
     lic5Title: "5. ブラウザ標準 Web API（W3C / WHATWG 仕様）",
     lic5Desc: "連携API：Geolocation API（現在地取得）、Web Notifications API（プッシュ通知）、Web Audio API（通知チャイム）、HTML5 Canvas（アプリアイコン生成）。",
-    lic6Title: "6. Google フォーム（Google Forms）",
+    lic6Title: "7. Google フォーム（Google Forms）",
     lic6DescHTML: "用途：アプリに関するお問い合わせ・ご意見受付フォームの提供。<br>提供元：Google LLC.",
-    lic7Title: "7. CHIKUJO ECO アプリケーション本体",
+    lic7Title: "8. CHIKUJO ECO アプリケーション本体",
     lic7Desc: "著作権：© 2026 CHIKUJO ECO. アプリ内のグラフィックおよびUI構成は独自制作物です。",
+    lic8Title: "6. 国土交通省 国土地理院（地理院タイル・地図協力）",
+    lic8Desc: "用途：地域・住所設定画面における築上町周辺の地図表示。出典：国土地理院ウェブサイト（地理院タイル・標準地図）。",
+    lic8Link1: "国土交通省 国土地理院：地理院地図",
     resetHeading: "設定の初期化",
     resetDesc: "保存されている地区設定・予約通知・文字サイズ・言語設定を初期状態に戻します。",
     openResetConfirmBtn: "設定を初期化する",
@@ -3306,6 +3454,8 @@ const uiTranslations = {
     coordFetching: "Detecting current location...",
     coordResultFmt: "Lat: {lat} / Lng: {lng} (Detected: {district})",
     coordError: "Could not detect location (Please check browser location permissions)",
+    mlitMapLegendText: "Blue Circle: Your Location (GPS / Lat-Lng)",
+    mlitMapSourceText: "Map Cooperation: MLIT / Geospatial Information Authority of Japan",
     scheduleHeadingFmt: "{district} - Regular Collection Days (Official Schedule)",
     scheduleTabDesc: "Regular weekly collection schedule. Please put garbage out by 8:30 AM on collection day.",
     scheduleTabNote: "*Above is the regular district schedule. Please check the town's latest calendar for holiday adjustments.",
@@ -3379,10 +3529,13 @@ const uiTranslations = {
     lic4Desc: "Usage: Disposal guidance for 4 designated appliances (TV, Refrigerator, Washing Machine, Air Conditioner).",
     lic5Title: "5. Standard Browser Web APIs (W3C / WHATWG)",
     lic5Desc: "APIs: Geolocation API, Web Notifications API, Web Audio API, HTML5 Canvas.",
-    lic6Title: "6. Google Forms",
+    lic6Title: "7. Google Forms",
     lic6DescHTML: "Usage: Providing the inquiry and feedback form for this app.<br>Provider: Google LLC.",
-    lic7Title: "7. CHIKUJO ECO Application",
+    lic7Title: "8. CHIKUJO ECO Application",
     lic7Desc: "Copyright: © 2026 CHIKUJO ECO. Graphics and UI structure are original works.",
+    lic8Title: "6. Ministry of Land, Infrastructure, Transport and Tourism (GSI Tiles)",
+    lic8Desc: "Usage: Displaying the Chikujo Town area map in Region & Address settings. Source: Geospatial Information Authority of Japan (MLIT).",
+    lic8Link1: "MLIT / Geospatial Information Authority of Japan: GSI Maps",
     resetHeading: "Reset Settings",
     resetDesc: "Restore saved district, reminder alarms, font size, and language settings to defaults.",
     openResetConfirmBtn: "Reset All Settings",
@@ -3502,6 +3655,8 @@ const uiTranslations = {
     coordFetching: "현재 위치를 가져오는 중...",
     coordResultFmt: "위도: {lat} / 경도: {lng} (판정: {district})",
     coordError: "위치 정보를 가져오지 못했습니다 (브라우저 위치 권한을 확인해 주세요)",
+    mlitMapLegendText: "파란색 ◯: 현재 위치(GPS・위도/경도 취득 위치)",
+    mlitMapSourceText: "지도 협력: 일본 국토교통성 국토지리원(지리원 타일)",
     scheduleHeadingFmt: "{district} - 수거 구분 요일(공식 일정)",
     scheduleTabDesc: "평상시 수거 요일 목록입니다. 수거일 오전 8시 30분까지 지정 장소에 배출해 주세요.",
     scheduleTabNote: "※위는 자치회・지구 단위의 정기 일정입니다. 공휴일 등에 따른 대체 수거는 마을 최신 달력을 확인해 주세요.",
@@ -3575,10 +3730,13 @@ const uiTranslations = {
     lic4Desc: "용도: 가전 재활용법 대상 4개 품목(TV・냉장고・세탁기・에어컨) 배출 절차 안내.",
     lic5Title: "5. 브라우저 표준 Web API(W3C / WHATWG 사양)",
     lic5Desc: "연동 API: Geolocation API, Web Notifications API, Web Audio API, HTML5 Canvas.",
-    lic6Title: "6. Google 설문지(Google Forms)",
+    lic6Title: "7. Google 설문지(Google Forms)",
     lic6DescHTML: "용도: 앱 관련 문의 및 의견 접수 양식 제공.<br>제공: Google LLC.",
-    lic7Title: "7. CHIKUJO ECO 애플리케이션 본체",
+    lic7Title: "8. CHIKUJO ECO 애플리케이션 본체",
     lic7Desc: "저작권: © 2026 CHIKUJO ECO. 앱 내 그래픽 및 UI 구성은 독자 제작물입니다.",
+    lic8Title: "6. 일본 국토교통성 국토지리원(지리원 타일・지도 협력)",
+    lic8Desc: "용도: 지역・주소 설정 화면의 지쿠조마치 주변 지도 표시. 출처: 국토지리원 웹사이트(지리원 타일・표준 지도).",
+    lic8Link1: "국토교통성 국토지리원: 지리원 지도",
     resetHeading: "설정 초기화",
     resetDesc: "저장된 지역 설정・예약 알림・글자 크기・언어 설정을 초기 상태로 되돌립니다.",
     openResetConfirmBtn: "설정 초기화하기",
@@ -3698,6 +3856,8 @@ const uiTranslations = {
     coordFetching: "正在获取当前位置...",
     coordResultFmt: "纬度: {lat} / 经度: {lng}（判定：{district}）",
     coordError: "无法获取位置信息（请检查浏览器的位置权限）",
+    mlitMapLegendText: "蓝色◯：当前位置（GPS・经纬度获取位置）",
+    mlitMapSourceText: "地图合作：日本国土交通省 国土地理院（地理院瓦片）",
     scheduleHeadingFmt: "{district} - 收集分类星期（官方日程）",
     scheduleTabDesc: "常规时期的收集星期一览。请在收集日早上8点30分前放到指定地点。",
     scheduleTabNote: "※以上为自治会・地区单位的常规日程。节假日调休收集请查看町最新日历。",
@@ -3771,10 +3931,13 @@ const uiTranslations = {
     lic4Desc: "用途：家电回收法对象4类家电（电视、冰箱、洗衣机、空调）的处理手续指南。",
     lic5Title: "5. 浏览器标准 Web API（W3C / WHATWG 规范）",
     lic5Desc: "调用API：Geolocation API、Web Notifications API、Web Audio API、HTML5 Canvas。",
-    lic6Title: "6. Google 表单（Google Forms）",
+    lic6Title: "7. Google 表单（Google Forms）",
     lic6DescHTML: "用途：提供本应用相关的咨询与意见反馈表单。<br>提供方：Google LLC.",
-    lic7Title: "7. CHIKUJO ECO 应用程序本体",
+    lic7Title: "8. CHIKUJO ECO 应用程序本体",
     lic7Desc: "版权：© 2026 CHIKUJO ECO。应用内的图形及UI结构均为原创作品。",
+    lic8Title: "6. 日本国土交通省 国土地理院（地理院瓦片・地图合作）",
+    lic8Desc: "用途：用于地区・地址设置页面中筑上町周边地图显示。来源：国土地理院网站（地理院瓦片・标准地图）。",
+    lic8Link1: "国土交通省 国土地理院：地理院地图",
     resetHeading: "重置设置",
     resetDesc: "将已保存的地区设置、预约通知、字体大小和语言设置恢复为初始状态。",
     openResetConfirmBtn: "重置设置",
@@ -3849,6 +4012,8 @@ function selectLanguageOption(lang) {
     optDistrictTsuiki: t.districts.tsuiki,
     regionAddressHeading: t.regionAddressHeading,
     regionAddressNote: t.regionAddressNote,
+    mlitMapLegendText: t.mlitMapLegendText,
+    mlitMapSourceText: t.mlitMapSourceText,
     scheduleTabDesc: t.scheduleTabDesc,
     scheduleTabNote: t.scheduleTabNote,
     newyearHeading: t.newyearHeading,
@@ -3887,6 +4052,9 @@ function selectLanguageOption(lang) {
     lic6Title: t.lic6Title,
     lic7Title: t.lic7Title,
     lic7Desc: t.lic7Desc,
+    lic8Title: t.lic8Title,
+    lic8Desc: t.lic8Desc,
+    lic8Link1: t.lic8Link1,
     resetHeading: t.resetHeading,
     resetDesc: t.resetDesc,
     openResetConfirmBtn: t.openResetConfirmBtn,
@@ -4066,6 +4234,7 @@ window.onload = function() {
   renderBagPricesTable();
   renderNewYearSchedule();
   initNotificationControls();
+  initDistrictMap();
   performSearch("");
 
   // Bind live search input & clear button
