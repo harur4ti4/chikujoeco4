@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1565c0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CHIKUJO ECO" />
   <title>CHIKUJO ECO | 築上町ごみ分別ガイド</title>
+  <!-- ファビコン・アプリアイコン（初期SVG指定） -->
+  <link id="appFaviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Ccircle cx='64' cy='64' r='60' fill='%23059669' stroke='%23ffffff' stroke-width='6'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(28,16) scale(3)'%3E%3Cpath d='M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5'/%3E%3Cpath d='M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12'/%3E%3Cpath d='m14 16-3 3 3 3'/%3E%3Cpath d='M8.293 13.596 7.196 9.5 3.1 10.598'/%3E%3Cpath d='m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843'/%3E%3Cpath d='m13.378 9.633 4.096 1.098 1.097-4.096'/%3E%3C/g%3E%3Ctext x='64' y='108' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='22'%3EECO%3C/text%3E%3C/svg%3E" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="appManifestLink" rel="manifest" href="" />
   <!-- Google Fonts: Inter & Noto Sans JP -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3476,8 +3484,109 @@
       }, 3000);
     }
 
+    // =========================================================
+    // 6. Webファビコン＆PWAインストール用高解像度PNGアイコン生成
+    // =========================================================
+    function renderEcoIconCanvas(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return null;
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const radius = size * 0.46;
+
+      // 背景円（エメラルドグリーン）
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = '#059669';
+      ctx.fill();
+
+      // 白い外枠リング
+      ctx.lineWidth = Math.max(2, size * 0.045);
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      // リサイクルマーク（SVGパスを24x24座標系からスケーリング描画）
+      ctx.save();
+      const iconScale = (size * 0.48) / 24;
+      ctx.translate(cx - 12 * iconScale, size * 0.17);
+      ctx.scale(iconScale, iconScale);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.3;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const paths = [
+        'M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5',
+        'M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12',
+        'm14 16-3 3 3 3',
+        'M8.293 13.596 7.196 9.5 3.1 10.598',
+        'm9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843',
+        'm13.378 9.633 4.096 1.098 1.097-4.096'
+      ];
+      paths.forEach(d => {
+        if (typeof Path2D !== 'undefined') {
+          ctx.stroke(new Path2D(d));
+        }
+      });
+      ctx.restore();
+
+      // 下部「ECO」テキスト
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `800 ${Math.round(size * 0.18)}px Inter, "Noto Sans JP", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('ECO', cx, size * 0.78);
+
+      return canvas;
+    }
+
+    function setupAppIconsAndManifest() {
+      const sizes = [180, 192, 512];
+      const blobUrls = {};
+      let completed = 0;
+
+      sizes.forEach(size => {
+        const canvas = renderEcoIconCanvas(size);
+        if (!canvas || !canvas.toBlob) return;
+        canvas.toBlob(blob => {
+          if (blob) {
+            blobUrls[size] = URL.createObjectURL(blob);
+          }
+          completed++;
+          if (completed === sizes.length) {
+            const appleLink = document.getElementById('appleTouchIconLink');
+            if (appleLink && blobUrls[180]) {
+              appleLink.href = blobUrls[180];
+            }
+            const manifestLink = document.getElementById('appManifestLink');
+            if (manifestLink && blobUrls[192] && blobUrls[512]) {
+              const manifestObj = {
+                name: 'CHIKUJO ECO | 築上町ごみ分別ガイド',
+                short_name: 'CHIKUJO ECO',
+                start_url: window.location.href,
+                display: 'standalone',
+                background_color: '#1565c0',
+                theme_color: '#1565c0',
+                icons: [
+                  { src: blobUrls[192], sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+                  { src: blobUrls[512], sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                ]
+              };
+              const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+              manifestLink.href = URL.createObjectURL(manifestBlob);
+            }
+          }
+        }, 'image/png');
+      });
+    }
+
     // 初期化処理
     window.addEventListener('DOMContentLoaded', () => {
+      setupAppIconsAndManifest();
       try {
         const savedLang = localStorage.getItem('chikujo_eco_lang');
         if (savedLang && I18N[savedLang]) {
