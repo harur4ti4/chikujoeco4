@@ -2355,12 +2355,12 @@ function renderSettingsAreaSchedule() {
         emptyMsg.style.fontWeight = "600";
         emptyMsg.style.color = "#334155";
         emptyMsg.textContent = lang === "en"
-            ? "Please select your district in 'Region & Address' to view the collection schedule table."
+            ? "Please select your district in 'Region & Address' to view the regular collection schedule."
             : (lang === "ko"
-                ? "'지역·주소 설정'에서 거주 지역을 선택하면 수거 요일표가 표시됩니다."
+                ? "'지역·주소 설정'에서 거주 지역을 선택하면 정기 수거 요일표가 표시됩니다."
                 : (lang === "zh"
-                    ? "请在“地区与地址设置”中选择您的居住地区，即可查看垃圾收集星期表。"
-                    : "「地域・住所設定」からお住まいの収集区域（地区）を選択すると、ここに収集区分の曜日表が表示されます。"));
+                    ? "请在“地区与地址设置”中选择您的居住地区，即可查看常规垃圾收集星期表。"
+                    : "「地域・住所設定」からお住まいの収集区域（地区）を選択すると、ここに通常期の収集区分の曜日表が表示されます。"));
         box.appendChild(emptyMsg);
         box.style.display = "block";
         return;
@@ -2369,6 +2369,7 @@ function renderSettingsAreaSchedule() {
     const sched = districtSchedules[val];
     const areaName = (areaNames[lang] || areaNames.ja)[val];
 
+    // 通常期の収集区分（6品目）のみを表示（年末年始日程は「年末年始のごみ収集」タブ専用）
     const categories = [
         { key: "combustible", label: t.areaComb, class: "day-blue", icon: "🔥" },
         { key: "other", label: t.areaOther, class: "day-yellow", icon: "📦" },
