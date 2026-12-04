@@ -388,13 +388,20 @@ input:focus, select:focus {
 }
 .modal-footer {
     display: flex;
+    justify-content: flex-end;
+    align-items: center;
     gap: 10px;
-    padding: 14px 22px;
+    padding: 12px 22px;
     border-top: 1px solid #e2e8f0;
     background: #f8fafc;
 }
 .modal-footer button {
-    flex: 1;
+    flex: 0 0 auto;
+    width: auto;
+    padding: 8px 18px;
+    min-height: 38px;
+    font-size: 0.88rem;
+    border-radius: 8px;
     margin: 0;
 }
 
@@ -417,7 +424,7 @@ input:focus, select:focus {
     padding-right: max(22px, env(safe-area-inset-right));
 }
 #settingsModal .modal-footer {
-    padding-bottom: max(14px, env(safe-area-inset-bottom));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
     padding-left: max(22px, env(safe-area-inset-left));
     padding-right: max(22px, env(safe-area-inset-right));
 }
@@ -515,19 +522,7 @@ input:focus, select:focus {
 .day-yearend { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
 .day-newyear { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
 
-.yearend-banner {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 12px;
-}
-.yearend-banner-title {
-    font-weight: 700;
-    font-size: 0.96rem;
-    color: #1e293b;
-    margin: 0 0 4px 0;
-}
+/* Year-End Simple Vertical Monochrome Schedule */
 .yearend-vertical-list {
     display: flex;
     flex-direction: column;
@@ -578,11 +573,20 @@ input:focus, select:focus {
 }
 .yearend-item-dates {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
     font-size: 0.86rem;
     color: #334155;
     line-height: 1.45;
+}
+.yearend-last-text,
+.yearend-first-text {
+    color: #334155;
+    font-weight: 500;
+    display: inline-block;
 }
 .yearend-last-text,
 .yearend-first-text {
@@ -773,11 +777,11 @@ footer {
         <div class="grid">
             <div class="item">
                 <div class="bag blue" data-i18n="bagBlueLabel">青色</div>
-                <p data-i18n="bagBlueDesc">可燃性ごみ（大）</p>
+                <p data-i18n="bagBlueDesc">可燃性ごみ（大・50L／10枚170円）</p>
             </div>
             <div class="item">
                 <div class="bag white" data-i18n="bagWhiteLabel">乳白色</div>
-                <p data-i18n="bagWhiteDesc">可燃性ごみ（小）</p>
+                <p data-i18n="bagWhiteDesc">可燃性ごみ（小・30L／10枚100円）</p>
             </div>
             <div class="item">
                 <div class="bag green" data-i18n="bagGreenLabel">緑文字</div>
@@ -867,7 +871,7 @@ footer {
                     </div>
                 </div>
 
-                <!-- Tab 1.5: Year-End & New Year Schedule (Dedicated Menu Item) -->
+                <!-- Tab 1.5: Year-End & New Year Schedule (Settings Only) -->
                 <div id="settingsTab-yearend" class="settings-tab-panel">
                     <div class="settings-card-box" style="background:#ffffff;">
                         <h3 style="margin-top:0; font-size:1.05rem; color:#0f172a;" data-i18n="yearEndSectionTitle">🎍 年末年始のごみ収集（年末最終日・年始開始日）</h3>
@@ -953,7 +957,8 @@ footer {
                     </div>
                     <div class="license-item">
                         <h4>2. 福岡県築上町 公式公開情報（環境課・ごみ分別ガイド）</h4>
-                        <p>用途：築上町の指定ごみ袋区分、粗大ごみ手数料（54円シール）、小型家電回収ボックス設置場所、地区別収集曜日データの参照。<br>出典：福岡県築上町 公式サイト・ごみ収集カレンダー</p>
+                        <p>用途：築上町の指定ごみ袋区分、粗大ごみ手数料（54円シール）、小型家電回収ボックス設置場所、地区別収集曜日データの参照。<br>
+                        出典：福岡県築上町 公式サイト（<a href="https://www.town.chikujo.fukuoka.jp/li/010/080/010/index.html" target="_blank" rel="noopener noreferrer" style="color:#2878d0; font-weight:700; text-decoration:underline;">ごみ・リサイクル</a> ／ <a href="https://www.town.chikujo.fukuoka.jp/li/010/080/010/010/index.html" target="_blank" rel="noopener noreferrer" style="color:#2878d0; font-weight:700; text-decoration:underline;">ごみと資源の分け方・出し方</a>）</p>
                     </div>
                     <div class="license-item">
                         <h4>3. 一般社団法人JBRC（小型充電式電池リサイクル協力）</h4>
@@ -1028,9 +1033,9 @@ footer {
             <div class="usage-onboarding-badge"><span style="font-size:0.7rem;">STEP</span><span style="font-size:1.3rem;">4</span></div>
             <p style="margin:0; font-weight:700;" data-i18n="usageStep4Desc">検索結果を確認して「分別、出し方、注意」を確認する</p>
         </div>
-        <div style="display:flex; gap:10px; margin-top:16px;">
-            <button type="button" onclick="startFromUsageModal()" data-i18n="usageStartBtn" style="flex:1;">さっそく使いはじめる（設定へ）</button>
-            <button type="button" onclick="closeUsageModal()" data-i18n="closeModalButton" style="background:#64748b;">閉じる</button>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+            <button type="button" onclick="startFromUsageModal()" data-i18n="usageStartBtn" style="padding:9px 18px; min-height:40px; font-size:0.9rem;">さっそく使いはじめる（設定へ）</button>
+            <button type="button" onclick="closeUsageModal()" data-i18n="closeModalButton" style="background:#64748b; padding:9px 18px; min-height:40px; font-size:0.9rem;">閉じる</button>
         </div>
     </div>
 </div>
@@ -1256,15 +1261,15 @@ const garbageData = [
         }
     },
     {
-        names: ["ティッシュ", "てぃっしゅ", "紙くず", "生ごみ", "衣類", "プラスチック製容器包装", "tissue", "food waste", "티슈", "음식물쓰레기", "纸巾", "厨余垃圾"],
+        names: ["ティッシュ", "てぃっしゅ", "紙くず", "紙おむつ", "おむつ", "オムツ", "生ごみ", "台所ごみ", "衣類", "布くず", "ぬいぐるみ", "プラスチック製容器包装", "プラスチック製品", "発泡スチロール", "トレイ", "食品トレイ", "靴", "くつ", "かばん", "バッグ", "皮革製品", "ゴム", "ホース", "ビニール製品", "草", "葉", "落ち葉", "木の枝", "木くず", "tissue", "diaper", "food waste", "styrofoam", "shoes", "bag", "hose", "stuffed animal", "티슈", "기저귀", "음식물쓰레기", "스티로폼", "신발", "가방", "인형", "纸巾", "纸尿裤", "厨余垃圾", "泡沫塑料", "鞋子", "包", "毛绒玩具"],
         type: { ja: "可燃性ごみ", en: "Combustible Waste", ko: "가연성 쓰레기", zh: "可燃垃圾" },
-        bag: { ja: "青色（大）または乳白色（小）の指定袋", en: "Blue (Large) or Milk-White (Small) Designated Bag", ko: "파란색(대) 또는 유백색(소) 지정봉투", zh: "蓝色（大）或乳白色（小）指定垃圾袋" },
+        bag: { ja: "青色（大・50L）または乳白色（小・30L）の指定袋", en: "Blue (Large 50L) or Milk-White (Small 30L) Designated Bag", ko: "파란색(대·50L) 또는 유백색(소·30L) 지정봉투", zh: "蓝色（大·50L）或乳白色（小·30L）指定垃圾袋" },
         color: "blue",
         advice: {
-            ja: "生ごみは水気をよく切ってから指定袋に入れてください。木の枝は長さ50cm・太さ10cm以下に切って束ねてください。",
-            en: "Drain moisture thoroughly from kitchen waste before bagging. Cut tree branches to under 50cm long and 10cm thick.",
-            ko: "음식물 쓰레기는 물기를 꼭 짠 뒤 지정봉투에 넣어주세요. 나뭇가지는 길이 50cm, 굵기 10cm 이하로 잘라 묶어주세요.",
-            zh: "厨余垃圾请充分沥干水分后再装入指定垃圾袋。树枝请剪成长度50cm、粗细10cm以下并捆扎好。"
+            ja: "生ごみは水切りを十分にしてください。紙おむつの汚物はトイレへ流してください。木の枝・ゴムホースは長さ50cm以内（枝は太さ10cm以内）に切って束ねて出してください。靴・かばん・ぬいぐるみ・汚れの落ちない発泡スチロールやトレイ類も可燃性ごみです。",
+            en: "Drain kitchen waste thoroughly. Flush diaper waste in the toilet. Cut tree branches and rubber hoses to within 50cm (branches within 10cm thick) and bundle them. Shoes, bags, stuffed animals, and soiled styrofoam trays also go in combustible waste.",
+            ko: "음식물 쓰레기는 물기를 충분히 빼주세요. 기저귀의 오물은 화장실 변기에 버려주세요. 나뭇가지와 고무 호스는 길이 50cm 이내(가지는 굵기 10cm 이내)로 잘라 묶어서 배출하세요. 신발, 가방, 인형, 오염된 스티로폼·트레이류도 가연성 쓰레기입니다.",
+            zh: "厨余垃圾请充分沥干水分；纸尿裤的污物请冲入马桶；树枝及橡胶软管请剪至50厘米以内（树枝粗细10厘米以内）捆扎后投放；鞋子、包、毛绒玩具及无法洗净的泡沫塑料托盘也属于可燃垃圾。"
         }
     },
     {
@@ -1280,15 +1285,15 @@ const garbageData = [
         }
     },
     {
-        names: ["alexa", "アレクサ", "あれくさ", "スマートスピーカー", "ノートパソコン", "スマホ", "携帯電話", "ドライヤー", "カメラ", "かめら", "デジタルカメラ", "デジカメ", "ビデオカメラ", "小型家電", "smart speaker", "laptop", "smartphone", "camera", "digital camera", "스마트스피커", "노트북", "스마트폰", "카메라", "디지털카메라", "智能音箱", "笔记本电脑", "手机", "相机", "数码相机"],
+        names: ["alexa", "アレクサ", "あれくさ", "スマートスピーカー", "ノートパソコン", "スマホ", "携帯電話", "ドライヤー", "小型家電", "smart speaker", "laptop", "smartphone", "스마트스피커", "노트북", "스마트폰", "智能音箱", "笔记本电脑", "手机"],
         type: { ja: "使用済小型家電（回収ボックス対象）", en: "Small Home Appliance (Collection Box Item)", ko: "폐소형가전 (전용 수거함 대상)", zh: "废旧小型家电（专用回收箱对象）" },
         bag: { ja: "小型家電回収ボックスへ投入（または黄色の指定袋）", en: "Small Appliance Collection Box (or Yellow Designated Bag)", ko: "소형가전 수거함 투입 (또는 노란색 지정봉투)", zh: "投入小型家电回收箱（或装入黄色指定袋）" },
         color: "yellow",
         advice: {
-            ja: "個人情報やメモリーカードは必ず抜き取り、取り外せる充電池・乾電池は外してから公共施設5か所の小型家電回収ボックス（投入口：縦110cm×横25cm）へ入れてください。",
-            en: "Remove memory cards, erase personal data, and take out detachable batteries before placing in small appliance collection boxes at 5 public facilities (slot: 110cm x 25cm).",
-            ko: "메모리 카드와 개인정보를 반드시 삭제하고 분리 가능한 배터리는 제거한 뒤 공공시설 5곳의 소형가전 수거함(투입구: 110cm×25cm)에 넣어주세요.",
-            zh: "请务必取出存储卡并清除个人信息，取下可拆卸电池后，投入5处公共设施的小型家电回收箱（投入口：纵110cm×横25cm）。"
+            ja: "個人情報は必ず消去し、取り外せる電池は外してから公共施設5か所の小型家電回収ボックス（投入口：縦110cm×横25cm）へ入れてください。",
+            en: "Erase personal data and remove detachable batteries before placing in small appliance collection boxes at 5 public facilities (slot: 110cm x 25cm).",
+            ko: "개인정보를 반드시 삭제하고 분리 가능한 배터리는 제거한 뒤 공공시설 5곳의 소형가전 수거함(투입구: 110cm×25cm)에 넣어주세요.",
+            zh: "请务必清除个人信息并取下可拆卸电池，然后投入5处公共设施的小型家电回收箱（投入口：纵110cm×横25cm）。"
         },
         collectionLocation: {
             ja: "築上町役場（本庁）・椎田支所・中央公民館・図書館（アザレア）・ソピアの5か所",
@@ -1308,15 +1313,12 @@ const translations = {
         navUsage: "利用方法",
         navSearch: "検索",
         navBags: "袋の色",
-        navYearEnd: "年末年始",
         navAbout: "概要",
         navSettings: "設定",
         yearEndSectionTitle: "🎍 年末年始のごみ収集（年末最終日・年始開始日）",
-        yearEndHolidayNotice: "⚠️ 年末年始の収集休み：12月31日（木）〜 1月3日（日）",
-        yearEndRuleDesc: "※収集日の朝7時30分までに指定集積所へ出してください。年末年始の休業期間中はカラスや猫による散乱防止のため、絶対にごみを出さないでください。",
         areaYearEndLast: "年末最終収集日（可燃性ごみ）",
         areaNewYearStart: "年始収集開始日（可燃性ごみ）",
-        yearEndOtherNote: "※その他類・缶・びん・資源物・粗大ごみの年内最終日は各地区の12月最終収集曜日となります。詳しくは広報ちくじょう12月号またはごみ収集カレンダーをご確認ください。",
+        yearEndOtherNote: "※収集日の朝7時30分までに指定集積所へ出してください。粗大ごみは地区ごとの指定日となります。",
         settingsTitle: "⚙️ 設定",
         tabRegion: "地域・住所設定",
         tabYearEnd: "年末年始のごみ収集",
@@ -1365,9 +1367,9 @@ const translations = {
         locationTitle: "📍 回収BOX・持ち込み場所",
         bagsTitle: "🗑️ 築上町の指定ごみ袋・区分",
         bagBlueLabel: "青色",
-        bagBlueDesc: "可燃性ごみ（大）",
+        bagBlueDesc: "可燃性ごみ（大・50L／10枚170円）",
         bagWhiteLabel: "乳白色",
-        bagWhiteDesc: "可燃性ごみ（小）",
+        bagWhiteDesc: "可燃性ごみ（小・30L／10枚100円）",
         bagGreenLabel: "緑文字",
         bagGreenDesc: "飲食料用の缶",
         bagYellowLabel: "黄色",
@@ -1387,15 +1389,12 @@ const translations = {
         navUsage: "How to Use",
         navSearch: "Search",
         navBags: "Bag Colors",
-        navYearEnd: "Year-End",
         navAbout: "About",
         navSettings: "Settings",
         yearEndSectionTitle: "🎍 Year-End & New Year Garbage Collection",
-        yearEndHolidayNotice: "⚠️ Collection Suspended: Dec 31 (Thu) – Jan 3 (Sun)",
-        yearEndRuleDesc: "* Please put out garbage by 7:30 AM on collection day. Do NOT put out trash during the holiday closure.",
         areaYearEndLast: "Year-End Final Pickup (Combustible)",
         areaNewYearStart: "New Year First Pickup (Combustible)",
-        yearEndOtherNote: "* Final year-end pickup for cans, bottles, other waste, and bulky items follows each district's last scheduled weekday in December.",
+        yearEndOtherNote: "* Please put out garbage by 7:30 AM on collection day. Bulky waste follows each district's designated schedule.",
         settingsTitle: "⚙️ Settings",
         tabRegion: "Region & Address",
         tabYearEnd: "Year-End Schedule",
@@ -1444,9 +1443,9 @@ const translations = {
         locationTitle: "📍 Drop-off / Collection Location",
         bagsTitle: "🗑️ Designated Waste Bags & Categories",
         bagBlueLabel: "Blue Bag",
-        bagBlueDesc: "Combustible (Large)",
+        bagBlueDesc: "Combustible (Large 50L / 170 JPY)",
         bagWhiteLabel: "Milk White",
-        bagWhiteDesc: "Combustible (Small)",
+        bagWhiteDesc: "Combustible (Small 30L / 100 JPY)",
         bagGreenLabel: "Green Text",
         bagGreenDesc: "Food Cans",
         bagYellowLabel: "Yellow Bag",
@@ -1466,15 +1465,12 @@ const translations = {
         navUsage: "이용 방법",
         navSearch: "검색",
         navBags: "봉투 색상",
-        navYearEnd: "연말연시",
         navAbout: "앱 소개",
         navSettings: "설정",
         yearEndSectionTitle: "🎍 연말연시 쓰레기 수거 (연말 최종일·연시 시작일)",
-        yearEndHolidayNotice: "⚠️ 연말연시 수거 휴무: 12월 31일(목) ~ 1월 3일(일)",
-        yearEndRuleDesc: "* 수거일 아침 7시 30분까지 지정 장소에 배출해 주세요. 연말연시 휴무 기간에는 절대 쓰레기를 내놓지 마세요.",
         areaYearEndLast: "연말 최종 수거일 (가연성 쓰레기)",
         areaNewYearStart: "연시 수거 시작일 (가연성 쓰레기)",
-        yearEndOtherNote: "* 기타 쓰레기·캔·병·자원물·대형 폐기물의 연내 최종일은 각 지구의 12월 마지막 수거 요일입니다.",
+        yearEndOtherNote: "* 수거일 아침 7시 30분까지 지정 장소에 배출해 주세요. 대형 폐기물은 지구별 지정일입니다.",
         settingsTitle: "⚙️ 설정",
         tabRegion: "지역·주소 설정",
         tabYearEnd: "연말연시 쓰레기 수거",
@@ -1523,9 +1519,9 @@ const translations = {
         locationTitle: "📍 수거함 · 반입 장소",
         bagsTitle: "🗑️ 지쿠조마치 지정 쓰레기봉투 및 분류",
         bagBlueLabel: "파란색",
-        bagBlueDesc: "가연성 쓰레기 (대)",
+        bagBlueDesc: "가연성 쓰레기 (대·50L / 170엔)",
         bagWhiteLabel: "유백색",
-        bagWhiteDesc: "가연성 쓰레기 (소)",
+        bagWhiteDesc: "가연성 쓰레기 (소·30L / 100엔)",
         bagGreenLabel: "초록색 문자",
         bagGreenDesc: "음식·음료 캔",
         bagYellowLabel: "노란색",
@@ -1545,15 +1541,12 @@ const translations = {
         navUsage: "使用方法",
         navSearch: "搜索",
         navBags: "垃圾袋颜色",
-        navYearEnd: "年末年初",
         navAbout: "关于",
         navSettings: "设置",
         yearEndSectionTitle: "🎍 年末年初垃圾收集（年末最后收集日·年初开始日）",
-        yearEndHolidayNotice: "⚠️ 年末年初暂停收集：12月31日（周四）至 1月3日（周日）",
-        yearEndRuleDesc: "※请在收集日早上7:30前放至指定收集点。暂停收集期间请勿投放垃圾，以防乌鸦或流浪猫翻找散落。",
         areaYearEndLast: "年末最后收集日（可燃垃圾）",
         areaNewYearStart: "年初开始收集日（可燃垃圾）",
-        yearEndOtherNote: "※其他类、易拉罐、玻璃瓶、资源物及大件垃圾的年内最后收集日为各地区12月最后一个对应收集日。",
+        yearEndOtherNote: "※请在收集日早上7:30前放至指定收集点。大件垃圾按各地区指定日期收集。",
         settingsTitle: "⚙️ 设置",
         tabRegion: "地区与地址设置",
         tabYearEnd: "年末年初垃圾收集",
@@ -1602,9 +1595,9 @@ const translations = {
         locationTitle: "📍 回收箱／投放地点",
         bagsTitle: "🗑️ 筑上町指定垃圾袋及分类",
         bagBlueLabel: "蓝色",
-        bagBlueDesc: "可燃垃圾（大）",
+        bagBlueDesc: "可燃垃圾（大·50L／170日元）",
         bagWhiteLabel: "乳白色",
-        bagWhiteDesc: "可燃垃圾（小）",
+        bagWhiteDesc: "可燃垃圾（小·30L／100日元）",
         bagGreenLabel: "绿字",
         bagGreenDesc: "食品饮料罐",
         bagYellowLabel: "黄色",
@@ -1680,7 +1673,7 @@ const districtSchedules = {
         bottles: { ja: "月曜日", en: "Monday", ko: "월요일", zh: "星期一" },
         recyclables: { ja: "木曜日", en: "Thursday", ko: "목요일", zh: "星期四" },
         bulky: { ja: "第3水曜日", en: "3rd Wednesday", ko: "제3수요일", zh: "第3个星期三" },
-        yearEndLast: { ja: "12月28日（月）※31日(木)は休み", en: "Dec 28 (Mon) *Closed Dec 31", ko: "12월 28일(월) ※31일(목) 휴무", zh: "12月28日（周一）※31日暂停" },
+        yearEndLast: { ja: "12月28日（月）", en: "Dec 28 (Mon)", ko: "12월 28일(월)", zh: "12月28日（周一）" },
         newYearStart: { ja: "1月4日（月）から通常収集", en: "Resumes Jan 4 (Mon)", ko: "1월 4일(월)부터 정상 수거", zh: "1月4日（周一）起恢复收集" }
     },
     shiida_mountain: {
@@ -1690,7 +1683,7 @@ const districtSchedules = {
         bottles: { ja: "火曜日", en: "Tuesday", ko: "화요일", zh: "星期二" },
         recyclables: { ja: "金曜日", en: "Friday", ko: "금요일", zh: "星期五" },
         bulky: { ja: "第1・第2・第4水曜日（※地区指定日）", en: "1st, 2nd, or 4th Wed (by sub-area)", ko: "제1·제2·제4수요일", zh: "第1、2或4个星期三" },
-        yearEndLast: { ja: "12月29日（火）※1月1日(金)は休み", en: "Dec 29 (Tue) *Closed Jan 1", ko: "12월 29일(화) ※1월 1일(금) 휴무", zh: "12月29日（周二）※1月1日暂停" },
+        yearEndLast: { ja: "12月29日（火）", en: "Dec 29 (Tue)", ko: "12월 29일(화)", zh: "12月29日（周二）" },
         newYearStart: { ja: "1月5日（火）から通常収集", en: "Resumes Jan 5 (Tue)", ko: "1월 5일(화)부터 정상 수거", zh: "1月5日（周二）起恢复收集" }
     },
     yatsuda_sea: {
@@ -1700,7 +1693,7 @@ const districtSchedules = {
         bottles: { ja: "月曜日", en: "Monday", ko: "월요일", zh: "星期一" },
         recyclables: { ja: "木曜日", en: "Thursday", ko: "목요일", zh: "星期四" },
         bulky: { ja: "第3水曜日（湊地区）", en: "3rd Wednesday (Minato area)", ko: "제3수요일 (미나토 구역)", zh: "第3个星期三（凑地区）" },
-        yearEndLast: { ja: "12月28日（月）※31日(木)は休み", en: "Dec 28 (Mon) *Closed Dec 31", ko: "12월 28일(월) ※31일(목) 휴무", zh: "12月28日（周一）※31日暂停" },
+        yearEndLast: { ja: "12月28日（月）", en: "Dec 28 (Mon)", ko: "12월 28일(월)", zh: "12月28日（周一）" },
         newYearStart: { ja: "1月4日（月）から通常収集", en: "Resumes Jan 4 (Mon)", ko: "1월 4일(월)부터 정상 수거", zh: "1月4日（周一）起恢复收集" }
     },
     yatsuda_mountain: {
@@ -1710,7 +1703,7 @@ const districtSchedules = {
         bottles: { ja: "火曜日", en: "Tuesday", ko: "화요일", zh: "星期二" },
         recyclables: { ja: "金曜日", en: "Friday", ko: "금요일", zh: "星期五" },
         bulky: { ja: "第4水曜日（八津田本村）", en: "4th Wednesday (Main area)", ko: "제4수요일 (야쓰다 본촌)", zh: "第4个星期三（八津田本村）" },
-        yearEndLast: { ja: "12月29日（火）※1月1日(金)は休み", en: "Dec 29 (Tue) *Closed Jan 1", ko: "12월 29일(화) ※1월 1일(금) 휴무", zh: "12月29日（周二）※1月1日暂停" },
+        yearEndLast: { ja: "12月29日（火）", en: "Dec 29 (Tue)", ko: "12월 29일(화)", zh: "12月29日（周二）" },
         newYearStart: { ja: "1月5日（火）から通常収集", en: "Resumes Jan 5 (Tue)", ko: "1월 5일(화)부터 정상 수거", zh: "1月5日（周二）起恢复收集" }
     },
     katsuragi: {
@@ -1720,7 +1713,7 @@ const districtSchedules = {
         bottles: { ja: "火曜日", en: "Tuesday", ko: "화요일", zh: "星期二" },
         recyclables: { ja: "金曜日", en: "Friday", ko: "금요일", zh: "星期五" },
         bulky: { ja: "第4水曜日", en: "4th Wednesday", ko: "제4수요일", zh: "第4个星期三" },
-        yearEndLast: { ja: "12月29日（火）※1月1日(金)は休み", en: "Dec 29 (Tue) *Closed Jan 1", ko: "12월 29일(화) ※1월 1일(금) 휴무", zh: "12月29日（周二）※1月1日暂停" },
+        yearEndLast: { ja: "12月29日（火）", en: "Dec 29 (Tue)", ko: "12월 29일(화)", zh: "12月29日（周二）" },
         newYearStart: { ja: "1月5日（火）から通常収集", en: "Resumes Jan 5 (Tue)", ko: "1월 5일(화)부터 정상 수거", zh: "1月5日（周二）起恢复收集" }
     },
     nishisumida: {
@@ -1730,7 +1723,7 @@ const districtSchedules = {
         bottles: { ja: "火曜日", en: "Tuesday", ko: "화요일", zh: "星期二" },
         recyclables: { ja: "金曜日", en: "Friday", ko: "금요일", zh: "星期五" },
         bulky: { ja: "第2水曜日", en: "2nd Wednesday", ko: "제2수요일", zh: "第2个星期三" },
-        yearEndLast: { ja: "12月29日（火）※1月1日(金)は休み", en: "Dec 29 (Tue) *Closed Jan 1", ko: "12월 29일(화) ※1월 1일(금) 휴무", zh: "12月29日（周二）※1月1日暂停" },
+        yearEndLast: { ja: "12月29日（火）", en: "Dec 29 (Tue)", ko: "12월 29일(화)", zh: "12月29日（周二）" },
         newYearStart: { ja: "1月5日（火）から通常収集", en: "Resumes Jan 5 (Tue)", ko: "1월 5일(화)부터 정상 수거", zh: "1月5日（周二）起恢复收集" }
     },
     obaru: {
@@ -1740,7 +1733,7 @@ const districtSchedules = {
         bottles: { ja: "火曜日", en: "Tuesday", ko: "화요일", zh: "星期二" },
         recyclables: { ja: "金曜日", en: "Friday", ko: "금요일", zh: "星期五" },
         bulky: { ja: "第4水曜日", en: "4th Wednesday", ko: "제4수요일", zh: "第4个星期三" },
-        yearEndLast: { ja: "12月29日（火）※1月1日(金)は休み", en: "Dec 29 (Tue) *Closed Jan 1", ko: "12월 29일(화) ※1월 1일(금) 휴무", zh: "12月29日（周二）※1月1日暂停" },
+        yearEndLast: { ja: "12月29日（火）", en: "Dec 29 (Tue)", ko: "12월 29일(화)", zh: "12月29日（周二）" },
         newYearStart: { ja: "1月5日（火）から通常収集", en: "Resumes Jan 5 (Tue)", ko: "1월 5일(화)부터 정상 수거", zh: "1月5日（周二）起恢复收集" }
     },
     tsuiki: {
@@ -1750,8 +1743,8 @@ const districtSchedules = {
         bottles: { ja: "第1・第2・第3水曜日", en: "1st, 2nd, 3rd Wed", ko: "제1·제2·제3수요일", zh: "第1、2、3个星期三" },
         recyclables: { ja: "月曜日", en: "Monday", ko: "월요일", zh: "星期一" },
         bulky: { ja: "第4水曜日", en: "4th Wednesday", ko: "제4수요일", zh: "第4个星期三" },
-        yearEndLast: { ja: "12月30日（水）※1月2日(土)は休み", en: "Dec 30 (Wed) *Closed Jan 2", ko: "12월 30일(수) ※1월 2일(토) 휴무", zh: "12月30日（周三）※1月2日暂停" },
-        newYearStart: { ja: "1月6日（水）から通常収集", en: "Resumes Jan 6 (Wed)", ko: "1월 6일(수)부터 정상 수거", zh: "1月6日（周三）起恢复收集" }
+        yearEndLast: { ja: "12月29日（火）", en: "Dec 29 (Tue)", ko: "12월 29일(화)", zh: "12月29日（周二）" },
+        newYearStart: { ja: "1月5日（火）から通常収集", en: "Resumes Jan 5 (Tue)", ko: "1월 5일(화)부터 정상 수거", zh: "1月5日（周二）起恢复收集" }
     },
     shimogi: {
         combustible: { ja: "水曜日・土曜日", en: "Wed & Sat", ko: "수요일·토요일", zh: "星期三、星期六" },
@@ -1760,8 +1753,8 @@ const districtSchedules = {
         bottles: { ja: "第1・第2・第3水曜日", en: "1st, 2nd, 3rd Wed", ko: "제1·제2·제3수요일", zh: "第1、2、3个星期三" },
         recyclables: { ja: "月曜日", en: "Monday", ko: "월요일", zh: "星期一" },
         bulky: { ja: "第4水曜日", en: "4th Wednesday", ko: "제4수요일", zh: "第4个星期三" },
-        yearEndLast: { ja: "12月30日（水）※1月2日(土)は休み", en: "Dec 30 (Wed) *Closed Jan 2", ko: "12월 30일(수) ※1월 2일(토) 휴무", zh: "12月30日（周三）※1月2日暂停" },
-        newYearStart: { ja: "1月6日（水）から通常収集", en: "Resumes Jan 6 (Wed)", ko: "1월 6일(수)부터 정상 수거", zh: "1月6日（周三）起恢复收集" }
+        yearEndLast: { ja: "12月29日（火）", en: "Dec 29 (Tue)", ko: "12월 29일(화)", zh: "12月29日（周二）" },
+        newYearStart: { ja: "1月5日（火）から通常収集", en: "Resumes Jan 5 (Tue)", ko: "1월 5일(화)부터 정상 수거", zh: "1月5日（周二）起恢复收集" }
     },
     kamijo: {
         combustible: { ja: "水曜日・土曜日", en: "Wed & Sat", ko: "수요일·토요일", zh: "星期三、星期六" },
@@ -1770,8 +1763,8 @@ const districtSchedules = {
         bottles: { ja: "第1・第2・第3水曜日", en: "1st, 2nd, 3rd Wed", ko: "제1·제2·제3수요일", zh: "第1、2、3个星期三" },
         recyclables: { ja: "月曜日", en: "Monday", ko: "월요일", zh: "星期一" },
         bulky: { ja: "第4水曜日", en: "4th Wednesday", ko: "제4수요일", zh: "第4个星期三" },
-        yearEndLast: { ja: "12月30日（水）※1月2日(土)は休み", en: "Dec 30 (Wed) *Closed Jan 2", ko: "12월 30일(수) ※1월 2일(토) 휴무", zh: "12月30日（周三）※1月2日暂停" },
-        newYearStart: { ja: "1月6日（水）から通常収集", en: "Resumes Jan 6 (Wed)", ko: "1월 6일(수)부터 정상 수거", zh: "1月6日（周三）起恢复收集" }
+        yearEndLast: { ja: "12月29日（火）", en: "Dec 29 (Tue)", ko: "12월 29일(화)", zh: "12月29日（周二）" },
+        newYearStart: { ja: "1月5日（火）から通常収集", en: "Resumes Jan 5 (Tue)", ko: "1월 5일(화)부터 정상 수거", zh: "1月5日（周二）起恢复收集" }
     }
 };
 
@@ -2079,7 +2072,7 @@ function buildYearEndScheduleDOM(container, selectedArea) {
         }
     ];
 
-    container.replaceChildren();
+    container.innerHTML = "";
 
     const listWrap = document.createElement("div");
     listWrap.className = "yearend-vertical-list";
@@ -2098,46 +2091,44 @@ function buildYearEndScheduleDOM(container, selectedArea) {
         if (dist.selected) {
             const badge = document.createElement("span");
             badge.style.fontSize = "0.75rem";
-            badge.style.border = "1px solid #64748b";
-            badge.style.color = "#334155";
-            badge.style.padding = "1px 8px";
-            badge.style.borderRadius = "999px";
-            badge.textContent = "選択中";
+            badge.style.fontWeight = "600";
+            badge.style.color = "#475569";
+            badge.textContent = lang === "en" ? "Selected" : (lang === "ko" ? "선택됨" : (lang === "zh" ? "当前地区" : "設定中"));
             header.appendChild(badge);
         }
         block.appendChild(header);
 
-        const rowsWrap = document.createElement("div");
-        rowsWrap.className = "yearend-item-rows";
+        const rows = document.createElement("div");
+        rows.className = "yearend-item-rows";
 
         dist.items.forEach(function(item) {
             const row = document.createElement("div");
             row.className = "yearend-item-row";
 
-            const nameDiv = document.createElement("div");
-            nameDiv.className = "yearend-item-name";
-            nameDiv.textContent = item.name[lang] || item.name.ja;
+            const nameEl = document.createElement("div");
+            nameEl.className = "yearend-item-name";
+            nameEl.textContent = item.name[lang] || item.name.ja;
 
-            const datesDiv = document.createElement("div");
-            datesDiv.className = "yearend-item-dates";
+            const datesEl = document.createElement("div");
+            datesEl.className = "yearend-item-dates";
 
-            const lastSpan = document.createElement("span");
-            lastSpan.className = "yearend-last-text";
-            lastSpan.textContent = item.last;
+            const lastEl = document.createElement("span");
+            lastEl.className = "yearend-last-text";
+            lastEl.textContent = item.last;
 
-            const firstSpan = document.createElement("span");
-            firstSpan.className = "yearend-first-text";
-            firstSpan.textContent = item.first;
+            const firstEl = document.createElement("span");
+            firstEl.className = "yearend-first-text";
+            firstEl.textContent = item.first;
 
-            datesDiv.appendChild(lastSpan);
-            datesDiv.appendChild(firstSpan);
+            datesEl.appendChild(lastEl);
+            datesEl.appendChild(firstEl);
 
-            row.appendChild(nameDiv);
-            row.appendChild(datesDiv);
-            rowsWrap.appendChild(row);
+            row.appendChild(nameEl);
+            row.appendChild(datesEl);
+            rows.appendChild(row);
         });
 
-        block.appendChild(rowsWrap);
+        block.appendChild(rows);
         listWrap.appendChild(block);
     });
 
@@ -2146,140 +2137,68 @@ function buildYearEndScheduleDOM(container, selectedArea) {
     const note = document.createElement("p");
     note.className = "small";
     note.style.marginTop = "10px";
-    note.textContent = "※椎田地区（線路から山側）の粗大ごみは自治会・区域により第1・第2・第4水曜日に分かれます。" + t.yearEndOtherNote;
+    note.style.marginBottom = "0";
+    note.textContent = t.yearEndOtherNote;
     container.appendChild(note);
 }
 
-function renderHomeYearEndSchedule() {
-    const selectedArea = safeStorage.getItem("chikujo_eco_area") || "";
-    const modalSelect = document.getElementById("settingsDistrictSelect");
-    const activeModalArea = (modalSelect && modalSelect.value) ? modalSelect.value : selectedArea;
-    buildYearEndScheduleDOM(document.getElementById("settingsYearEndContainer"), activeModalArea);
+function renderYearEndScheduleOverview() {
+    const sel = document.getElementById("settingsDistrictSelect");
+    const selectedArea = (sel && sel.value) ? sel.value : (safeStorage.getItem("chikujo_eco_area") || "");
+    const settingsContainer = document.getElementById("settingsYearEndContainer");
+    if (settingsContainer) {
+        buildYearEndScheduleDOM(settingsContainer, selectedArea);
+    }
 }
 
 function updateHeroDistrictBadge(areaKey) {
     const badge = document.getElementById("heroCurrentDistrictBadge");
     if (!badge) return;
     const lang = window.currentLanguage || "ja";
-    if (areaKey && areaNames[lang] && areaNames[lang][areaKey]) {
-        badge.textContent = "お住まいの地域：" + areaNames[lang][areaKey];
+    if (areaKey && (areaNames[lang] || areaNames.ja)[areaKey]) {
+        const name = (areaNames[lang] || areaNames.ja)[areaKey];
+        if (lang === "en") badge.textContent = "Your Area: " + name;
+        else if (lang === "ko") badge.textContent = "거주 지역: " + name;
+        else if (lang === "zh") badge.textContent = "当前地区：" + name;
+        else badge.textContent = "お住まいの地域：" + name;
     } else {
-        badge.textContent = "お住まいの地域：未設定（タップして設定）";
+        if (lang === "en") badge.textContent = "Your Area: Not Set (Tap to configure)";
+        else if (lang === "ko") badge.textContent = "거주 지역: 미설정 (탭하여 설정)";
+        else if (lang === "zh") badge.textContent = "当前地区：未设置（点击设置）";
+        else badge.textContent = "お住まいの地域：未設定（タップして設定）";
     }
 }
 
-// ==========================================
-// 5. Geolocation & Coordinates Detection
-// ==========================================
-function isSeasideCoordinate(lat, lon) {
-    // JR Nippo Main Line runs roughly NW-SE through Shiida/Yatsuda:
-    // (33.658216, 131.050339) is mountainside; (33.654593, 131.060641) is seaside.
-    const boundaryLon = 131.0558 - (lat - 33.6545) * 0.65;
-    return lon >= boundaryLon;
-}
-
-function updateCoordinatesDisplay(lat, lon) {
+function updateCoordsDisplay(lat, lon) {
     const el = document.getElementById("savedCoordsDisplay");
     if (!el) return;
-    if (typeof lat === "number" && typeof lon === "number" && !isNaN(lat) && !isNaN(lon)) {
-        el.textContent = "緯度：" + lat.toFixed(6) + " / 経度：" + lon.toFixed(6);
+    if (lat !== null && lat !== undefined && lat !== "" && lon !== null && lon !== undefined && lon !== "") {
+        el.textContent = "緯度: " + Number(lat).toFixed(6) + " / 経度: " + Number(lon).toFixed(6);
     } else {
         el.textContent = "未取得（「現在地から地区と住所を取得する」で自動表示）";
     }
 }
 
-function detectLocationAndSetDistrict() {
-    const statusBox = document.getElementById("geoStatusBox");
-    if (!navigator.geolocation) {
-        if (statusBox) statusBox.textContent = "お使いのブラウザは位置情報取得に対応していません。";
-        return;
-    }
-    if (statusBox) statusBox.textContent = "現在地（緯度・経度）を取得しています...";
-
-    navigator.geolocation.getCurrentPosition(
-        function(pos) {
-            const lat = pos.coords.latitude;
-            const lon = pos.coords.longitude;
-            safeStorage.setItem("chikujo_eco_lat", String(lat));
-            safeStorage.setItem("chikujo_eco_lon", String(lon));
-            updateCoordinatesDisplay(lat, lon);
-
-            const seaside = isSeasideCoordinate(lat, lon);
-            let detectedDistrict = seaside ? "shiida_sea" : "shiida_mountain";
-
-            fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" + encodeURIComponent(lat) + "&lon=" + encodeURIComponent(lon) + "&accept-language=ja")
-                .then(function(res) { return res.json(); })
-                .then(function(data) {
-                    const addr = data && data.address ? data.address : {};
-                    const fullAddr = [addr.province, addr.county, addr.town || addr.city, addr.suburb || addr.neighbourhood || addr.quarter, addr.road].filter(Boolean).join("");
-                    if (fullAddr) {
-                        const addrInput = document.getElementById("modalUserAddressInput");
-                        if (addrInput) addrInput.value = fullAddr;
-                    }
-                    if (fullAddr.indexOf("八津田") !== -1) {
-                        detectedDistrict = seaside ? "yatsuda_sea" : "yatsuda_mountain";
-                    } else if (fullAddr.indexOf("椎田") !== -1) {
-                        detectedDistrict = seaside ? "shiida_sea" : "shiida_mountain";
-                    } else if (fullAddr.indexOf("葛城") !== -1) {
-                        detectedDistrict = "katsuragi";
-                    } else if (fullAddr.indexOf("西角田") !== -1) {
-                        detectedDistrict = "nishisumida";
-                    } else if (fullAddr.indexOf("小原") !== -1) {
-                        detectedDistrict = "obaru";
-                    } else if (fullAddr.indexOf("築城") !== -1) {
-                        detectedDistrict = "tsuiki";
-                    } else if (fullAddr.indexOf("下城井") !== -1) {
-                        detectedDistrict = "shimogi";
-                    } else if (fullAddr.indexOf("上城井") !== -1) {
-                        detectedDistrict = "kamijo";
-                    }
-
-                    const distSel = document.getElementById("settingsDistrictSelect");
-                    if (distSel) distSel.value = detectedDistrict;
-                    renderSettingsAreaSchedule();
-                    if (statusBox) {
-                        statusBox.textContent = "✓ 位置情報から地区（" + areaNames.ja[detectedDistrict] + "）と住所を設定しました。";
-                    }
-                })
-                .catch(function() {
-                    const distSel = document.getElementById("settingsDistrictSelect");
-                    if (distSel) distSel.value = detectedDistrict;
-                    renderSettingsAreaSchedule();
-                    if (statusBox) {
-                        statusBox.textContent = "✓ 緯度・経度から地区（" + areaNames.ja[detectedDistrict] + "）を判定しました。";
-                    }
-                });
-        },
-        function() {
-            if (statusBox) statusBox.textContent = "位置情報の取得が許可されませんでした。下のリストから手動で地区を選択してください。";
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-    );
-}
-
 // ==========================================
-// 6. Font Size, Language, Notifications & Modals
+// 5. Font Size & Language Management
 // ==========================================
 function applyFontSize(sizeKey) {
     const valid = ["small", "medium", "large"];
     const size = valid.indexOf(sizeKey) !== -1 ? sizeKey : "medium";
+    window.currentFontSize = size;
+
     const root = document.documentElement;
     root.classList.remove("font-size-small", "font-size-medium", "font-size-large");
     root.classList.add("font-size-" + size);
 
     document.querySelectorAll(".font-size-option-btn").forEach(function(btn) {
-        if (btn.getAttribute("data-size") === size) {
-            btn.classList.add("active");
-        } else {
-            btn.classList.remove("active");
-        }
+        btn.classList.toggle("active", btn.getAttribute("data-size") === size);
     });
-    window.currentFontSize = size;
 }
 
 function selectFontSize(sizeKey) {
     applyFontSize(sizeKey);
-    safeStorage.setItem("chikujo_eco_fontsize", sizeKey);
+    safeStorage.setItem("chikujo_eco_font_size", sizeKey);
 }
 
 function setLanguage(lang) {
@@ -2312,7 +2231,7 @@ function setLanguage(lang) {
 
     renderQuickChips();
     renderSettingsAreaSchedule();
-    renderHomeYearEndSchedule();
+    renderYearEndScheduleOverview();
     updateHeroDistrictBadge(safeStorage.getItem("chikujo_eco_area") || "");
 
     if (input && input.value.trim()) {
@@ -2320,216 +2239,150 @@ function setLanguage(lang) {
     }
 }
 
-function switchSettingsTab(tabName) {
-    document.querySelectorAll(".settings-nav-btn").forEach(function(btn) {
-        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
-    });
-    document.querySelectorAll(".settings-tab-panel").forEach(function(panel) {
-        panel.classList.toggle("active", panel.id === "settingsTab-" + tabName);
-    });
-}
+// ==========================================
+// 6. Geolocation & Chikujo Town District Detection
+// ==========================================
+function classifyChikujoDistrict(lat, lon, addressText) {
+    const addr = addressText || "";
 
-function openSettingsModal(initialTab) {
-    const lang = window.currentLanguage || "ja";
-    document.getElementById("modalSettingsLanguageSelect").value = lang;
-    document.getElementById("modalUserAddressInput").value = safeStorage.getItem("chikujo_eco_address") || "";
-    document.getElementById("settingsDistrictSelect").value = safeStorage.getItem("chikujo_eco_area") || "";
-
-    const lat = parseFloat(safeStorage.getItem("chikujo_eco_lat"));
-    const lon = parseFloat(safeStorage.getItem("chikujo_eco_lon"));
-    updateCoordinatesDisplay(lat, lon);
-
-    const notifyEnabled = safeStorage.getItem("chikujo_eco_notify_enabled") === "true";
-    document.getElementById("notifyEnabledCheckbox").checked = notifyEnabled;
-    document.getElementById("notifyTimingSelect").value = safeStorage.getItem("chikujo_eco_notify_timing") || "prev";
-    document.getElementById("notifyTimeInput").value = safeStorage.getItem("chikujo_eco_notify_time") || "20:00";
-
-    applyFontSize(safeStorage.getItem("chikujo_eco_fontsize") || "medium");
-    renderSettingsAreaSchedule();
-    renderHomeYearEndSchedule();
-    switchSettingsTab(initialTab || "region");
-    document.getElementById("settingsModal").classList.add("active");
-}
-
-function closeSettingsModal() {
-    document.getElementById("settingsModal").classList.remove("active");
-}
-
-function openUsageModal() {
-    document.getElementById("usageModal").classList.add("active");
-}
-
-function closeUsageModal() {
-    document.getElementById("usageModal").classList.remove("active");
-}
-
-function startFromUsageModal() {
-    closeUsageModal();
-    openSettingsModal("region");
-}
-
-function saveModalSettings() {
-    const lang = document.getElementById("modalSettingsLanguageSelect").value;
-    const address = document.getElementById("modalUserAddressInput").value;
-    const area = document.getElementById("settingsDistrictSelect").value;
-    const notifyEnabled = document.getElementById("notifyEnabledCheckbox").checked;
-    const notifyTiming = document.getElementById("notifyTimingSelect").value;
-    const notifyTime = document.getElementById("notifyTimeInput").value;
-
-    safeStorage.setItem("chikujo_eco_lang", lang);
-    safeStorage.setItem("chikujo_eco_address", address);
-    safeStorage.setItem("chikujo_eco_area", area);
-    safeStorage.setItem("chikujo_eco_notify_enabled", String(notifyEnabled));
-    safeStorage.setItem("chikujo_eco_notify_timing", notifyTiming);
-    safeStorage.setItem("chikujo_eco_notify_time", notifyTime);
-    safeStorage.setItem("chikujo_eco_fontsize", window.currentFontSize || "medium");
-
-    if (notifyEnabled && "Notification" in window && Notification.permission === "default") {
-        Notification.requestPermission().catch(function() {});
+    if (addr.indexOf("上城井") !== -1 || addr.indexOf("寒田") !== -1 || addr.indexOf("伝法寺") !== -1 || addr.indexOf("本庄") !== -1) {
+        return "kamijo";
+    }
+    if (addr.indexOf("下城井") !== -1 || addr.indexOf("安武") !== -1 || addr.indexOf("袈裟丸") !== -1 || addr.indexOf("赤幡") !== -1) {
+        return "shimogi";
+    }
+    if (addr.indexOf("築城") !== -1 || addr.indexOf("弓の師") !== -1 || addr.indexOf("広末") !== -1 || addr.indexOf("小山田") !== -1 || addr.indexOf("上別府") !== -1 || addr.indexOf("下別府") !== -1) {
+        return "tsuiki";
+    }
+    if (addr.indexOf("葛城") !== -1 || addr.indexOf("坂本") !== -1 || addr.indexOf("水原") !== -1 || addr.indexOf("岩丸") !== -1 || addr.indexOf("日奈古") !== -1) {
+        return "katsuragi";
+    }
+    if (addr.indexOf("西角田") !== -1 || addr.indexOf("真如寺") !== -1 || addr.indexOf("有安") !== -1 || addr.indexOf("上り松") !== -1) {
+        return "nishisumida";
+    }
+    if (addr.indexOf("小原") !== -1) {
+        return "obaru";
+    }
+    if (addr.indexOf("湊") !== -1 || addr.indexOf("浜宮") !== -1) {
+        return "yatsuda_sea";
+    }
+    if (addr.indexOf("八津田") !== -1 || addr.indexOf("宇留津") !== -1 || addr.indexOf("東八田") !== -1 || addr.indexOf("西八田") !== -1) {
+        // JR線より海側（北東側）か山側（南西側）かを線路ラインで判定
+        const jrLineLatAtLon = 33.6552 + (lon - 131.055) * -0.45;
+        return lat >= jrLineLatAtLon ? "yatsuda_sea" : "yatsuda_mountain";
+    }
+    if (addr.indexOf("椎田") !== -1 || addr.indexOf("高塚") !== -1 || addr.indexOf("山本") !== -1 || addr.indexOf("臼田") !== -1) {
+        // JR日豊本線の実際の線路ライン:
+        // (131.050339, 33.658216) は山側、(131.060641, 33.654593) は海側となる境界線
+        const jrLineLatAtLon = 33.6562 + (lon - 131.055) * -0.45;
+        return lat >= jrLineLatAtLon ? "shiida_mountain" : "shiida_sea";
     }
 
-    setLanguage(lang);
-    updateHeroDistrictBadge(area);
-    renderHomeYearEndSchedule();
-
-    const t = translations[lang] || translations.ja;
-    const notice = document.getElementById("modalSettingsNotice");
-    if (notice) {
-        notice.textContent = "✓ " + t.settingsSaved;
-        notice.style.display = "block";
-        setTimeout(function() {
-            notice.style.display = "none";
-            closeSettingsModal();
-        }, 800);
+    // 住所文字列が取れない場合の緯度・経度フォールバック判定
+    if (lon < 131.032) {
+        if (lat < 33.625) return "kamijo";
+        if (lat < 33.655) return "shimogi";
+        return "tsuiki";
     }
+    if (lat < 33.625) return "katsuragi";
+    if (lat < 33.642) return "nishisumida";
+
+    const jrLineLatAtLon = 33.6562 + (lon - 131.055) * -0.45;
+    if (lon >= 131.068) {
+        return lat >= jrLineLatAtLon ? "yatsuda_sea" : "yatsuda_mountain";
+    }
+    return lat >= jrLineLatAtLon ? "shiida_mountain" : "shiida_sea";
 }
 
-function resetAllSettings() {
-    [
-        "chikujo_eco_lang",
-        "chikujo_eco_address",
-        "chikujo_eco_area",
-        "chikujo_eco_lat",
-        "chikujo_eco_lon",
-        "chikujo_eco_notify_enabled",
-        "chikujo_eco_notify_timing",
-        "chikujo_eco_notify_time",
-        "chikujo_eco_fontsize"
-    ].forEach(function(k) { safeStorage.removeItem(k); });
-
-    document.getElementById("modalUserAddressInput").value = "";
-    document.getElementById("settingsDistrictSelect").value = "";
-    document.getElementById("notifyEnabledCheckbox").checked = false;
-    document.getElementById("notifyTimingSelect").value = "prev";
-    document.getElementById("notifyTimeInput").value = "20:00";
-    updateCoordinatesDisplay(NaN, NaN);
-    applyFontSize("medium");
-    setLanguage("ja");
-    updateHeroDistrictBadge("");
-    renderHomeYearEndSchedule();
-
-    const notice = document.getElementById("modalSettingsNotice");
-    if (notice) {
-        notice.textContent = "✓ すべての設定を初期状態に戻しました。";
-        notice.style.display = "block";
-        setTimeout(function() { notice.style.display = "none"; }, 2000);
-    }
-}
-
-function sendTestNotification() {
-    const statusText = document.getElementById("notifyStatusText");
-    if (!("Notification" in window)) {
-        if (statusText) statusText.textContent = "このブラウザはプッシュ通知に対応していません。";
+function detectLocationAndSetDistrict() {
+    const statusBox = document.getElementById("geoStatusBox");
+    if (!navigator.geolocation) {
+        if (statusBox) statusBox.textContent = "お使いのブラウザは位置情報取得に対応していません。";
         return;
     }
-    const areaKey = document.getElementById("settingsDistrictSelect").value || safeStorage.getItem("chikujo_eco_area") || "shiida_sea";
-    const areaLabel = areaNames.ja[areaKey] || "築上町";
 
-    const showNotice = function() {
-        const iconUrl = window.chikujoMainIconUrl || document.getElementById("favicon192").href;
-        const badgeUrl = window.chikujoBadgeIconUrl || iconUrl;
-        try {
-            new Notification("CHIKUJO ECO ごみ出し通知", {
-                body: "テスト通知です。明日のごみ収集予定をお知らせします。（" + areaLabel + "）",
-                icon: iconUrl,
-                badge: badgeUrl
-            });
-            if (statusText) statusText.textContent = "✓ テスト通知を送信しました。";
-        } catch (e) {
-            if (statusText) statusText.textContent = "通知の送信中にエラーが発生しました。";
-        }
-    };
+    if (statusBox) statusBox.textContent = "📡 現在地（緯度・経度）と住所を取得しています...";
 
-    if (Notification.permission === "granted") {
-        showNotice();
-    } else if (Notification.permission !== "denied") {
-        Notification.requestPermission().then(function(perm) {
-            if (perm === "granted") {
-                showNotice();
-            } else if (statusText) {
-                statusText.textContent = "通知の許可が拒否されました。ブラウザの設定から許可してください。";
+    navigator.geolocation.getCurrentPosition(
+        function(pos) {
+            const lat = pos.coords.latitude;
+            const lon = pos.coords.longitude;
+
+            safeStorage.setItem("chikujo_eco_lat", String(lat));
+            safeStorage.setItem("chikujo_eco_lon", String(lon));
+            updateCoordsDisplay(lat, lon);
+
+            fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" + encodeURIComponent(lat) + "&lon=" + encodeURIComponent(lon) + "&accept-language=ja")
+                .then(function(res) { return res.json(); })
+                .then(function(data) {
+                    const addrObj = data && data.address ? data.address : {};
+                    const state = addrObj.province || addrObj.state || "福岡県";
+                    const county = addrObj.county || "築上郡";
+                    const town = addrObj.town || addrObj.city || addrObj.village || "築上町";
+                    const suburb = addrObj.suburb || addrObj.neighbourhood || addrObj.quarter || addrObj.road || "";
+                    const house = addrObj.house_number || "";
+                    const formattedAddr = (state + county + town + suburb + house).trim() || (data.display_name || "");
+
+                    const addrInput = document.getElementById("modalUserAddressInput");
+                    if (addrInput && formattedAddr) {
+                        addrInput.value = formattedAddr;
+                    }
+
+                    const detectedDistrict = classifyChikujoDistrict(lat, lon, formattedAddr);
+                    const districtSel = document.getElementById("settingsDistrictSelect");
+                    if (districtSel) {
+                        districtSel.value = detectedDistrict;
+                    }
+
+                    renderSettingsAreaSchedule();
+                    renderYearEndScheduleOverview();
+
+                    const areaLabel = (areaNames.ja[detectedDistrict] || detectedDistrict);
+                    if (statusBox) {
+                        statusBox.textContent = "✓ 判定完了：「" + areaLabel + "」に設定しました。";
+                    }
+                })
+                .catch(function() {
+                    const detectedDistrict = classifyChikujoDistrict(lat, lon, "");
+                    const districtSel = document.getElementById("settingsDistrictSelect");
+                    if (districtSel) {
+                        districtSel.value = detectedDistrict;
+                    }
+                    renderSettingsAreaSchedule();
+                    renderYearEndScheduleOverview();
+                    if (statusBox) {
+                        statusBox.textContent = "✓ 緯度・経度から「" + (areaNames.ja[detectedDistrict] || detectedDistrict) + "」を判定しました。";
+                    }
+                });
+        },
+        function(err) {
+            if (statusBox) {
+                statusBox.textContent = "⚠️ 位置情報の取得が許可されていないか失敗しました（" + err.message + "）。下のリストから手動で選択できます。";
             }
-        });
-    } else if (statusText) {
-        statusText.textContent = "通知がブロックされています。ブラウザのサイト設定から通知を許可してください。";
-    }
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
 }
 
 // ==========================================
-// 7. Dynamic Blue & Green Icons + Manifest
+// 7. Full-Color Blue & Green CHIKUJO ECO Icon & Notifications
 // ==========================================
-function drawAppIconCanvas(size, mode) {
-    // mode: "round" | "maskable" | "badge"
+function createChikujoEcoColorIconDataUrl(size) {
     const canvas = document.createElement("canvas");
     canvas.width = size;
     canvas.height = size;
     const ctx = canvas.getContext("2d");
-    if (!ctx) return null;
+    if (!ctx) return "";
 
     const scale = size / 512;
     ctx.save();
     ctx.scale(scale, scale);
 
-    if (mode === "badge") {
-        // Transparent outer background with vivid blue & green recycling emblem for notification badge
-        ctx.translate(256, 256);
-        const badgeColors = ["#1d5fb8", "#10b981", "#2878d0"];
-        for (let i = 0; i < 3; i++) {
-            ctx.save();
-            ctx.rotate((i * 120 * Math.PI) / 180);
-            ctx.beginPath();
-            ctx.arc(0, 0, 170, -1.95, -0.58, false);
-            ctx.strokeStyle = badgeColors[i];
-            ctx.lineWidth = 42;
-            ctx.lineCap = "round";
-            ctx.stroke();
-
-            ctx.save();
-            ctx.rotate(-0.52);
-            ctx.translate(170, 0);
-            ctx.beginPath();
-            ctx.moveTo(0, 32);
-            ctx.lineTo(-32, -22);
-            ctx.lineTo(32, -22);
-            ctx.closePath();
-            ctx.fillStyle = badgeColors[i];
-            ctx.fill();
-            ctx.restore();
-            ctx.restore();
-        }
-        ctx.restore();
-        return canvas;
-    }
-
+    // Circular Blue-to-Green Gradient Background
     ctx.beginPath();
-    if (mode === "round") {
-        ctx.arc(256, 256, 256, 0, Math.PI * 2);
-    } else {
-        ctx.rect(0, 0, 512, 512);
-    }
+    ctx.arc(256, 256, 250, 0, Math.PI * 2);
     ctx.clip();
 
-    // Blue & Green Gradient Background
     const bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
     bgGrad.addColorStop(0, "#1d5fb8");
     bgGrad.addColorStop(0.5, "#2878d0");
@@ -2537,16 +2390,19 @@ function drawAppIconCanvas(size, mode) {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, 512, 512);
 
+    // Outer translucent ring
     ctx.beginPath();
-    ctx.arc(256, 256, mode === "round" ? 218 : 200, 0, Math.PI * 2);
+    ctx.arc(256, 256, 214, 0, Math.PI * 2);
     ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
     ctx.fill();
 
+    // Inner White Circle
     ctx.beginPath();
-    ctx.arc(256, 256, mode === "round" ? 190 : 174, 0, Math.PI * 2);
+    ctx.arc(256, 256, 188, 0, Math.PI * 2);
     ctx.fillStyle = "#ffffff";
     ctx.fill();
 
+    // 3-way Blue & Green Recycling Arrows
     const arrowColors = ["#2878d0", "#10b981", "#0284c7"];
     for (let i = 0; i < 3; i++) {
         ctx.save();
@@ -2573,7 +2429,7 @@ function drawAppIconCanvas(size, mode) {
         ctx.restore();
     }
 
-    // Center Eco Leaves
+    // Center Green Sprout
     ctx.save();
     ctx.translate(256, 224);
     ctx.beginPath();
@@ -2599,9 +2455,9 @@ function drawAppIconCanvas(size, mode) {
     ctx.stroke();
     ctx.restore();
 
-    // Bottom Pill
+    // Bottom CHIKUJO ECO Pill
     ctx.beginPath();
-    ctx.roundRect ? ctx.roundRect(136, 330, 240, 40, 20) : ctx.rect(136, 330, 240, 40);
+    ctx.roundRect(136, 330, 240, 40, 20);
     ctx.fillStyle = "#1d5fb8";
     ctx.fill();
 
@@ -2612,70 +2468,285 @@ function drawAppIconCanvas(size, mode) {
     ctx.fillText("CHIKUJO ECO", 256, 351);
 
     ctx.restore();
-    return canvas;
+    return canvas.toDataURL("image/png");
 }
 
-function initAppIconsAndManifest() {
+function createChikujoEcoTransparentBadgeDataUrl(size) {
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return "";
+
+    const scale = size / 128;
+    ctx.save();
+    ctx.scale(scale, scale);
+
+    // Transparent background with crisp blue/green recycling arrows & sprout so OS badge masks cleanly
+    const colors = ["#2878d0", "#10b981", "#0284c7"];
+    for (let i = 0; i < 3; i++) {
+        ctx.save();
+        ctx.translate(64, 64);
+        ctx.rotate((i * 120 * Math.PI) / 180);
+        ctx.beginPath();
+        ctx.arc(0, 0, 44, -1.9, -0.55, false);
+        ctx.strokeStyle = colors[i];
+        ctx.lineWidth = 12;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.rotate(-0.48);
+        ctx.translate(44, 0);
+        ctx.beginPath();
+        ctx.moveTo(0, 10);
+        ctx.lineTo(-10, -8);
+        ctx.lineTo(10, -8);
+        ctx.closePath();
+        ctx.fillStyle = colors[i];
+        ctx.fill();
+        ctx.restore();
+        ctx.restore();
+    }
+
+    ctx.restore();
+    return canvas.toDataURL("image/png");
+}
+
+function applyAppIcons() {
     try {
-        const c32 = drawAppIconCanvas(32, "round");
-        const c180 = drawAppIconCanvas(180, "maskable");
-        const c192Round = drawAppIconCanvas(192, "round");
-        const c512Round = drawAppIconCanvas(512, "round");
-        const c192Mask = drawAppIconCanvas(192, "maskable");
-        const c512Mask = drawAppIconCanvas(512, "maskable");
-        const cBadge = drawAppIconCanvas(96, "badge");
+        const icon32 = createChikujoEcoColorIconDataUrl(32);
+        const icon192 = createChikujoEcoColorIconDataUrl(192);
+        const icon512 = createChikujoEcoColorIconDataUrl(512);
+        const badge96 = createChikujoEcoTransparentBadgeDataUrl(96);
 
-        const url32 = c32 ? c32.toDataURL("image/png") : "";
-        const url180 = c180 ? c180.toDataURL("image/png") : "";
-        const url192Round = c192Round ? c192Round.toDataURL("image/png") : "";
-        const url512Round = c512Round ? c512Round.toDataURL("image/png") : "";
-        const url192Mask = c192Mask ? c192Mask.toDataURL("image/png") : "";
-        const url512Mask = c512Mask ? c512Mask.toDataURL("image/png") : "";
-        const urlBadge = cBadge ? cBadge.toDataURL("image/png") : "";
+        window.chikujoEcoNotificationIcon = icon192;
+        window.chikujoEcoNotificationBadge = badge96;
 
-        window.chikujoMainIconUrl = url192Round;
-        window.chikujoBadgeIconUrl = urlBadge;
+        const f32 = document.getElementById("favicon32");
+        const f192 = document.getElementById("favicon192");
+        const f512 = document.getElementById("favicon512");
+        const apple = document.getElementById("appleTouchIcon");
 
-        if (url32) document.getElementById("favicon32").href = url32;
-        if (url192Round) document.getElementById("favicon192").href = url192Round;
-        if (url512Round) document.getElementById("favicon512").href = url512Round;
-        if (url180) document.getElementById("appleTouchIcon").href = url180;
-
-        const manifestObj = {
-            name: "CHIKUJO ECO",
-            short_name: "CHIKUJO ECO",
-            description: "福岡県築上町のごみ分別・収集日検索ガイド",
-            start_url: window.location.href,
-            display: "standalone",
-            background_color: "#f2f6fc",
-            theme_color: "#2878d0",
-            icons: [
-                { src: url192Round, sizes: "192x192", type: "image/png", purpose: "any" },
-                { src: url512Round, sizes: "512x512", type: "image/png", purpose: "any" },
-                { src: url192Mask, sizes: "192x192", type: "image/png", purpose: "maskable" },
-                { src: url512Mask, sizes: "512x512", type: "image/png", purpose: "maskable" }
-            ]
-        };
-        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-        document.getElementById("manifestLink").href = URL.createObjectURL(manifestBlob);
+        if (f32 && icon32) f32.href = icon32;
+        if (f192 && icon192) f192.href = icon192;
+        if (f512 && icon512) f512.href = icon512;
+        if (apple && icon192) apple.href = icon192;
     } catch (e) {
-        // Ignore in restricted sandbox environments
+        // Ignore canvas restrictions if any
+    }
+}
+
+function sendTestNotification() {
+    const statusText = document.getElementById("notifyStatusText");
+    if (!("Notification" in window)) {
+        if (statusText) statusText.textContent = "⚠️ このブラウザはプッシュ通知に対応していません。";
+        return;
+    }
+
+    const districtKey = document.getElementById("settingsDistrictSelect").value || safeStorage.getItem("chikujo_eco_area") || "shiida_sea";
+    const districtLabel = areaNames.ja[districtKey] || "築上町";
+    const sched = districtSchedules[districtKey];
+    const bodyText = districtLabel + "の可燃性ごみ収集日は「" + (sched ? sched.combustible.ja : "月・木") + "」です。朝7時30分までに出しましょう。";
+
+    const iconUrl = window.chikujoEcoNotificationIcon || createChikujoEcoColorIconDataUrl(192);
+    const badgeUrl = window.chikujoEcoNotificationBadge || createChikujoEcoTransparentBadgeDataUrl(96);
+
+    function showNotif() {
+        try {
+            new Notification("CHIKUJO ECO｜ごみ収集リマインダー", {
+                body: bodyText,
+                icon: iconUrl,
+                badge: badgeUrl,
+                tag: "chikujo-eco-reminder"
+            });
+            if (statusText) statusText.textContent = "✓ テスト通知を送信しました！";
+        } catch (err) {
+            if (statusText) statusText.textContent = "⚠️ 通知の表示に失敗しました：" + err.message;
+        }
+    }
+
+    if (Notification.permission === "granted") {
+        showNotif();
+    } else if (Notification.permission !== "denied") {
+        Notification.requestPermission().then(function(permission) {
+            if (permission === "granted") {
+                showNotif();
+            } else if (statusText) {
+                statusText.textContent = "⚠️ 通知の許可が拒否されました。ブラウザの設定から許可してください。";
+            }
+        });
+    } else if (statusText) {
+        statusText.textContent = "⚠️ 通知がブロックされています。ブラウザのサイト設定から通知を許可してください。";
     }
 }
 
 // ==========================================
-// 8. Initialization & Event Listeners
+// 8. Settings Modal Tabs, Save, Reset & Bootstrapping
 // ==========================================
+function switchSettingsTab(tabKey) {
+    document.querySelectorAll(".settings-nav-btn").forEach(function(btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabKey);
+    });
+    document.querySelectorAll(".settings-tab-panel").forEach(function(panel) {
+        panel.classList.toggle("active", panel.id === "settingsTab-" + tabKey);
+    });
+    if (tabKey === "yearend") {
+        renderYearEndScheduleOverview();
+    }
+}
+
+function openSettingsModal(initialTab) {
+    const lang = window.currentLanguage || "ja";
+    document.getElementById("modalSettingsLanguageSelect").value = lang;
+
+    const savedArea = safeStorage.getItem("chikujo_eco_area") || "";
+    const districtSel = document.getElementById("settingsDistrictSelect");
+    if (districtSel) districtSel.value = savedArea;
+
+    const savedAddress = safeStorage.getItem("chikujo_eco_address") || "";
+    const addressInput = document.getElementById("modalUserAddressInput");
+    if (addressInput) addressInput.value = savedAddress;
+
+    const savedLat = safeStorage.getItem("chikujo_eco_lat");
+    const savedLon = safeStorage.getItem("chikujo_eco_lon");
+    updateCoordsDisplay(savedLat, savedLon);
+
+    const savedNotify = safeStorage.getItem("chikujo_eco_notify_enabled") === "true";
+    const notifyChk = document.getElementById("notifyEnabledCheckbox");
+    if (notifyChk) notifyChk.checked = savedNotify;
+
+    const savedTiming = safeStorage.getItem("chikujo_eco_notify_timing") || "prev";
+    const timingSel = document.getElementById("notifyTimingSelect");
+    if (timingSel) timingSel.value = savedTiming;
+
+    const savedTime = safeStorage.getItem("chikujo_eco_notify_time") || "20:00";
+    const timeInp = document.getElementById("notifyTimeInput");
+    if (timeInp) timeInp.value = savedTime;
+
+    applyFontSize(safeStorage.getItem("chikujo_eco_font_size") || "medium");
+    renderSettingsAreaSchedule();
+    renderYearEndScheduleOverview();
+
+    switchSettingsTab(initialTab || "region");
+    document.getElementById("settingsModal").classList.add("active");
+}
+
+function closeSettingsModal() {
+    document.getElementById("settingsModal").classList.remove("active");
+}
+
+function saveModalSettings() {
+    const lang = document.getElementById("modalSettingsLanguageSelect").value;
+    const area = document.getElementById("settingsDistrictSelect").value;
+    const address = document.getElementById("modalUserAddressInput").value;
+    const notifyEnabled = document.getElementById("notifyEnabledCheckbox").checked;
+    const notifyTiming = document.getElementById("notifyTimingSelect").value;
+    const notifyTime = document.getElementById("notifyTimeInput").value;
+    const fontSize = window.currentFontSize || "medium";
+
+    safeStorage.setItem("chikujo_eco_lang", lang);
+    safeStorage.setItem("chikujo_eco_area", area);
+    safeStorage.setItem("chikujo_eco_address", address);
+    safeStorage.setItem("chikujo_eco_notify_enabled", notifyEnabled ? "true" : "false");
+    safeStorage.setItem("chikujo_eco_notify_timing", notifyTiming);
+    safeStorage.setItem("chikujo_eco_notify_time", notifyTime);
+    safeStorage.setItem("chikujo_eco_font_size", fontSize);
+
+    if (notifyEnabled && "Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(function() {});
+    }
+
+    setLanguage(lang);
+    updateHeroDistrictBadge(area);
+    renderYearEndScheduleOverview();
+
+    const t = translations[lang] || translations.ja;
+    const notice = document.getElementById("modalSettingsNotice");
+    if (notice) {
+        notice.textContent = "✓ " + t.settingsSaved;
+        notice.style.display = "block";
+        setTimeout(function() {
+            notice.style.display = "none";
+            closeSettingsModal();
+        }, 800);
+    }
+}
+
+function resetAllSettings() {
+    [
+        "chikujo_eco_lang",
+        "chikujo_eco_area",
+        "chikujo_eco_address",
+        "chikujo_eco_lat",
+        "chikujo_eco_lon",
+        "chikujo_eco_notify_enabled",
+        "chikujo_eco_notify_timing",
+        "chikujo_eco_notify_time",
+        "chikujo_eco_font_size"
+    ].forEach(function(k) {
+        safeStorage.removeItem(k);
+    });
+
+    document.getElementById("settingsDistrictSelect").value = "";
+    document.getElementById("modalUserAddressInput").value = "";
+    document.getElementById("notifyEnabledCheckbox").checked = false;
+    document.getElementById("notifyTimingSelect").value = "prev";
+    document.getElementById("notifyTimeInput").value = "20:00";
+    updateCoordsDisplay(null, null);
+    applyFontSize("medium");
+    setLanguage("ja");
+    updateHeroDistrictBadge("");
+    renderSettingsAreaSchedule();
+    renderYearEndScheduleOverview();
+
+    const notice = document.getElementById("modalSettingsNotice");
+    if (notice) {
+        notice.textContent = "✓ すべての設定を初期状態に戻しました。";
+        notice.style.display = "block";
+        setTimeout(function() {
+            notice.style.display = "none";
+        }, 1800);
+    }
+}
+
+function openUsageModal() {
+    document.getElementById("usageModal").classList.add("active");
+}
+
+function closeUsageModal() {
+    document.getElementById("usageModal").classList.remove("active");
+}
+
+function startFromUsageModal() {
+    closeUsageModal();
+    openSettingsModal("region");
+}
+
 function loadSavedSettings() {
     const savedLang = safeStorage.getItem("chikujo_eco_lang") || "ja";
-    const savedFontSize = safeStorage.getItem("chikujo_eco_fontsize") || "medium";
     const savedArea = safeStorage.getItem("chikujo_eco_area") || "";
+    const savedAddress = safeStorage.getItem("chikujo_eco_address") || "";
+    const savedLat = safeStorage.getItem("chikujo_eco_lat");
+    const savedLon = safeStorage.getItem("chikujo_eco_lon");
+    const savedFontSize = safeStorage.getItem("chikujo_eco_font_size") || "medium";
 
+    const districtSel = document.getElementById("settingsDistrictSelect");
+    if (districtSel) districtSel.value = savedArea;
+
+    const addressInput = document.getElementById("modalUserAddressInput");
+    if (addressInput) addressInput.value = savedAddress;
+
+    updateCoordsDisplay(savedLat, savedLon);
     applyFontSize(savedFontSize);
     setLanguage(savedLang);
     updateHeroDistrictBadge(savedArea);
+    renderYearEndScheduleOverview();
 }
 
+// ==========================================
+// 9. Event Listeners & Initialization
+// ==========================================
 window.addEventListener("keydown", function(e) {
     if (e.key === "Escape") {
         closeSettingsModal();
@@ -2685,8 +2756,9 @@ window.addEventListener("keydown", function(e) {
 
 document.getElementById("settingsDistrictSelect").addEventListener("change", function() {
     renderSettingsAreaSchedule();
-    renderHomeYearEndSchedule();
+    renderYearEndScheduleOverview();
 });
+
 document.getElementById("modalSettingsLanguageSelect").addEventListener("change", function(e) {
     setLanguage(e.target.value);
 });
@@ -2697,7 +2769,7 @@ searchInputEl.addEventListener("keydown", function(event) {
     if (event.key === "Enter") searchGarbage();
 });
 
-initAppIconsAndManifest();
+applyAppIcons();
 loadSavedSettings();
 </script>
 </body>
