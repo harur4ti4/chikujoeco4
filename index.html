@@ -64,7 +64,7 @@
   <div id="homeMainWrapper" class="flex-1 flex flex-col">
     <!-- トップヘッダー（濃い青色のナビゲーションバー） -->
     <header class="bg-[#1565c0] text-white sticky top-0 z-30 border-b border-white/15">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="w-full px-3 sm:px-5 h-16 flex items-center justify-between gap-3">
         <!-- 左側ブランドロゴ（丸い緑アイコン＋CHIKUJO ECO） -->
         <button
           type="button"
@@ -111,7 +111,7 @@
             onclick="openScheduleFromHero()"
             class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/60 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
           >
-            <span id="headerDistrictText">椎田地区（JR沿線・海側）</span>
+            <span id="headerDistrictText">取得できないまたは未設定の可能性があります。</span>
             <span class="opacity-70">|</span>
             <span id="heroCheckScheduleText">収集曜日を確認する</span>
           </button>
@@ -119,8 +119,20 @@
       </div>
     </section>
 
-    <!-- メインコンテンツ -->
-    <main id="homeSwipeContainer" class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-5 py-6 sm:py-8 space-y-6">
+    <!-- メインコンテンツ（画面端ギリギリまで表示） -->
+    <main id="homeSwipeContainer" class="flex-1 w-full px-2.5 sm:px-4 py-4 sm:py-5 space-y-4">
+      <!-- 位置情報未設定時の案内バナー（設定完了後は自動で非表示） -->
+      <div
+        id="homeLocationAlertBanner"
+        onclick="openAreaSettingsFromHome()"
+        class="rounded-2xl border border-amber-300 bg-amber-50/90 hover:bg-amber-100/80 px-4 sm:px-6 py-3.5 text-amber-950 font-bold text-xs sm:text-sm flex items-center gap-3 shadow-2xs transition cursor-pointer"
+      >
+        <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-8.18 14.17A1.99 1.99 0 003.82 21h16.36a1.99 1.99 0 001.71-2.97L13.71 3.86a1.99 1.99 0 00-3.42 0z" />
+        </svg>
+        <span id="homeLocationAlertText">位置情報の設定が未設定です。設定から「地域･住所設定」を押して「現在地から地区と住所を取得する」ボタンを押してください。</span>
+      </div>
+
       <!-- 画面1：検索メインカード -->
       <section id="homeSearchSection" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-xs space-y-5">
         <!-- カード上部の横幅いっぱいインストール案内ボタン -->
@@ -364,8 +376,8 @@
     </main>
 
     <!-- フッター（免責事項） -->
-    <footer class="bg-white border-t border-slate-200 py-4 mt-6">
-      <div class="w-full px-3 sm:px-5 text-xs text-slate-500 leading-relaxed space-y-1">
+    <footer class="bg-white border-t border-slate-200 py-4 mt-4">
+      <div class="w-full px-2.5 sm:px-4 text-xs text-slate-500 leading-relaxed space-y-1">
         <p id="footerDisclaimerTitle" class="font-bold text-slate-700">【免責事項】</p>
         <p id="footerDisclaimerBody">
           本アプリ（CHIKUJO ECO）は築上町公式の分別ルールや収集日程をもとに作成した非公式の案内ガイドです。掲載情報の正確性・最新性には十分配慮しておりますが、内容の完全性を保証するものではありません。本アプリの利用により生じた損害やトラブル等について一切の責任を負いかねますので、正確な収集日・分別方法については必ず築上町公式ホームページまたは町配布のごみ収集カレンダーをご確認ください。
@@ -637,6 +649,7 @@
               onchange="onDistrictSelectChange()"
               class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-chikujo-500 cursor-pointer"
             >
+              <option value="" hidden selected>未設定または位置情報を取得できない可能性があります。時間を置いて再度お試しください。</option>
               <option value="shiida_sea">椎田地区（JR沿線・海側）</option>
               <option value="shiida_mountain">椎田地区（山側）</option>
               <option value="tsuiki">築城地区</option>
@@ -646,7 +659,7 @@
           <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 space-y-0.5">
             <p id="latLngCaption" class="text-[11px] font-bold text-slate-500">取得した緯度・経度</p>
             <p id="latLngDisplay" class="text-xs sm:text-sm font-bold text-slate-800">
-              緯度: 33.65458 / 経度: 131.06065（判定：椎田地区（JR沿線・海側））
+              位置情報の設定が未設定です。設定から「地域･住所設定」を押して「現在地から地区と住所を取得する」ボタンを押してください。
             </p>
           </div>
 
@@ -1058,6 +1071,7 @@
         navBagColorBtn: '袋の色',
         settingsBtn: '設定',
         heroCatchcopy: 'ごみを正しく分別して、きれいな築上町にしよう！',
+        heroDistrictUnset: '取得できないまたは未設定の可能性があります。',
         heroCheckSchedule: '収集曜日を確認する',
         installGuideBtn: 'アプリのインストールのしかた（iPhone・Android・Windows・Mac・iPad・ChromeOS対応）',
         searchTitle: 'ごみ・家電の名前から検索',
@@ -1208,10 +1222,14 @@
           shiida_mountain: '椎田地区（山側）',
           tsuiki: '築城地区'
         },
+        districtSelectUnset: '未設定または位置情報を取得できない可能性があります。時間を置いて再度お試しください。',
         areaPageTitle: 'お住まいの収集区域を選択',
         areaPageSubtitle: '地域を選ぶと、その地域の収集区域に合わせた収集区分・曜日を確認できます。',
         areaGeolocateBtn: '現在地から地区と住所を取得する',
         latLngCaption: '取得した緯度・経度',
+        latLngUnset: '位置情報の設定が未設定です。設定から「地域･住所設定」を押して「現在地から地区と住所を取得する」ボタンを押してください。',
+        latLngGpsError: 'GPS非搭載または経度経緯が取得できません。',
+        latLngManualFormat: label => `手動選択地区：${label}（GPS緯度・経度は未取得）`,
         latLngFormat: (lat, lng, label) => `緯度: ${lat} / 経度: ${lng}（判定：${label}）`,
         scheduleHeading: label => `${label} - 収集区分の曜日（公式スケジュール）`,
         scheduleSubheading: '通常期の収集曜日一覧です。収集日の朝7:30までに出してください。',
@@ -1335,6 +1353,7 @@
         navBagColorBtn: 'Bag Colors',
         settingsBtn: 'Settings',
         heroCatchcopy: 'Sort garbage properly and keep Chikujo Town clean!',
+        heroDistrictUnset: 'Location unavailable or not set.',
         heroCheckSchedule: 'Check Collection Days',
         installGuideBtn: 'How to Install the App (iPhone, Android, Windows, Mac, iPad, ChromeOS)',
         searchTitle: 'Search by Garbage / Appliance Name',
@@ -1485,10 +1504,14 @@
           shiida_mountain: 'Shiida District (Mountain Side)',
           tsuiki: 'Tsuiki District'
         },
+        districtSelectUnset: 'Not set or location could not be retrieved. Please wait a moment and try again.',
         areaPageTitle: 'Select Your Collection Area',
         areaPageSubtitle: 'Choose your area to view matching garbage collection categories and days.',
         areaGeolocateBtn: 'Detect District & Address from Current Location',
         latLngCaption: 'Detected Latitude & Longitude',
+        latLngUnset: 'Location is not set yet. Open Settings > "Area & Address" and press "Detect District & Address from Current Location".',
+        latLngGpsError: 'GPS is unavailable or latitude/longitude could not be retrieved.',
+        latLngManualFormat: label => `Manually selected area: ${label} (GPS coordinates not retrieved)`,
         latLngFormat: (lat, lng, label) => `Lat: ${lat} / Lng: ${lng} (Area: ${label})`,
         scheduleHeading: label => `${label} - Collection Days (Official Schedule)`,
         scheduleSubheading: 'Regular collection schedule. Please put garbage out by 7:30 AM on collection day.',
@@ -1612,6 +1635,7 @@
         navBagColorBtn: '봉투 색상',
         settingsBtn: '설정',
         heroCatchcopy: '쓰레기를 올바르게 분리배출하여 깨끗한 지쿠조마치를 만들어요!',
+        heroDistrictUnset: '가져올 수 없거나 미설정일 가능성이 있습니다.',
         heroCheckSchedule: '수거 요일 확인하기',
         installGuideBtn: '앱 설치 방법 (iPhone・Android・Windows・Mac・iPad・ChromeOS 지원)',
         searchTitle: '쓰레기·가전제품 이름으로 검색',
@@ -1762,10 +1786,14 @@
           shiida_mountain: '시이다 지구 (산 쪽)',
           tsuiki: '쓰이키 지구'
         },
+        districtSelectUnset: '미설정이거나 위치 정보를 가져올 수 없는 상태입니다. 잠시 후 다시 시도해 주세요.',
         areaPageTitle: '거주 중인 수거 구역 선택',
         areaPageSubtitle: '지역을 선택하면 해당 구역의 수거 구분 및 요일을 확인할 수 있습니다.',
         areaGeolocateBtn: '현재 위치에서 지구 및 주소 가져오기',
         latLngCaption: '가져온 위도·경도',
+        latLngUnset: '위치 정보가 설정되지 않았습니다. 설정에서 「지역·주소 설정」을 누른 뒤 「현재 위치에서 지구 및 주소 가져오기」 버튼을 눌러 주세요.',
+        latLngGpsError: 'GPS가 탑재되어 있지 않거나 위도·경도를 가져올 수 없습니다.',
+        latLngManualFormat: label => `수동 선택 지구: ${label} (GPS 위도·경도 미취득)`,
         latLngFormat: (lat, lng, label) => `위도: ${lat} / 경도: ${lng} (판정: ${label})`,
         scheduleHeading: label => `${label} - 수거 구분 요일 (공식 일정)`,
         scheduleSubheading: '평상시 수거 요일 목록입니다. 수거일 아침 7:30까지 배출해 주세요.',
@@ -1889,6 +1917,7 @@
         navBagColorBtn: '垃圾袋颜色',
         settingsBtn: '设置',
         heroCatchcopy: '正确分类垃圾，共同建设美丽的筑上町！',
+        heroDistrictUnset: '无法获取或可能尚未设置。',
         heroCheckSchedule: '查看收集星期',
         installGuideBtn: '应用安装方法（支持 iPhone・Android・Windows・Mac・iPad・ChromeOS）',
         searchTitle: '按垃圾·家电名称搜索',
@@ -2039,10 +2068,14 @@
           shiida_mountain: '椎田地区（山侧）',
           tsuiki: '筑城地区'
         },
+        districtSelectUnset: '未设置或可能无法获取位置信息。请稍后再试。',
         areaPageTitle: '选择您居住的收集区域',
         areaPageSubtitle: '选择地区后，可查看对应区域的垃圾收集分类与星期。',
         areaGeolocateBtn: '根据当前位置获取地区与地址',
         latLngCaption: '获取的纬度·经度',
+        latLngUnset: '尚未设置位置信息。请打开设置中的“地区·地址设置”，然后点击“根据当前位置获取地区与地址”按钮。',
+        latLngGpsError: '设备未搭载GPS或无法获取经纬度。',
+        latLngManualFormat: label => `手动选择地区：${label}（未获取GPS经纬度）`,
         latLngFormat: (lat, lng, label) => `纬度: ${lat} / 经度: ${lng}（判定：${label}）`,
         scheduleHeading: label => `${label} - 收集分类星期（官方日程）`,
         scheduleSubheading: '常规收集星期一览。请在收集日早上 7:30 前投放。',
@@ -2348,8 +2381,9 @@
     };
 
     let currentDistrictKey = 'shiida_sea';
-    let currentLat = DISTRICT_DATA.shiida_sea.lat;
-    let currentLng = DISTRICT_DATA.shiida_sea.lng;
+    let currentLat = null;
+    let currentLng = null;
+    let locationStatus = 'unset'; // 'unset' | 'gps_error' | 'manual' | 'gps'
     let currentFontSize = 'medium';
     let selectedNotifyDayType = 'prev';
     let notificationReservations = [];
@@ -2365,6 +2399,40 @@
     function getDistrictLabel(key) {
       const dict = t();
       return (dict.districts && dict.districts[key]) || I18N.ja.districts[key] || '';
+    }
+
+    function getLocationStatusSummaryText() {
+      const dict = t();
+      if (locationStatus === 'unset') {
+        return dict.latLngUnset;
+      }
+      if (locationStatus === 'gps_error') {
+        return dict.latLngGpsError;
+      }
+      if (locationStatus === 'gps' && currentLat !== null && currentLng !== null) {
+        return dict.latLngFormat(currentLat.toFixed(5), currentLng.toFixed(5), getDistrictLabel(currentDistrictKey));
+      }
+      return dict.latLngManualFormat(getDistrictLabel(currentDistrictKey));
+    }
+
+    function getHeroDistrictBannerText() {
+      const dict = t();
+      if (locationStatus === 'unset' || locationStatus === 'gps_error') {
+        return dict.heroDistrictUnset;
+      }
+      return getDistrictLabel(currentDistrictKey);
+    }
+
+    function updateHomeLocationAlertBanner() {
+      const dict = t();
+      const bannerEl = document.getElementById('homeLocationAlertBanner');
+      if (!bannerEl) return;
+      if (locationStatus === 'unset' || locationStatus === 'gps_error') {
+        bannerEl.classList.remove('hidden');
+        setText('homeLocationAlertText', dict.latLngUnset);
+      } else {
+        bannerEl.classList.add('hidden');
+      }
     }
 
     // =========================================================
@@ -2387,8 +2455,9 @@
       // ヘッダー
       setText('headerAppTitle', dict.appTitle);
       setText('headerAppSubtitle', dict.appSubtitle);
-      setText('headerDistrictText', getDistrictLabel(currentDistrictKey));
+      setText('headerDistrictText', getHeroDistrictBannerText());
       setText('headerSettingsBtnText', dict.settingsBtn);
+      updateHomeLocationAlertBanner();
 
       // ヒーローバナー＆インストールボタン
       setText('heroMainCatchcopy', dict.heroCatchcopy);
@@ -2539,14 +2608,20 @@
       const districtSelectEl = document.getElementById('districtSelect');
       if (districtSelectEl) {
         Array.from(districtSelectEl.options).forEach(opt => {
-          opt.textContent = getDistrictLabel(opt.value);
+          if (opt.value === '') {
+            opt.textContent = dict.districtSelectUnset;
+          } else {
+            opt.textContent = getDistrictLabel(opt.value);
+          }
         });
-        districtSelectEl.value = currentDistrictKey;
+        if (locationStatus === 'unset' || locationStatus === 'gps_error') {
+          districtSelectEl.selectedIndex = 0;
+          districtSelectEl.value = '';
+        } else {
+          districtSelectEl.value = currentDistrictKey;
+        }
       }
-      setText(
-        'latLngDisplay',
-        dict.latLngFormat(currentLat.toFixed(5), currentLng.toFixed(5), getDistrictLabel(currentDistrictKey))
-      );
+      setText('latLngDisplay', getLocationStatusSummaryText());
 
       // 設定 -> 収集区分の曜日
       setText('scheduleSubheading', dict.scheduleSubheading);
@@ -3054,6 +3129,11 @@
       switchSettingsTab('schedule');
     }
 
+    function openAreaSettingsFromHome() {
+      openSettingsModal();
+      switchSettingsTab('area');
+    }
+
     function scrollToTopHome() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -3120,7 +3200,14 @@
       if (home) home.classList.add('hidden');
       if (modal) modal.classList.remove('hidden');
       setTimeout(() => {
-        initOrUpdateMap(currentLat, currentLng, getDistrictLabel(currentDistrictKey));
+        if (locationStatus === 'gps' && currentLat !== null && currentLng !== null) {
+          initOrUpdateMap(currentLat, currentLng, getDistrictLabel(currentDistrictKey), true);
+        } else if (locationStatus === 'manual') {
+          const d = DISTRICT_DATA[currentDistrictKey] || DISTRICT_DATA.shiida_sea;
+          initOrUpdateMap(d.lat, d.lng, getDistrictLabel(currentDistrictKey), true);
+        } else {
+          initOrUpdateMap(33.65458, 131.04500, null, false);
+        }
       }, 60);
     }
 
@@ -3170,7 +3257,14 @@
 
       if (tabKey === 'area') {
         setTimeout(() => {
-          initOrUpdateMap(currentLat, currentLng, getDistrictLabel(currentDistrictKey));
+          if (locationStatus === 'gps' && currentLat !== null && currentLng !== null) {
+            initOrUpdateMap(currentLat, currentLng, getDistrictLabel(currentDistrictKey), true);
+          } else if (locationStatus === 'manual') {
+            const d = DISTRICT_DATA[currentDistrictKey] || DISTRICT_DATA.shiida_sea;
+            initOrUpdateMap(d.lat, d.lng, getDistrictLabel(currentDistrictKey), true);
+          } else {
+            initOrUpdateMap(33.65458, 131.04500, null, false);
+          }
         }, 60);
       }
       if (tabKey !== 'resetContact') {
@@ -3189,27 +3283,47 @@
     }
 
     function executeResetAllSettings() {
+      // 1. ローカルストレージ内の保存データをすべて削除
       try {
         localStorage.removeItem('chikujo_eco_district');
         localStorage.removeItem('chikujo_eco_lat');
         localStorage.removeItem('chikujo_eco_lng');
+        localStorage.removeItem('chikujo_eco_location_status');
         localStorage.removeItem('chikujo_eco_notifications');
         localStorage.removeItem('chikujo_eco_lang');
         localStorage.removeItem('chikujo_eco_fontsize');
       } catch (e) {}
 
+      // 2. アプリ内部状態（位置情報・地区・通知・文字の大きさ・言語）を初期値（未設定）へ戻す
       currentDistrictKey = 'shiida_sea';
-      currentLat = DISTRICT_DATA.shiida_sea.lat;
-      currentLng = DISTRICT_DATA.shiida_sea.lng;
+      currentLat = null;
+      currentLng = null;
+      locationStatus = 'unset';
       notificationReservations = [];
+      lastTriggeredMinuteKey = '';
       selectedNotifyDayType = 'prev';
       currentFontSize = 'medium';
       currentLang = 'ja';
 
+      // 3. 通知時刻セレクトボックス（20時00分）と検索入力・バナーを初期状態へ戻す
+      initNotificationTimeSelectors();
       selectNotifyDayType('prev');
+      closeInAppPushBanner();
+
+      const searchInput = document.getElementById('garbageSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (searchInput) searchInput.value = '';
+      if (clearBtn) clearBtn.style.display = 'none';
+
+      // 4. UI全体（文字サイズ・言語・未設定メッセージ・地図）を初期状態へ再反映
       applyFontSizeToEntireApp('medium');
       applyLanguageToEntireApp('ja');
-      initOrUpdateMap(currentLat, currentLng, getDistrictLabel(currentDistrictKey));
+      const districtSelectEl = document.getElementById('districtSelect');
+      if (districtSelectEl) {
+        districtSelectEl.selectedIndex = 0;
+        districtSelectEl.value = '';
+      }
+      initOrUpdateMap(33.65458, 131.04500, null, false);
       hideResetConfirmBar();
       showToast(t().resetContact.toastResetDone);
     }
@@ -3221,21 +3335,31 @@
       const selectEl = document.getElementById('districtSelect');
       if (!selectEl) return;
       const key = selectEl.value;
-      if (!DISTRICT_DATA[key]) return;
+      if (!key || !DISTRICT_DATA[key]) return;
       currentDistrictKey = key;
-      currentLat = DISTRICT_DATA[key].lat;
-      currentLng = DISTRICT_DATA[key].lng;
+      currentLat = null;
+      currentLng = null;
+      locationStatus = 'manual';
       const label = getDistrictLabel(key);
-      setText('latLngDisplay', t().latLngFormat(currentLat.toFixed(5), currentLng.toFixed(5), label));
+      setText('latLngDisplay', getLocationStatusSummaryText());
+      setText('headerDistrictText', getHeroDistrictBannerText());
+      updateHomeLocationAlertBanner();
       updateScheduleView(key);
-      initOrUpdateMap(currentLat, currentLng, label);
+      initOrUpdateMap(DISTRICT_DATA[key].lat, DISTRICT_DATA[key].lng, label, true);
       persistAllSettings(false);
     }
 
     function detectDistrictByGeolocation() {
       const dict = t();
       if (!navigator.geolocation) {
-        showToast(dict.toastGeoUnsupported);
+        currentLat = null;
+        currentLng = null;
+        locationStatus = 'gps_error';
+        setText('latLngDisplay', dict.latLngGpsError);
+        setText('headerDistrictText', getHeroDistrictBannerText());
+        updateHomeLocationAlertBanner();
+        persistAllSettings(false);
+        showToast(dict.latLngGpsError);
         return;
       }
       showToast(dict.toastGeoLoading);
@@ -3245,6 +3369,7 @@
           const lng = pos.coords.longitude;
           currentLat = lat;
           currentLng = lng;
+          locationStatus = 'gps';
 
           let detectedKey = 'shiida_sea';
           if (lng < 131.04) {
@@ -3257,44 +3382,64 @@
           if (selectEl) selectEl.value = detectedKey;
           const label = getDistrictLabel(detectedKey);
           setText('latLngDisplay', dict.latLngFormat(lat.toFixed(5), lng.toFixed(5), label));
+          setText('headerDistrictText', getHeroDistrictBannerText());
+          updateHomeLocationAlertBanner();
           updateScheduleView(detectedKey);
-          initOrUpdateMap(lat, lng, label);
+          initOrUpdateMap(lat, lng, label, true);
           persistAllSettings(false);
           showToast(dict.toastGeoSuccess(label));
         },
         () => {
-          showToast(dict.toastGeoFail);
+          currentLat = null;
+          currentLng = null;
+          locationStatus = 'gps_error';
+          const selectEl = document.getElementById('districtSelect');
+          if (selectEl) selectEl.value = '';
+          setText('latLngDisplay', dict.latLngGpsError);
+          setText('headerDistrictText', getHeroDistrictBannerText());
+          updateHomeLocationAlertBanner();
+          persistAllSettings(false);
+          showToast(dict.latLngGpsError);
         },
-        { timeout: 8000 }
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
       );
     }
 
-    function initOrUpdateMap(lat, lng, label) {
+    function initOrUpdateMap(lat, lng, label, showMarker = true) {
       const mapEl = document.getElementById('chikujoMap');
       if (!mapEl || typeof L === 'undefined') return;
 
+      const zoomLevel = showMarker ? 14 : 13;
+
       if (!chikujoMapInstance) {
-        chikujoMapInstance = L.map(mapEl).setView([lat, lng], 14);
+        chikujoMapInstance = L.map(mapEl).setView([lat, lng], zoomLevel);
         L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
           attribution: '&copy; 国土地理院',
           maxZoom: 18
         }).addTo(chikujoMapInstance);
-        chikujoMapMarker = L.marker([lat, lng]).addTo(chikujoMapInstance);
 
         if (typeof ResizeObserver !== 'undefined') {
           chikujoMapResizeObserver = new ResizeObserver(() => refreshMapSize());
           chikujoMapResizeObserver.observe(mapEl);
         }
       } else {
-        chikujoMapInstance.setView([lat, lng], 14);
-        if (chikujoMapMarker) {
-          chikujoMapMarker.setLatLng([lat, lng]);
-        }
+        chikujoMapInstance.setView([lat, lng], zoomLevel);
       }
 
-      if (chikujoMapMarker && label) {
-        chikujoMapMarker.bindPopup(label).openPopup();
+      if (showMarker) {
+        if (!chikujoMapMarker) {
+          chikujoMapMarker = L.marker([lat, lng]).addTo(chikujoMapInstance);
+        } else {
+          chikujoMapMarker.setLatLng([lat, lng]);
+        }
+        if (label) {
+          chikujoMapMarker.bindPopup(label).openPopup();
+        }
+      } else if (chikujoMapMarker) {
+        chikujoMapInstance.removeLayer(chikujoMapMarker);
+        chikujoMapMarker = null;
       }
+
       refreshMapSize();
     }
 
@@ -3406,19 +3551,30 @@
 
     function persistAllSettings(notifyUser = false) {
       const selectEl = document.getElementById('districtSelect');
-      if (selectEl && DISTRICT_DATA[selectEl.value]) {
+      if (selectEl && selectEl.value && DISTRICT_DATA[selectEl.value]) {
         currentDistrictKey = selectEl.value;
       }
       const label = getDistrictLabel(currentDistrictKey);
       try {
-        localStorage.setItem('chikujo_eco_district', currentDistrictKey);
-        localStorage.setItem('chikujo_eco_lat', String(currentLat));
-        localStorage.setItem('chikujo_eco_lng', String(currentLng));
+        localStorage.setItem('chikujo_eco_location_status', locationStatus);
+        if (locationStatus === 'manual' || locationStatus === 'gps') {
+          localStorage.setItem('chikujo_eco_district', currentDistrictKey);
+        } else {
+          localStorage.removeItem('chikujo_eco_district');
+        }
+        if (locationStatus === 'gps' && currentLat !== null && currentLng !== null) {
+          localStorage.setItem('chikujo_eco_lat', String(currentLat));
+          localStorage.setItem('chikujo_eco_lng', String(currentLng));
+        } else {
+          localStorage.removeItem('chikujo_eco_lat');
+          localStorage.removeItem('chikujo_eco_lng');
+        }
         localStorage.setItem('chikujo_eco_notifications', JSON.stringify(notificationReservations));
         localStorage.setItem('chikujo_eco_lang', currentLang);
         localStorage.setItem('chikujo_eco_fontsize', currentFontSize);
       } catch (e) {}
-      setText('headerDistrictText', label);
+      setText('headerDistrictText', getHeroDistrictBannerText());
+      updateHomeLocationAlertBanner();
       if (notifyUser) {
         showToast(t().toastSaved(label));
       }
@@ -3596,17 +3752,29 @@
         if (savedFontSize && FONT_SIZE_SCALE_MAP[savedFontSize]) {
           currentFontSize = savedFontSize;
         }
+        const savedStatus = localStorage.getItem('chikujo_eco_location_status');
         const saved = localStorage.getItem('chikujo_eco_district');
-        if (saved && DISTRICT_DATA[saved]) {
-          currentDistrictKey = saved;
-          currentLat = DISTRICT_DATA[saved].lat;
-          currentLng = DISTRICT_DATA[saved].lng;
-        }
         const savedLat = parseFloat(localStorage.getItem('chikujo_eco_lat'));
         const savedLng = parseFloat(localStorage.getItem('chikujo_eco_lng'));
-        if (!Number.isNaN(savedLat) && !Number.isNaN(savedLng)) {
+
+        if (savedStatus === 'gps' && saved && DISTRICT_DATA[saved] && !Number.isNaN(savedLat) && !Number.isNaN(savedLng)) {
+          locationStatus = 'gps';
+          currentDistrictKey = saved;
           currentLat = savedLat;
           currentLng = savedLng;
+        } else if (savedStatus === 'manual' && saved && DISTRICT_DATA[saved]) {
+          locationStatus = 'manual';
+          currentDistrictKey = saved;
+          currentLat = null;
+          currentLng = null;
+        } else if (savedStatus === 'gps_error') {
+          locationStatus = 'gps_error';
+          currentLat = null;
+          currentLng = null;
+        } else {
+          locationStatus = 'unset';
+          currentLat = null;
+          currentLng = null;
         }
         const savedNotifs = localStorage.getItem('chikujo_eco_notifications');
         if (savedNotifs) {
