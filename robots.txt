@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://harur4ti4.github.io/chikujoeco4/sitemap.xml
