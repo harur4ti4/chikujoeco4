@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="CHIKUJO ECO" />
+  <meta name="description" content="福岡県築上町（椎田地区・築城地区）の非公式ごみ分別ガイドアプリ。ごみの名前から分別区分や収集曜日、指定ごみ袋の値段、回収ボックスの場所を簡単に検索できます。" />
   <title>CHIKUJO ECO | 築上町ごみ分別ガイド</title>
   <!-- ファビコン・アプリアイコン（初期SVG指定） -->
   <link id="appFaviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Ccircle cx='64' cy='64' r='60' fill='%23059669' stroke='%23ffffff' stroke-width='6'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(28,16) scale(3)'%3E%3Cpath d='M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5'/%3E%3Cpath d='M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12'/%3E%3Cpath d='m14 16-3 3 3 3'/%3E%3Cpath d='M8.293 13.596 7.196 9.5 3.1 10.598'/%3E%3Cpath d='m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843'/%3E%3Cpath d='m13.378 9.633 4.096 1.098 1.097-4.096'/%3E%3C/g%3E%3Ctext x='64' y='108' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='22'%3EECO%3C/text%3E%3C/svg%3E" />
@@ -245,17 +246,17 @@
                 </div>
                 <span id="catItemFoodWaste" class="text-xs font-bold text-slate-800 text-center">生ごみ</span>
               </div>
-              <button type="button" onclick="selectCategoryItemByKey('petBottle')" class="flex flex-col items-center space-y-1.5 group cursor-pointer">
-                <div class="w-16 h-16 rounded-2xl bg-slate-200/70 group-hover:bg-blue-100 flex items-center justify-center text-blue-600 transition">
+              <div class="flex flex-col items-center space-y-1.5">
+                <div class="w-16 h-16 rounded-2xl bg-slate-200/70 flex items-center justify-center text-blue-600">
                   <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="10" y="2" width="4" height="2.5" rx="0.5" fill="#dbeafe" />
-                    <path d="M9 6.5h6l1 2.5v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l1-2.5z" fill="#eff6ff" />
-                    <line x1="8" y1="12" x2="16" y2="12" />
-                    <line x1="8" y1="16" x2="16" y2="16" />
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#eff6ff" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="8" y1="13" x2="16" y2="13" />
+                    <line x1="8" y1="17" x2="13" y2="17" />
                   </svg>
                 </div>
-                <span id="catItemPetBottle" class="text-xs font-bold text-slate-800 text-center leading-tight">ペットボトル</span>
-              </button>
+                <span id="catItemPaperWaste" class="text-xs font-bold text-slate-800 text-center leading-tight">紙くず</span>
+              </div>
             </div>
           </div>
 
@@ -326,17 +327,14 @@
                 </div>
                 <span id="catItemUmbrella" class="text-xs font-bold text-slate-800 text-center">傘</span>
               </button>
-              <button type="button" onclick="selectCategoryItemByKey('battery')" class="flex flex-col items-center space-y-1.5 group cursor-pointer">
-                <div class="w-16 h-16 rounded-2xl bg-amber-100/80 group-hover:bg-amber-200/80 flex items-center justify-center text-slate-800 transition">
+              <button type="button" onclick="selectCategoryItemByKey('plasticWrap')" class="flex flex-col items-center space-y-1.5 group cursor-pointer">
+                <div class="w-16 h-16 rounded-2xl bg-amber-100/80 group-hover:bg-amber-200/80 flex items-center justify-center text-amber-800 transition">
                   <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="10" y="2.5" width="4" height="2" rx="0.5" fill="#94a3b8" />
-                    <rect x="8" y="4.5" width="8" height="16" rx="1.5" fill="#facc15" />
-                    <rect x="8" y="4.5" width="8" height="5" fill="#1e293b" />
-                    <line x1="12" y1="6" x2="12" y2="8" stroke="#ffffff" />
-                    <line x1="11" y1="7" x2="13" y2="7" stroke="#ffffff" />
+                    <rect x="6" y="4" width="12" height="16" rx="2" fill="#fef3c7" />
+                    <path d="M9 9h6M9 13h6M9 17h4" />
                   </svg>
                 </div>
-                <span id="catItemDryBattery" class="text-xs font-bold text-slate-800 text-center">乾電池</span>
+                <span id="catItemPlasticWrap" class="text-xs font-bold text-slate-800 text-center leading-tight">プラ容器包装</span>
               </button>
             </div>
           </div>
@@ -469,13 +467,13 @@
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-300 overflow-hidden shadow-2xs">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[600px]">
+            <table class="w-full text-left border-collapse min-w-[720px]">
               <thead>
                 <tr class="bg-slate-800 text-white text-xs sm:text-sm">
                   <th id="boxThFacility" class="py-3.5 px-5 font-bold">施設名</th>
                   <th id="boxThAddress" class="py-3.5 px-5 font-bold">所在地</th>
                   <th id="boxThLocation" class="py-3.5 px-5 font-bold">ボックス設置場所</th>
+                  <th id="boxThMap" class="py-3.5 px-5 font-bold text-center">地図</th>
                 </tr>
               </thead>
               <tbody id="boxTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm text-slate-800">
@@ -646,13 +644,11 @@
           <div>
             <select
               id="districtSelect"
+              autocomplete="off"
               onchange="onDistrictSelectChange()"
               class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-chikujo-500 cursor-pointer"
             >
-              <option value="" hidden selected>未設定または位置情報を取得できない可能性があります。時間を置いて再度お試しください。</option>
-              <option value="shiida_sea">椎田地区（JR沿線・海側）</option>
-              <option value="shiida_mountain">椎田地区（山側）</option>
-              <option value="tsuiki">築城地区</option>
+              <option value="" selected>未設定または位置情報を取得できない可能性があります。時間を置いて再度お試しください。</option>
             </select>
           </div>
 
@@ -678,12 +674,12 @@
             <p id="scheduleSubheading" class="text-xs text-slate-700">通常期の収集曜日一覧です。収集日の朝7:30までに出してください。</p>
           </div>
 
-          <div id="scheduleCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            <!-- JSで地区ごとの収集曜日カードを生成 -->
+          <div id="scheduleCardsGrid" class="grid grid-cols-1 gap-3">
+            <!-- JSで地区ごとの収集曜日カードを一列で生成 -->
           </div>
 
           <p id="scheduleFootnote" class="text-[11px] sm:text-xs text-slate-600">
-            ※上記は自治会・地区単位の定常スケジュールです。祝日等に伴う振替収集や細かな町内会ごとの粗大ごみ日程は町の最新カレンダーをご確認ください。
+            ※粗大ごみ：椎田地区（JR沿線・海側）は偶数月のみで第1水曜日（新開、浜宮、東高塚）・第3水曜日（椎田中、椎田西、椎田東、湊地区、西高塚）です。築城地区は毎月第4水曜日（偶数月：可燃性のみ／奇数月：不燃性のみ）です。
           </p>
         </div>
 
@@ -1102,13 +1098,13 @@
         catCards: ['可燃性ごみ', '飲食料用の缶', '飲食料用のびん', 'その他類', '粗大ごみ'],
         catItems: {
           foodWaste: '生ごみ',
-          petBottle: 'ペットボトル',
+          paperWaste: '紙くず',
           drinkCan: '飲料缶',
           cannedFood: '缶詰',
           drinkBottle: '飲料びん',
           jamJar: 'ジャムびん',
           umbrella: '傘',
-          dryBattery: '乾電池',
+          plasticWrap: 'プラ容器包装',
           chair: '椅子',
           desk: '机'
         },
@@ -1129,13 +1125,14 @@
         ],
         boxTitle: '回収ボックス設置場所一覧',
         boxBanner: '※以下の5施設すべてで「使用済小型家電」「小型充電式電池」「乾電池」の3種類すべてに対応しています。',
-        boxHeaders: ['施設名', '所在地', 'ボックス設置場所'],
+        boxHeaders: ['施設名', '所在地', 'ボックス設置場所', '地図'],
+        boxMapBtn: 'Googleマップを開く',
         boxRows: [
-          ['築上町役場 椎田本庁', '築上町椎田891-2', '1階入口'],
-          ['築上町役場 築城支所', '築上町築城1096', '1階ロビー'],
-          ['築上町文化会館コマーレ', '築上町椎田962-8', '1階入口（噴水前）'],
-          ['築上町コミュニティセンター（ソピア）', '築上町築城253-1', '1階入口'],
-          ['築上町中央公民館', '築上町高塚756', '1階入口']
+          ['築上町役場 椎田本庁', '築上町椎田891-2', '1階入口', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E5%BD%B9%E5%A0%B4%20%E6%A4%8E%E7%94%B0%E6%9C%AC%E5%BA%81'],
+          ['築上町役場 築城支所', '築上町築城1096', '1階ロビー', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E5%BD%B9%E5%A0%B4%20%E7%AF%89%E5%9F%8E%E6%94%AF%E6%89%80'],
+          ['築上町文化会館コマーレ', '築上町椎田962-8', '1階入口（噴水前）', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8%E3%82%B3%E3%83%9E%E3%83%BC%E3%83%AC'],
+          ['築上町コミュニティセンター（ソピア）', '築上町築城253-1', '1階入口', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E3%82%B3%E3%83%9F%E3%83%A5%E3%83%8B%E3%83%86%E3%82%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%82%BD%E3%83%94%E3%82%A2'],
+          ['築上町中央公民館', '築上町高塚756', '1階入口', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E4%B8%AD%E5%A4%AE%E5%85%AC%E6%B0%91%E9%A4%A8']
         ],
         settingsTitle: '設定',
         navItems: {
@@ -1155,45 +1152,31 @@
           items: [
             {
               name: '国土地理院 地理院タイル（標準地図）',
-              category: '地図タイルAPI・地理データ',
-              badge: 'bg-blue-50 text-chikujo-700 border-blue-200',
-              license: '国土地理院コンテンツ利用規約（出典明記：国土地理院）',
-              desc: '地域・住所設定画面の地図表示に使用しています。'
+              category: '地図タイルデータ',
+              badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+              desc: '「地域・住所設定」画面における築上町周辺の地図表示に使用しています。',
+              license: '出典：国土地理院（国土地理院コンテンツ利用規約に基づく利用）'
             },
             {
               name: 'Leaflet (v1.9.4)',
-              category: '地図描画ライブラリ',
-              badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-              license: 'BSD 2-Clause "Simplified" License (© Vladimir Agafonkin)',
-              desc: 'インタラクティブな地図操作・マーカー表示に使用しています。'
+              category: 'JavaScript 地図ライブラリ',
+              badge: 'bg-blue-50 text-chikujo-700 border-blue-200',
+              desc: '地図の描画・ズーム操作・ピン（マーカー）表示に使用しています。',
+              license: 'Copyright (c) 2010-2023, Volodymyr Agafonkin / BSD 2-Clause License'
             },
             {
-              name: 'Tailwind CSS',
-              category: 'UIスタイリングフレームワーク',
-              badge: 'bg-sky-50 text-sky-700 border-sky-200',
-              license: 'MIT License (© Tailwind Labs, Inc.)',
-              desc: 'レスポンシブデザインおよび画面レイアウト構築に使用しています。'
-            },
-            {
-              name: 'Google Fonts（Inter / Noto Sans JP）',
-              category: 'Webフォント配信API',
+              name: 'Tailwind CSS (Play CDN) & Google Fonts (Inter / Noto Sans JP)',
+              category: 'UIスタイリング・Webフォント',
               badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-              license: 'SIL Open Font License 1.1',
-              desc: '日本語・英語・韓国語・中国語の可読性を高めるフォント表示に使用しています。'
+              desc: '画面レイアウトおよび多言語フォント表示に使用しています。',
+              license: 'Tailwind CSS: MIT License / Google Fonts: SIL Open Font License 1.1'
             },
             {
-              name: 'ブラウザ標準 Web API（Geolocation / Notifications / Web Audio / Web Storage）',
-              category: '端末・ブラウザ連携API',
-              badge: 'bg-teal-50 text-teal-800 border-teal-200',
-              license: 'W3C / WHATWG 標準仕様（外部サーバーへ個人データは送信しません）',
-              desc: '現在地からの地区判定（Geolocation API）、収集日のOSプッシュ通知（Notifications API）、通知チャイム音（Web Audio API）、設定の端末内保存（localStorage）に使用しています。'
-            },
-            {
-              name: 'Google フォーム（Google Forms）',
-              category: '外部フォーム連携',
-              badge: 'bg-purple-50 text-purple-700 border-purple-200',
-              license: 'Google 利用規約・プライバシーポリシー',
-              desc: '「初期化・お問い合わせ」画面から分別データの追加要望・不具合報告を受け付ける外部フォーム連携に使用しています。'
+              name: 'ブラウザ標準 Web API（Geolocation API / Notification API / Web Audio API / localStorage）',
+              category: 'ブラウザ内蔵機能',
+              badge: 'bg-slate-100 text-slate-700 border-slate-300',
+              desc: '現在地からの地区判定、ごみ出し日のプッシュ通知・チャイム再生、設定保存に使用しています。',
+              license: 'W3C / WHATWG Web Standard APIs（外部サーバーへの個人情報送信なし）'
             }
           ]
         },
@@ -1217,40 +1200,46 @@
         fontSizeMediumDesc: '標準の文字サイズ',
         fontSizeSmall: '小',
         fontSizeSmallDesc: 'コンパクトに表示',
-        districts: {
-          shiida_sea: '椎田地区（JR沿線・海側）',
-          shiida_mountain: '椎田地区（山側）',
-          tsuiki: '築城地区'
-        },
-        districtSelectUnset: '未設定または位置情報を取得できない可能性があります。時間を置いて再度お試しください。',
         areaPageTitle: 'お住まいの収集区域を選択',
         areaPageSubtitle: '地域を選ぶと、その地域の収集区域に合わせた収集区分・曜日を確認できます。',
         areaGeolocateBtn: '現在地から地区と住所を取得する',
         latLngCaption: '取得した緯度・経度',
         latLngUnset: '位置情報の設定が未設定です。設定から「地域･住所設定」を押して「現在地から地区と住所を取得する」ボタンを押してください。',
         latLngGpsError: 'GPS非搭載または経度経緯が取得できません。',
-        latLngManualFormat: label => `手動選択地区：${label}（GPS緯度・経度は未取得）`,
-        latLngFormat: (lat, lng, label) => `緯度: ${lat} / 経度: ${lng}（判定：${label}）`,
-        scheduleHeading: label => `${label} - 収集区分の曜日（公式スケジュール）`,
+        latLngFormat: (lat, lng, label) => `緯度: ${lat} / 経度: ${lng}（自動判定: ${label}）`,
+        latLngManualFormat: (label) => `手動選択中（${label}）※GPS座標は未取得です`,
+        districtSelectUnset: '未設定または位置情報を取得できない可能性があります。時間を置いて再度お試しください。',
+        districts: {
+          shiida_sea: '椎田地区（JR沿線・海側）',
+          shiida_mountain: '椎田地区（JR沿線・山側）',
+          tsuiki: '築城地区'
+        },
+        scheduleHeading: (d) => `${d} - 収集区分の曜日（公式スケジュール）`,
+        scheduleUnsetHeading: '収集区分の曜日（公式スケジュール）',
+        scheduleUnsetMessage: '位置情報を取得していないため、表示できません。',
         scheduleSubheading: '通常期の収集曜日一覧です。収集日の朝7:30までに出してください。',
-        scheduleFootnote: '※上記は自治会・地区単位の定常スケジュールです。祝日等に伴う振替収集や細かな町内会ごとの粗大ごみ日程は町の最新カレンダーをご確認ください。',
+        scheduleFootnote: '※粗大ごみ：椎田地区（JR沿線・海側）は偶数月のみで第1水曜日（新開、浜宮、東高塚）・第3水曜日（椎田中、椎田西、椎田東、湊地区、西高塚）です。築城地区は毎月第4水曜日（偶数月：可燃性のみ／奇数月：不燃性のみ）です。',
         scheduleLabels: {
           burnable: '可燃性ごみ',
           others: 'その他類',
           cans: '飲食料用の缶',
           bottles: '飲食料用のびん',
-          recyclables: '資源物・古紙',
+          recyclables: '資源ごみ（古紙・布類）',
           bulky: '粗大ごみ',
-          monThu: '月曜日・木曜日',
-          tueFri: '火曜日・金曜日',
+          hazardous: '有害ごみ',
+          tueFri: '毎週 火・金曜日',
+          monThu: '毎週 月曜日・木曜日',
+          monWeekly: '毎週 月曜日',
+          thuWeekly: '毎週 木曜日',
           thuBi: '木曜日（隔週）',
-          monBi: '月曜日（隔週）',
           friBi: '金曜日（隔週）',
+          monBi: '月曜日（隔週）',
           tueBi: '火曜日（隔週）',
-          wedBi: '水曜日（隔週）',
-          wed3: '第3水曜日（地区別日程）',
-          wed4: '第4水曜日（地区別日程）',
-          wed2: '第2水曜日（地区別日程）'
+          wed123: '第1・第2・第3 水曜日',
+          wed1or3Sea: '偶数月のみで第1水曜日（新開、浜宮、東高塚） 第3水曜日（椎田中、椎田西、椎田東、湊地区、西高塚）',
+          wed1to4Mountain: '偶数月の第1〜第4水曜日（行政区ごと）※可燃・不燃同時',
+          wed4Tsuiki: '毎月 第4水曜日（偶数月：可燃性のみ／奇数月：不燃性のみ）',
+          anytimeBox: '随時（回収ボックス等）'
         },
         bagPricesTitle: '築上町指定ごみ袋の値段',
         bagPricesSubtitle: '築上町の指定ごみ袋・粗大ごみシールの価格一覧です。',
@@ -1259,8 +1248,8 @@
           { type: '可燃性ごみ', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '大（50L）', color: '緑袋・赤字', price: '31円', set: '10枚入（310円）', items: '生ごみ、紙くず、ペットボトル、プラ製容器包装など' },
           { type: '可燃性ごみ', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '小（25L）', color: '緑袋・赤字', price: '16円', set: '10枚入（160円）', items: '（同上）' },
           { type: '可燃性ごみ', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '特小（15L）', color: '緑袋・赤字', price: '13円', set: '10枚入（130円）', items: '（同上）' },
-          { type: '不燃性ごみ（その他類）', badge: 'bg-amber-50 text-amber-800 border-amber-300', size: '大（50L）', color: '黄色袋・黒文字（旧：透明袋・黄字）', price: '42円', set: '10枚入（420円）', items: 'プラスチック製品、小型家電、おもちゃ、金属類、飲食料用以外の缶・びんなど' },
-          { type: '不燃性ごみ（缶類）', badge: 'bg-emerald-50 text-emerald-700 border-emerald-300', size: '大（50L）', color: '透明袋・緑字', price: '42円', set: '10枚入（420円）', items: '飲食料用の缶（ジュース、ビール、缶詰など）' },
+          { type: '不燃性ごみ（その他類）', badge: 'bg-amber-50 text-amber-800 border-amber-300', size: '大（50L）', color: '黄色袋・黒文字（旧：透明袋・黄字）', price: '42円', set: '10枚入（420円）', items: 'プラスチック製品、小型家電、おもちゃ、金属類、飲食料以外の缶・びんなど' },
+          { type: '不燃性ごみ（缶類）', badge: 'bg-emerald-50 text-emerald-800 border-emerald-300', size: '大（50L）', color: '透明袋・緑字', price: '42円', set: '10枚入（420円）', items: '飲食料用の缶（ジュース、ビール、缶詰など）' },
           { type: '不燃性ごみ（びん類）', badge: 'bg-rose-50 text-rose-700 border-rose-300', size: '小（25L）', color: '透明袋・赤字', price: '30円', set: '10枚入（300円）', items: '飲食料用のびん（ジュース、酒、調味料のびんなど）' },
           { type: '粗大ごみ', badge: 'bg-purple-50 text-purple-700 border-purple-300', size: '処理シール', color: 'シール', price: '54円', set: '1枚単位（54円）', items: '指定袋に入らない大きさのもの（家具、布団など）' }
         ],
@@ -1311,318 +1300,289 @@
         notifHour: '時',
         notifMin: '分',
         notifAdd: '＋ 予約追加',
-        notifEmpty: '予約されている通知時刻はありません。上の「＋ 予約追加」から時刻を設定してください。',
+        notifEmpty: 'まだ予約は追加されていません。上の「時」「分」を選んで「＋ 予約追加」を押してください。',
         notifTestBtn: 'プッシュ通知のテスト通知を送信する',
         notifFootnote: '※ブラウザの通知許可を有効にすると、アプリ内バナー・チャイム音とともにOS通知にも届きます。（許可されない場合はアプリ内のみで表示されます）',
-        osStatusUnsupported: 'OS通知非対応（アプリ内通知のみ動作）',
-        osStatusGranted: 'OS通知：許可済み（OS＋アプリ内で受信）',
-        osStatusDenied: 'OS通知：未許可（アプリ内のみで受信）',
-        osStatusDefault: 'OS通知：未設定（予約/テスト時に確認）',
+        osStatusUnsupported: 'OS通知非対応（アプリ内バナーで動作）',
+        osStatusGranted: 'OSプッシュ通知：許可済み',
+        osStatusDenied: 'OS通知ブロック中（アプリ内バナーで動作）',
+        osStatusDefault: 'OS通知：未許可（追加・テスト時に許可確認）',
         langPageTitle: '表示言語 / Language',
         langPageSubtitle: '対応している言語から選択してください（上から順に並んでいます）。',
-        toastSaved: label => `設定を「${label}」で保存しました`,
-        toastGeoLoading: '現在地を取得しています...',
-        toastGeoSuccess: label => `現在地から「${label}」を判定しました`,
-        toastGeoFail: '位置情報の取得が許可されませんでした。プルダウンから選択してください。',
-        toastGeoUnsupported: 'お使いのブラウザは位置情報取得に対応していません',
-        toastDupNotif: '同じ日・時刻の予約はすでに追加されています',
-        toastAddedNotifOs: (d, h, m) => `${d} ${h}:${m} の通知を予約しました（OS＋アプリ内通知）`,
-        toastAddedNotifApp: (d, h, m) => `${d} ${h}:${m} の通知を予約しました（アプリ内通知のみ）`,
-        toastRemovedNotif: '予約時刻を削除しました',
-        testNotifTitle: d => `【CHIKUJO ECO】${d} ごみ出しリマインダー`,
-        testNotifBody: items => items.length > 0
-          ? `明日の収集予定：${items.join('・')}。朝7:30までに出してください。`
-          : '明日の収集予定はありません（テスト通知）。朝7:30までに出してください。',
-        testBadgeOs: 'テスト通知（OS通知＋アプリ内）',
-        testBadgeApp: 'テスト通知（アプリ内のみ）',
-        schedNotifTitle: (d, dayP) => `【CHIKUJO ECO】${d}（${dayP}の収集通知）`,
-        schedNotifBody: (dayP, items, h, m) => items.length > 0
-          ? `${dayP}は「${items.join('・')}」の収集日です。朝7:30までに出してください。`
-          : `${dayP}の定期収集予定はありません。（予約時刻 ${h}:${m} のお知らせ）`,
+        toastGeoLoading: '現在地から地区を取得しています...',
+        toastGeoSuccess: (d) => `現在地から「${d}」を判定しました`,
+        toastDupNotif: '同じ曜日区分・時刻の通知予約はすでに登録されています',
+        toastAddedNotifOs: (day, h, m) => `通知予約（${day} ${h}:${m}）を追加し、OS通知を有効化しました`,
+        toastAddedNotifApp: (day, h, m) => `通知予約（${day} ${h}:${m}）を追加しました（アプリ内バナー・チャイム音で通知します）`,
+        toastRemovedNotif: '通知予約を削除しました',
+        toastSaved: (summary) => `設定を保存しました（${summary}）`,
+        toastSummaryAreaSet: (d) => `地域・位置情報：${d}`,
+        toastSummaryAreaUnset: '地域・位置情報：未設定',
+        toastSummaryNotif: (n) => `通知予約：${n}件`,
+        toastSummaryLang: '言語：日本語',
+        toastSummaryFont: (f) => `文字の大きさ：${f}`,
+        testNotifTitle: (d) => `【テスト通知】CHIKUJO ECO（${d}）`,
+        testNotifBody: (items) => items.length > 0
+          ? `明日の収集予定：${items.join('・')}（朝7:30までに出してください）`
+          : '明日は定期の収集予定はありません。次回の収集日は「収集区分の曜日」から確認できます。',
+        testBadgeOs: 'テスト通知（OS＋アプリ内）',
+        testBadgeApp: 'テスト通知（アプリ内バナー）',
         dayTomorrow: '明日',
         dayToday: '本日',
-        badgePrev: '前日リマインダー',
-        badgeSame: '当日リマインダー'
+        schedNotifTitle: (d, dayPrefix) => `【CHIKUJO ECO】${d} ${dayPrefix}のごみ出しリマインダー`,
+        schedNotifBody: (dayPrefix, items, h, m) => items.length > 0
+          ? `${dayPrefix}の収集区分：${items.join('・')}（朝7:30までにお出しください｜予約時刻 ${h}:${m}）`
+          : `${dayPrefix}は通常のごみ収集予定はありません。（予約時刻 ${h}:${m}）`,
+        badgePrev: '前日リマインダー通知',
+        badgeSame: '当日リマインダー通知'
       },
       en: {
         docTitle: 'CHIKUJO ECO | Chikujo Town Garbage Sorting Guide',
         appTitle: 'CHIKUJO ECO',
-        appSubtitle: 'Chikujo Town Garbage Sorting Guide',
+        appSubtitle: 'Chikujo Town Waste Sorting Guide',
         homeBtn: 'Home',
         navSearchBtn: 'Search',
         navBagColorBtn: 'Bag Colors',
         settingsBtn: 'Settings',
-        heroCatchcopy: 'Sort garbage properly and keep Chikujo Town clean!',
-        heroDistrictUnset: 'Location unavailable or not set.',
+        heroCatchcopy: 'Sort your garbage properly to keep Chikujo Town clean!',
+        heroDistrictUnset: 'Unable to retrieve or location may not be set.',
         heroCheckSchedule: 'Check Collection Days',
-        installGuideBtn: 'How to Install the App (iPhone, Android, Windows, Mac, iPad, ChromeOS)',
+        installGuideBtn: 'How to Install App (iPhone, Android, Windows, Mac, iPad, ChromeOS)',
         searchTitle: 'Search by Garbage / Appliance Name',
-        searchSubtitle: 'Enter the item you want to dispose of. Supports Japanese, English, Korean, and Chinese.',
-        searchPlaceholder: 'e.g., PET bottle, TV, refrigerator, umbrella, battery...',
+        searchSubtitle: 'Enter the item name you want to dispose of. Supports Japanese, English, Korean, and Chinese.',
+        searchPlaceholder: 'e.g., PET bottle, TV, 냉장고, 塑料瓶, 便器, Alexa',
         searchBtn: 'Search',
-        delimiterNote: 'Example: PET bottle, umbrella / desk * Separate multiple keywords with spaces, commas, or slashes.',
+        delimiterNote: 'Example: PET bottle, umbrella / desk (Separate multiple items with spaces, commas, or slashes)',
         searchPrompt: 'Enter a keyword to search',
         searchCount: (q, n) => `Search results for "${q}": ${n} item(s)`,
         noMatchTitle: 'No matching garbage or appliance found.',
-        noMatchSub: 'Try another keyword (e.g., "smartphone", "dry battery", "small appliance", "umbrella").',
+        noMatchSub: 'Try another keyword (e.g., "smartphone", "battery", "small appliance", "umbrella").',
         bagPrefix: 'Designated Bag: ',
         howToPrefix: 'How to Dispose: ',
         boxListBtn: 'View Collection Box Locations',
-        bulkyWord: 'Bulky Garbage',
+        bulkyWord: 'Bulky',
         quickTags: [
           { key: 'petBottle', label: 'PET Bottle', query: 'PET bottle' },
           { key: 'tv', label: 'TV', query: 'TV' },
-          { key: 'fridge', label: 'Refrigerator', query: 'refrigerator' },
-          { key: 'batteryPack', label: 'Power Bank', query: 'power bank' },
-          { key: 'umbrella', label: 'Umbrella', query: 'umbrella' },
-          { key: 'desk', label: 'Desk', query: 'desk' },
-          { key: 'can', label: 'Can', query: 'can' },
-          { key: 'bottle', label: 'Glass Bottle', query: 'glass bottle' }
+          { key: 'fridge', label: 'Refrigerator', query: 'Refrigerator' },
+          { key: 'batteryPack', label: 'Power Bank', query: 'Power bank' },
+          { key: 'umbrella', label: 'Umbrella', query: 'Umbrella' },
+          { key: 'desk', label: 'Desk', query: 'Desk' },
+          { key: 'can', label: 'Can', query: 'Can' },
+          { key: 'bottle', label: 'Glass Bottle', query: 'Bottle' }
         ],
-        catTitle: 'Chikujo Town Designated Bags & Categories',
-        catSubtitle: 'Examples of main items by collection category. Please sort and use designated bags or stickers.',
-        catCards: ['Burnable Garbage', 'Beverage/Food Cans', 'Beverage/Food Bottles', 'Other Non-burnables', 'Bulky Garbage'],
+        catTitle: 'Designated Garbage Bags & Categories',
+        catSubtitle: 'Examples of major items by collection category. Please use designated bags or stickers.',
+        catCards: ['Burnable Garbage', 'Food/Drink Cans', 'Food/Drink Bottles', 'Others (Non-burnable)', 'Bulky Garbage'],
         catItems: {
           foodWaste: 'Food Waste',
-          petBottle: 'PET Bottle',
+          paperWaste: 'Paper Scraps',
           drinkCan: 'Drink Can',
-          cannedFood: 'Canned Food',
+          cannedFood: 'Food Can',
           drinkBottle: 'Drink Bottle',
           jamJar: 'Jam Jar',
           umbrella: 'Umbrella',
-          dryBattery: 'Dry Battery',
+          plasticWrap: 'Plastic Pkg',
           chair: 'Chair',
           desk: 'Desk'
         },
         disclaimerTitle: '[Disclaimer]',
-        disclaimerBody: 'This app (CHIKUJO ECO) is an unofficial guide created based on Chikujo Town’s official sorting rules and collection schedules. While we strive for accuracy, completeness is not guaranteed. We assume no responsibility for any damages resulting from use of this app. Always verify exact dates and rules on the official Chikujo Town website or printed collection calendar.',
+        disclaimerBody: 'This app (CHIKUJO ECO) is an unofficial guide created based on Chikujo Town sorting rules and collection schedules. While we strive for accuracy, completeness is not guaranteed. Please always verify exact dates and sorting methods on the official Chikujo Town website or printed collection calendar.',
         installTitle: 'How to Install the App',
-        installBanner: 'Add the round "CHIKUJO ECO" icon to your smartphone home screen or computer desktop for instant app-like access.',
+        installBanner: 'Add the round "CHIKUJO ECO" icon to your smartphone home screen or PC desktop for quick app-like access.',
         installAll: 'Show All',
         closeBtn: 'Close',
         saveBtn: 'Save Settings',
         installCards: [
-          { os: 'iphone', title: 'How to Install on iPhone (Safari / Chrome)', steps: ['Open this page in Safari (or Chrome).', 'Tap the "Share" icon (square with an upward arrow) at the bottom or top right.', 'Scroll down and tap "Add to Home Screen".', 'Confirm the round "CHIKUJO ECO" icon and name, then tap "Add" in the top right.'] },
-          { os: 'ipad', title: 'How to Install on iPad (Safari / Chrome)', steps: ['Open this page in Safari (or Chrome).', 'Tap the "Share" icon next to the address bar at the top right.', 'Select "Add to Home Screen" from the menu.', 'Tap "Add" in the top right to place the icon on your home screen.'] },
-          { os: 'android', title: 'How to Install on Android (Chrome / Edge)', steps: ['Open this page in Google Chrome (or Microsoft Edge).', 'Tap the menu button ("⋮" or "…") in the top right.', 'Tap "Install app" or "Add to Home screen".', 'Tap "Install" or "Add" to finish.'] },
-          { os: 'windows', title: 'How to Install on Windows (Chrome / Edge)', steps: ['Open this page in Google Chrome or Microsoft Edge.', 'Click the "Install" icon in the right side of the address bar, or open menu "…" → "Apps" → "Install this site as an app".', 'Click "Install" to add the shortcut to your Desktop and Start Menu.'] },
-          { os: 'mac', title: 'How to Install on Mac (Safari / Chrome)', steps: ['Safari: Click "File" → "Add to Dock" in the menu bar, then click "Add".', 'Chrome: Click the Install icon on the right side of the address bar.'] },
-          { os: 'chromeos', title: 'How to Install on ChromeOS (Chromebook)', steps: ['Open this page in Google Chrome.', 'Click the "Install" icon in the address bar (or "⋮" → "Cast, save, and share" → "Install page as app").', 'The icon will be added to your Shelf launcher.'] }
+          { os: 'iphone', title: 'How to Install on iPhone (Safari / Chrome)', steps: ['Open this page in Safari (or Chrome).', 'Tap the "Share" button (square with upward arrow) at the bottom or top right.', 'Scroll down and tap "Add to Home Screen".', 'Confirm the round "CHIKUJO ECO" icon and tap "Add" at the top right.'] },
+          { os: 'ipad', title: 'How to Install on iPad (Safari / Chrome)', steps: ['Open this page in Safari (or Chrome).', 'Tap the "Share" button next to the address bar at the top right.', 'Select "Add to Home Screen" from the menu.', 'Tap "Add" at the top right to finish.'] },
+          { os: 'android', title: 'How to Install on Android (Chrome / Edge)', steps: ['Open this page in Google Chrome (or Microsoft Edge).', 'Tap the menu icon ("⋮" or "…") at the top right.', 'Tap "Install app" or "Add to Home screen".', 'Tap "Install" or "Add" to confirm.'] },
+          { os: 'windows', title: 'How to Install on Windows (Chrome / Edge)', steps: ['Open this page in Google Chrome or Microsoft Edge.', 'Click the "Install" icon on the right side of the address bar, or open menu "…" → "Apps" → "Install this site as an app".', 'Click "Install" to add the icon to your Desktop and Start Menu.'] },
+          { os: 'mac', title: 'How to Install on Mac (Safari / Chrome)', steps: ['For Safari: Click "File" → "Add to Dock" in the menu bar and click "Add".', 'For Chrome: Click the Install icon on the right side of the address bar.'] },
+          { os: 'chromeos', title: 'How to Install on ChromeOS (Chromebook)', steps: ['Open this page in Google Chrome.', 'Click the "Install" icon in the address bar (or "⋮" → "Save and share" → "Install page as app").', 'The icon will be added to your Shelf for instant launch.'] }
         ],
         boxTitle: 'Collection Box Locations',
-        boxBanner: '* All 5 facilities below accept "Used Small Appliances", "Small Rechargeable Batteries", and "Dry Batteries".',
-        boxHeaders: ['Facility Name', 'Address', 'Box Location'],
+        boxBanner: '* All 5 facilities below accept Small Used Appliances, Small Rechargeable Batteries, and Dry Batteries.',
+        boxHeaders: ['Facility Name', 'Address', 'Box Location', 'Map'],
+        boxMapBtn: 'Open Google Maps',
         boxRows: [
-          ['Chikujo Town Hall (Shiida Main Office)', '891-2 Shiida, Chikujo-machi', '1st Floor Entrance'],
-          ['Chikujo Town Hall (Tsuiki Branch)', '1096 Tsuiki, Chikujo-machi', '1st Floor Lobby'],
-          ['Chikujo Culture Hall Comare', '962-8 Shiida, Chikujo-machi', '1st Floor Entrance (Front of Fountain)'],
-          ['Chikujo Community Center (Sopia)', '253-1 Tsuiki, Chikujo-machi', '1st Floor Entrance'],
-          ['Chikujo Central Community Center', '756 Takatsuka, Chikujo-machi', '1st Floor Entrance']
+          ['Chikujo Town Hall (Shiida Main Office)', '891-2 Shiida, Chikujo', '1F Entrance', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E5%BD%B9%E5%A0%B4%20%E6%A4%8E%E7%94%B0%E6%9C%AC%E5%BA%81'],
+          ['Chikujo Town Hall (Tsuiki Branch)', '1096 Tsuiki, Chikujo', '1F Lobby', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E5%BD%B9%E5%A0%B4%20%E7%AF%89%E5%9F%8E%E6%94%AF%E6%89%80'],
+          ['Chikujo Culture Hall Comare', '962-8 Shiida, Chikujo', '1F Entrance (near fountain)', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8%E3%82%B3%E3%83%9E%E3%83%BC%E3%83%AC'],
+          ['Chikujo Community Center (Sopia)', '253-1 Tsuiki, Chikujo', '1F Entrance', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E3%82%B3%E3%83%9F%E3%83%A5%E3%83%8B%E3%83%86%E3%82%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%82%BD%E3%83%94%E3%82%A2'],
+          ['Chikujo Central Community Center', '756 Takatsuka, Chikujo', '1F Entrance', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E4%B8%AD%E5%A4%AE%E5%85%AC%E6%B0%91%E9%A4%A8']
         ],
         settingsTitle: 'Settings',
         navItems: {
           area: 'Area & Address',
           schedule: 'Collection Days',
           bagPrices: 'Designated Bag Prices',
-          newYear: 'Year-End & New Year',
+          newYear: 'Year-End / New Year',
           notifications: 'Notifications',
           language: 'Language',
           fontSize: 'Text Size',
-          license: 'License Info',
+          license: 'Licenses & APIs',
           resetContact: 'Reset & Contact'
         },
         licensePage: {
-          title: 'License Info, APIs & External Integrations',
-          subtitle: 'List of map data, open-source libraries, Web APIs, and external services used in CHIKUJO ECO.',
+          title: 'Licenses, APIs & External Services',
+          subtitle: 'Map data, open-source libraries, Web APIs, and external services used in CHIKUJO ECO.',
           items: [
-            {
-              name: 'Geospatial Information Authority of Japan (GSI Tiles)',
-              category: 'Map Tile API & Geographic Data',
-              badge: 'bg-blue-50 text-chikujo-700 border-blue-200',
-              license: 'GSI Content Terms of Use (Source: Geospatial Information Authority of Japan)',
-              desc: 'Used to display the standard map in the Area & Address settings.'
-            },
-            {
-              name: 'Leaflet (v1.9.4)',
-              category: 'Map Rendering Library',
-              badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-              license: 'BSD 2-Clause "Simplified" License (© Vladimir Agafonkin)',
-              desc: 'Used for interactive map rendering and location markers.'
-            },
-            {
-              name: 'Tailwind CSS',
-              category: 'UI Styling Framework',
-              badge: 'bg-sky-50 text-sky-700 border-sky-200',
-              license: 'MIT License (© Tailwind Labs, Inc.)',
-              desc: 'Used for responsive layout and UI component styling.'
-            },
-            {
-              name: 'Google Fonts (Inter / Noto Sans JP)',
-              category: 'Web Font API',
-              badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-              license: 'SIL Open Font License 1.1',
-              desc: 'Used for legible multilingual typography across Japanese, English, Korean, and Chinese.'
-            },
-            {
-              name: 'Browser Standard Web APIs (Geolocation / Notifications / Web Audio / Web Storage)',
-              category: 'Device & Browser APIs',
-              badge: 'bg-teal-50 text-teal-800 border-teal-200',
-              license: 'W3C / WHATWG Standard Specifications (No personal data sent to external servers)',
-              desc: 'Used for district detection (Geolocation API), OS push notifications (Notifications API), notification chimes (Web Audio API), and local preference storage (localStorage).'
-            },
-            {
-              name: 'Google Forms',
-              category: 'External Form Integration',
-              badge: 'bg-purple-50 text-purple-700 border-purple-200',
-              license: 'Google Terms of Service & Privacy Policy',
-              desc: 'Linked from Reset & Contact to receive sorting data requests and bug reports.'
-            }
+            { name: 'Geospatial Information Authority of Japan (GSI Tiles)', category: 'Map Tile Data', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', desc: 'Used to display maps of Chikujo Town in Area & Address settings.', license: 'Source: Geospatial Information Authority of Japan (GSI)' },
+            { name: 'Leaflet (v1.9.4)', category: 'Map Library', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', desc: 'Used for map rendering, zooming, and location pins.', license: 'Copyright (c) 2010-2023, Volodymyr Agafonkin / BSD 2-Clause License' },
+            { name: 'Tailwind CSS & Google Fonts (Inter / Noto Sans JP)', category: 'Styling & Web Fonts', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', desc: 'Used for responsive UI layout and multilingual typography.', license: 'Tailwind CSS: MIT License / Google Fonts: SIL Open Font License 1.1' },
+            { name: 'Browser Web APIs (Geolocation, Notification, Web Audio, localStorage)', category: 'Built-in Browser APIs', badge: 'bg-slate-100 text-slate-700 border-slate-300', desc: 'Used for GPS district detection, reminders, chime audio, and local preference storage.', license: 'W3C / WHATWG Standard Web APIs' }
           ]
         },
         resetContact: {
           resetTitle: 'Reset Settings',
-          resetDesc: 'Restore saved district, scheduled notifications, text size, and language settings to default.',
-          resetBtn: 'Reset Settings',
+          resetDesc: 'Reset saved area, notification reservations, text size, and language settings to defaults.',
+          resetBtn: 'Reset All Settings',
           confirmPrompt: 'Are you sure you want to reset all settings?',
-          confirmYes: 'Reset Now',
+          confirmYes: 'Reset',
           confirmCancel: 'Cancel',
           toastResetDone: 'All settings have been reset to default',
           contactTitle: 'Contact & Feedback',
-          contactDesc: 'For requests to add sorting data or to report bugs, please submit via the inquiry form below.',
+          contactDesc: 'To request new items or report bugs, please use the inquiry form below.',
           contactLink: 'Open Contact & Feedback Form'
         },
         fontSizeTitle: 'Text Size',
-        fontSizeSubtitle: 'Choose the text size (Large / Medium / Small) for the entire app.',
+        fontSizeSubtitle: 'Choose the overall text size for the app (Large, Medium, Small).',
         fontSizeLarge: 'Large',
-        fontSizeLargeDesc: 'Larger, easier-to-read text',
+        fontSizeLargeDesc: 'Larger text for easier reading',
         fontSizeMedium: 'Medium',
         fontSizeMediumDesc: 'Standard text size',
         fontSizeSmall: 'Small',
-        fontSizeSmallDesc: 'Compact text layout',
-        districts: {
-          shiida_sea: 'Shiida District (JR Line / Sea Side)',
-          shiida_mountain: 'Shiida District (Mountain Side)',
-          tsuiki: 'Tsuiki District'
-        },
-        districtSelectUnset: 'Not set or location could not be retrieved. Please wait a moment and try again.',
+        fontSizeSmallDesc: 'Compact text display',
         areaPageTitle: 'Select Your Collection Area',
-        areaPageSubtitle: 'Choose your area to view matching garbage collection categories and days.',
-        areaGeolocateBtn: 'Detect District & Address from Current Location',
-        latLngCaption: 'Detected Latitude & Longitude',
-        latLngUnset: 'Location is not set yet. Open Settings > "Area & Address" and press "Detect District & Address from Current Location".',
-        latLngGpsError: 'GPS is unavailable or latitude/longitude could not be retrieved.',
-        latLngManualFormat: label => `Manually selected area: ${label} (GPS coordinates not retrieved)`,
-        latLngFormat: (lat, lng, label) => `Lat: ${lat} / Lng: ${lng} (Area: ${label})`,
-        scheduleHeading: label => `${label} - Collection Days (Official Schedule)`,
-        scheduleSubheading: 'Regular collection schedule. Please put garbage out by 7:30 AM on collection day.',
-        scheduleFootnote: '* This is the standard district schedule. Check the town calendar for holiday adjustments or neighborhood bulky waste dates.',
+        areaPageSubtitle: 'Select your area to view the collection categories and schedule for your neighborhood.',
+        areaGeolocateBtn: 'Detect Area & Address from Current Location',
+        latLngCaption: 'Detected Latitude / Longitude',
+        latLngUnset: 'Location is not set. Please go to Settings -> Area & Address and tap "Detect Area & Address from Current Location".',
+        latLngGpsError: 'GPS is not supported or latitude/longitude could not be retrieved.',
+        latLngFormat: (lat, lng, label) => `Lat: ${lat} / Lng: ${lng} (Detected: ${label})`,
+        latLngManualFormat: (label) => `Manually selected (${label}) *GPS coordinates not acquired`,
+        districtSelectUnset: 'Unset or unable to retrieve location. Please try again later.',
+        districts: {
+          shiida_sea: 'Shiida Area (JR Line - Sea Side)',
+          shiida_mountain: 'Shiida Area (JR Line - Mountain Side)',
+          tsuiki: 'Tsuiki Area'
+        },
+        scheduleHeading: (d) => `${d} - Collection Schedule`,
+        scheduleUnsetHeading: 'Collection Schedule',
+        scheduleUnsetMessage: 'Cannot display because location information has not been acquired.',
+        scheduleSubheading: 'Regular collection days. Please put garbage out by 7:30 AM on collection day.',
+        scheduleFootnote: '* Bulky waste: Shiida (Sea Side) is on even months only—1st Wed (Shinkai, Hamamiya, Higashi-Takatsuka) and 3rd Wed (Shiida-Naka, Shiida-Nishi, Shiida-Higashi, Minato, Nishi-Takatsuka). Tsuiki is on the 4th Wednesday every month.',
         scheduleLabels: {
           burnable: 'Burnable Garbage',
-          others: 'Other Non-burnables',
-          cans: 'Beverage/Food Cans',
-          bottles: 'Beverage/Food Bottles',
-          recyclables: 'Recyclables & Old Paper',
+          others: 'Others (Non-burnable)',
+          cans: 'Food/Drink Cans',
+          bottles: 'Food/Drink Bottles',
+          recyclables: 'Recyclables (Paper/Cloth)',
           bulky: 'Bulky Garbage',
-          monThu: 'Monday & Thursday',
-          tueFri: 'Tuesday & Friday',
-          thuBi: 'Thursday (Biweekly)',
-          monBi: 'Monday (Biweekly)',
-          friBi: 'Friday (Biweekly)',
-          tueBi: 'Tuesday (Biweekly)',
-          wedBi: 'Wednesday (Biweekly)',
-          wed3: '3rd Wednesday (By area)',
-          wed4: '4th Wednesday (By area)',
-          wed2: '2nd Wednesday (By area)'
+          hazardous: 'Hazardous Waste',
+          tueFri: 'Every Tue & Fri',
+          monThu: 'Every Mon & Thu',
+          monWeekly: 'Every Monday',
+          thuWeekly: 'Every Thursday',
+          thuBi: 'Thursday (Bi-weekly)',
+          friBi: 'Friday (Bi-weekly)',
+          monBi: 'Monday (Bi-weekly)',
+          tueBi: 'Tuesday (Bi-weekly)',
+          wed123: '1st, 2nd & 3rd Wednesday',
+          wed1or3Sea: 'Even months only: 1st Wed (Shinkai, Hamamiya, Higashi-Takatsuka) / 3rd Wed (Shiida-Naka, Shiida-Nishi, Shiida-Higashi, Minato, Nishi-Takatsuka)',
+          wed1to4Mountain: '1st–4th Wed of even months (by neighborhood)',
+          wed4Tsuiki: '4th Wed monthly (Even: Burnable / Odd: Non-burnable)',
+          anytimeBox: 'Anytime (Collection Boxes)'
         },
         bagPricesTitle: 'Chikujo Town Designated Garbage Bag Prices',
         bagPricesSubtitle: 'Price list for Chikujo Town designated garbage bags and bulky waste stickers.',
-        bagHeaders: ['Garbage Type', 'Size / Capacity', 'Bag Color & Text', 'Price per Bag', 'Sales Unit (Set Price)', 'Main Target Items'],
+        bagHeaders: ['Garbage Type', 'Size / Capacity', 'Bag Color / Text', 'Price per Bag', 'Sales Unit (Set Price)', 'Main Target Items'],
         bagRows: [
-          { type: 'Burnable Garbage', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: 'Large (50L)', color: 'Green bag, Red text', price: '31 JPY', set: '10 bags (310 JPY)', items: 'Food waste, paper scraps, PET bottles, plastic packaging, etc.' },
-          { type: 'Burnable Garbage', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: 'Small (25L)', color: 'Green bag, Red text', price: '16 JPY', set: '10 bags (160 JPY)', items: '(Same as above)' },
-          { type: 'Burnable Garbage', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: 'Extra Small (15L)', color: 'Green bag, Red text', price: '13 JPY', set: '10 bags (130 JPY)', items: '(Same as above)' },
-          { type: 'Non-burnable (Others)', badge: 'bg-amber-50 text-amber-800 border-amber-300', size: 'Large (50L)', color: 'Yellow bag, Black text', price: '42 JPY', set: '10 bags (420 JPY)', items: 'Plastic items, small appliances, toys, metals, non-food cans/bottles, etc.' },
-          { type: 'Non-burnable (Cans)', badge: 'bg-emerald-50 text-emerald-700 border-emerald-300', size: 'Large (50L)', color: 'Clear bag, Green text', price: '42 JPY', set: '10 bags (420 JPY)', items: 'Beverage and food cans (juice, beer, canned food, etc.)' },
-          { type: 'Non-burnable (Bottles)', badge: 'bg-rose-50 text-rose-700 border-rose-300', size: 'Small (25L)', color: 'Clear bag, Red text', price: '30 JPY', set: '10 bags (300 JPY)', items: 'Beverage and food glass bottles (juice, liquor, seasoning bottles, etc.)' },
-          { type: 'Bulky Garbage', badge: 'bg-purple-50 text-purple-700 border-purple-300', size: 'Disposal Sticker', color: 'Sticker', price: '54 JPY', set: '1 sticker (54 JPY)', items: 'Items too large for designated bags (furniture, futons, etc.)' }
+          { type: 'Burnable Garbage', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: 'Large (50L)', color: 'Green bag / Red text', price: '¥31', set: '10 bags (¥310)', items: 'Food waste, paper scraps, PET bottles, plastic packaging, etc.' },
+          { type: 'Burnable Garbage', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: 'Small (25L)', color: 'Green bag / Red text', price: '¥16', set: '10 bags (¥160)', items: '(Same as above)' },
+          { type: 'Burnable Garbage', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: 'Extra Small (15L)', color: 'Green bag / Red text', price: '¥13', set: '10 bags (¥130)', items: '(Same as above)' },
+          { type: 'Non-burnable (Others)', badge: 'bg-amber-50 text-amber-800 border-amber-300', size: 'Large (50L)', color: 'Yellow bag / Black text (Old: Clear / Yellow)', price: '¥42', set: '10 bags (¥420)', items: 'Plastic products, small appliances, toys, metals, non-food/drink cans & bottles, etc.' },
+          { type: 'Non-burnable (Cans)', badge: 'bg-emerald-50 text-emerald-800 border-emerald-300', size: 'Large (50L)', color: 'Clear bag / Green text', price: '¥42', set: '10 bags (¥420)', items: 'Food and drink cans (juice, beer, canned food, etc.)' },
+          { type: 'Non-burnable (Bottles)', badge: 'bg-rose-50 text-rose-700 border-rose-300', size: 'Small (25L)', color: 'Clear bag / Red text', price: '¥30', set: '10 bags (¥300)', items: 'Food and drink glass bottles (juice, liquor, seasoning bottles, etc.)' },
+          { type: 'Bulky Garbage', badge: 'bg-purple-50 text-purple-700 border-purple-300', size: 'Disposal Sticker', color: 'Sticker', price: '¥54', set: '1 sticker (¥54)', items: 'Items too large for designated bags (furniture, futons, etc.)' }
         ],
-        newYearTitle: 'Year-End & New Year Garbage Collection (3 Districts / 6 Categories)',
-        newYearSubtitle: 'Final year-end collection dates and New Year start dates by district.',
-        newYearHeaders: ['Garbage Category', 'Final Year-End Collection', 'New Year Collection Start'],
+        newYearTitle: 'Year-End & New Year Collection Schedule (3 Areas / 6 Items)',
+        newYearSubtitle: 'List of year-end final collection dates and New Year start dates by area.',
+        newYearHeaders: ['Garbage Type', 'Year-End Final Date', 'New Year Start Date'],
         newYearDistricts: [
           {
-            title: 'Shiida District (JR Line / Sea Side)',
+            title: 'Shiida Area (JR Line - Sea Side)',
             rows: [
-              ['Burnable Garbage', 'Dec 29 (Tue)', 'Regular from Jan 5 (Tue)'],
-              ['Other Non-burnables', 'Dec 28 (Mon)', 'Regular from Jan 4 (Mon)'],
-              ['Beverage/Food Cans', 'Dec 28 (Mon)', 'Regular from Jan 4 (Mon)'],
-              ['Beverage/Food Bottles', 'Dec 24 (Thu)', 'Regular from Jan 7 (Thu)'],
-              ['Recyclables & Old Paper', 'Dec 24 (Thu)', 'Regular from Jan 7 (Thu)'],
-              ['Bulky Garbage', 'Dec 16 (Wed)', 'Regular from Jan 20 (Wed)']
+              ['Burnable Garbage', 'Tue, Dec 29', 'Regular collection from Tue, Jan 5'],
+              ['Others', 'Mon, Dec 28', 'Regular collection from Mon, Jan 4'],
+              ['Food/Drink Cans', 'Mon, Dec 28', 'Regular collection from Mon, Jan 4'],
+              ['Food/Drink Bottles', 'Thu, Dec 24', 'Regular collection from Thu, Jan 7'],
+              ['Recyclables & Old Paper', 'Thu, Dec 24', 'Regular collection from Thu, Jan 7'],
+              ['Bulky Garbage', 'Wed, Dec 16', 'Regular collection from Wed, Jan 20']
             ]
           },
           {
-            title: 'Shiida District (JR Line / Mountain Side)',
+            title: 'Shiida Area (JR Line - Mountain Side)',
             rows: [
-              ['Burnable Garbage', 'Dec 28 (Mon)', 'Regular from Jan 4 (Mon)'],
-              ['Other Non-burnables', 'Dec 29 (Tue)', 'Regular from Jan 5 (Tue)'],
-              ['Beverage/Food Cans', 'Dec 29 (Tue)', 'Regular from Jan 5 (Tue)'],
-              ['Beverage/Food Bottles', 'Dec 25 (Fri)', 'Regular from Jan 8 (Fri)'],
-              ['Recyclables & Old Paper', 'Dec 25 (Fri)', 'Regular from Jan 8 (Fri)'],
-              ['Bulky Garbage', 'Dec 2–23 (Wed)', 'Regular from Jan 6–27 (Wed)']
+              ['Burnable Garbage', 'Mon, Dec 28', 'Regular collection from Mon, Jan 4'],
+              ['Others', 'Tue, Dec 29', 'Regular collection from Tue, Jan 5'],
+              ['Food/Drink Cans', 'Tue, Dec 29', 'Regular collection from Tue, Jan 5'],
+              ['Food/Drink Bottles', 'Fri, Dec 25', 'Regular collection from Fri, Jan 8'],
+              ['Recyclables & Old Paper', 'Fri, Dec 25', 'Regular collection from Fri, Jan 8'],
+              ['Bulky Garbage', 'Wed, Dec 2–23', 'Regular collection from Wed, Jan 6–27']
             ]
           },
           {
-            title: 'Tsuiki District',
+            title: 'Tsuiki Area',
             rows: [
-              ['Burnable Garbage', 'Dec 29 (Tue)', 'Regular from Jan 5 (Tue)'],
-              ['Other Non-burnables', 'Dec 24 (Thu)', 'Regular from Jan 7 (Thu)'],
-              ['Beverage/Food Cans', 'Dec 16 (Wed)', 'Regular from Jan 6 (Wed)'],
-              ['Beverage/Food Bottles', 'Dec 28 (Mon)', 'Regular from Jan 4 (Mon)'],
-              ['Recyclables & Old Paper', 'Dec 28 (Mon)', 'Regular from Jan 4 (Mon)'],
-              ['Bulky Garbage', 'Dec 23 (Wed)', 'Regular from Jan 27 (Wed)']
+              ['Burnable Garbage', 'Tue, Dec 29', 'Regular collection from Tue, Jan 5'],
+              ['Others', 'Thu, Dec 24', 'Regular collection from Thu, Jan 7'],
+              ['Food/Drink Cans', 'Wed, Dec 16', 'Regular collection from Wed, Jan 6'],
+              ['Food/Drink Bottles', 'Mon, Dec 28', 'Regular collection from Mon, Jan 4'],
+              ['Recyclables & Old Paper', 'Mon, Dec 28', 'Regular collection from Mon, Jan 4'],
+              ['Bulky Garbage', 'Wed, Dec 23', 'Regular collection from Wed, Jan 27']
             ]
           }
         ],
         notifTitle: 'Push Notification Schedule (00:00–23:59)',
-        notifSubtitle: '1. Select "Day Before" or "Same Day", 2. Set the time and add your reminder.',
+        notifSubtitle: '1. Select "Day Before" or "Same Day", then 2. Set the time and add a reminder.',
         notifStep1: '1. Select Notification Day',
         notifPrev: 'Day Before',
         notifSame: 'Same Day',
         notifStep2: '2. Set Notification Time',
-        notifHour: 'Hr',
-        notifMin: 'Min',
-        notifAdd: '+ Add Schedule',
-        notifEmpty: 'No scheduled notifications. Use "+ Add Schedule" above to set a reminder.',
+        notifHour: 'h',
+        notifMin: 'm',
+        notifAdd: '+ Add Reminder',
+        notifEmpty: 'No reminders added yet. Choose hour/minute above and click "+ Add Reminder".',
         notifTestBtn: 'Send Test Push Notification',
-        notifFootnote: '* Enabling browser notifications sends both OS notifications and in-app banners with a chime. (If denied, only in-app banners will appear.)',
-        osStatusUnsupported: 'OS Push Unsupported (In-App Only)',
-        osStatusGranted: 'OS Push: Allowed (OS + In-App)',
-        osStatusDenied: 'OS Push: Denied (In-App Only)',
-        osStatusDefault: 'OS Push: Not Set (Prompted on Add/Test)',
-        langPageTitle: '表示言語 / Language',
-        langPageSubtitle: 'Select your preferred language from the list below.',
-        toastSaved: label => `Settings saved for "${label}"`,
-        toastGeoLoading: 'Detecting current location...',
-        toastGeoSuccess: label => `Detected "${label}" from your location`,
-        toastGeoFail: 'Location permission denied. Please choose from the dropdown.',
-        toastGeoUnsupported: 'Geolocation is not supported by your browser.',
-        toastDupNotif: 'That day and time is already scheduled.',
-        toastAddedNotifOs: (d, h, m) => `Scheduled ${d} ${h}:${m} (OS + In-App Notification)`,
-        toastAddedNotifApp: (d, h, m) => `Scheduled ${d} ${h}:${m} (In-App Notification Only)`,
-        toastRemovedNotif: 'Removed scheduled notification',
-        testNotifTitle: d => `[CHIKUJO ECO] ${d} Garbage Reminder`,
-        testNotifBody: items => items.length > 0
-          ? `Tomorrow's collection: ${items.join(', ')}. Please put out by 7:30 AM.`
-          : 'No collection scheduled for tomorrow (Test). Please put out by 7:30 AM.',
+        notifFootnote: '* When browser notifications are allowed, reminders arrive via OS notifications in addition to in-app banners and chimes.',
+        osStatusUnsupported: 'OS Push Unsupported (In-App Banner Active)',
+        osStatusGranted: 'OS Push Notifications: Allowed',
+        osStatusDenied: 'OS Notifications Blocked (In-App Banner Active)',
+        osStatusDefault: 'OS Notifications: Not Yet Permitted',
+        langPageTitle: 'Display Language / Language',
+        langPageSubtitle: 'Select your preferred display language.',
+        toastGeoLoading: 'Detecting area from your current location...',
+        toastGeoSuccess: (d) => `Detected "${d}" from your location`,
+        toastDupNotif: 'A reminder for this day and time is already registered',
+        toastAddedNotifOs: (day, h, m) => `Added reminder (${day} ${h}:${m}) and enabled OS notifications`,
+        toastAddedNotifApp: (day, h, m) => `Added reminder (${day} ${h}:${m}) (In-app banner & chime active)`,
+        toastRemovedNotif: 'Reminder removed',
+        toastSaved: (summary) => `Settings saved (${summary})`,
+        toastSummaryAreaSet: (d) => `Area/Location: ${d}`,
+        toastSummaryAreaUnset: 'Area/Location: Unset',
+        toastSummaryNotif: (n) => `Reminders: ${n}`,
+        toastSummaryLang: 'Language: English',
+        toastSummaryFont: (f) => `Text Size: ${f}`,
+        testNotifTitle: (d) => `[Test] CHIKUJO ECO (${d})`,
+        testNotifBody: (items) => items.length > 0 ? `Tomorrow's collection: ${items.join(', ')} (Put out by 7:30 AM)` : 'No scheduled garbage collection tomorrow.',
         testBadgeOs: 'Test Notification (OS + In-App)',
-        testBadgeApp: 'Test Notification (In-App Only)',
-        schedNotifTitle: (d, dayP) => `[CHIKUJO ECO] ${d} (${dayP} Collection)`,
-        schedNotifBody: (dayP, items, h, m) => items.length > 0
-          ? `${dayP} is collection day for: ${items.join(', ')}. Please put out by 7:30 AM.`
-          : `No regular collection scheduled for ${dayP}. (Reminder ${h}:${m})`,
+        testBadgeApp: 'Test Notification (In-App)',
         dayTomorrow: 'Tomorrow',
         dayToday: 'Today',
+        schedNotifTitle: (d, dayPrefix) => `[CHIKUJO ECO] ${d} - ${dayPrefix}'s Garbage Reminder`,
+        schedNotifBody: (dayPrefix, items, h, m) => items.length > 0 ? `${dayPrefix}'s collection: ${items.join(', ')} (By 7:30 AM | ${h}:${m})` : `No regular collection scheduled for ${dayPrefix}. (${h}:${m})`,
         badgePrev: 'Day-Before Reminder',
         badgeSame: 'Same-Day Reminder'
       },
@@ -1635,25 +1595,25 @@
         navBagColorBtn: '봉투 색상',
         settingsBtn: '설정',
         heroCatchcopy: '쓰레기를 올바르게 분리배출하여 깨끗한 지쿠조마치를 만들어요!',
-        heroDistrictUnset: '가져올 수 없거나 미설정일 가능성이 있습니다.',
+        heroDistrictUnset: '가져올 수 없거나 미설정 상태일 수 있습니다.',
         heroCheckSchedule: '수거 요일 확인하기',
-        installGuideBtn: '앱 설치 방법 (iPhone・Android・Windows・Mac・iPad・ChromeOS 지원)',
+        installGuideBtn: '앱 설치 방법 (iPhone·Android·Windows·Mac·iPad·ChromeOS 지원)',
         searchTitle: '쓰레기·가전제품 이름으로 검색',
-        searchSubtitle: '버리고 싶은 쓰레기 이름을 입력하세요. 日本語·English·한국어·中文 검색을 지원합니다.',
-        searchPlaceholder: '예: 페트병, TV, 냉장고, 보조배터리, 우산...',
+        searchSubtitle: '버리고 싶은 쓰레기 이름을 입력하세요. 일본어·English·한국어·中文 검색을 지원합니다.',
+        searchPlaceholder: '예: 페트병, TV, 냉장고, 塑料瓶, 우산, 책상',
         searchBtn: '검색하기',
-        delimiterNote: '구분 예: 페트병, 우산 / 책상 ※공백·쉼표·슬래시로 여러 항목을 동시에 검색할 수 있습니다.',
+        delimiterNote: '구분 예: 페트병, 우산 / 책상 ※공백·쉼표·슬래시로 여러 품목을 동시에 검색할 수 있습니다.',
         searchPrompt: '키워드를 입력하여 검색해 주세요',
-        searchCount: (q, n) => `「${q}」 검색 결과: ${n}건`,
+        searchCount: (q, n) => `"${q}" 검색 결과: ${n}건`,
         noMatchTitle: '일치하는 쓰레기·가전제품을 찾을 수 없습니다.',
-        noMatchSub: '다른 표현(예: 「스마트폰」「건전지」「소형가전」「우산」 등)으로 검색해 보세요.',
+        noMatchSub: '다른 표현(예: "스마트폰", "건전지", "소형가전", "우산" 등)으로 다시 검색해 보세요.',
         bagPrefix: '지정 봉투: ',
         howToPrefix: '배출 방법: ',
         boxListBtn: '수거함 설치 장소 목록 보기',
-        bulkyWord: '대형 쓰레기',
+        bulkyWord: '대형',
         quickTags: [
           { key: 'petBottle', label: '페트병', query: '페트병' },
-          { key: 'tv', label: '텔레비전', query: '텔레비전' },
+          { key: 'tv', label: 'TV', query: 'TV' },
           { key: 'fridge', label: '냉장고', query: '냉장고' },
           { key: 'batteryPack', label: '보조배터리', query: '보조배터리' },
           { key: 'umbrella', label: '우산', query: '우산' },
@@ -1662,50 +1622,51 @@
           { key: 'bottle', label: '병', query: '병' }
         ],
         catTitle: '지쿠조마치 지정 쓰레기봉투·구분',
-        catSubtitle: '수거 구분별 주요 품목 예시입니다. 분리하여 지정 봉투 또는 처리 스티커를 붙여 배출하세요.',
-        catCards: ['가연성 쓰레기', '음식료용 캔', '음식료용 병', '기타 불연성', '대형 쓰레기'],
+        catSubtitle: '수거 구분별 주요 쓰레기 예시입니다. 분리하여 지정 봉투 또는 처리 스티커로 배출해 주세요.',
+        catCards: ['가연성 쓰레기', '음식료용 캔', '음식료용 병', '기타류(불연성)', '대형 쓰레기'],
         catItems: {
           foodWaste: '음식물 쓰레기',
-          petBottle: '페트병',
+          paperWaste: '종이 조각',
           drinkCan: '음료 캔',
           cannedFood: '통조림 캔',
           drinkBottle: '음료수 병',
           jamJar: '잼 병',
           umbrella: '우산',
-          dryBattery: '건전지',
+          plasticWrap: '플라스틱 포장',
           chair: '의자',
           desk: '책상'
         },
         disclaimerTitle: '【면책 조항】',
-        disclaimerBody: '본 앱(CHIKUJO ECO)은 지쿠조마치 공식 분리배출 규정 및 수거 일정을 바탕으로 제작된 비공식 안내 가이드입니다. 정보의 정확성을 위해 노력하고 있으나 완전성을 보장하지는 않습니다. 본 앱 이용으로 발생한 손해에 대해 책임을 지지 않으므로 정확한 수거일과 배출 방법은 반드시 지쿠조마치 공식 홈페이지 또는 배포된 수거 달력을 확인해 주세요.',
+        disclaimerBody: '본 앱(CHIKUJO ECO)은 지쿠조마치 공식 분리배출 규정과 수거 일정을 바탕으로 제작된 비공식 안내 가이드입니다. 정확한 수거일과 분리배출 방법은 반드시 지쿠조마치 공식 홈페이지 또는 배포된 수거 달력을 확인해 주세요.',
         installTitle: '앱 설치 방법',
-        installBanner: '스마트폰이나 PC 홈 화면·바탕화면에 둥근 「CHIKUJO ECO」 아이콘을 추가하여 앱처럼 바로 실행할 수 있습니다.',
+        installBanner: '스마트폰이나 PC 홈 화면·바탕화면에 둥근 "CHIKUJO ECO" 아이콘을 추가하여 앱처럼 바로 실행할 수 있습니다.',
         installAll: '전체 보기',
         closeBtn: '닫기',
-        saveBtn: '설정 저장하기',
+        saveBtn: '설정 저장',
         installCards: [
-          { os: 'iphone', title: 'iPhone (Safari / Chrome) 설치 방법', steps: ['Safari(또는 Chrome)에서 이 페이지를 엽니다.', '화면 하단(또는 우측 상단)의 「공유」 아이콘을 탭합니다.', '아래로 스크롤하여 「홈 화면에 추가」를 탭합니다.', '둥근 「CHIKUJO ECO」 아이콘과 이름을 확인하고 우측 상단 「추가」를 누릅니다.'] },
-          { os: 'ipad', title: 'iPad (Safari / Chrome) 설치 방법', steps: ['Safari(또는 Chrome)에서 이 페이지를 엽니다.', '우측 상단 주소창 옆의 「공유」 아이콘을 탭합니다.', '목록에서 「홈 화면에 추가」를 탭합니다.', '우측 상단 「추가」를 누르면 홈 화면에 아이콘이 생성됩니다.'] },
-          { os: 'android', title: 'Android (Chrome / Edge) 설치 방법', steps: ['Google Chrome(또는 Microsoft Edge)에서 이 페이지를 엽니다.', '우측 상단 메뉴 버튼(「⋮」 또는 「…」)을 탭합니다.', '「앱 설치」 또는 「홈 화면에 추가」를 탭합니다.', '확인 창에서 「설치」 또는 「추가」를 누르면 완료됩니다.'] },
-          { os: 'windows', title: 'Windows (Chrome / Edge) 설치 방법', steps: ['Google Chrome 또는 Microsoft Edge에서 이 페이지를 엽니다.', '주소창 우측 끝의 「설치」 아이콘을 클릭하거나 우측 상단 「…」→「앱」→「이 사이트를 앱으로 설치」를 클릭합니다.', '「설치」를 누르면 바탕화면 및 시작 메뉴에 추가됩니다.'] },
-          { os: 'mac', title: 'Mac (Safari / Chrome) 설치 방법', steps: ['Safari: 메뉴 막대에서 「파일」→「Dock에 추가」를 클릭 후 「추가」를 선택합니다.', 'Chrome: 주소창 우측 끝의 설치 아이콘을 클릭하여 추가합니다.'] },
-          { os: 'chromeos', title: 'ChromeOS (Chromebook) 설치 방법', steps: ['Google Chrome에서 이 페이지를 엽니다.', '주소창 우측 끝의 「설치」 아이콘(또는 「⋮」→「저장 및 공유」→「페이지를 앱으로 설치」)을 클릭합니다.', '하단 런처에 아이콘이 추가됩니다.'] }
+          { os: 'iphone', title: 'iPhone(Safari / Chrome) 설치 방법', steps: ['Safari(또는 Chrome)로 이 페이지를 엽니다.', '화면 하단(또는 우측 상단)의 "공유" 버튼을 탭합니다.', '메뉴를 아래로 스크롤하여 "홈 화면에 추가"를 탭합니다.', '우측 상단의 "추가"를 탭하면 홈 화면에 아이콘이 추가됩니다.'] },
+          { os: 'ipad', title: 'iPad(Safari / Chrome) 설치 방법', steps: ['Safari(또는 Chrome)로 이 페이지를 엽니다.', '우측 상단 주소창 옆의 "공유" 버튼을 탭합니다.', '"홈 화면에 추가"를 선택한 후 "추가"를 탭합니다.'] },
+          { os: 'android', title: 'Android(Chrome / Edge) 설치 방법', steps: ['Google Chrome(또는 Microsoft Edge)으로 이 페이지를 엽니다.', '우측 상단 메뉴("⋮" 또는 "…")를 탭합니다.', '"앱 설치" 또는 "홈 화면에 추가"를 탭한 후 확인을 누릅니다.'] },
+          { os: 'windows', title: 'Windows(Chrome / Edge) 설치 방법', steps: ['Google Chrome 또는 Microsoft Edge에서 이 페이지를 엽니다.', '주소창 오른쪽의 "설치" 아이콘을 클릭하여 설치합니다.'] },
+          { os: 'mac', title: 'Mac(Safari / Chrome) 설치 방법', steps: ['Safari: 메뉴 막대의 "파일" → "Dock에 추가"를 클릭합니다.', 'Chrome: 주소창 오른쪽의 설치 아이콘을 클릭합니다.'] },
+          { os: 'chromeos', title: 'ChromeOS(Chromebook) 설치 방법', steps: ['Google Chrome에서 이 페이지를 열고 주소창 오른쪽의 "설치" 아이콘을 클릭합니다.'] }
         ],
         boxTitle: '수거함 설치 장소 목록',
-        boxBanner: '※아래 5개 시설 모두 「사용 완료 소형가전」「소형 충전식 전지」「건전지」 3종류를 모두 수거합니다.',
-        boxHeaders: ['시설명', '소재지', '수거함 설치 위치'],
+        boxBanner: '※아래 5개 시설 모두에서 "폐소형가전", "소형 충전식 전지", "건전지" 3종류를 모두 수거합니다.',
+        boxHeaders: ['시설명', '소재지', '수거함 설치 위치', '지도'],
+        boxMapBtn: 'Google 지도 열기',
         boxRows: [
-          ['지쿠조마치 사무소 시이다 본청', '지쿠조마치 시이다 891-2', '1층 입구'],
-          ['지쿠조마치 사무소 쓰이키 지소', '지쿠조마치 쓰이키 1096', '1층 로비'],
-          ['지쿠조마치 문화회관 코마레', '지쿠조마치 시이다 962-8', '1층 입구(분수 앞)'],
-          ['지쿠조마치 커뮤니티센터(소피아)', '지쿠조마치 쓰이키 253-1', '1층 입구'],
-          ['지쿠조마치 중앙공민관', '지쿠조마치 다카쓰카 756', '1층 입구']
+          ['지쿠조마치 사무소 시이다 본청', '지쿠조마치 시이다 891-2', '1층 입구', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E5%BD%B9%E5%A0%B4%20%E6%A4%8E%E7%94%B0%E6%9C%AC%E5%BA%81'],
+          ['지쿠조마치 사무소 쓰이키 지소', '지쿠조마치 쓰이키 1096', '1층 로비', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E5%BD%B9%E5%A0%B4%20%E7%AF%89%E5%9F%8E%E6%94%AF%E6%89%80'],
+          ['지쿠조마치 문화회관 코마레', '지쿠조마치 시이다 962-8', '1층 입구(분수 앞)', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8%E3%82%B3%E3%83%9E%E3%83%BC%E3%83%AC'],
+          ['지쿠조마치 커뮤니티센터(소피아)', '지쿠조마치 쓰이키 253-1', '1층 입구', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E3%82%B3%E3%83%9F%E3%83%A5%E3%83%8B%E3%83%86%E3%82%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%82%BD%E3%83%94%E3%82%A2'],
+          ['지쿠조마치 중앙공민관', '지쿠조마치 다카쓰카 756', '1층 입구', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E4%B8%AD%E5%A4%AE%E5%85%AC%E6%B0%91%E9%A4%A8']
         ],
         settingsTitle: '설정',
         navItems: {
           area: '지역·주소 설정',
           schedule: '수거 구분 요일',
-          bagPrices: '지쿠조마치 지정봉투 가격',
+          bagPrices: '지정 쓰레기봉투 가격',
           newYear: '연말연시 쓰레기 수거',
           notifications: '알림',
           language: '언어',
@@ -1715,131 +1676,99 @@
         },
         licensePage: {
           title: '라이선스 정보·사용 API·외부 연동',
-          subtitle: '본 앱(CHIKUJO ECO)에서 사용 중인 지도 데이터·오픈소스 라이브러리·Web API·외부 서비스 목록입니다.',
+          subtitle: '본 앱(CHIKUJO ECO)에서 사용하는 지도 데이터·오픈소스 라이브러리·Web API 목록입니다.',
           items: [
-            {
-              name: '일본 국토지리원 지리원 타일 (표준 지도)',
-              category: '지도 타일 API·지리 데이터',
-              badge: 'bg-blue-50 text-chikujo-700 border-blue-200',
-              license: '국토지리원 콘텐츠 이용약관 (출처: 국토지리원)',
-              desc: '지역·주소 설정 화면의 지도 표시에 사용됩니다.'
-            },
-            {
-              name: 'Leaflet (v1.9.4)',
-              category: '지도 렌더링 라이브러리',
-              badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-              license: 'BSD 2-Clause "Simplified" License (© Vladimir Agafonkin)',
-              desc: '인터랙티브 지도 조작 및 마커 표시에 사용됩니다.'
-            },
-            {
-              name: 'Tailwind CSS',
-              category: 'UI 스타일링 프레임워크',
-              badge: 'bg-sky-50 text-sky-700 border-sky-200',
-              license: 'MIT License (© Tailwind Labs, Inc.)',
-              desc: '반응형 디자인 및 화면 레이아웃 구성에 사용됩니다.'
-            },
-            {
-              name: 'Google Fonts (Inter / Noto Sans JP)',
-              category: '웹 폰트 API',
-              badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-              license: 'SIL Open Font License 1.1',
-              desc: '다국어 가독성을 높이는 웹 폰트 표시에 사용됩니다.'
-            },
-            {
-              name: '브라우저 표준 Web API (Geolocation / Notifications / Web Audio / Web Storage)',
-              category: '기기·브라우저 연동 API',
-              badge: 'bg-teal-50 text-teal-800 border-teal-200',
-              license: 'W3C / WHATWG 표준 사양 (외부 서버로 개인정보 미전송)',
-              desc: '현재 위치 기반 지구 판정, OS 푸시 알림, 알림음 재생, 기기 내 설정 저장에 사용됩니다.'
-            },
-            {
-              name: 'Google 설문지 (Google Forms)',
-              category: '외부 양식 연동',
-              badge: 'bg-purple-50 text-purple-700 border-purple-200',
-              license: 'Google 서비스 약관 및 개인정보처리방침',
-              desc: '초기화·문의하기 메뉴에서 데이터 추가 요청 및 오류 제보를 접수하기 위해 연동됩니다.'
-            }
+            { name: '국토지리원 지리원 타일(표준 지도)', category: '지도 타일 데이터', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', desc: '지역·주소 설정 화면의 지쿠조마치 지도 표시에 사용됩니다.', license: '출처: 국토지리원 (GSI)' },
+            { name: 'Leaflet (v1.9.4)', category: 'JavaScript 지도 라이브러리', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', desc: '지도 렌더링, 줌 및 핀 표시에 사용됩니다.', license: 'BSD 2-Clause License' },
+            { name: 'Tailwind CSS & Google Fonts', category: 'UI 스타일링·웹 폰트', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', desc: '화면 레이아웃 및 다국어 폰트 표시에 사용됩니다.', license: 'MIT License / SIL Open Font License 1.1' },
+            { name: '브라우저 표준 Web API (Geolocation / Notification / Web Audio / localStorage)', category: '브라우저 내장 기능', badge: 'bg-slate-100 text-slate-700 border-slate-300', desc: '현재 위치 판별, 푸시 알림·차임벨 재생 및 설정 저장에 사용됩니다.', license: 'W3C / WHATWG Web Standard APIs' }
           ]
         },
         resetContact: {
           resetTitle: '설정 초기화',
-          resetDesc: '저장된 지구 설정·예약 알림·글자 크기·언어 설정을 초기 상태로 되돌립니다.',
+          resetDesc: '저장된 지역 설정·예약 알림·글자 크기·언어 설정을 초기 상태로 되돌립니다.',
           resetBtn: '설정 초기화하기',
           confirmPrompt: '정말 모든 설정을 초기화하시겠습니까?',
           confirmYes: '초기화',
           confirmCancel: '취소',
           toastResetDone: '모든 설정이 초기 상태로 되돌아갔습니다',
-          contactTitle: '문의 및 의견 보내기',
-          contactDesc: '분리배출 데이터 추가 요청이나 오류 제보는 아래 문의 양식을 통해 보내주세요.',
-          contactLink: '문의·의견 양식 열기'
+          contactTitle: '문의 및 의견',
+          contactDesc: '분리배출 데이터 추가 요청이나 오류 신고는 아래 문의 폼으로 보내주세요.',
+          contactLink: '문의·의견 폼 열기'
         },
         fontSizeTitle: '글자 크기',
-        fontSizeSubtitle: '앱 전체의 글자 크기를 「대·중·소」 중에서 선택할 수 있습니다.',
-        fontSizeLarge: '대',
-        fontSizeLargeDesc: '큰 글씨로 보기 쉽게 표시',
-        fontSizeMedium: '중',
+        fontSizeSubtitle: '앱 전체의 글자 크기를 "크게·보통·작게" 중에서 선택할 수 있습니다.',
+        fontSizeLarge: '크게',
+        fontSizeLargeDesc: '큰 글씨로 보기 편하게 표시',
+        fontSizeMedium: '보통',
         fontSizeMediumDesc: '표준 글자 크기',
-        fontSizeSmall: '소',
-        fontSizeSmallDesc: '작고 컴팩트하게 표시',
+        fontSizeSmall: '작게',
+        fontSizeSmallDesc: '컴팩트하게 표시',
+        areaPageTitle: '거주 중인 수거 구역 선택',
+        areaPageSubtitle: '지역을 선택하면 해당 구역의 수거 구분과 요일을 확인할 수 있습니다.',
+        areaGeolocateBtn: '현재 위치에서 지구와 주소 가져오기',
+        latLngCaption: '가져온 위도·경도',
+        latLngUnset: '위치 정보가 미설정 상태입니다. 설정에서 "지역·주소 설정"을 누른 뒤 "현재 위치에서 지구와 주소 가져오기" 버튼을 눌러 주세요.',
+        latLngGpsError: 'GPS 미탑재 또는 위도·경도를 가져올 수 없습니다.',
+        latLngFormat: (lat, lng, label) => `위도: ${lat} / 경도: ${lng} (자동 판별: ${label})`,
+        latLngManualFormat: (label) => `수동 선택 중 (${label}) ※GPS 좌표 미취득`,
+        districtSelectUnset: '미설정 또는 위치 정보를 가져올 수 없습니다. 잠시 후 다시 시도해 주세요.',
         districts: {
           shiida_sea: '시이다 지구 (JR 연선·바다 쪽)',
-          shiida_mountain: '시이다 지구 (산 쪽)',
+          shiida_mountain: '시이다 지구 (JR 연선·산 쪽)',
           tsuiki: '쓰이키 지구'
         },
-        districtSelectUnset: '미설정이거나 위치 정보를 가져올 수 없는 상태입니다. 잠시 후 다시 시도해 주세요.',
-        areaPageTitle: '거주 중인 수거 구역 선택',
-        areaPageSubtitle: '지역을 선택하면 해당 구역의 수거 구분 및 요일을 확인할 수 있습니다.',
-        areaGeolocateBtn: '현재 위치에서 지구 및 주소 가져오기',
-        latLngCaption: '가져온 위도·경도',
-        latLngUnset: '위치 정보가 설정되지 않았습니다. 설정에서 「지역·주소 설정」을 누른 뒤 「현재 위치에서 지구 및 주소 가져오기」 버튼을 눌러 주세요.',
-        latLngGpsError: 'GPS가 탑재되어 있지 않거나 위도·경도를 가져올 수 없습니다.',
-        latLngManualFormat: label => `수동 선택 지구: ${label} (GPS 위도·경도 미취득)`,
-        latLngFormat: (lat, lng, label) => `위도: ${lat} / 경도: ${lng} (판정: ${label})`,
-        scheduleHeading: label => `${label} - 수거 구분 요일 (공식 일정)`,
+        scheduleHeading: (d) => `${d} - 수거 구분 요일 (공식 일정)`,
+        scheduleUnsetHeading: '수거 구분 요일 (공식 일정)',
+        scheduleUnsetMessage: '위치 정보를 가져오지 않았기 때문에 표시할 수 없습니다.',
         scheduleSubheading: '평상시 수거 요일 목록입니다. 수거일 아침 7:30까지 배출해 주세요.',
-        scheduleFootnote: '※위는 자치회·지구 단위의 정기 일정입니다. 공휴일 대체 수거나 세부 일정은 마을 최신 달력을 확인해 주세요.',
+        scheduleFootnote: '※대형 쓰레기: 시이다 지구(바다 쪽)는 짝수 달만 첫째 주 수요일(신카이, 하마미야, 히가시타카쓰카)·셋째 주 수요일(시이다나카, 시이다니시, 시이다히가시, 미나토 지구, 니시타카쓰카)입니다.',
         scheduleLabels: {
           burnable: '가연성 쓰레기',
-          others: '기타 불연성',
+          others: '기타류',
           cans: '음식료용 캔',
           bottles: '음식료용 병',
-          recyclables: '자원물·헌 종이',
+          recyclables: '자원 쓰레기 (폐지·헌옷)',
           bulky: '대형 쓰레기',
-          monThu: '월요일·목요일',
-          tueFri: '화요일·금요일',
+          hazardous: '유해 쓰레기',
+          tueFri: '매주 화·금요일',
+          monThu: '매주 월요일·목요일',
+          monWeekly: '매주 월요일',
+          thuWeekly: '매주 목요일',
           thuBi: '목요일 (격주)',
-          monBi: '월요일 (격주)',
           friBi: '금요일 (격주)',
+          monBi: '월요일 (격주)',
           tueBi: '화요일 (격주)',
-          wedBi: '수요일 (격주)',
-          wed3: '셋째 주 수요일 (지구별 일정)',
-          wed4: '넷째 주 수요일 (지구별 일정)',
-          wed2: '둘째 주 수요일 (지구별 일정)'
+          wed123: '첫째·둘째·셋째 주 수요일',
+          wed1or3Sea: '짝수 달만 첫째 주 수요일(신카이, 하마미야, 히가시타카쓰카) 셋째 주 수요일(시이다나카, 시이다니시, 시이다히가시, 미나토 지구, 니시타카쓰카)',
+          wed1to4Mountain: '짝수 달 첫째~넷째 주 수요일 (행정구별)',
+          wed4Tsuiki: '매월 넷째 주 수요일 (짝수 달: 가연성만 / 홀수 달: 불연성만)',
+          anytimeBox: '수시 (수거함 등)'
         },
         bagPricesTitle: '지쿠조마치 지정 쓰레기봉투 가격',
-        bagPricesSubtitle: '지쿠조마치 지정 쓰레기봉투 및 대형 쓰레기 스티커 가격표입니다.',
+        bagPricesSubtitle: '지쿠조마치 지정 쓰레기봉투·대형 쓰레기 스티커 가격 일람입니다.',
         bagHeaders: ['쓰레기 종류', '크기·용량', '봉투 색상·글씨', '1장당 요금', '판매 단위 (세트 가격)', '주요 대상 품목'],
         bagRows: [
-          { type: '가연성 쓰레기', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '대 (50L)', color: '녹색 봉투·빨간 글씨', price: '31엔', set: '10매입 (310엔)', items: '음식물 쓰레기, 종이류, 페트병, 플라스틱 용기포장 등' },
-          { type: '가연성 쓰레기', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '소 (25L)', color: '녹색 봉투·빨간 글씨', price: '16엔', set: '10매입 (160엔)', items: '(상동)' },
-          { type: '가연성 쓰레기', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '특소 (15L)', color: '녹색 봉투·빨간 글씨', price: '13엔', set: '10매입 (130엔)', items: '(상동)' },
-          { type: '불연성 (기타류)', badge: 'bg-amber-50 text-amber-800 border-amber-300', size: '대 (50L)', color: '노란 봉투·검은 글씨', price: '42엔', set: '10매입 (420엔)', items: '플라스틱 제품, 소형가전, 장난감, 금속류, 음식료 외 캔·병 등' },
-          { type: '불연성 (캔류)', badge: 'bg-emerald-50 text-emerald-700 border-emerald-300', size: '대 (50L)', color: '투명 봉투·녹색 글씨', price: '42엔', set: '10매입 (420엔)', items: '음식료용 캔 (주스, 맥주, 통조림 등)' },
-          { type: '불연성 (병류)', badge: 'bg-rose-50 text-rose-700 border-rose-300', size: '소 (25L)', color: '투명 봉투·빨간 글씨', price: '30엔', set: '10매입 (300엔)', items: '음식료용 병 (주스, 술, 조미료 병 등)' },
-          { type: '대형 쓰레기', badge: 'bg-purple-50 text-purple-700 border-purple-300', size: '처리 스티커', color: '스티커', price: '54엔', set: '1매 단위 (54엔)', items: '지정 봉투에 들어가지 않는 큰 물건 (가구, 이불 등)' }
+          { type: '가연성 쓰레기', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '대 (50L)', color: '초록 봉투·빨간 글씨', price: '31엔', set: '10장입 (310엔)', items: '음식물 쓰레기, 종이 조각, 페트병, 플라스틱 용기포장 등' },
+          { type: '가연성 쓰레기', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '소 (25L)', color: '초록 봉투·빨간 글씨', price: '16엔', set: '10장입 (160엔)', items: '(상동)' },
+          { type: '가연성 쓰레기', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '특소 (15L)', color: '초록 봉투·빨간 글씨', price: '13엔', set: '10장입 (130엔)', items: '(상동)' },
+          { type: '불연성 쓰레기 (기타류)', badge: 'bg-amber-50 text-amber-800 border-amber-300', size: '대 (50L)', color: '노란 봉투·검정 글씨 (구: 투명 봉투·노란 글씨)', price: '42엔', set: '10장입 (420엔)', items: '플라스틱 제품, 소형가전, 장난감, 금속류, 음식료 외 캔·병 등' },
+          { type: '불연성 쓰레기 (캔류)', badge: 'bg-emerald-50 text-emerald-800 border-emerald-300', size: '대 (50L)', color: '투명 봉투·초록 글씨', price: '42엔', set: '10장입 (420엔)', items: '음식료용 캔 (주스, 맥주, 통조림 등)' },
+          { type: '불연성 쓰레기 (병류)', badge: 'bg-rose-50 text-rose-700 border-rose-300', size: '소 (25L)', color: '투명 봉투·빨간 글씨', price: '30엔', set: '10장입 (300엔)', items: '음식료용 병 (주스, 술, 조미료 병 등)' },
+          { type: '대형 쓰레기', badge: 'bg-purple-50 text-purple-700 border-purple-300', size: '처리 스티커', color: '스티커', price: '54엔', set: '1장 단위 (54엔)', items: '지정 봉투에 들어가지 않는 크기의 물건 (가구, 이불 등)' }
         ],
-        newYearTitle: '연말연시 쓰레기 수거 일정 (3개 지구·6개 품목)',
-        newYearSubtitle: '지구별 연말 최종 수거일 및 연시 수거 시작일 목록입니다.',
+        newYearTitle: '연말연시 쓰레기 수거 일정 (3지구·6품목)',
+        newYearSubtitle: '지구별 연말 최종 수거일과 연시 수거 시작일 일람표입니다.',
         newYearHeaders: ['쓰레기 종류', '연말 최종 수거일', '연시 수거 시작일'],
         newYearDistricts: [
           {
             title: '시이다 지구 (JR 연선·바다 쪽)',
             rows: [
               ['가연성 쓰레기', '12월 29일 (화)', '1월 5일 (화)부터 정상 수거'],
-              ['기타 불연성', '12월 28일 (월)', '1월 4일 (월)부터 정상 수거'],
+              ['기타류', '12월 28일 (월)', '1월 4일 (월)부터 정상 수거'],
               ['음식료용 캔', '12월 28일 (월)', '1월 4일 (월)부터 정상 수거'],
               ['음식료용 병', '12월 24일 (목)', '1월 7일 (목)부터 정상 수거'],
-              ['자원물·헌 종이', '12월 24일 (목)', '1월 7일 (목)부터 정상 수거'],
+              ['자원물·폐지', '12월 24일 (목)', '1월 7일 (목)부터 정상 수거'],
               ['대형 쓰레기', '12월 16일 (수)', '1월 20일 (수)부터 정상 수거']
             ]
           },
@@ -1847,10 +1776,10 @@
             title: '시이다 지구 (JR 연선·산 쪽)',
             rows: [
               ['가연성 쓰레기', '12월 28일 (월)', '1월 4일 (월)부터 정상 수거'],
-              ['기타 불연성', '12월 29일 (화)', '1월 5일 (화)부터 정상 수거'],
+              ['기타류', '12월 29일 (화)', '1월 5일 (화)부터 정상 수거'],
               ['음식료용 캔', '12월 29일 (화)', '1월 5일 (화)부터 정상 수거'],
               ['음식료용 병', '12월 25일 (금)', '1월 8일 (금)부터 정상 수거'],
-              ['자원물·헌 종이', '12월 25일 (금)', '1월 8일 (금)부터 정상 수거'],
+              ['자원물·폐지', '12월 25일 (금)', '1월 8일 (금)부터 정상 수거'],
               ['대형 쓰레기', '12월 2일~23일 (수)', '1월 6일~27일 (수)부터 정상 수거']
             ]
           },
@@ -1858,55 +1787,54 @@
             title: '쓰이키 지구',
             rows: [
               ['가연성 쓰레기', '12월 29일 (화)', '1월 5일 (화)부터 정상 수거'],
-              ['기타 불연성', '12월 24일 (목)', '1월 7일 (목)부터 정상 수거'],
+              ['기타류', '12월 24일 (목)', '1월 7일 (목)부터 정상 수거'],
               ['음식료용 캔', '12월 16일 (수)', '1월 6일 (수)부터 정상 수거'],
               ['음식료용 병', '12월 28일 (월)', '1월 4일 (월)부터 정상 수거'],
-              ['자원물·헌 종이', '12월 28일 (월)', '1월 4일 (월)부터 정상 수거'],
+              ['자원물·폐지', '12월 28일 (월)', '1월 4일 (월)부터 정상 수거'],
               ['대형 쓰레기', '12월 23일 (수)', '1월 27일 (수)부터 정상 수거']
             ]
           }
         ],
         notifTitle: '푸시 알림 예약 설정 (00:00~23:59)',
-        notifSubtitle: '①「전날」 또는 「당일」을 선택하고, ②알림 시각을 설정하여 추가하세요.',
-        notifStep1: '① 알림을 받을 날 선택',
+        notifSubtitle: '① "전날" 또는 "당일"을 선택하고 ② 알림 시각을 설정해 추가하세요.',
+        notifStep1: '① 알림 받을 날 선택',
         notifPrev: '전날',
         notifSame: '당일',
         notifStep2: '② 푸시 알림 예약 시간 설정',
         notifHour: '시',
         notifMin: '분',
         notifAdd: '＋ 예약 추가',
-        notifEmpty: '예약된 알림 시각이 없습니다. 위의 「＋ 예약 추가」에서 시각을 설정해 주세요.',
-        notifTestBtn: '푸시 알림 테스트 알림 보내기',
-        notifFootnote: '※브라우저 알림을 허용하면 앱 내 배너·알림음과 함께 OS 알림으로도 전송됩니다. (허용되지 않은 경우 앱 내에만 표시됩니다)',
-        osStatusUnsupported: 'OS 알림 미지원 (앱 내 알림만 작동)',
-        osStatusGranted: 'OS 알림: 허용됨 (OS + 앱 내 수신)',
-        osStatusDenied: 'OS 알림: 차단됨 (앱 내에서만 수신)',
-        osStatusDefault: 'OS 알림: 미설정 (예약/테스트 시 확인)',
-        langPageTitle: '表示言語 / Language',
-        langPageSubtitle: '지원하는 언어 중에서 선택해 주세요 (위에서부터 순서대로 정렬되어 있습니다).',
-        toastSaved: label => `설정을 「${label}」(으)로 저장했습니다`,
-        toastGeoLoading: '현재 위치를 가져오는 중입니다...',
-        toastGeoSuccess: label => `현재 위치에서 「${label}」로 판정했습니다`,
-        toastGeoFail: '위치 정보 권한이 거부되었습니다. 목록에서 선택해 주세요.',
-        toastGeoUnsupported: '이 브라우저는 위치 정보 기능을 지원하지 않습니다.',
-        toastDupNotif: '같은 날짜·시각의 예약이 이미 추가되어 있습니다.',
-        toastAddedNotifOs: (d, h, m) => `${d} ${h}:${m} 알림을 예약했습니다 (OS + 앱 내 알림)`,
-        toastAddedNotifApp: (d, h, m) => `${d} ${h}:${m} 알림을 예약했습니다 (앱 내 알림만)`,
-        toastRemovedNotif: '예약 시각을 삭제했습니다',
-        testNotifTitle: d => `[CHIKUJO ECO] ${d} 쓰레기 배출 알림`,
-        testNotifBody: items => items.length > 0
-          ? `내일 수거 예정: ${items.join(', ')}. 아침 7:30까지 배출해 주세요.`
-          : '내일 정기 수거 예정이 없습니다 (테스트 알림). 아침 7:30까지 배출해 주세요.',
+        notifEmpty: '아직 추가된 예약이 없습니다. 위에서 시·분을 선택한 뒤 "＋ 예약 추가"를 눌러 주세요.',
+        notifTestBtn: '푸시 알림 테스트 보내기',
+        notifFootnote: '※브라우저 알림을 허용하면 앱 내 배너·알림음과 함께 OS 알림으로도 전송됩니다.',
+        osStatusUnsupported: 'OS 알림 미지원 (앱 내 배너로 동작)',
+        osStatusGranted: 'OS 푸시 알림: 허용됨',
+        osStatusDenied: 'OS 알림 차단됨 (앱 내 배너로 동작)',
+        osStatusDefault: 'OS 알림: 미허용',
+        langPageTitle: '표시 언어 / Language',
+        langPageSubtitle: '지원하는 언어 중 하나를 선택해 주세요.',
+        toastGeoLoading: '현재 위치에서 지구를 판별하고 있습니다...',
+        toastGeoSuccess: (d) => `현재 위치에서 "${d}"(으)로 판별되었습니다`,
+        toastDupNotif: '동일한 요일 구분·시각의 알림 예약이 이미 등록되어 있습니다',
+        toastAddedNotifOs: (day, h, m) => `알림 예약(${day} ${h}:${m})을 추가하고 OS 알림을 활성화했습니다`,
+        toastAddedNotifApp: (day, h, m) => `알림 예약(${day} ${h}:${m})을 추가했습니다`,
+        toastRemovedNotif: '알림 예약을 삭제했습니다',
+        toastSaved: (summary) => `설정을 저장했습니다 (${summary})`,
+        toastSummaryAreaSet: (d) => `지역·위치: ${d}`,
+        toastSummaryAreaUnset: '지역·위치: 미설정',
+        toastSummaryNotif: (n) => `알림 예약: ${n}건`,
+        toastSummaryLang: '언어: 한국어',
+        toastSummaryFont: (f) => `글자 크기: ${f}`,
+        testNotifTitle: (d) => `[테스트 알림] CHIKUJO ECO (${d})`,
+        testNotifBody: (items) => items.length > 0 ? `내일 수거 예정: ${items.join('·')} (아침 7:30까지 배출)` : '내일은 정기 수거 예정이 없습니다.',
         testBadgeOs: '테스트 알림 (OS + 앱 내)',
-        testBadgeApp: '테스트 알림 (앱 내 전용)',
-        schedNotifTitle: (d, dayP) => `[CHIKUJO ECO] ${d} (${dayP} 수거 알림)`,
-        schedNotifBody: (dayP, items, h, m) => items.length > 0
-          ? `${dayP}은(는) 「${items.join(', ')}」 수거일입니다. 아침 7:30까지 배출해 주세요.`
-          : `${dayP} 정기 수거 예정이 없습니다. (예약 시각 ${h}:${m} 알림)`,
+        testBadgeApp: '테스트 알림 (앱 내 배너)',
         dayTomorrow: '내일',
         dayToday: '오늘',
-        badgePrev: '전날 리마인더',
-        badgeSame: '당일 리마인더'
+        schedNotifTitle: (d, dayPrefix) => `[CHIKUJO ECO] ${d} ${dayPrefix} 쓰레기 배출 알림`,
+        schedNotifBody: (dayPrefix, items, h, m) => items.length > 0 ? `${dayPrefix} 수거 구분: ${items.join('·')} (아침 7:30까지 배출 | 예약 ${h}:${m})` : `${dayPrefix}은 정기 수거 예정이 없습니다. (예약 ${h}:${m})`,
+        badgePrev: '전날 리마인더 알림',
+        badgeSame: '당일 리마인더 알림'
       },
       zh: {
         docTitle: 'CHIKUJO ECO | 筑上町垃圾分类指南',
@@ -1916,23 +1844,23 @@
         navSearchBtn: '搜索',
         navBagColorBtn: '垃圾袋颜色',
         settingsBtn: '设置',
-        heroCatchcopy: '正确分类垃圾，共同建设美丽的筑上町！',
+        heroCatchcopy: '正确分类垃圾，共建美丽筑上町！',
         heroDistrictUnset: '无法获取或可能尚未设置。',
         heroCheckSchedule: '查看收集星期',
-        installGuideBtn: '应用安装方法（支持 iPhone・Android・Windows・Mac・iPad・ChromeOS）',
+        installGuideBtn: '应用安装方法（支持 iPhone·Android·Windows·Mac·iPad·ChromeOS）',
         searchTitle: '按垃圾·家电名称搜索',
-        searchSubtitle: '请输入要丢弃的物品名称。支持 日本語·English·한국어·中文 搜索。',
-        searchPlaceholder: '例：塑料瓶, TV, 冰箱, 充电宝, 雨伞...',
+        searchSubtitle: '请输入要丢弃的垃圾名称。支持日语、English、한국어、中文搜索。',
+        searchPlaceholder: '例：塑料瓶, TV, 냉장고, 相机, 雨伞, 桌子',
         searchBtn: '搜索',
-        delimiterNote: '分隔示例：塑料瓶、雨伞 / 桌子 ※可用空格、顿号、逗号、斜杠同时搜索多项。',
+        delimiterNote: '分隔示例：塑料瓶、雨伞 / 桌子 ※可用空格、顿号、逗号、斜杠同时搜索多个物品。',
         searchPrompt: '请输入关键词进行搜索',
         searchCount: (q, n) => `“${q}”的搜索结果：共 ${n} 项`,
         noMatchTitle: '未找到匹配的垃圾或家电。',
-        noMatchSub: '请尝试其他关键词（如“智能手机”“干电池”“小型家电”“雨伞”等）。',
+        noMatchSub: '请尝试更换关键词（例如：“手机”、“干电池”、“小型家电”、“雨伞”等）。',
         bagPrefix: '指定垃圾袋：',
         howToPrefix: '投放方法：',
         boxListBtn: '查看回收箱设置地点一览',
-        bulkyWord: '大件垃圾',
+        bulkyWord: '大件',
         quickTags: [
           { key: 'petBottle', label: '塑料瓶', query: '塑料瓶' },
           { key: 'tv', label: '电视', query: '电视' },
@@ -1944,44 +1872,45 @@
           { key: 'bottle', label: '玻璃瓶', query: '玻璃瓶' }
         ],
         catTitle: '筑上町指定垃圾袋·分类',
-        catSubtitle: '各类别的常见垃圾示例。请分类后使用指定垃圾袋或处理贴纸投放。',
-        catCards: ['可燃垃圾', '饮料食品罐', '饮料食品瓶', '其他不可燃类', '大件垃圾'],
+        catSubtitle: '各收集分类的主要垃圾示例。请分类后使用指定垃圾袋或处理贴纸投放。',
+        catCards: ['可燃垃圾', '饮料食品罐', '饮料食品瓶', '其他类（不可燃）', '大件垃圾'],
         catItems: {
           foodWaste: '厨余垃圾',
-          petBottle: '塑料瓶',
+          paperWaste: '废纸屑',
           drinkCan: '饮料罐',
           cannedFood: '罐头盒',
           drinkBottle: '饮料瓶',
           jamJar: '果酱瓶',
           umbrella: '雨伞',
-          dryBattery: '干电池',
+          plasticWrap: '塑料包装容器',
           chair: '椅子',
           desk: '桌子'
         },
         disclaimerTitle: '【免责声明】',
-        disclaimerBody: '本应用（CHIKUJO ECO）是根据筑上町官方分类规则和收集日程制作的民间指南。虽已尽力确保信息准确，但不保证内容完全无误。对于使用本应用造成的任何损失不承担责任，请务必以筑上町官方网站或町内发放的垃圾收集日历为准。',
+        disclaimerBody: '本应用（CHIKUJO ECO）是根据筑上町官方垃圾分类规则和收集日程制作的非官方指南。请务必以筑上町官方网站或发放的垃圾收集日历为准。',
         installTitle: '应用安装方法',
-        installBanner: '将圆形“CHIKUJO ECO”图标添加到手机主屏幕或电脑桌面，即可像应用一样快速打开。',
+        installBanner: '将圆形“CHIKUJO ECO”图标添加到手机主屏幕或电脑桌面，即可像原生应用一样快速打开。',
         installAll: '显示全部',
         closeBtn: '关闭',
         saveBtn: '保存设置',
         installCards: [
-          { os: 'iphone', title: 'iPhone（Safari / Chrome）安装方法', steps: ['在 Safari（或 Chrome）中打开此页面。', '点击屏幕底部（或右上角）的“共享”按钮（带向上箭头的方框图标）。', '向下滚动菜单并点击“添加到主屏幕”。', '确认圆形“CHIKUJO ECO”图标与名称后，点击右上角“添加”。'] },
-          { os: 'ipad', title: 'iPad（Safari / Chrome）安装方法', steps: ['在 Safari（或 Chrome）中打开此页面。', '点击右上角地址栏旁的“共享”按钮。', '在菜单中选择“添加到主屏幕”。', '点击右上角“添加”即可完成。'] },
-          { os: 'android', title: 'Android（Chrome / Edge）安装方法', steps: ['在 Google Chrome（或 Microsoft Edge）中打开此页面。', '点击右上角菜单按钮（“⋮”或“…”）。', '点击“安装应用”或“添加到主屏幕”。', '在确认框中点击“安装”或“添加”即可。'] },
-          { os: 'windows', title: 'Windows（Chrome / Edge）安装方法', steps: ['在 Google Chrome 或 Microsoft Edge 中打开此页面。', '点击地址栏右侧的“安装”图标，或点击右上角“…”→“应用”→“将此站点作为应用安装”。', '点击“安装”即可添加到桌面和开始菜单。'] },
-          { os: 'mac', title: 'Mac（Safari / Chrome）安装方法', steps: ['Safari：在菜单栏点击“文件”→“添加到程序坞”，然后点击“添加”。', 'Chrome：点击地址栏右侧的安装图标进行添加。'] },
-          { os: 'chromeos', title: 'ChromeOS（Chromebook）安装方法', steps: ['在 Google Chrome 中打开此页面。', '点击地址栏右侧的“安装”图标（或“⋮”→“保存并分享”→“将页面作为应用安装”）。', '图标将添加到屏幕底部启动栏。'] }
+          { os: 'iphone', title: 'iPhone（Safari / Chrome）安装方法', steps: ['使用 Safari（或 Chrome）打开本页面。', '点击屏幕底部（或右上角）的“分享”按钮。', '向下滑动菜单并点击“添加到主屏幕”。', '确认圆形“CHIKUJO ECO”图标后，点击右上角“添加”。'] },
+          { os: 'ipad', title: 'iPad（Safari / Chrome）安装方法', steps: ['使用 Safari（或 Chrome）打开本页面。', '点击右上角地址栏旁的“分享”按钮。', '选择“添加到主屏幕”并点击“添加”。'] },
+          { os: 'android', title: 'Android（Chrome / Edge）安装方法', steps: ['使用 Google Chrome（或 Microsoft Edge）打开本页面。', '点击右上角菜单按钮（“⋮”或“…”）。', '点击“安装应用”或“添加到主屏幕”并确认。'] },
+          { os: 'windows', title: 'Windows（Chrome / Edge）安装方法', steps: ['在 Google Chrome 或 Microsoft Edge 中打开本页面。', '点击地址栏右侧的“安装”图标即可添加到桌面。'] },
+          { os: 'mac', title: 'Mac（Safari / Chrome）安装方法', steps: ['Safari：点击菜单栏“文件”→“添加到程序坞”。', 'Chrome：点击地址栏右侧的安装图标。'] },
+          { os: 'chromeos', title: 'ChromeOS（Chromebook）安装方法', steps: ['在 Google Chrome 中打开本页面，点击地址栏右侧的“安装”图标。'] }
         ],
         boxTitle: '回收箱设置地点一览',
-        boxBanner: '※以下5处设施均可回收“废旧小型家电”“小型充电电池”“干电池”全部3类物品。',
-        boxHeaders: ['设施名称', '地址', '回收箱位置'],
+        boxBanner: '※以下5处设施均支持“废旧小型家电”、“小型充电电池”、“干电池”3类回收。',
+        boxHeaders: ['设施名称', '所在地', '回收箱设置位置', '地图'],
+        boxMapBtn: '打开 Google 地图',
         boxRows: [
-          ['筑上町役场 椎田本厅', '筑上町椎田891-2', '1楼入口'],
-          ['筑上町役场 筑城支所', '筑上町筑城1096', '1楼大厅'],
-          ['筑上町文化会馆 Comare', '筑上町椎田962-8', '1楼入口（喷泉前）'],
-          ['筑上町社区中心（Sopia）', '筑上町筑城253-1', '1楼入口'],
-          ['筑上町中央公民馆', '筑上町高塚756', '1楼入口']
+          ['筑上町役场 椎田本厅', '筑上町椎田891-2', '1楼入口', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E5%BD%B9%E5%A0%B4%20%E6%A4%8E%E7%94%B0%E6%9C%AC%E5%BA%81'],
+          ['筑上町役场 筑城支所', '筑上町筑城1096', '1楼大厅', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E5%BD%B9%E5%A0%B4%20%E7%AF%89%E5%9F%8E%E6%94%AF%E6%89%80'],
+          ['筑上町文化会馆 Comare', '筑上町椎田962-8', '1楼入口（喷泉前）', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8%E3%82%B3%E3%83%9E%E3%83%BC%E3%83%AC'],
+          ['筑上町社区中心（Sopia）', '筑上町筑城253-1', '1楼入口', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E3%82%B3%E3%83%9F%E3%83%A5%E3%83%8B%E3%83%86%E3%82%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%82%BD%E3%83%94%E3%82%A2'],
+          ['筑上町中央公民馆', '筑上町高冢756', '1楼入口', 'https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E4%B8%8A%E7%94%BA%E4%B8%AD%E5%A4%AE%E5%85%AC%E6%B0%91%E9%A4%A8']
         ],
         settingsTitle: '设置',
         navItems: {
@@ -1992,133 +1921,101 @@
           notifications: '通知提醒',
           language: '语言',
           fontSize: '字体大小',
-          license: '许可证信息',
+          license: '许可信息',
           resetContact: '初始化·联系我们'
         },
         licensePage: {
-          title: '许可证信息·使用API·外部联动',
-          subtitle: '本应用（CHIKUJO ECO）所使用的地图数据、开源库、Web API 及外部服务一览。',
+          title: '许可信息·使用API·外部联动',
+          subtitle: '本应用（CHIKUJO ECO）使用的地图数据、开源库及 Web API 列表。',
           items: [
-            {
-              name: '日本国土地理院 地理院瓦片地图（标准地图）',
-              category: '地图瓦片API·地理数据',
-              badge: 'bg-blue-50 text-chikujo-700 border-blue-200',
-              license: '国土地理院内容使用条款（来源：国土地理院）',
-              desc: '用于“地区·地址设置”页面的地图显示。'
-            },
-            {
-              name: 'Leaflet (v1.9.4)',
-              category: '地图渲染库',
-              badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-              license: 'BSD 2-Clause "Simplified" License (© Vladimir Agafonkin)',
-              desc: '用于交互式地图缩放操作及位置标记显示。'
-            },
-            {
-              name: 'Tailwind CSS',
-              category: 'UI 样式框架',
-              badge: 'bg-sky-50 text-sky-700 border-sky-200',
-              license: 'MIT License (© Tailwind Labs, Inc.)',
-              desc: '用于响应式布局及界面样式构建。'
-            },
-            {
-              name: 'Google Fonts（Inter / Noto Sans JP）',
-              category: 'Web 字体服务 API',
-              badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-              license: 'SIL Open Font License 1.1',
-              desc: '用于提升多语言界面文字清晰度的字体加载。'
-            },
-            {
-              name: '浏览器标准 Web API（Geolocation / Notifications / Web Audio / Web Storage）',
-              category: '设备与浏览器原生 API',
-              badge: 'bg-teal-50 text-teal-800 border-teal-200',
-              license: 'W3C / WHATWG 标准规范（不向外部服务器发送个人数据）',
-              desc: '用于根据当前位置判定收集区域、系统推送通知、提示音播放以及本地保存设置。'
-            },
-            {
-              name: 'Google 表单（Google Forms）',
-              category: '外部表单联动',
-              badge: 'bg-purple-50 text-purple-700 border-purple-200',
-              license: 'Google 服务条款与隐私权政策',
-              desc: '在“初始化·联系我们”页面中用于提交分类数据补充请求与故障反馈。'
-            }
+            { name: '国土地理院 地理院瓦片（标准地图）', category: '地图瓦片数据', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', desc: '用于“地区·地址设置”页面中筑上町周边地图显示。', license: '来源：国土地理院 (GSI)' },
+            { name: 'Leaflet (v1.9.4)', category: 'JavaScript 地图库', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', desc: '用于地图渲染、缩放及标记显示。', license: 'BSD 2-Clause License' },
+            { name: 'Tailwind CSS & Google Fonts', category: '界面样式·网络字体', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', desc: '用于响应式布局及多语言字体渲染。', license: 'MIT License / SIL Open Font License 1.1' },
+            { name: '浏览器标准 Web API (Geolocation / Notification / Web Audio / localStorage)', category: '浏览器内置功能', badge: 'bg-slate-100 text-slate-700 border-slate-300', desc: '用于当前位置判断、推送提醒及本地设置保存。', license: 'W3C / WHATWG Web Standard APIs' }
           ]
         },
         resetContact: {
-          resetTitle: '重置设置',
+          resetTitle: '初始化设置',
           resetDesc: '将已保存的地区设置、预约通知、字体大小和语言设置恢复为初始状态。',
-          resetBtn: '重置设置',
+          resetBtn: '初始化设置',
           confirmPrompt: '确定要将所有设置恢复为初始状态吗？',
-          confirmYes: '确认重置',
+          confirmYes: '初始化',
           confirmCancel: '取消',
           toastResetDone: '所有设置已恢复为初始状态',
-          contactTitle: '咨询与意见反馈',
-          contactDesc: '如需补充分类数据或反馈故障问题，请通过下方的咨询表单提交。',
-          contactLink: '打开咨询与意见反馈表单'
+          contactTitle: '联系我们·意见反馈',
+          contactDesc: '如需补充垃圾分类数据或反馈问题，请通过下方表单联系我们。',
+          contactLink: '打开联系与意见反馈表单'
         },
         fontSizeTitle: '字体大小',
-        fontSizeSubtitle: '可从“大·中·小”中选择整个应用的文字大小。',
+        fontSizeSubtitle: '可在“大·中·小”中选择整个应用的文字大小。',
         fontSizeLarge: '大',
-        fontSizeLargeDesc: '较大字体，阅读更清晰',
+        fontSizeLargeDesc: '大号字体，阅读更清晰',
         fontSizeMedium: '中',
-        fontSizeMediumDesc: '标准文字大小',
+        fontSizeMediumDesc: '标准字体大小',
         fontSizeSmall: '小',
-        fontSizeSmallDesc: '紧凑显示更多内容',
+        fontSizeSmallDesc: '紧凑显示',
+        areaPageTitle: '选择您居住的收集区域',
+        areaPageSubtitle: '选择地区后，可查看该区域的垃圾收集分类和星期安排。',
+        areaGeolocateBtn: '从当前位置获取地区和地址',
+        latLngCaption: '获取的纬度·经度',
+        latLngUnset: '位置信息尚未设置。请在设置中点击“地区·地址设置”，然后点击“从当前位置获取地区和地址”按钮。',
+        latLngGpsError: '未搭载GPS或无法获取经纬度。',
+        latLngFormat: (lat, lng, label) => `纬度: ${lat} / 经度: ${lng}（自动判定: ${label}）`,
+        latLngManualFormat: (label) => `手动选择中（${label}）※未获取GPS坐标`,
+        districtSelectUnset: '未设置或可能无法获取位置信息，请稍后再试。',
         districts: {
           shiida_sea: '椎田地区（JR沿线·海侧）',
-          shiida_mountain: '椎田地区（山侧）',
+          shiida_mountain: '椎田地区（JR沿线·山侧）',
           tsuiki: '筑城地区'
         },
-        districtSelectUnset: '未设置或可能无法获取位置信息。请稍后再试。',
-        areaPageTitle: '选择您居住的收集区域',
-        areaPageSubtitle: '选择地区后，可查看对应区域的垃圾收集分类与星期。',
-        areaGeolocateBtn: '根据当前位置获取地区与地址',
-        latLngCaption: '获取的纬度·经度',
-        latLngUnset: '尚未设置位置信息。请打开设置中的“地区·地址设置”，然后点击“根据当前位置获取地区与地址”按钮。',
-        latLngGpsError: '设备未搭载GPS或无法获取经纬度。',
-        latLngManualFormat: label => `手动选择地区：${label}（未获取GPS经纬度）`,
-        latLngFormat: (lat, lng, label) => `纬度: ${lat} / 经度: ${lng}（判定：${label}）`,
-        scheduleHeading: label => `${label} - 收集分类星期（官方日程）`,
-        scheduleSubheading: '常规收集星期一览。请在收集日早上 7:30 前投放。',
-        scheduleFootnote: '※以上为各地区的常规收集日程。节假日调休或具体町内会大件垃圾日期请查阅町最新日历。',
+        scheduleHeading: (d) => `${d} - 收集分类星期（官方日程）`,
+        scheduleUnsetHeading: '收集分类星期（官方日程）',
+        scheduleUnsetMessage: '由于尚未获取位置信息，无法显示。',
+        scheduleSubheading: '平时收集星期一览。请在收集日早上 7:30 前投放到指定地点。',
+        scheduleFootnote: '※大件垃圾：椎田地区（海侧）仅限偶数月第1个周三（新开、浜宫、东高冢）及第3个周三（椎田中、椎田西、椎田东、凑地区、西高冢）。筑城地区为每月第4个周三。',
         scheduleLabels: {
           burnable: '可燃垃圾',
-          others: '其他不可燃类',
+          others: '其他类',
           cans: '饮料食品罐',
           bottles: '饮料食品瓶',
-          recyclables: '资源物·废纸',
+          recyclables: '资源垃圾（废纸·旧衣）',
           bulky: '大件垃圾',
-          monThu: '周一·周四',
-          tueFri: '周二·周五',
+          hazardous: '有害垃圾',
+          tueFri: '每周二·周五',
+          monThu: '每周一·周四',
+          monWeekly: '每周一',
+          thuWeekly: '每周四',
           thuBi: '周四（隔周）',
-          monBi: '周一（隔周）',
           friBi: '周五（隔周）',
+          monBi: '周一（隔周）',
           tueBi: '周二（隔周）',
-          wedBi: '周三（隔周）',
-          wed3: '第3个周三（按地区日程）',
-          wed4: '第4个周三（按地区日程）',
-          wed2: '第2个周三（按地区日程）'
+          wed123: '第1·第2·第3个周三',
+          wed1or3Sea: '仅限偶数月：第1个周三（新开、浜宫、东高冢） 第3个周三（椎田中、椎田西、椎田东、凑地区、西高冢）',
+          wed1to4Mountain: '偶数月第1〜第4个周三（按行政区）',
+          wed4Tsuiki: '每月第4个周三（偶数月：仅可燃／奇数月：仅不可燃）',
+          anytimeBox: '随时（回收箱等）'
         },
         bagPricesTitle: '筑上町指定垃圾袋价格',
-        bagPricesSubtitle: '筑上町指定垃圾袋及大件垃圾处理贴纸价格一览表。',
-        bagHeaders: ['垃圾种类', '尺寸·容量', '袋子颜色·文字', '单张价格', '销售单位（套价）', '主要适用物品'],
+        bagPricesSubtitle: '筑上町指定垃圾袋及大件垃圾贴纸价格一览表。',
+        bagHeaders: ['垃圾种类', '尺寸·容量', '袋子颜色·字样', '单张价格', '销售单位（套装价）', '主要适用物品'],
         bagRows: [
-          { type: '可燃垃圾', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '大（50L）', color: '绿袋·红字', price: '31日元', set: '10只装（310日元）', items: '厨余垃圾、废纸、塑料瓶、塑料容器包装等' },
+          { type: '可燃垃圾', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '大（50L）', color: '绿袋·红字', price: '31日元', set: '10只装（310日元）', items: '厨余垃圾、废纸屑、塑料瓶、塑料包装容器等' },
           { type: '可燃垃圾', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '小（25L）', color: '绿袋·红字', price: '16日元', set: '10只装（160日元）', items: '（同上）' },
           { type: '可燃垃圾', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '特小（15L）', color: '绿袋·红字', price: '13日元', set: '10只装（130日元）', items: '（同上）' },
-          { type: '不可燃（其他类）', badge: 'bg-amber-50 text-amber-800 border-amber-300', size: '大（50L）', color: '黄袋·黑字', price: '42日元', set: '10只装（420日元）', items: '塑料制品、小型家电、玩具、金属类、非食品饮料罐瓶等' },
-          { type: '不可燃（罐类）', badge: 'bg-emerald-50 text-emerald-700 border-emerald-300', size: '大（50L）', color: '透明袋·绿字', price: '42日元', set: '10只装（420日元）', items: '饮料食品罐（果汁、啤酒、罐头等）' },
-          { type: '不可燃（瓶类）', badge: 'bg-rose-50 text-rose-700 border-rose-300', size: '小（25L）', color: '透明袋·红字', price: '30日元', set: '10只装（300日元）', items: '饮料食品玻璃瓶（果汁、酒类、调味料瓶等）' },
-          { type: '大件垃圾', badge: 'bg-purple-50 text-purple-700 border-purple-300', size: '处理贴纸', color: '贴纸', price: '54日元', set: '1张单位（54日元）', items: '无法装入指定垃圾袋的大件物品（家具、被褥等）' }
+          { type: '不可燃垃圾（其他类）', badge: 'bg-amber-50 text-amber-800 border-amber-300', size: '大（50L）', color: '黄色袋·黑字（旧：透明袋·黄字）', price: '42日元', set: '10只装（420日元）', items: '塑料制品、小型家电、玩具、金属类、非饮料食品罐·瓶等' },
+          { type: '不可燃垃圾（罐类）', badge: 'bg-emerald-50 text-emerald-800 border-emerald-300', size: '大（50L）', color: '透明袋·绿字', price: '42日元', set: '10只装（420日元）', items: '饮料食品用罐（果汁、啤酒、罐头等）' },
+          { type: '不可燃垃圾（瓶类）', badge: 'bg-rose-50 text-rose-700 border-rose-300', size: '小（25L）', color: '透明袋·红字', price: '30日元', set: '10只装（300日元）', items: '饮料食品用玻璃瓶（果汁、酒、调味品瓶等）' },
+          { type: '大件垃圾', badge: 'bg-purple-50 text-purple-700 border-purple-300', size: '处理贴纸', color: '贴纸', price: '54日元', set: '单张（54日元）', items: '装不进指定袋的大件物品（家具、被褥等）' }
         ],
         newYearTitle: '年末年初垃圾收集日程（3地区·6品目）',
-        newYearSubtitle: '各地区年末最后收集日与年初开始收集日一览表。',
-        newYearHeaders: ['垃圾种类', '年末最后收集日', '年初开始收集日'],
+        newYearSubtitle: '各地区年末最后收集日与年始开始收集日一览表。',
+        newYearHeaders: ['垃圾种类', '年末最后收集日', '年始开始收集日'],
         newYearDistricts: [
           {
             title: '椎田地区（JR沿线·海侧）',
             rows: [
               ['可燃垃圾', '12月29日（周二）', '1月5日（周二）起正常收集'],
-              ['其他不可燃类', '12月28日（周一）', '1月4日（周一）起正常收集'],
+              ['其他类', '12月28日（周一）', '1月4日（周一）起正常收集'],
               ['饮料食品罐', '12月28日（周一）', '1月4日（周一）起正常收集'],
               ['饮料食品瓶', '12月24日（周四）', '1月7日（周四）起正常收集'],
               ['资源物·废纸', '12月24日（周四）', '1月7日（周四）起正常收集'],
@@ -2129,7 +2026,7 @@
             title: '椎田地区（JR沿线·山侧）',
             rows: [
               ['可燃垃圾', '12月28日（周一）', '1月4日（周一）起正常收集'],
-              ['其他不可燃类', '12月29日（周二）', '1月5日（周二）起正常收集'],
+              ['其他类', '12月29日（周二）', '1月5日（周二）起正常收集'],
               ['饮料食品罐', '12月29日（周二）', '1月5日（周二）起正常收集'],
               ['饮料食品瓶', '12月25日（周五）', '1月8日（周五）起正常收集'],
               ['资源物·废纸', '12月25日（周五）', '1月8日（周五）起正常收集'],
@@ -2140,7 +2037,7 @@
             title: '筑城地区',
             rows: [
               ['可燃垃圾', '12月29日（周二）', '1月5日（周二）起正常收集'],
-              ['其他不可燃类', '12月24日（周四）', '1月7日（周四）起正常收集'],
+              ['其他类', '12月24日（周四）', '1月7日（周四）起正常收集'],
               ['饮料食品罐', '12月16日（周三）', '1月6日（周三）起正常收集'],
               ['饮料食品瓶', '12月28日（周一）', '1月4日（周一）起正常收集'],
               ['资源物·废纸', '12月28日（周一）', '1月4日（周一）起正常收集'],
@@ -2149,7 +2046,7 @@
           }
         ],
         notifTitle: '推送通知预约设置（00:00〜23:59）',
-        notifSubtitle: '①选择“前一天”或“当天”，②设置通知时间并点击添加。',
+        notifSubtitle: '① 选择“前一天”或“当天”，② 设置通知时间并添加预约。',
         notifStep1: '① 选择通知日期',
         notifPrev: '前一天',
         notifSame: '当天',
@@ -2157,163 +2054,302 @@
         notifHour: '时',
         notifMin: '分',
         notifAdd: '＋ 添加预约',
-        notifEmpty: '暂无预约的通知时间。请点击上方“＋ 添加预约”进行设置。',
-        notifTestBtn: '发送推送通知测试通知',
-        notifFootnote: '※开启浏览器通知权限后，将同时发送系统通知及应用内横幅和提示音。（未允许时仅在应用内显示）',
-        osStatusUnsupported: '不支持系统通知（仅应用内通知）',
-        osStatusGranted: '系统通知：已允许（系统 + 应用内）',
-        osStatusDenied: '系统通知：已拒绝（仅应用内）',
-        osStatusDefault: '系统通知：未设置（添加/测试时询问）',
-        langPageTitle: '表示言語 / Language',
-        langPageSubtitle: '请从支持的语言中选择（按从上到下顺序排列）。',
-        toastSaved: label => `已保存“${label}”的设置`,
-        toastGeoLoading: '正在获取当前位置...',
-        toastGeoSuccess: label => `已根据当前位置判定为“${label}”`,
-        toastGeoFail: '未获得位置权限，请从下拉菜单中选择。',
-        toastGeoUnsupported: '您的浏览器不支持获取地理位置。',
-        toastDupNotif: '已添加相同日期和时间的预约。',
-        toastAddedNotifOs: (d, h, m) => `已预约 ${d} ${h}:${m} 的通知（系统 + 应用内）`,
-        toastAddedNotifApp: (d, h, m) => `已预约 ${d} ${h}:${m} 的通知（仅应用内）`,
-        toastRemovedNotif: '已删除预约时间',
-        testNotifTitle: d => `【CHIKUJO ECO】${d} 倒垃圾提醒`,
-        testNotifBody: items => items.length > 0
-          ? `明日收集安排：${items.join('、')}。请在早上 7:30 前投放。`
-          : '明日无定期收集安排（测试通知）。请在早上 7:30 前投放。',
-        testBadgeOs: '测试通知（系统 + 应用内）',
-        testBadgeApp: '测试通知（仅应用内）',
-        schedNotifTitle: (d, dayP) => `【CHIKUJO ECO】${d}（${dayP}收集提醒）`,
-        schedNotifBody: (dayP, items, h, m) => items.length > 0
-          ? `${dayP}是“${items.join('、')}”的收集日。请在早上 7:30 前投放。`
-          : `${dayP}无定期收集安排。（预约时间 ${h}:${m} 提醒）`,
-        dayTomorrow: '明日',
-        dayToday: '今日',
-        badgePrev: '前一天提醒',
-        badgeSame: '当天提醒'
+        notifEmpty: '尚未添加预约。请在上方选择时、分后点击“＋ 添加预约”。',
+        notifTestBtn: '发送测试推送通知',
+        notifFootnote: '※允许浏览器通知权限后，除应用内横幅和提示音外，还将通过系统通知提醒。',
+        osStatusUnsupported: '不支持系统通知（仅应用内横幅提醒）',
+        osStatusGranted: '系统推送通知：已允许',
+        osStatusDenied: '系统通知已屏蔽（仅应用内横幅提醒）',
+        osStatusDefault: '系统通知：未授权',
+        langPageTitle: '显示语言 / Language',
+        langPageSubtitle: '请从支持的语言中选择。',
+        toastGeoLoading: '正在根据当前位置判定地区...',
+        toastGeoSuccess: (d) => `已根据当前位置判定为“${d}”`,
+        toastDupNotif: '已存在相同日期类型和时间的通知预约',
+        toastAddedNotifOs: (day, h, m) => `已添加通知预约（${day} ${h}:${m}）并开启系统通知`,
+        toastAddedNotifApp: (day, h, m) => `已添加通知预约（${day} ${h}:${m}）`,
+        toastRemovedNotif: '已删除通知预约',
+        toastSaved: (summary) => `设置已保存（${summary}）`,
+        toastSummaryAreaSet: (d) => `地区·位置：${d}`,
+        toastSummaryAreaUnset: '地区·位置：未设置',
+        toastSummaryNotif: (n) => `通知预约：${n}条`,
+        toastSummaryLang: '语言：中文',
+        toastSummaryFont: (f) => `字体大小：${f}`,
+        testNotifTitle: (d) => `【测试通知】CHIKUJO ECO（${d}）`,
+        testNotifBody: (items) => items.length > 0 ? `明日收集预定：${items.join('·')}（请在早上7:30前投放）` : '明日无定期垃圾收集安排。',
+        testBadgeOs: '测试通知（系统＋应用内）',
+        testBadgeApp: '测试通知（应用内横幅）',
+        dayTomorrow: '明天',
+        dayToday: '今天',
+        schedNotifTitle: (d, dayPrefix) => `【CHIKUJO ECO】${d} ${dayPrefix}倒垃圾提醒`,
+        schedNotifBody: (dayPrefix, items, h, m) => items.length > 0 ? `${dayPrefix}收集分类：${items.join('·')}（请在早上7:30前投放｜预约时间 ${h}:${m}）` : `${dayPrefix}无常规垃圾收集安排。（预约时间 ${h}:${m}）`,
+        badgePrev: '前一天提醒通知',
+        badgeSame: '当天提醒通知'
       }
     };
 
     // =========================================================
-    // 1. 築上町ごみ分別データベース（4言語表示＋多言語キーワード対応）
+    // 1. ごみ分別マスターデータ（4言語対応・品目別検索対応）
     // =========================================================
     const GARBAGE_ITEMS = [
       {
-        keywords: ['ペットボトル', 'pet bottle', 'plastic bottle', '페트병', '塑料瓶'],
+        keywords: ['ペットボトル', 'pet', 'pet bottle', '페트병', '塑料瓶', '饮料瓶'],
         hasCollectionBox: false,
         i18n: {
-          ja: { name: 'ペットボトル', category: '可燃性ごみ（または店頭回収）', bag: '青色または乳白色の指定袋（緑袋・赤字）', howTo: 'キャップとラベルを外し、中を軽く洗いつぶしてから出してください。', note: '※スーパーなどの店頭回収ボックスも利用できます。' },
-          en: { name: 'PET Bottle', category: 'Burnable Garbage (or Store Collection)', bag: 'Blue or milky-white designated bag (Green bag, Red text)', howTo: 'Remove cap and label, rinse lightly inside, and crush before disposal.', note: '* Supermarket collection boxes can also be used.' },
-          ko: { name: '페트병', category: '가연성 쓰레기 (또는 매장 수거)', bag: '파란색 또는 유백색 지정 봉투 (녹색 봉투·빨간 글씨)', howTo: '뚜껑과 라벨을 떼어내고 안을 가볍게 헹군 뒤 찌그러뜨려 배출하세요.', note: '※슈퍼마켓 등의 매장 수거함도 이용할 수 있습니다.' },
-          zh: { name: '塑料瓶', category: '可燃垃圾（或商店回收）', bag: '蓝色或乳白色指定垃圾袋（绿袋·红字）', howTo: '取下瓶盖和标签，内部简单冲洗并压扁后投放。', note: '※也可使用超市等处的店头回收箱。' }
+          ja: { name: 'ペットボトル', category: '資源ごみ（資源物）', bag: '指定袋不要（透明・半透明の袋等）', howTo: 'キャップとラベルを外し、中を軽く水洗いしてつぶし、「資源物」の収集日にお出しください。', note: '※ペットボトルは可燃性ごみではなく「資源ごみ」です。外したキャップやラベル等のプラスチック製容器包装は「不燃性ごみ（その他類・黄色袋・黒文字）」へ分別してください。' },
+          en: { name: 'PET Bottle', category: 'Recyclable Garbage (Resources)', bag: 'No designated bag (Clear/translucent bag)', howTo: 'Remove cap and label, rinse inside lightly, crush, and put out on Recyclables collection day.', note: '* PET bottles go into Recyclables, not burnable garbage. Plastic caps/labels go into Non-burnable (Others - Yellow bag / Black text).' },
+          ko: { name: '페트병', category: '자원 쓰레기 (자원물)', bag: '지정 봉투 불필요 (투명·반투명 봉투)', howTo: '뚜껑과 라벨을 제거하고 안을 물로 가볍게 헹군 뒤 찌그러뜨려 자원물 수거일에 배출하세요.', note: '※페트병은 가연성이 아닌 자원 쓰레기입니다. 분리한 뚜껑과 라벨 등 플라스틱 용기포장은 불연성 쓰레기(기타류·노란색 봉투·검정 글씨)로 배출하세요.' },
+          zh: { name: '塑料瓶（PET瓶）', category: '资源垃圾（资源物）', bag: '无需指定垃圾袋（透明或半透明袋）', howTo: '取下瓶盖和标签，用水简单冲洗内部并压扁后，在“资源物”收集日投放。', note: '※塑料瓶属于“资源垃圾”而非可燃垃圾。取下的塑料瓶盖和标签等塑料包装容器请分入“不可燃垃圾（其他类·黄色袋·黑字）”。' }
         }
       },
       {
-        keywords: ['テレビ', 'tv', 'television', '텔레비전', '电视'],
+        keywords: ['プラスチック製容器包装', 'プラスチック', 'プラ容器包装', 'プラごみ', '食品トレイ', 'レジ袋', 'plastic', 'plastic packaging', '플라스틱', '塑料包装', '塑料袋'],
         hasCollectionBox: false,
         i18n: {
-          ja: { name: 'テレビ', category: '家電リサイクル法対象品目', bag: '指定袋では出せません（町では収集しません）', howTo: '買い替え先の家電販売店、または購入した販売店へ引き取りを依頼してください。', note: '※販売店が不明な場合は郵便局で家電リサイクル券を購入し、指定引取場所へ持ち込んでください。' },
-          en: { name: 'Television (TV)', category: 'Home Appliance Recycling Law Item', bag: 'Cannot use designated bags (Not collected by town)', howTo: 'Request pickup from the store where you buy a replacement or where you originally purchased it.', note: '* If the retailer is unknown, purchase a Home Appliance Recycling Ticket at a post office and bring it to a designated collection site.' },
-          ko: { name: '텔레비전 (TV)', category: '가전 리사이클법 대상 품목', bag: '지정 봉투로 배출 불가 (마을에서 수거하지 않음)', howTo: '새 제품을 구매하는 가전 판매점 또는 구입했던 판매점에 수거를 의뢰하세요.', note: '※판매점을 알 수 없는 경우 우체국에서 가전 리사이클권을 구입하여 지정 인수 장소로 반입하세요.' },
-          zh: { name: '电视机', category: '家电回收法对象物品', bag: '不可使用指定垃圾袋（町内不统一收集）', howTo: '请委托更换新机的家电销售店或原购买销售店回收。', note: '※若销售店不明，请在邮局购买家电回收券后送至指定回收场所。' }
+          ja: { name: 'プラスチック製容器包装（トレイ・袋・パック・ボトルキャップ等）', category: '不燃性ごみ（その他類）', bag: '不燃性ごみ指定袋【その他類】（黄色袋・黒文字）', howTo: '汚れを軽く洗い流すか拭き取り、黄色袋・黒文字の「その他類」指定袋に入れてお出しください。', note: '※ペットボトル本体は「資源ごみ」へ分別してください。汚れが落ちないものは可燃性ごみになります。' },
+          en: { name: 'Plastic Containers & Packaging (Trays, Bags, Caps, etc.)', category: 'Non-burnable Garbage (Others)', bag: 'Non-burnable Designated Bag [Others] (Yellow bag / Black text)', howTo: 'Rinse or wipe off food residue and place in the yellow designated bag with black text.', note: '* PET bottle bodies go into Recyclable Garbage. Heavily soiled plastics go into Burnable Garbage.' },
+          ko: { name: '플라스틱 제 용기포장 (트레이·비닐봉지·팩·병뚜껑 등)', category: '불연성 쓰레기 (기타류)', bag: '불연성 지정 봉투 [기타류] (노란색 봉투·검정 글씨)', howTo: '이물질을 가볍게 헹구거나 닦아낸 뒤 노란색 봉투·검정 글씨의 기타류 지정 봉투에 넣어 배출하세요.', note: '※페트병 본체는 자원 쓰레기로 배출하세요. 오염이 지워지지 않는 것은 가연성 쓰레기입니다.' },
+          zh: { name: '塑料包装容器（托盘·塑料袋·包装盒·瓶盖等）', category: '不可燃垃圾（其他类）', bag: '不可燃垃圾指定袋【其他类】（黄色袋·黑字）', howTo: '将污渍简单冲洗或擦拭干净后，装入黄色袋·黑字的“其他类”指定袋投放。', note: '※塑料瓶瓶身请分入“资源垃圾”。无法清洗干净的塑料制品请按可燃垃圾处理。' }
         }
       },
       {
-        keywords: ['冷蔵庫', '冷凍庫', 'refrigerator', 'fridge', '냉장고', '冰箱'],
+        keywords: ['衣類', '古着', '服', '洋服', '布類', 'タオル', 'シーツ', '毛布', 'clothes', 'clothing', 'textiles', '의류', '헌옷', '衣物', '旧衣服', '布料'],
         hasCollectionBox: false,
         i18n: {
-          ja: { name: '冷蔵庫・冷凍庫', category: '家電リサイクル法対象品目', bag: '指定袋では出せません（町では収集しません）', howTo: '買い替え先の家電販売店、または購入した販売店へ引き取りを依頼してください。', note: '※リサイクル料金および収集運搬料金が必要です。' },
-          en: { name: 'Refrigerator / Freezer', category: 'Home Appliance Recycling Law Item', bag: 'Cannot use designated bags (Not collected by town)', howTo: 'Request pickup from the store where you buy a replacement or where you originally purchased it.', note: '* Recycling and collection/transport fees apply.' },
-          ko: { name: '냉장고·냉동고', category: '가전 리사이클법 대상 품목', bag: '지정 봉투로 배출 불가 (마을에서 수거하지 않음)', howTo: '새 제품을 구매하는 가전 판매점 또는 구입했던 판매점에 수거를 의뢰하세요.', note: '※리사이클 요금 및 수집 운반 요금이 필요합니다.' },
-          zh: { name: '冰箱·冷冻柜', category: '家电回收法对象物品', bag: '不可使用指定垃圾袋（町内不统一收集）', howTo: '请委托更换新机的家电销售店或原购买销售店回收。', note: '※需支付回收费及收集搬运费。' }
+          ja: { name: '衣類・布類（古着・タオル・シーツ等）', category: '資源ごみ（資源物）', bag: '指定袋不要（ひもで十文字に束ねて出す）', howTo: '指定ごみ袋には入れず、洗濯・乾燥させた状態で「ひもで束ねて」資源物の収集日にお出しください。', note: '※雨の日は濡れないように透明または半透明の袋に入れるか、次回の収集日にお出しください。汚れや破れがひどいものは可燃性ごみです。' },
+          en: { name: 'Clothes & Textiles (Used Clothes, Towels, Sheets)', category: 'Recyclable Garbage (Resources)', bag: 'No designated bag (Tie securely with string)', howTo: 'Do NOT put in designated bags. Wash, dry, tie in a bundle with string, and put out on Recyclables day.', note: '* On rainy days, put in a clear bag to keep dry or wait until the next collection day.' },
+          ko: { name: '의류·천류 (헌옷·수건·시트 등)', category: '자원 쓰레기 (자원물)', bag: '지정 봉투 불필요 (끈으로 묶어서 배출)', howTo: '지정 쓰레기봉투에 넣지 말고 세탁·건조한 뒤 끈으로 묶어서 자원물 수거일에 배출하세요.', note: '※비 오는 날에는 젖지 않도록 투명·반투명 봉투에 넣거나 다음 수거일에 배출해 주세요.' },
+          zh: { name: '衣物·布料（旧衣服·毛巾·床单等）', category: '资源垃圾（资源物）', bag: '无需指定垃圾袋（用绳子捆扎投放）', howTo: '请勿装入指定垃圾袋，洗净晾干后用绳子捆扎整齐，在“资源物”收集日投放。', note: '※雨天请装入透明或半透明袋防潮，或待下次收集日投放。严重污损的衣物请按可燃垃圾处理。' }
         }
       },
       {
-        keywords: ['モバイルバッテリー', 'mobile battery', 'power bank', '보조배터리', '充电宝'],
+        keywords: ['缶', '空き缶', '飲料缶', '缶詰', 'スプレー缶', 'can', 'aluminum can', 'steel can', '캔', '易拉罐', '罐头'],
+        hasCollectionBox: false,
+        i18n: {
+          ja: { name: '飲食料用の缶（飲料缶・缶詰）', category: '不燃性ごみ（飲食料用のかん）', bag: '飲食料用のかん専用指定袋（透明袋・緑文字）', howTo: '中を水洗いし、つぶさずに「透明袋・緑文字」の専用指定袋に入れてお出しください。', note: '※スプレー缶・カセットボンベは中身を使い切り、火気のない屋外で穴を開けて「その他類（黄色袋・黒文字）」へ。' },
+          en: { name: 'Food & Drink Cans', category: 'Non-burnable (Food/Drink Cans)', bag: 'Dedicated Cans Designated Bag (Clear bag / Green text)', howTo: 'Rinse inside with water and put into the clear designated bag with green text without crushing.', note: '* Spray cans must be emptied and punctured outdoors away from fire, then placed in Others (Yellow bag / Black text).' },
+          ko: { name: '음식료용 캔 (음료 캔·통조림)', category: '불연성 쓰레기 (음식료용 캔)', bag: '음식료용 캔 전용 지정 봉투 (투명 봉투·초록 글씨)', howTo: '안을 물로 헹군 뒤 찌그러뜨리지 말고 투명 봉투·초록 글씨 전용 봉투에 넣어 배출하세요.', note: '※스프레이 캔·부탄가스는 내용물을 다 쓴 뒤 야외에서 구멍을 뚫어 기타류(노란색 봉투·검정 글씨)로 배출하세요.' },
+          zh: { name: '饮料食品罐（易拉罐·罐头盒）', category: '不可燃垃圾（饮料食品罐）', bag: '饮料食品罐专用指定袋（透明袋·绿字）', howTo: '用水冲洗内部后，不要压扁，装入“透明袋·绿字”专用指定袋投放。', note: '※喷雾罐和卡式气罐需用完内容物，在无火源的室外穿孔后装入“其他类（黄色袋·黑字）”。' }
+        }
+      },
+      {
+        keywords: ['びん', '瓶', '飲料びん', 'ジャムびん', 'ガラスびん', 'bottle', 'glass bottle', '병', '유리병', '玻璃瓶'],
+        hasCollectionBox: false,
+        i18n: {
+          ja: { name: '飲食料用のびん（飲料びん・ジャムびん）', category: '不燃性ごみ（飲食料用のびん）', bag: '飲食料用のびん専用指定袋（透明袋・赤文字）', howTo: 'キャップを外して中を軽く水洗いし、割らないように「透明袋・赤文字」の専用指定袋に入れてお出しください。', note: '※化粧品のびん・薬品びん・割れたガラスは「その他類（黄色袋・黒文字）」へ。' },
+          en: { name: 'Food & Drink Glass Bottles', category: 'Non-burnable (Food/Drink Bottles)', bag: 'Dedicated Bottles Designated Bag (Clear bag / Red text)', howTo: 'Remove caps, rinse inside lightly, and place in the clear designated bag with red text without breaking.', note: '* Cosmetic/medicine bottles and broken glass go into Others (Yellow bag / Black text).' },
+          ko: { name: '음식료용 병 (음료수 병·잼 병)', category: '불연성 쓰레기 (음식료용 병)', bag: '음식료용 병 전용 지정 봉투 (투명 봉투·빨간 글씨)', howTo: '뚜껑을 제거하고 안을 가볍게 헹군 뒤 깨지지 않게 투명 봉투·빨간 글씨 전용 봉투에 넣어 배출하세요.', note: '※화장품 병·약품 병·깨진 유리는 기타류(노란색 봉투·검정 글씨)로 배출하세요.' },
+          zh: { name: '饮料食品玻璃瓶（饮料瓶·果酱瓶）', category: '不可燃垃圾（饮料食品瓶）', bag: '饮料食品瓶专用指定袋（透明袋·红字）', howTo: '取下瓶盖，用水简单冲洗内部，注意不要打碎，装入“透明袋·红字”专用指定袋投放。', note: '※化妆品瓶、药瓶及碎玻璃请装入“其他类（黄色袋·黑字）”。' }
+        }
+      },
+      {
+        keywords: ['傘', 'かさ', 'ビニール傘', '折りたたみ傘', 'umbrella', '우산', '雨伞'],
+        hasCollectionBox: false,
+        i18n: {
+          ja: { name: '傘（ビニール傘・折りたたみ傘）', category: '不燃性ごみ（その他類）', bag: '不燃性ごみ指定袋【その他類】（黄色袋・黒文字）', howTo: '黄色袋・黒文字の指定袋に入るようにまとめるか、はみ出す場合は袋の口を結んで出してください。', note: '※骨組みの金属と布・ビニールは分ける必要はありません。' },
+          en: { name: 'Umbrella', category: 'Non-burnable (Others)', bag: 'Non-burnable Designated Bag [Others] (Yellow bag / Black text)', howTo: 'Place inside the yellow designated bag with black text and tie the opening.', note: '* No need to separate the metal frame from the fabric or vinyl.' },
+          ko: { name: '우산 (비닐우산·접이식 우산)', category: '불연성 쓰레기 (기타류)', bag: '불연성 지정 봉투 [기타류] (노란색 봉투·검정 글씨)', howTo: '노란색 봉투·검정 글씨 지정 봉투에 넣어 입구를 묶어 배출해 주세요.', note: '※우산살 금속과 천·비닐을 분리할 필요는 없습니다.' },
+          zh: { name: '雨伞（塑料伞·折叠伞）', category: '不可燃垃圾（其他类）', bag: '不可燃垃圾指定袋【其他类】（黄色袋·黑字）', howTo: '装入黄色袋·黑字的指定垃圾袋内并系紧袋口投放。', note: '※无需将金属伞骨与伞面拆开。' }
+        }
+      },
+      {
+        keywords: ['机', 'デスク', 'テーブル', '椅子', 'いす', 'チェア', 'desk', 'table', 'chair', '책상', '의자', '桌子', '椅子'],
+        hasCollectionBox: false,
+        i18n: {
+          ja: { name: '机・デスク・椅子', category: '粗大ごみ', bag: '粗大ごみ処理シール（1枚54円）', howTo: '役場窓口や町内の取扱店で粗大ごみ処理シール（1枚54円）を購入し、見えやすい場所に貼って収集日に出してください。', note: '※指定袋に入れて口が結べる小さな折りたたみ椅子等は通常の区分で出せます。' },
+          en: { name: 'Desk / Table / Chair', category: 'Bulky Garbage', bag: 'Bulky Waste Disposal Sticker (¥54 each)', howTo: 'Purchase a bulky waste sticker (¥54) at Town Hall or a local store, attach it clearly, and put out on collection day.', note: '* Small folding chairs that fit inside a designated bag can be disposed of normally.' },
+          ko: { name: '책상·테이블·의자', category: '대형 쓰레기', bag: '대형 쓰레기 처리 스티커 (1장 54엔)', howTo: '사무소 창구나 취급점에서 대형 쓰레기 처리 스티커(1장 54엔)를 구입해 잘 보이는 곳에 붙여 수거일에 배출하세요.', note: '※지정 봉투에 들어가 입구를 묶을 수 있는 작은 접이식 의자는 일반 구분으로 배출 가능합니다.' },
+          zh: { name: '桌子·书桌·椅子', category: '大件垃圾', bag: '大件垃圾处理贴纸（每张54日元）', howTo: '在役场窗口或町内指定商店购买大件垃圾处理贴纸（每张54日元），贴在醒目位置后于收集日投放。', note: '※能装入指定垃圾袋并系紧袋口的小型折叠椅可按常规垃圾投放。' }
+        }
+      },
+      {
+        keywords: ['テレビ', 'tv', '液晶テレビ', '有機elテレビ', 'ブラウン管テレビ', 'television', 'tv', '텔레비전', '电视', '电视机'],
+        hasCollectionBox: false,
+        i18n: {
+          ja: { name: 'テレビ（液晶・有機EL・プラズマ・ブラウン管）', category: '家電リサイクル法対象品目（町では収集不可）', bag: '指定袋・粗大ごみシール不可', howTo: '買い替え先の家電量販店、購入した販売店、または郵便局で家電リサイクル券を購入し指定引取場所へ持ち込んでください。', note: '※築上町の集積所・粗大ごみ収集では出せません。' },
+          en: { name: 'Television (LCD / OLED / CRT)', category: 'Home Appliance Recycling Law Item (Not collected by town)', bag: 'Designated bags & bulky stickers NOT valid', howTo: 'Request pickup from the retailer where purchased, or pay the recycling fee at a post office and bring to a designated collection site.', note: '* Cannot be placed at town garbage stations.' },
+          ko: { name: 'TV (액정·OLED·브라운관)', category: '가전 리사이클법 대상 품목 (마을 수거 불가)', bag: '지정 봉투·대형 스티커 사용 불가', howTo: '구입한 판매점에 수거를 의뢰하거나 우체국에서 가전 리사이클권을 구입해 지정 인수 장소로 반입하세요.', note: '※지쿠조마치 쓰레기 집하장에서는 배출할 수 없습니다.' },
+          zh: { name: '电视机（液晶·OLED·显像管）', category: '家电回收法对象品目（町内不予收集）', bag: '不可使用指定袋或大件贴纸', howTo: '请联系购买的家电销售店回收，或在邮局购买家电回收券后送至指定回收点。', note: '※不能投放到町内垃圾收集站。' }
+        }
+      },
+      {
+        keywords: ['冷蔵庫', '冷凍庫', '冷蔵冷凍庫', 'refrigerator', 'fridge', 'freezer', '냉장고', '冰箱', '冰柜'],
+        hasCollectionBox: false,
+        i18n: {
+          ja: { name: '冷蔵庫・冷凍庫', category: '家電リサイクル法対象品目（町では収集不可）', bag: '指定袋・粗大ごみシール不可', howTo: '購入した販売店・買い替え先の店舗へ引き取りを依頼するか、郵便局でリサイクル料金を支払い指定引取場所へ持ち込んでください。', note: '※エアコン・テレビ・洗濯機/衣類乾燥機も同様に家電リサイクル法対象です。' },
+          en: { name: 'Refrigerator / Freezer', category: 'Home Appliance Recycling Law Item (Not collected by town)', bag: 'Designated bags & bulky stickers NOT valid', howTo: 'Contact the retailer for collection, or pay the recycling fee at a post office and bring to a designated drop-off site.', note: '* Air conditioners, TVs, and washing machines/dryers follow the same rule.' },
+          ko: { name: '냉장고·냉동고', category: '가전 리사이클법 대상 품목 (마을 수거 불가)', bag: '지정 봉투·대형 스티커 사용 불가', howTo: '구입처 또는 교체 구입 매장에 수거를 의뢰하거나 우체국에서 리사이클 요금을 납부 후 지정 장소로 반입하세요.', note: '※에어컨·TV·세탁기/의류건조기도 동일하게 가전 리사이클법 대상입니다.' },
+          zh: { name: '电冰箱·冰柜', category: '家电回收法对象品目（町内不予收集）', bag: '不可使用指定袋或大件贴纸', howTo: '请联系购买店铺回收，或在邮局缴纳回收费后送至指定回收点。', note: '※空调、电视、洗衣机/干衣机同样适用家电回收法。' }
+        }
+      },
+      {
+        keywords: ['モバイルバッテリー', 'パワーバンク', 'power bank', 'mobile battery', '보조배터리', '充电宝', '移动电源'],
         hasCollectionBox: true,
         i18n: {
-          ja: { name: 'モバイルバッテリー', category: '有害ごみ（小型充電式電池・回収BOX）', bag: '指定袋に入れないでください（発火事故防止）', howTo: '端子部分をビニールテープ等で絶縁し、町内5施設の回収ボックスへ入れてください。', note: '※可燃性ごみ・不燃性ごみには絶対に混ぜないでください。' },
-          en: { name: 'Mobile Battery / Power Bank', category: 'Hazardous Waste (Rechargeable Battery Box)', bag: 'Do NOT put in designated bags (Fire hazard)', howTo: 'Insulate metal terminals with vinyl tape and place in collection boxes at 5 town facilities.', note: '* Never mix with burnable or non-burnable garbage.' },
-          ko: { name: '보조배터리', category: '유해 쓰레기 (소형 충전식 전지·수거함)', bag: '지정 봉투에 넣지 마세요 (화재 사고 방지)', howTo: '단자 부분을 절연 테이프 등으로 감싼 뒤 마을 내 5개 시설의 수거함에 넣어 주세요.', note: '※가연성·불연성 쓰레기에는 절대 섞지 마세요.' },
-          zh: { name: '充电宝（移动电源）', category: '有害垃圾（小型充电电池·回收箱）', bag: '请勿放入指定垃圾袋（防止起火事故）', howTo: '用绝缘胶带封住金属端子后，投入町内5处设施的回收箱中。', note: '※绝对不要混入可燃垃圾或不可燃垃圾中。' }
+          ja: { name: 'モバイルバッテリー（リチウムイオン蓄電池内蔵）', category: '有害ごみ（小型充電式電池・小型家電回収BOX）', bag: '指定袋に入れないでください', howTo: '発火防止のため、町内5施設にある回収ボックスへ直接入れてください。', note: '※膨張・破損している場合は役場環境課へご相談ください。可燃ごみ・不燃ごみには絶対に出さないでください。' },
+          en: { name: 'Mobile Battery / Power Bank', category: 'Hazardous Waste (Collection Box Item)', bag: 'Do NOT put in designated bags', howTo: 'To prevent fires, place directly into collection boxes at 5 town facilities.', note: '* Never mix with burnable or non-burnable garbage. Contact the Town Environment Division if swollen.' },
+          ko: { name: '보조배터리 (리튬이온 배터리 내장)', category: '유해 쓰레기 (수거함 대상)', bag: '지정 봉투에 넣지 마세요', howTo: '화재 방지를 위해 마을 내 5개 시설의 수거함에 직접 넣어 주세요.', note: '※부풀거나 파손된 경우 사무소 환경과에 문의하세요. 일반 쓰레기로 절대 배출하지 마세요.' },
+          zh: { name: '充电宝（内置锂离子电池）', category: '有害垃圾（回收箱对象）', bag: '请勿放入指定垃圾袋', howTo: '为防止起火，请直接投入町内5处设施的回收箱中。', note: '※若电池膨胀或破损请咨询役场环境课，切勿混入可燃或不可燃垃圾。' }
         }
       },
       {
-        keywords: ['傘', 'かさ', 'umbrella', '우산', '雨伞'],
-        hasCollectionBox: false,
-        i18n: {
-          ja: { name: '傘', category: '不燃性ごみ（その他類）', bag: '不燃性ごみ（その他類）指定袋（黄色袋・黒文字）', howTo: '指定袋に入れて口をしっかり結んで出してください。', note: '※指定袋に入らない長い傘やゴルフ傘などは「粗大ごみ」の扱いとなります。' },
-          en: { name: 'Umbrella', category: 'Non-burnable Garbage (Others)', bag: 'Non-burnable (Others) designated bag (Yellow bag, Black text)', howTo: 'Place inside the designated bag and tie the opening securely.', note: '* Long umbrellas or golf umbrellas that do not fit in the bag are treated as "Bulky Garbage".' },
-          ko: { name: '우산', category: '불연성 쓰레기 (기타류)', bag: '불연성 쓰레기 (기타류) 지정 봉투 (노란 봉투·검은 글씨)', howTo: '지정 봉투에 넣고 입구를 단단히 묶어 배출하세요.', note: '※지정 봉투에 들어가지 않는 긴 우산이나 골프 우산 등은 「대형 쓰레기」로 취급됩니다.' },
-          zh: { name: '雨伞', category: '不可燃垃圾（其他类）', bag: '不可燃垃圾（其他类）指定垃圾袋（黄袋·黑字）', howTo: '装入指定垃圾袋并系紧袋口后投放。', note: '※无法装入指定垃圾袋的长柄伞或高尔夫伞等按“大件垃圾”处理。' }
-        }
-      },
-      {
-        keywords: ['机', 'つくえ', 'デスク', 'desk', 'table', '책상', '桌子'],
-        hasCollectionBox: false,
-        i18n: {
-          ja: { name: '机', category: '粗大ごみ', bag: '粗大ごみ処理シール（1枚54円）', howTo: '地域の粗大ごみ収集日に、粗大ごみ処理シールを貼って指定場所へ出してください。', note: '※指定袋に入らない大きさの家具は「粗大ごみ」の扱いとなります。' },
-          en: { name: 'Desk / Table', category: 'Bulky Garbage', bag: 'Bulky Garbage Disposal Sticker (54 JPY each)', howTo: 'Attach a Bulky Garbage sticker and place at your designated spot on your district’s Bulky Garbage day.', note: '* Furniture too large for designated bags is handled as "Bulky Garbage".' },
-          ko: { name: '책상', category: '대형 쓰레기', bag: '대형 쓰레기 처리 스티커 (1매 54엔)', howTo: '지역 대형 쓰레기 수거일에 처리 스티커를 붙여 지정 장소로 배출하세요.', note: '※지정 봉투에 들어가지 않는 크기의 가구는 「대형 쓰레기」로 취급됩니다.' },
-          zh: { name: '桌子', category: '大件垃圾', bag: '大件垃圾处理贴纸（每张54日元）', howTo: '在所在地区的大件垃圾收集日，贴上处理贴纸后放至指定地点。', note: '※无法装入指定垃圾袋的家具按“大件垃圾”处理。' }
-        }
-      },
-      {
-        keywords: ['缶', 'かん', '空き缶', 'アルミ缶', 'スチール缶', 'can', '캔', '易拉罐'],
-        hasCollectionBox: false,
-        i18n: {
-          ja: { name: '飲食料用の缶', category: '不燃性ごみ（缶類）', bag: '不燃性ごみ（缶類）指定袋（透明袋・緑字）', howTo: '中を軽く水洗いし、つぶさずに指定袋へ入れて出してください。', note: '※スプレー缶・カセットボンベは必ず中身を使い切り、穴を開けずに別袋で出してください。' },
-          en: { name: 'Beverage / Food Cans', category: 'Non-burnable Garbage (Cans)', bag: 'Non-burnable (Cans) designated bag (Clear bag, Green text)', howTo: 'Rinse lightly inside and place in the designated bag without crushing.', note: '* Empty spray cans and gas cartridges completely, do NOT puncture, and put in a separate bag.' },
-          ko: { name: '음식료용 캔', category: '불연성 쓰레기 (캔류)', bag: '불연성 쓰레기 (캔류) 지정 봉투 (투명 봉투·녹색 글씨)', howTo: '안쪽을 가볍게 물로 헹군 뒤 찌그러뜨리지 말고 지정 봉투에 넣어 배출하세요.', note: '※스프레이 캔·부탄가스 캔은 반드시 내용을 다 쓰고 구멍을 뚫지 않은 채 별도 봉투로 배출하세요.' },
-          zh: { name: '饮料食品罐', category: '不可燃垃圾（罐类）', bag: '不可燃垃圾（罐类）指定垃圾袋（透明袋·绿字）', howTo: '内部用清水简单冲洗后，不要压扁，直接装入指定垃圾袋投放。', note: '※喷雾罐和卡式炉气罐必须用尽内容物，切勿穿孔，另装一袋投放。' }
-        }
-      },
-      {
-        keywords: ['びん', 'ビン', '瓶', '空き瓶', 'bottle', 'glass bottle', '병', '玻璃瓶'],
-        hasCollectionBox: false,
-        i18n: {
-          ja: { name: '飲食料用のびん', category: '不燃性ごみ（びん類）', bag: '不燃性ごみ（びん類）指定袋（透明袋・赤字）', howTo: 'キャップを外し、中を軽く水洗いしてから指定袋へ入れて出してください。', note: '※割れたびんや化粧品のびんは不燃性ごみ（その他類）になります。' },
-          en: { name: 'Beverage / Food Glass Bottles', category: 'Non-burnable Garbage (Bottles)', bag: 'Non-burnable (Bottles) designated bag (Clear bag, Red text)', howTo: 'Remove caps, rinse lightly inside, and place in the designated bag.', note: '* Broken bottles and cosmetic bottles go into Non-burnable (Others).' },
-          ko: { name: '음식료용 병', category: '불연성 쓰레기 (병류)', bag: '불연성 쓰레기 (병류) 지정 봉투 (투명 봉투·빨간 글씨)', howTo: '뚜껑을 분리하고 안을 가볍게 물로 헹군 뒤 지정 봉투에 넣어 배출하세요.', note: '※깨진 병이나 화장품 병은 불연성 쓰레기(기타류)로 배출합니다.' },
-          zh: { name: '饮料食品玻璃瓶', category: '不可燃垃圾（瓶类）', bag: '不可燃垃圾（瓶类）指定垃圾袋（透明袋·红字）', howTo: '取下瓶盖，内部简单用水冲洗后装入指定垃圾袋投放。', note: '※破碎的玻璃瓶及化妆品瓶属于不可燃垃圾（其他类）。' }
-        }
-      },
-      {
-        keywords: ['使用済小型家電', '小型家電', '携帯電話', 'スマートフォン', 'スマホ', 'phs', '電話機', 'ファックス', 'ノートパソコン', 'パソコン', 'smartphone', 'laptop', '스마트폰', '소형가전', '智能手机', '小型家电'],
+        keywords: ['スマートスピーカー', 'alexa', 'アレクサ', 'google home', 'echo', 'smart speaker', '스마트 스피커', '智能音箱'],
         hasCollectionBox: true,
         i18n: {
-          ja: { name: '使用済小型家電（携帯電話・スマートフォン・ノートパソコンなど）', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（投入口 縦10cm × 横25cm に入るもの）', howTo: '個人情報を消去したうえで、町内5施設にある小型家電回収BOXへ投入してください。', note: '※ボックスに入らないパソコンはメーカーへ回収依頼してください。' },
-          en: { name: 'Used Small Appliances (Mobile Phones, Smartphones, Laptops, etc.)', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Fits 10cm × 25cm slot)', howTo: 'Erase personal data and drop into Small Appliance Collection Boxes at 5 town facilities.', note: '* Computers too large for the box should be returned to the manufacturer.' },
-          ko: { name: '사용 완료 소형가전 (휴대폰·스마트폰·노트북 등)', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (투입구 세로 10cm × 가로 25cm 이내)', howTo: '개인정보를 삭제한 후 마을 내 5개 시설의 소형가전 수거함에 투입하세요.', note: '※수거함에 들어가지 않는 PC는 제조사에 회수를 의뢰하세요.' },
-          zh: { name: '废旧小型家电（手机·智能手机·笔记本电脑等）', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（可投入高10cm×宽25cm投入口）', howTo: '清除个人信息后，投入町内5处设施的小型家电回收箱中。', note: '※无法放入回收箱的电脑请联系厂家回收。' }
+          ja: { name: 'スマートスピーカー（Amazon Echo / Google Nest など）', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（投入口 縦10cm × 横25cm に入るもの）', howTo: '初期化して個人情報を消去したうえ、町内5施設の小型家電回収BOXへ入れてください。', note: '※投入口に入らない大型モデルは不燃性ごみ（その他類）指定袋でお出しください。' },
+          en: { name: 'Smart Speaker (Amazon Echo / Google Nest, etc.)', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Fits 10cm × 25cm slot)', howTo: 'Factory-reset to erase personal data, then place into Small Appliance Collection Boxes at 5 town facilities.', note: '* Larger speakers that do not fit the slot go into Non-burnable (Others) bags.' },
+          ko: { name: '스마트 스피커 (Amazon Echo / Google Nest 등)', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (투입구 세로 10cm × 가로 25cm 이내)', howTo: '초기화하여 개인정보를 삭제한 뒤 마을 내 5개 시설의 소형가전 수거함에 넣어 주세요.', note: '※투입구에 들어가지 않는 대형 제품은 불연성 쓰레기(기타류) 지정 봉투로 배출하세요.' },
+          zh: { name: '智能音箱（Amazon Echo / Google Nest 等）', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（可投入高10cm×宽25cm投入口）', howTo: '恢复出厂设置清除个人信息后，投入町内5处设施的小型家电回收箱中。', note: '※无法放入投入口的大型音箱请装入不可燃垃圾（其他类）指定袋。' }
         }
       },
       {
-        keywords: ['デジタルカメラ', 'デジカメ', 'ビデオカメラ', 'フィルムカメラ', 'dvdプレイヤー', 'cdプレイヤー', 'mdプレイヤー', 'ラジオ', 'ラジカセ', '補聴器', 'camera', '카메라', '相机'],
-        hasCollectionBox: true,
+        keywords: ['便器', 'トイレ', '洗面台', '陶磁器', 'toilet', 'ceramic', '변기', '도자기', '马桶', '陶瓷'],
+        hasCollectionBox: false,
         i18n: {
-          ja: { name: '映像・音響・カメラ機器（デジカメ・ビデオカメラ・CD/DVDプレイヤー・ラジオ・補聴器など）', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（投入口 縦10cm × 横25cm に入るもの）', howTo: '乾電池やディスクを取り外し、小型家電回収BOXへ入れてください。', note: '※投入口に入らない大きい機器は不燃性ごみ（その他類）または「粗大ごみ」の扱いとなります。' },
-          en: { name: 'Audio/Visual & Camera Devices (Digital Cameras, CD/DVD Players, Radios, Hearing Aids)', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Fits 10cm × 25cm slot)', howTo: 'Remove batteries and discs, then place in the Small Appliance Collection Box.', note: '* Larger devices that do not fit go into Non-burnable (Others) or "Bulky Garbage".' },
-          ko: { name: '영상·음향·카메라 기기 (디지털카메라·CD/DVD 플레이어·라디오·보청기 등)', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (투입구 세로 10cm × 가로 25cm 이내)', howTo: '건전지와 디스크를 분리한 뒤 소형가전 수거함에 넣어 주세요.', note: '※투입구에 들어가지 않는 큰 기기는 불연성 쓰레기(기타류) 또는 「대형 쓰레기」로 취급됩니다.' },
-          zh: { name: '影音·相机设备（数码相机·摄像机·CD/DVD播放器·收音机·助听器等）', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（可投入高10cm×宽25cm投入口）', howTo: '取出干电池和光盘后，放入小型家电回收箱。', note: '※无法放入投入口的大型设备按不可燃垃圾（其他类）或“大件垃圾”处理。' }
+          ja: { name: '便器・陶器製衛生設備', category: '町では収集不可（専門処理業者・リフォーム業者へ依頼）', bag: '指定袋・粗大ごみシール不可', howTo: '住宅設備の交換に伴う便器等は、施工業者または町の許可を受けた一般廃棄物収集運搬業者へ処理を依頼してください。', note: '※一般的な食器などの陶磁器は「不燃性ごみ（その他類・赤文字指定袋）」で出せます。' },
+          en: { name: 'Toilet Bowl / Ceramic Sanitary Ware', category: 'Not Collected by Town (Contact Contractor / Licensed Hauler)', bag: 'Designated bags & bulky stickers NOT valid', howTo: 'Have the renovation contractor or a town-licensed waste hauler dispose of sanitary fixtures.', note: '* Regular ceramic tableware can be put in Non-burnable (Others) bags.' },
+          ko: { name: '변기·도기류 위생설비', category: '마을 수거 불가 (시공업체·허가 처리업체 의뢰)', bag: '지정 봉투·대형 스티커 사용 불가', howTo: '교체 공사를 진행한 시공업체 또는 허가받은 폐기물 수집운반업체에 처리를 의뢰해 주세요.', note: '※일반 식기류 등 도자기는 불연성 쓰레기(기타류·빨간 글씨 봉투)로 배출할 수 있습니다.' },
+          zh: { name: '马桶·陶瓷卫浴设备', category: '町内不予收集（请联系装修或专业清运公司）', bag: '不可使用指定袋或大件贴纸', howTo: '更换卫浴产生的马桶等设备，请委托施工单位或町许可的废弃物清运公司处理。', note: '※普通餐具等陶瓷制品可装入“不可燃垃圾（其他类·红字指定袋）”。' }
         }
       },
       {
-        keywords: ['小型ゲーム機', '携帯ゲーム機', 'ゲーム機', 'ケーブル', '充電器', '携帯充電器', '電子タバコ', '携帯扇風機', 'ハンディファン', 'game', 'charger', '게임기', '充电器'],
+        keywords: ['携帯電話', 'スマートフォン', 'スマホ', 'phs', '電話機', 'ファックス', 'smartphone', 'mobile phone', '스마트폰', '휴대폰', '智能手机', '手机'],
         hasCollectionBox: true,
         i18n: {
-          ja: { name: 'ゲーム・周辺機器（小型ゲーム機・ケーブル・充電器・携帯扇風機・電子タバコ）', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（回収ボックス対象）', howTo: '充電式電池内蔵の機器（電子タバコ・ハンディファン等）も回収ボックスへお出しください。', note: '※火災防止のため、可燃ごみには絶対に出さないでください。' },
-          en: { name: 'Games & Accessories (Handheld Consoles, Cables, Chargers, Portable Fans, E-cigarettes)', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Collection Box Item)', howTo: 'Devices with built-in rechargeable batteries (e-cigarettes, handheld fans, etc.) should also go into the collection box.', note: '* Never put in burnable garbage to prevent fires.' },
-          ko: { name: '게임·주변기기 (휴대용 게임기·케이블·충전기·휴대용 선풍기·전자담배)', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (수거함 대상)', howTo: '충전식 전지가 내장된 기기(전자담배·손선풍기 등)도 수거함으로 배출해 주세요.', note: '※화재 방지를 위해 가연성 쓰레기에는 절대 버리지 마세요.' },
-          zh: { name: '游戏·周边设备（掌上游戏机·数据线·充电器·手持风扇·电子烟）', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（回收箱对象）', howTo: '内置充电电池的设备（电子烟、手持风扇等）也请投入回收箱。', note: '※为防止火灾，切勿放入可燃垃圾中。' }
+          ja: { name: '携帯電話・スマートフォン', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（投入口 縦10cm × 横25cm に入るもの）', howTo: '個人情報を消去したうえで、町内5施設にある小型家電回収BOXへ投入してください。', note: '※固定電話機・ファックスも回収ボックス（投入口に入る大きさ）または不燃性ごみ（その他類）で出せます。' },
+          en: { name: 'Mobile Phone / Smartphone', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Fits 10cm × 25cm slot)', howTo: 'Erase personal data and drop into Small Appliance Collection Boxes at 5 town facilities.', note: '* Landline phones and fax machines that fit the slot can also be placed in the box.' },
+          ko: { name: '휴대폰·스마트폰', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (투입구 세로 10cm × 가로 25cm 이내)', howTo: '개인정보를 삭제한 후 마을 내 5개 시설의 소형가전 수거함에 투입하세요.', note: '※일반 전화기·팩스도 투입구에 들어가는 크기는 수거함으로 배출할 수 있습니다.' },
+          zh: { name: '手机·智能手机', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（可投入高10cm×宽25cm投入口）', howTo: '清除个人信息后，投入町内5处设施的小型家电回收箱中。', note: '※可放入投入口的座机电话·传真机也可投入回收箱。' }
         }
       },
       {
-        keywords: ['電動ひげそり', '電気シェーバー', '電動歯ブラシ', 'ヘアードライヤー', 'ドライヤー', 'ヘアーアイロン', '電動工具', 'dryer', 'shaver', '드라이어', '吹风机'],
+        keywords: ['ノートパソコン', 'パソコン', 'pc', 'タブレット', 'laptop', 'computer', 'tablet', '노트북', '컴퓨터', '笔记本电脑', '电脑'],
         hasCollectionBox: true,
         i18n: {
-          ja: { name: '理美容・生活家電（電動ひげそり・電動歯ブラシ・ドライヤー・ヘアーアイロン・電動工具）', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（投入口 縦10cm × 横25cm に入るもの）', howTo: '町内5施設の小型家電回収BOXへ直接入れてください。', note: '※ボックスに入らない場合は不燃性ごみ（その他類）指定袋へ入れて出してください。' },
-          en: { name: 'Personal Care & Home Appliances (Electric Shavers, Toothbrushes, Hair Dryers, Power Tools)', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Fits 10cm × 25cm slot)', howTo: 'Place directly into Small Appliance Collection Boxes at 5 town facilities.', note: '* If too large for the box, use a Non-burnable (Others) designated bag.' },
-          ko: { name: '이미용·생활가전 (전기면도기·전동칫솔·헤어드라이어·고데기·전동공구)', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (투입구 세로 10cm × 가로 25cm 이내)', howTo: '마을 내 5개 시설의 소형가전 수거함에 직접 넣어 주세요.', note: '※수거함에 들어가지 않는 경우 불연성 쓰레기(기타류) 지정 봉투에 넣어 배출하세요.' },
-          zh: { name: '个护·生活家电（电动剃须刀·电动牙刷·吹风机·卷发棒·电动工具）', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（可投入高10cm×宽25cm投入口）', howTo: '直接投入町内5处设施的小型家电回收箱中。', note: '※若无法放入回收箱，请装入不可燃垃圾（其他类）指定垃圾袋投放。' }
+          ja: { name: 'ノートパソコン・タブレット', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（投入口 縦10cm × 横25cm に入るもの）', howTo: '個人情報を消去したうえで、投入口に入るサイズのものは小型家電回収BOXへ投入してください。', note: '※ボックスに入らないデスクトップパソコン等はメーカーへ回収依頼してください。' },
+          en: { name: 'Laptop / Tablet PC', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Fits 10cm × 25cm slot)', howTo: 'Erase personal data and place laptops/tablets that fit the slot into the collection box.', note: '* Desktop PCs too large for the box should be returned to the manufacturer.' },
+          ko: { name: '노트북·태블릿 PC', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (투입구 세로 10cm × 가로 25cm 이내)', howTo: '개인정보를 삭제한 후 투입구에 들어가는 크기는 소형가전 수거함에 투입하세요.', note: '※수거함에 들어가지 않는 데스크톱 PC는 제조사에 회수를 의뢰하세요.' },
+          zh: { name: '笔记本电脑·平板电脑', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（可投入高10cm×宽25cm投入口）', howTo: '清除个人信息后，可放入投入口的笔记本电脑/平板请投入回收箱。', note: '※无法放入回收箱的台式电脑请联系厂家回收。' }
+        }
+      },
+      {
+        keywords: ['カメラ', 'デジタルカメラ', 'デジカメ', 'ビデオカメラ', 'フィルムカメラ', 'camera', 'digital camera', 'video camera', '카메라', '디지털카메라', '相机', '数码相机', '摄像机'],
+        hasCollectionBox: true,
+        i18n: {
+          ja: { name: 'カメラ（デジタルカメラ・ビデオカメラ・フィルムカメラ）', category: '有害ごみ（使用済小型家電（小型家電回収BOX））', bag: '指定袋不要（投入口 縦10cm × 横25cm に入るもの）', howTo: '乾電池やバッテリー、SDカードを取り外し、町内5施設の小型家電回収BOXへ入れてください。', note: '※取り外した充電式バッテリーや乾電池も回収ボックスへお出しください。' },
+          en: { name: 'Camera (Digital / Video / Film Camera)', category: 'Hazardous Waste (Used Small Appliances / Small Appliance Box)', bag: 'No designated bag required (Fits 10cm × 25cm slot)', howTo: 'Remove batteries and memory cards, then place the camera in the Small Appliance Collection Box.', note: '* Please also place removed rechargeable or dry batteries in the collection box.' },
+          ko: { name: '카메라 (디지털카메라·비디오카메라·필름카메라)', category: '유해 쓰레기 (폐소형가전 (소형가전 수거함))', bag: '지정 봉투 불필요 (투입구 세로 10cm × 가로 25cm 이내)', howTo: '건전지·배터리 및 메모리카드를 분리한 뒤 소형가전 수거함에 넣어 주세요.', note: '※분리한 충전식 배터리나 건전지도 수거함에 함께 배출해 주세요.' },
+          zh: { name: '相机（数码相机·摄像机·胶片相机）', category: '有害垃圾（废旧小型家电（小型家电回收箱））', bag: '无需指定垃圾袋（可投入高10cm×宽25cm投入口）', howTo: '取出干电池、充电电池和存储卡后，放入小型家电回收箱。', note: '※取出的充电电池和干电池也请投入回收箱。' }
+        }
+      },
+      {
+        keywords: ['dvdプレイヤー', 'cdプレイヤー', 'mdプレイヤー', 'ブルーレイプレイヤー', 'dvd', 'cd', 'player', '플레이어', '播放器'],
+        hasCollectionBox: true,
+        i18n: {
+          ja: { name: 'CD・DVD・MDプレイヤー', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（投入口 縦10cm × 横25cm に入るもの）', howTo: 'ディスクや乾電池を取り外し、投入口に入るサイズのものは小型家電回収BOXへ入れてください。', note: '※投入口に入らない据え置き型機器は不燃性ごみ（その他類）指定袋でお出しください。' },
+          en: { name: 'CD / DVD / MD Player', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Fits 10cm × 25cm slot)', howTo: 'Remove discs and batteries, then place portable players that fit the slot into the collection box.', note: '* Larger home players that do not fit should go into Non-burnable (Others) designated bags.' },
+          ko: { name: 'CD·DVD·MD 플레이어', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (투입구 세로 10cm × 가로 25cm 이내)', howTo: '디스크와 건전지를 분리한 뒤 투입구에 들어가는 크기는 소형가전 수거함에 넣어 주세요.', note: '※투입구에 들어가지 않는 큰 기기는 불연성 쓰레기(기타류) 지정 봉투로 배출하세요.' },
+          zh: { name: 'CD·DVD·MD播放器', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（可投入高10cm×宽25cm投入口）', howTo: '取出光盘和电池后，可放入投入口的便携播放器请投入回收箱。', note: '※无法放入投入口的大型台式播放器请装入不可燃垃圾（其他类）指定垃圾袋。' }
+        }
+      },
+      {
+        keywords: ['ラジオ', 'ラジカセ', 'radio', '라디오', '收音机'],
+        hasCollectionBox: true,
+        i18n: {
+          ja: { name: 'ラジオ', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（投入口 縦10cm × 横25cm に入るもの）', howTo: '乾電池を取り外し、投入口に入るサイズのものは小型家電回収BOXへ入れてください。', note: '※投入口に入らない大型ラジカセは不燃性ごみ（その他類）指定袋でお出しください。' },
+          en: { name: 'Radio', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Fits 10cm × 25cm slot)', howTo: 'Remove dry batteries and place radios that fit the slot into the Small Appliance Collection Box.', note: '* Large boomboxes that do not fit should be placed in Non-burnable (Others) designated bags.' },
+          ko: { name: '라디오', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (투입구 세로 10cm × 가로 25cm 이내)', howTo: '건전지를 분리한 뒤 투입구에 들어가는 크기는 소형가전 수거함에 넣어 주세요.', note: '※투입구에 들어가지 않는 대형 라디오카세트는 불연성 쓰레기(기타류) 지정 봉투로 배출하세요.' },
+          zh: { name: '收音机', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（可投入高10cm×宽25cm投入口）', howTo: '取出干电池后，可放入投入口的收音机请投入小型家电回收箱。', note: '※无法放入投入口的大型收录机请装入不可燃垃圾（其他类）指定垃圾袋。' }
+        }
+      },
+      {
+        keywords: ['補聴器', 'hearing aid', '보청기', '助听器'],
+        hasCollectionBox: true,
+        i18n: {
+          ja: { name: '補聴器', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（回収ボックス対象）', howTo: 'ボタン電池を取り外し、町内5施設の小型家電回収BOXへ入れてください。', note: '※取り外したボタン電池はセロハンテープ等で絶縁して回収ボックスへ入れてください。' },
+          en: { name: 'Hearing Aid', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Collection Box Item)', howTo: 'Remove the button battery and place the hearing aid into the Small Appliance Collection Box.', note: '* Insulate removed button batteries with tape and put them in the collection box.' },
+          ko: { name: '보청기', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (수거함 대상)', howTo: '단추형 전지를 분리한 뒤 마을 내 5개 시설의 소형가전 수거함에 넣어 주세요.', note: '※분리한 단추형 전지는 테이프 등으로 절연하여 수거함에 넣어 주세요.' },
+          zh: { name: '助听器', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（回收箱对象）', howTo: '取出纽扣电池后，将助听器投入町内5处设施的小型家电回收箱。', note: '※取出的纽扣电池请用胶带绝缘后投入回收箱。' }
+        }
+      },
+      {
+        keywords: ['小型ゲーム機', '携帯ゲーム機', 'ゲーム機', 'game', 'game console', '게임기', '游戏机', '掌上游戏机'],
+        hasCollectionBox: true,
+        i18n: {
+          ja: { name: '小型ゲーム機・携帯ゲーム機', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（投入口 縦10cm × 横25cm に入るもの）', howTo: '町内5施設の小型家電回収BOXへ直接入れてください。', note: '※充電式電池内蔵のゲーム機は火災防止のため、可燃ごみ・不燃ごみには絶対に出さないでください。' },
+          en: { name: 'Handheld / Small Game Console', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Fits 10cm × 25cm slot)', howTo: 'Place directly into Small Appliance Collection Boxes at 5 town facilities.', note: '* Never put consoles with built-in rechargeable batteries in burnable or non-burnable bags.' },
+          ko: { name: '소형 게임기·휴대용 게임기', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (투입구 세로 10cm × 가로 25cm 이내)', howTo: '마을 내 5개 시설의 소형가전 수거함에 직접 넣어 주세요.', note: '※충전식 배터리가 내장된 게임기는 화재 방지를 위해 일반 쓰레기로 버리지 마세요.' },
+          zh: { name: '小型游戏机·掌上游戏机', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（可投入高10cm×宽25cm投入口）', howTo: '直接投入町内5处设施的小型家电回收箱中。', note: '※内置充电电池的游戏机为防止起火，切勿混入可燃或不可燃垃圾中。' }
+        }
+      },
+      {
+        keywords: ['ケーブル', '充電器', '携帯充電器', 'acアダプター', 'コード', 'cable', 'charger', '충전기', '케이블', '充电器', '数据线'],
+        hasCollectionBox: true,
+        i18n: {
+          ja: { name: '充電器・ケーブル・ACアダプター', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（回収ボックス対象）', howTo: '束ねて町内5施設の小型家電回収BOXへ入れてください。', note: '※モバイルバッテリー（蓄電池内蔵）も同じく回収ボックスへお出しください。' },
+          en: { name: 'Charger / Cable / AC Adapter', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Collection Box Item)', howTo: 'Bundle neatly and place into Small Appliance Collection Boxes at 5 town facilities.', note: '* Power banks with built-in batteries also go into the collection box.' },
+          ko: { name: '충전기·케이블·AC 어댑터', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (수거함 대상)', howTo: '묶어서 마을 내 5개 시설의 소형가전 수거함에 넣어 주세요.', note: '※보조배터리 역시 수거함으로 배출해 주세요.' },
+          zh: { name: '充电器·数据线·电源适配器', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（回收箱对象）', howTo: '整理捆好后投入町内5处设施的小型家电回收箱中。', note: '※充电宝也请一并投入回收箱。' }
+        }
+      },
+      {
+        keywords: ['電子タバコ', '加熱式タバコ', 'vape', 'e-cigarette', '전자담배', '电子烟'],
+        hasCollectionBox: true,
+        i18n: {
+          ja: { name: '電子タバコ・加熱式タバコ', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（回収ボックス対象）', howTo: 'リチウムイオン電池内蔵のため、町内5施設の回収ボックスへ直接入れてください。', note: '※収集車や処理施設での発火事故防止のため、可燃性ごみ・不燃性ごみには絶対に混ぜないでください。' },
+          en: { name: 'Electronic Cigarette / Heated Tobacco Device', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Collection Box Item)', howTo: 'Contains a Li-ion battery; place directly into collection boxes at 5 town facilities.', note: '* Never mix with burnable or non-burnable garbage to prevent fires.' },
+          ko: { name: '전자담배·가열식 담배 기기', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (수거함 대상)', howTo: '리튬이온 배터리가 내장되어 있으므로 마을 내 5개 시설의 수거함에 직접 넣어 주세요.', note: '※수거 차량 화재 방지를 위해 가연성·불연성 쓰레기에 절대 섞지 마세요.' },
+          zh: { name: '电子烟·加热不燃烧烟具', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（回收箱对象）', howTo: '因内置锂离子电池，请直接投入町内5处设施的回收箱。', note: '※为防止垃圾车起火事故，绝对不要混入可燃或不可燃垃圾中。' }
+        }
+      },
+      {
+        keywords: ['携帯扇風機', 'ハンディファン', 'ミニ扇風機', 'portable fan', 'handy fan', '휴대용 선풍기', '手持风扇', '便携风扇'],
+        hasCollectionBox: true,
+        i18n: {
+          ja: { name: '携帯扇風機（ハンディファン）', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（投入口 縦10cm × 横25cm に入るもの）', howTo: '充電式電池内蔵のため、町内5施設の回収ボックスへ入れてください。', note: '※発火事故防止のため、可燃性ごみ・不燃性ごみには出さないでください。' },
+          en: { name: 'Portable Fan (Handy Fan)', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Fits 10cm × 25cm slot)', howTo: 'Contains a rechargeable battery; place into collection boxes at 5 town facilities.', note: '* Do not put in burnable or non-burnable bags to prevent fires.' },
+          ko: { name: '휴대용 선풍기 (핸디팬)', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (투입구 세로 10cm × 가로 25cm 이내)', howTo: '충전식 배터리가 내장되어 있으므로 마을 내 5개 시설의 수거함에 넣어 주세요.', note: '※화재 방지를 위해 가연성·불연성 쓰레기로 배출하지 마세요.' },
+          zh: { name: '手持风扇（便携小风扇）', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（可投入高10cm×宽25cm投入口）', howTo: '因内置充电电池，请投入町内5处设施的回收箱中。', note: '※为防止起火，请勿放入可燃或不可燃垃圾中。' }
+        }
+      },
+      {
+        keywords: ['電動ひげそり', '電気シェーバー', 'シェーバー', 'shaver', 'electric shaver', '전기면도기', '电动剃须刀'],
+        hasCollectionBox: true,
+        i18n: {
+          ja: { name: '電動ひげそり（電気シェーバー）', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（投入口 縦10cm × 横25cm に入るもの）', howTo: '町内5施設の小型家電回収BOXへ直接入れてください。', note: '※充電式電池内蔵のシェーバーは必ず回収ボックスへお出しください。' },
+          en: { name: 'Electric Shaver / Razor', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Fits 10cm × 25cm slot)', howTo: 'Place directly into Small Appliance Collection Boxes at 5 town facilities.', note: '* Rechargeable shavers must be placed in the collection box.' },
+          ko: { name: '전기면도기', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (투입구 세로 10cm × 가로 25cm 이내)', howTo: '마을 내 5개 시설의 소형가전 수거함에 직접 넣어 주세요.', note: '※충전식 배터리가 내장된 면도기는 반드시 수거함으로 배출해 주세요.' },
+          zh: { name: '电动剃须刀', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（可投入高10cm×宽25cm投入口）', howTo: '直接投入町内5处设施的小型家电回收箱中。', note: '※内置充电电池的剃须刀请务必投入回收箱。' }
+        }
+      },
+      {
+        keywords: ['電動歯ブラシ', 'electric toothbrush', '전동칫솔', '电动牙刷'],
+        hasCollectionBox: true,
+        i18n: {
+          ja: { name: '電動歯ブラシ', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（回収ボックス対象）', howTo: '町内5施設の小型家電回収BOXへ直接入れてください。', note: '※ブラシ部分のプラスチック替えブラシのみは可燃性ごみです。' },
+          en: { name: 'Electric Toothbrush', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Collection Box Item)', howTo: 'Place directly into Small Appliance Collection Boxes at 5 town facilities.', note: '* Plastic replacement brush heads alone go into burnable garbage.' },
+          ko: { name: '전동칫솔', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (수거함 대상)', howTo: '마을 내 5개 시설의 소형가전 수거함에 직접 넣어 주세요.', note: '※플라스틱 교체용 칫솔모만 버릴 때는 가연성 쓰레기입니다.' },
+          zh: { name: '电动牙刷', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（回收箱对象）', howTo: '直接投入町内5处设施的小型家电回收箱中。', note: '※单独的塑料替换刷头属于可燃垃圾。' }
+        }
+      },
+      {
+        keywords: ['ヘアードライヤー', 'ドライヤー', 'ヘアーアイロン', 'ヘアアイロン', 'dryer', 'hair dryer', '드라이어', '고데기', '吹风机', '卷发棒'],
+        hasCollectionBox: true,
+        i18n: {
+          ja: { name: 'ドライヤー・ヘアーアイロン', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（投入口 縦10cm × 横25cm に入るもの）', howTo: 'コードを束ね、町内5施設の小型家電回収BOXへ直接入れてください。', note: '※コードレス（充電式）ヘアアイロンも回収ボックスへお出しください。' },
+          en: { name: 'Hair Dryer / Hair Iron', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Fits 10cm × 25cm slot)', howTo: 'Wrap the cord and place into Small Appliance Collection Boxes at 5 town facilities.', note: '* Cordless rechargeable hair irons also go into the collection box.' },
+          ko: { name: '헤어드라이어·고데기', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (투입구 세로 10cm × 가로 25cm 이내)', howTo: '코드를 묶어 마을 내 5개 시설의 소형가전 수거함에 직접 넣어 주세요.', note: '※무선(충전식) 고데기도 수거함으로 배출해 주세요.' },
+          zh: { name: '吹风机·卷发棒', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（可投入高10cm×宽25cm投入口）', howTo: '整理好电源线后，直接投入町内5处设施的小型家电回收箱中。', note: '※无线充电式卷发棒也请投入回收箱。' }
+        }
+      },
+      {
+        keywords: ['電動工具', '電動ドリル', '電動ドライバー', 'power tool', 'drill', '전동공구', '电动工具'],
+        hasCollectionBox: true,
+        i18n: {
+          ja: { name: '電動工具（電動ドライバー・ドリルなど）', category: '有害ごみ（小型家電回収BOX）', bag: '指定袋不要（投入口 縦10cm × 横25cm に入るもの）', howTo: '投入口に入るサイズのものは町内5施設の小型家電回収BOXへ入れてください。', note: '※ボックスに入らない大型の電動工具は不燃性ごみ（その他類）または「粗大ごみ」となります（バッテリーは取り外して回収BOXへ）。' },
+          en: { name: 'Power Tools (Electric Driver, Drill, etc.)', category: 'Hazardous Waste (Small Appliance Box)', bag: 'No designated bag required (Fits 10cm × 25cm slot)', howTo: 'Place power tools that fit the slot into Small Appliance Collection Boxes at 5 town facilities.', note: '* Larger power tools go into Non-burnable (Others) or Bulky Garbage (remove battery pack first and put in box).' },
+          ko: { name: '전동공구 (전동드라이버·드릴 등)', category: '유해 쓰레기 (소형가전 수거함)', bag: '지정 봉투 불필요 (투입구 세로 10cm × 가로 25cm 이내)', howTo: '투입구에 들어가는 크기는 마을 내 5개 시설의 소형가전 수거함에 넣어 주세요.', note: '※수거함에 들어가지 않는 대형 전동공구는 불연성(기타류) 또는 대형 쓰레기입니다(배터리는 분리하여 수거함으로).' },
+          zh: { name: '电动工具（电动螺丝刀·电钻等）', category: '有害垃圾（小型家电回收箱）', bag: '无需指定垃圾袋（可投入高10cm×宽25cm投入口）', howTo: '可放入投入口的电动工具请投入町内5处设施的小型家电回收箱。', note: '※无法放入回收箱的大型电动工具按不可燃（其他类）或大件垃圾处理（电池请拆下投入回收箱）。' }
         }
       },
       {
@@ -2347,23 +2383,25 @@
         lng: 131.06065,
         schedules: [
           { titleKey: 'burnable', dayKey: 'monThu', badgeClass: 'bg-blue-50 text-blue-700 border-blue-200' },
-          { titleKey: 'others', dayKey: 'thuBi', badgeClass: 'bg-amber-50 text-amber-800 border-amber-300' },
-          { titleKey: 'cans', dayKey: 'monBi', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-300' },
-          { titleKey: 'bottles', dayKey: 'monBi', badgeClass: 'bg-rose-50 text-rose-700 border-rose-300' },
-          { titleKey: 'recyclables', dayKey: 'thuBi', badgeClass: 'bg-teal-50 text-teal-700 border-teal-300' },
-          { titleKey: 'bulky', dayKey: 'wed3', badgeClass: 'bg-purple-50 text-purple-700 border-purple-300' }
+          { titleKey: 'cans', dayKey: 'monWeekly', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-300' },
+          { titleKey: 'bottles', dayKey: 'monWeekly', badgeClass: 'bg-rose-50 text-rose-700 border-rose-300' },
+          { titleKey: 'others', dayKey: 'thuWeekly', badgeClass: 'bg-amber-50 text-amber-800 border-amber-300' },
+          { titleKey: 'recyclables', dayKey: 'thuWeekly', badgeClass: 'bg-teal-50 text-teal-700 border-teal-300' },
+          { titleKey: 'bulky', dayKey: 'wed1or3Sea', badgeClass: 'bg-purple-50 text-purple-700 border-purple-300' },
+          { titleKey: 'hazardous', dayKey: 'anytimeBox', badgeClass: 'bg-rose-50 text-rose-800 border-rose-300' }
         ]
       },
       shiida_mountain: {
         lat: 33.63120,
         lng: 131.03850,
         schedules: [
-          { titleKey: 'burnable', dayKey: 'tueFri', badgeClass: 'bg-blue-50 text-blue-700 border-blue-200' },
+          { titleKey: 'burnable', dayKey: 'monThu', badgeClass: 'bg-blue-50 text-blue-700 border-blue-200' },
           { titleKey: 'others', dayKey: 'friBi', badgeClass: 'bg-amber-50 text-amber-800 border-amber-300' },
           { titleKey: 'cans', dayKey: 'tueBi', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-300' },
           { titleKey: 'bottles', dayKey: 'tueBi', badgeClass: 'bg-rose-50 text-rose-700 border-rose-300' },
           { titleKey: 'recyclables', dayKey: 'friBi', badgeClass: 'bg-teal-50 text-teal-700 border-teal-300' },
-          { titleKey: 'bulky', dayKey: 'wed4', badgeClass: 'bg-purple-50 text-purple-700 border-purple-300' }
+          { titleKey: 'bulky', dayKey: 'wed1to4Mountain', badgeClass: 'bg-purple-50 text-purple-700 border-purple-300' },
+          { titleKey: 'hazardous', dayKey: 'anytimeBox', badgeClass: 'bg-rose-50 text-rose-800 border-rose-300' }
         ]
       },
       tsuiki: {
@@ -2371,11 +2409,12 @@
         lng: 131.02280,
         schedules: [
           { titleKey: 'burnable', dayKey: 'tueFri', badgeClass: 'bg-blue-50 text-blue-700 border-blue-200' },
-          { titleKey: 'others', dayKey: 'wedBi', badgeClass: 'bg-amber-50 text-amber-800 border-amber-300' },
-          { titleKey: 'cans', dayKey: 'wedBi', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-300' },
-          { titleKey: 'bottles', dayKey: 'wedBi', badgeClass: 'bg-rose-50 text-rose-700 border-rose-300' },
-          { titleKey: 'recyclables', dayKey: 'wedBi', badgeClass: 'bg-teal-50 text-teal-700 border-teal-300' },
-          { titleKey: 'bulky', dayKey: 'wed2', badgeClass: 'bg-purple-50 text-purple-700 border-purple-300' }
+          { titleKey: 'others', dayKey: 'monBi', badgeClass: 'bg-amber-50 text-amber-800 border-amber-300' },
+          { titleKey: 'cans', dayKey: 'thuWeekly', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-300' },
+          { titleKey: 'bottles', dayKey: 'wed123', badgeClass: 'bg-rose-50 text-rose-700 border-rose-300' },
+          { titleKey: 'recyclables', dayKey: 'monBi', badgeClass: 'bg-teal-50 text-teal-700 border-teal-300' },
+          { titleKey: 'bulky', dayKey: 'wed4Tsuiki', badgeClass: 'bg-purple-50 text-purple-700 border-purple-300' },
+          { titleKey: 'hazardous', dayKey: 'anytimeBox', badgeClass: 'bg-rose-50 text-rose-800 border-rose-300' }
         ]
       }
     };
@@ -2491,13 +2530,13 @@
         setText(`catCard${idx + 1}Title`, label);
       });
       setText('catItemFoodWaste', dict.catItems.foodWaste);
-      setText('catItemPetBottle', dict.catItems.petBottle);
+      setText('catItemPaperWaste', dict.catItems.paperWaste);
       setText('catItemDrinkCan', dict.catItems.drinkCan);
       setText('catItemCannedFood', dict.catItems.cannedFood);
       setText('catItemDrinkBottle', dict.catItems.drinkBottle);
       setText('catItemJamJar', dict.catItems.jamJar);
       setText('catItemUmbrella', dict.catItems.umbrella);
-      setText('catItemDryBattery', dict.catItems.dryBattery);
+      setText('catItemPlasticWrap', dict.catItems.plasticWrap);
       setText('catItemChair', dict.catItems.chair);
       setText('catItemDesk', dict.catItems.desk);
 
@@ -2528,6 +2567,7 @@
       setText('boxThFacility', dict.boxHeaders[0]);
       setText('boxThAddress', dict.boxHeaders[1]);
       setText('boxThLocation', dict.boxHeaders[2]);
+      setText('boxThMap', dict.boxHeaders[3]);
       setText('boxModalCloseBtn', dict.closeBtn);
       const boxBody = document.getElementById('boxTableBody');
       if (boxBody) {
@@ -2536,6 +2576,20 @@
             <td class="py-3.5 px-5 font-bold">${r[0]}</td>
             <td class="py-3.5 px-5">${r[1]}</td>
             <td class="py-3.5 px-5">${r[2]}</td>
+            <td class="py-3.5 px-5 text-center whitespace-nowrap">
+              <a
+                href="${r[3]}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-300 text-chikujo-700 font-bold text-xs transition"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>${dict.boxMapBtn}</span>
+              </a>
+            </td>
           </tr>
         `).join('');
       }
@@ -2605,22 +2659,7 @@
       setText('areaPageSubtitle', dict.areaPageSubtitle);
       setText('areaGeolocateBtn', dict.areaGeolocateBtn);
       setText('latLngCaption', dict.latLngCaption);
-      const districtSelectEl = document.getElementById('districtSelect');
-      if (districtSelectEl) {
-        Array.from(districtSelectEl.options).forEach(opt => {
-          if (opt.value === '') {
-            opt.textContent = dict.districtSelectUnset;
-          } else {
-            opt.textContent = getDistrictLabel(opt.value);
-          }
-        });
-        if (locationStatus === 'unset' || locationStatus === 'gps_error') {
-          districtSelectEl.selectedIndex = 0;
-          districtSelectEl.value = '';
-        } else {
-          districtSelectEl.value = currentDistrictKey;
-        }
-      }
+      syncDistrictSelectUI();
       setText('latLngDisplay', getLocationStatusSummaryText());
 
       // 設定 -> 収集区分の曜日
@@ -2689,6 +2728,11 @@
                 </tbody>
               </table>
             </div>
+            ${sec.note ? `
+              <p class="text-xs text-slate-700 bg-amber-50/90 border border-amber-200 rounded-xl px-3.5 py-2.5 leading-relaxed font-medium">
+                ${sec.note}
+              </p>
+            ` : ''}
           </section>
         `).join('');
       }
@@ -2876,6 +2920,8 @@
     function getGarbageItemsForDate(targetDate, districtKey) {
       const labels = t().scheduleLabels;
       const dow = targetDate.getDay();
+      const month = targetDate.getMonth() + 1; // 1..12
+      const isEvenMonth = month % 2 === 0;
       const msPerWeek = 7 * 24 * 60 * 60 * 1000;
       const weekParity = Math.floor((targetDate.getTime() - new Date(1970, 0, 5).getTime()) / msPerWeek) % 2 === 0;
       const nthWeekday = Math.floor((targetDate.getDate() - 1) / 7) + 1;
@@ -2883,25 +2929,29 @@
       const items = [];
       if (districtKey === 'shiida_sea') {
         if (dow === 1 || dow === 4) items.push(labels.burnable);
-        if (dow === 4 && weekParity) items.push(labels.others);
-        if (dow === 1 && weekParity) items.push(labels.cans);
-        if (dow === 1 && !weekParity) items.push(labels.bottles);
-        if (dow === 4 && !weekParity) items.push(labels.recyclables);
-        if (dow === 3 && nthWeekday === 3) items.push(labels.bulky);
+        if (dow === 1) {
+          items.push(labels.cans);
+          items.push(labels.bottles);
+        }
+        if (dow === 4) {
+          items.push(labels.others);
+          items.push(labels.recyclables);
+        }
+        if (isEvenMonth && dow === 3 && (nthWeekday === 1 || nthWeekday === 3)) items.push(labels.bulky);
       } else if (districtKey === 'shiida_mountain') {
-        if (dow === 2 || dow === 5) items.push(labels.burnable);
+        if (dow === 1 || dow === 4) items.push(labels.burnable);
         if (dow === 5 && weekParity) items.push(labels.others);
         if (dow === 2 && weekParity) items.push(labels.cans);
         if (dow === 2 && !weekParity) items.push(labels.bottles);
         if (dow === 5 && !weekParity) items.push(labels.recyclables);
-        if (dow === 3 && nthWeekday === 4) items.push(labels.bulky);
+        if (isEvenMonth && dow === 3 && nthWeekday >= 1 && nthWeekday <= 4) items.push(labels.bulky);
       } else {
         if (dow === 2 || dow === 5) items.push(labels.burnable);
-        if (dow === 3 && weekParity) items.push(labels.others);
-        if (dow === 3 && !weekParity) items.push(labels.cans);
-        if (dow === 1 && weekParity) items.push(labels.bottles);
+        if (dow === 1 && weekParity) items.push(labels.others);
+        if (dow === 4) items.push(labels.cans);
+        if (dow === 3 && nthWeekday >= 1 && nthWeekday <= 3) items.push(labels.bottles);
         if (dow === 1 && !weekParity) items.push(labels.recyclables);
-        if (dow === 3 && nthWeekday === 2) items.push(labels.bulky);
+        if (dow === 3 && nthWeekday === 4) items.push(labels.bulky);
       }
       return items;
     }
@@ -3035,10 +3085,7 @@
         const localized = item.i18n[currentLang] || item.i18n.ja;
         const searchableText = [
           ...item.keywords,
-          localized.name,
-          localized.category,
-          localized.bag,
-          localized.howTo
+          localized.name
         ].join(' ').toLowerCase();
         return tokens.some(tok => searchableText.includes(tok));
       });
@@ -3194,11 +3241,41 @@
       if (home) home.classList.remove('hidden');
     }
 
+    function syncDistrictSelectUI() {
+      const districtSelectEl = document.getElementById('districtSelect');
+      if (!districtSelectEl) return;
+      const dict = t();
+      const isUnset = locationStatus === 'unset' || locationStatus === 'gps_error';
+      districtSelectEl.innerHTML = '';
+      districtSelectEl.add(new Option(dict.districtSelectUnset, '', isUnset, isUnset));
+      districtSelectEl.add(new Option(getDistrictLabel('shiida_sea'), 'shiida_sea', false, !isUnset && currentDistrictKey === 'shiida_sea'));
+      districtSelectEl.add(new Option(getDistrictLabel('shiida_mountain'), 'shiida_mountain', false, !isUnset && currentDistrictKey === 'shiida_mountain'));
+      districtSelectEl.add(new Option(getDistrictLabel('tsuiki'), 'tsuiki', false, !isUnset && currentDistrictKey === 'tsuiki'));
+      Array.from(districtSelectEl.options).forEach((opt, idx) => {
+        if (isUnset) {
+          opt.selected = idx === 0;
+          opt.defaultSelected = idx === 0;
+        } else {
+          const match = opt.value === currentDistrictKey;
+          opt.selected = match;
+          opt.defaultSelected = match;
+        }
+      });
+      if (isUnset) {
+        districtSelectEl.selectedIndex = 0;
+        districtSelectEl.value = '';
+      } else {
+        districtSelectEl.value = currentDistrictKey;
+      }
+    }
+
     function openSettingsModal() {
       const home = document.getElementById('homeMainWrapper');
       const modal = document.getElementById('settingsModal');
       if (home) home.classList.add('hidden');
       if (modal) modal.classList.remove('hidden');
+      syncDistrictSelectUI();
+      setText('latLngDisplay', getLocationStatusSummaryText());
       setTimeout(() => {
         if (locationStatus === 'gps' && currentLat !== null && currentLng !== null) {
           initOrUpdateMap(currentLat, currentLng, getDistrictLabel(currentDistrictKey), true);
@@ -3256,6 +3333,8 @@
       });
 
       if (tabKey === 'area') {
+        syncDistrictSelectUI();
+        setText('latLngDisplay', getLocationStatusSummaryText());
         setTimeout(() => {
           if (locationStatus === 'gps' && currentLat !== null && currentLng !== null) {
             initOrUpdateMap(currentLat, currentLng, getDistrictLabel(currentDistrictKey), true);
@@ -3358,6 +3437,7 @@
         setText('latLngDisplay', dict.latLngGpsError);
         setText('headerDistrictText', getHeroDistrictBannerText());
         updateHomeLocationAlertBanner();
+        updateScheduleView(currentDistrictKey);
         persistAllSettings(false);
         showToast(dict.latLngGpsError);
         return;
@@ -3398,6 +3478,7 @@
           setText('latLngDisplay', dict.latLngGpsError);
           setText('headerDistrictText', getHeroDistrictBannerText());
           updateHomeLocationAlertBanner();
+          updateScheduleView(currentDistrictKey);
           persistAllSettings(false);
           showToast(dict.latLngGpsError);
         },
@@ -3455,11 +3536,31 @@
 
     function updateScheduleView(districtKey) {
       const dict = t();
+      const grid = document.getElementById('scheduleCardsGrid');
+      const subheadingEl = document.getElementById('scheduleSubheading');
+      const footnoteEl = document.getElementById('scheduleFootnote');
+      if (!grid) return;
+
+      if (locationStatus === 'unset' || locationStatus === 'gps_error') {
+        setText('scheduleHeading', dict.scheduleUnsetHeading);
+        if (subheadingEl) subheadingEl.classList.add('hidden');
+        if (footnoteEl) footnoteEl.classList.add('hidden');
+        grid.innerHTML = `
+          <div class="rounded-2xl border border-amber-300 bg-amber-50/90 p-5 text-amber-950 font-bold text-xs sm:text-sm flex items-center gap-3 shadow-2xs">
+            <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-8.18 14.17A1.99 1.99 0 003.82 21h16.36a1.99 1.99 0 001.71-2.97L13.71 3.86a1.99 1.99 0 00-3.42 0z" />
+            </svg>
+            <span>${dict.scheduleUnsetMessage}</span>
+          </div>
+        `;
+        return;
+      }
+
+      if (subheadingEl) subheadingEl.classList.remove('hidden');
+      if (footnoteEl) footnoteEl.classList.remove('hidden');
       const data = DISTRICT_DATA[districtKey] || DISTRICT_DATA.shiida_sea;
       setText('scheduleHeading', dict.scheduleHeading(getDistrictLabel(districtKey)));
 
-      const grid = document.getElementById('scheduleCardsGrid');
-      if (!grid) return;
       grid.innerHTML = data.schedules.map(item => `
         <div class="rounded-2xl border border-emerald-200 bg-white p-4 shadow-2xs space-y-2">
           <span class="inline-block px-2.5 py-1 rounded-md border text-xs font-extrabold ${item.badgeClass}">
@@ -3554,6 +3655,7 @@
       if (selectEl && selectEl.value && DISTRICT_DATA[selectEl.value]) {
         currentDistrictKey = selectEl.value;
       }
+      const dict = t();
       const label = getDistrictLabel(currentDistrictKey);
       try {
         localStorage.setItem('chikujo_eco_location_status', locationStatus);
@@ -3576,7 +3678,18 @@
       setText('headerDistrictText', getHeroDistrictBannerText());
       updateHomeLocationAlertBanner();
       if (notifyUser) {
-        showToast(t().toastSaved(label));
+        const areaPart = (locationStatus === 'gps' || locationStatus === 'manual')
+          ? dict.toastSummaryAreaSet(label)
+          : dict.toastSummaryAreaUnset;
+        const notifPart = dict.toastSummaryNotif(notificationReservations.length);
+        const langPart = dict.toastSummaryLang;
+        const fontLabel = currentFontSize === 'large'
+          ? dict.fontSizeLarge
+          : currentFontSize === 'small'
+            ? dict.fontSizeSmall
+            : dict.fontSizeMedium;
+        const fontPart = dict.toastSummaryFont(fontLabel);
+        showToast(dict.toastSaved(`${areaPart} ／ ${notifPart} ／ ${langPart} ／ ${fontPart}`));
       }
     }
 
@@ -3787,6 +3900,9 @@
       selectNotifyDayType('prev');
       applyFontSizeToEntireApp(currentFontSize);
       applyLanguageToEntireApp(currentLang);
+      syncDistrictSelectUI();
+      setTimeout(() => syncDistrictSelectUI(), 0);
+      window.addEventListener('pageshow', () => syncDistrictSelectUI());
       startNotificationScheduler();
       setupHomeSwipeGestures();
     });
