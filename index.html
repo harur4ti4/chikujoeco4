@@ -19,6 +19,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <!-- Leaflet CSS (地図表示用) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <!-- MapLibre GL JS (本物のOpenStreetMap 3D都市・DEMリアル地形表示用) -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -56,6 +59,9 @@
       width: 100%;
       height: 100%;
       min-height: 340px;
+    }
+    .maplibregl-ctrl-attrib {
+      display: none !important;
     }
   </style>
 </head>
@@ -136,12 +142,12 @@
 
       <!-- 画面1：検索メインカード -->
       <section id="homeSearchSection" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-xs space-y-5">
-        <!-- カード上部の横幅いっぱいインストール案内ボタン -->
-        <div>
+        <!-- カード上部の横幅いっぱいインストール案内ボタン＆3D都市ボタン -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-2.5">
           <button
             type="button"
             onclick="openInstallModal()"
-            class="w-full py-3 px-4 rounded-xl bg-blue-50/90 hover:bg-blue-100 border border-blue-300 text-[#1565c0] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer"
+            class="lg:col-span-2 w-full py-3 px-4 rounded-xl bg-blue-50/90 hover:bg-blue-100 border border-blue-300 text-[#1565c0] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer"
           >
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -149,6 +155,19 @@
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
             <span id="installGuideOpenBtnText">アプリのインストールのしかた（iPhone・Android・Windows・Mac・iPad・ChromeOS対応）</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="open3DCityFromHome()"
+            class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-2xs transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+            <span id="open3DCityBtnText">3D都市マップを見る</span>
           </button>
         </div>
 
@@ -635,46 +654,95 @@
             </button>
           </div>
 
-          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 space-y-1">
-            <p id="latLngCaption" class="text-[11px] font-bold text-slate-500">取得した緯度・経度</p>
-            <p id="latLngMethodBadge" class="hidden inline-block px-2.5 py-0.5 rounded-md text-xs font-extrabold"></p>
+          <!-- 取得した緯度・経度および取得方法バッジ -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="latLngCaption" class="text-[11px] font-extrabold text-slate-500">取得した緯度・経度</span>
+              <span id="latLngMethodBadge" class="hidden"></span>
+            </div>
             <p id="latLngDisplay" class="text-xs sm:text-sm font-bold text-slate-800">
               位置情報の設定が未設定です。設定から「地域･住所設定」を押して「現在地から地区と住所を取得する」ボタンを押してください。
             </p>
           </div>
 
-          <!-- 緯度・経度から直接取得・判定するフォーム（GPS非搭載端末向け） -->
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
-            <p id="manualCoordTitle" class="text-xs font-extrabold text-slate-700">緯度・経度を指定して取得（GPS非搭載端末向け）</p>
+          <!-- 緯度・経度指定フォーム（GPS非搭載端末向け） -->
+          <div class="rounded-xl bg-blue-50/50 border border-blue-200 p-3 space-y-2">
+            <p id="manualCoordTitle" class="text-xs font-extrabold text-chikujo-700">
+              緯度・経度を指定して取得（GPS非搭載端末向け）
+            </p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input
                 id="manualLatInput"
                 type="number"
-                step="0.00001"
+                step="any"
                 placeholder="緯度（例: 33.65458）"
-                class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-chikujo-500"
+                class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-chikujo-500"
               />
               <input
                 id="manualLngInput"
                 type="number"
-                step="0.00001"
+                step="any"
                 placeholder="経度（例: 131.06065）"
-                class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-chikujo-500"
+                class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-chikujo-500"
               />
               <button
                 id="manualCoordApplyBtn"
                 type="button"
                 onclick="applyManualCoordinates()"
-                class="px-4 py-2 rounded-lg bg-chikujo-600 hover:bg-chikujo-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer"
+                class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer"
               >
                 経度と経緯で取得する
               </button>
             </div>
           </div>
 
-          <!-- 画面下まで広がる地図コンテナ -->
-          <div class="flex-1 flex flex-col min-h-[340px] w-full rounded-xl overflow-hidden border border-slate-300 relative bg-slate-200">
-            <div id="chikujoMap" class="flex-1 w-full h-full min-h-[340px]"></div>
+          <!-- 画面下まで広がる地図コンテナ（2D地図 / 3D都市切替対応） -->
+          <div class="flex-1 flex flex-col min-h-[360px] w-full rounded-xl overflow-hidden border border-slate-300 relative bg-slate-200">
+            <!-- 右上 2D / 3D都市 切り替えボタン -->
+            <div class="absolute top-2.5 right-2.5 z-[500] flex items-center gap-1 bg-white/95 p-1 rounded-xl border border-slate-300 shadow-sm">
+              <button
+                id="mapMode2DBtn"
+                type="button"
+                onclick="setMapViewMode('2d')"
+                class="px-3 py-1.5 rounded-lg bg-[#1565c0] text-white font-extrabold text-xs transition cursor-pointer"
+              >
+                2D地図
+              </button>
+              <button
+                id="mapMode3DBtn"
+                type="button"
+                onclick="setMapViewMode('3d')"
+                class="px-3 py-1.5 rounded-lg bg-transparent hover:bg-slate-100 text-slate-700 font-extrabold text-xs transition cursor-pointer"
+              >
+                3D都市
+              </button>
+            </div>
+
+            <!-- 2D Leaflet地図 -->
+            <div id="chikujoMap" class="flex-1 w-full h-full min-h-[360px]"></div>
+
+            <!-- 本物のOpenStreetMap 3D都市＋DEMリアル地形（MapLibre GL JS） -->
+            <div id="chikujo3DCityWrapper" class="hidden flex-1 w-full h-full min-h-[360px] relative bg-slate-200 select-none">
+              <div id="chikujo3DMap" class="w-full h-full min-h-[360px]"></div>
+              <!-- 左上 3D都市操作ガイド＆地区ジャンプ -->
+              <div class="absolute top-2.5 left-2.5 z-[500] flex flex-col gap-1.5 max-w-[72%] pointer-events-none">
+                <div class="pointer-events-auto bg-slate-900/80 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold backdrop-blur-xs border border-white/15">
+                  <span id="city3DHintText">右ドラッグ/2本指で3D傾き・回転、スクロールで拡大</span>
+                </div>
+                <div class="pointer-events-auto flex flex-wrap gap-1">
+                  <button type="button" onclick="focus3DCityDistrict('shiida_sea')" id="city3DPresetSea" class="px-2.5 py-1 rounded-lg bg-white/95 hover:bg-white text-slate-900 font-extrabold text-[11px] shadow-2xs border border-slate-300 cursor-pointer">椎田（海側）</button>
+                  <button type="button" onclick="focus3DCityDistrict('shiida_mountain')" id="city3DPresetMountain" class="px-2.5 py-1 rounded-lg bg-white/95 hover:bg-white text-slate-900 font-extrabold text-[11px] shadow-2xs border border-slate-300 cursor-pointer">椎田（山側）</button>
+                  <button type="button" onclick="focus3DCityDistrict('tsuiki')" id="city3DPresetTsuiki" class="px-2.5 py-1 rounded-lg bg-white/95 hover:bg-white text-slate-900 font-extrabold text-[11px] shadow-2xs border border-slate-300 cursor-pointer">築城地区</button>
+                </div>
+              </div>
+              <!-- 左下 ズーム・傾きリセットボタン -->
+              <div class="absolute bottom-2 left-2.5 z-[500] flex items-center gap-1.5">
+                <button type="button" onclick="zoom3DCity(1)" aria-label="ズームイン" class="w-8 h-8 rounded-lg bg-white/95 hover:bg-white text-slate-900 font-extrabold text-base border border-slate-300 shadow-xs cursor-pointer">+</button>
+                <button type="button" onclick="zoom3DCity(-1)" aria-label="ズームアウト" class="w-8 h-8 rounded-lg bg-white/95 hover:bg-white text-slate-900 font-extrabold text-base border border-slate-300 shadow-xs cursor-pointer">−</button>
+                <button type="button" onclick="reset3DCityPitch()" class="px-2.5 h-8 rounded-lg bg-white/95 hover:bg-white text-slate-900 font-extrabold text-xs border border-slate-300 shadow-xs cursor-pointer">3D角度</button>
+              </div>
+            </div>
+
             <div class="pointer-events-auto absolute bottom-1.5 right-1.5 z-[500] bg-white/90 px-2 py-0.5 rounded text-[11px] font-semibold text-slate-700 border border-slate-300 shadow-2xs">
               &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline hover:text-chikujo-700">OpenStreetMap</a> contributors
             </div>
@@ -1098,6 +1166,13 @@
         relTomorrow: '明日',
         relNext: '次回',
         installGuideBtn: 'アプリのインストールのしかた（iPhone・Android・Windows・Mac・iPad・ChromeOS対応）',
+        open3DCityBtn: '3D都市マップを見る',
+        mapMode2D: '2D地図',
+        mapMode3D: '3D都市',
+        city3DHint: '右ドラッグ/2本指で3D傾き・回転、スクロールで拡大',
+        city3DPresetSea: '椎田（海側）',
+        city3DPresetMountain: '椎田（山側）',
+        city3DPresetTsuiki: '築城地区',
         searchTitle: 'ごみ・家電の名前から検索',
         searchSubtitle: '捨てたいごみの名前を入力してください。日本語・English・한국어・中文の検索に対応しています。',
         searchPlaceholder: '例：ペットボトル, TV, 냉장고, 塑料瓶, 便器, Alexa',
@@ -1192,8 +1267,16 @@
               category: 'JavaScript 地図ライブラリ',
               badge: 'bg-blue-50 text-chikujo-700 border-blue-200',
               developer: 'Volodymyr Agafonkin / Leaflet Open Source Contributors',
-              desc: '地図の描画・ズーム操作・ピン（マーカー）表示およびポップアップ表示に使用しています。',
+              desc: '2D地図の描画・ズーム操作・ピン（マーカー）表示およびポップアップ表示に使用しています。',
               license: 'Copyright (c) 2010-2023, Volodymyr Agafonkin / BSD 2-Clause License'
+            },
+            {
+              name: 'MapLibre GL JS (v4.7.1) & OpenFreeMap / AWS Terrain DEM',
+              category: '3D WebGL ベクター地図・標高地形エンジン',
+              badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+              developer: 'MapLibre Organization / OpenFreeMap / OpenStreetMap contributors',
+              desc: '「3D都市」モードにおける本物のOpenStreetMap建物立体表示・道路網・JR日豊本線・駅名・施設名および実標高データ（DEM）による3D地形描画に使用しています。',
+              license: 'BSD 3-Clause License / © OpenStreetMap contributors (ODbL)'
             },
             {
               name: 'Google マップ（Google Maps 外部リンク連携）',
@@ -1449,6 +1532,13 @@
         relTomorrow: 'Tomorrow',
         relNext: 'Next',
         installGuideBtn: 'How to Install App (iPhone, Android, Windows, Mac, iPad, ChromeOS)',
+        open3DCityBtn: 'View 3D City Map',
+        mapMode2D: '2D Map',
+        mapMode3D: '3D City',
+        city3DHint: 'Right-drag / 2-finger drag to tilt & rotate · Scroll to zoom',
+        city3DPresetSea: 'Shiida (Sea)',
+        city3DPresetMountain: 'Shiida (Mountain)',
+        city3DPresetTsuiki: 'Tsuiki Area',
         searchTitle: 'Search by Garbage / Appliance Name',
         searchSubtitle: 'Enter the item name you want to dispose of. Supports Japanese, English, Korean, and Chinese.',
         searchPlaceholder: 'e.g., PET bottle, TV, 냉장고, 塑料瓶, 便器, Alexa',
@@ -1530,8 +1620,9 @@
           subtitle: 'Developer information for CHIKUJO ECO and the complete list of external services, map data, libraries, and Web APIs used.',
           developerLabel: 'Developer / Operator: ',
           items: [
-            { name: 'OpenStreetMap (OSM)', category: 'Map Tile Data', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation / OpenStreetMap contributors', desc: 'Used to display maps of Chikujo Town and location pins in Area & Address settings.', license: '© OpenStreetMap contributors (ODbL)' },
-            { name: 'Leaflet (v1.9.4)', category: 'Map Library', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: 'Used for interactive map rendering, zooming, markers, and popups.', license: 'Copyright (c) 2010-2023, Volodymyr Agafonkin / BSD 2-Clause License' },
+            { name: 'OpenStreetMap (OSM)', category: 'Map Data', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation / OpenStreetMap contributors', desc: 'Used for 2D and 3D map tiles, roads, buildings, railways, and place labels in Chikujo Town.', license: '© OpenStreetMap contributors (ODbL)' },
+            { name: 'Leaflet (v1.9.4)', category: 'Map Library', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: 'Used for interactive 2D map rendering, zooming, markers, and popups.', license: 'Copyright (c) 2010-2023, Volodymyr Agafonkin / BSD 2-Clause License' },
+            { name: 'MapLibre GL JS (v4.7.1) & OpenFreeMap / Terrain DEM', category: '3D Vector Map & Terrain Engine', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'MapLibre Organization / OpenFreeMap / OpenStreetMap contributors', desc: 'Used to render real OpenStreetMap 3D buildings, road networks, Nippo Main Line, station/facility labels, and real DEM terrain elevation.', license: 'BSD 3-Clause License / © OpenStreetMap contributors (ODbL)' },
             { name: 'Google Maps (External Link Integration)', category: 'External Map Service', badge: 'bg-teal-50 text-teal-800 border-teal-200', developer: 'Google LLC (Alphabet Inc.)', desc: 'Used to open directions and locations for the 5 collection box facilities in Google Maps.', license: 'Google Maps / Google Earth Additional Terms of Service' },
             { name: 'Google Forms (External Link Integration)', category: 'Feedback Form Service', badge: 'bg-purple-50 text-purple-700 border-purple-200', developer: 'Google LLC (Alphabet Inc.)', desc: 'Used in Reset & Contact to submit item requests and bug reports.', license: 'Google Terms of Service & Privacy Policy' },
             { name: 'Google Fonts (Inter / Noto Sans JP)', category: 'Web Font Delivery', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', developer: 'Google LLC / Adobe', desc: 'Used for high-legibility multilingual typography (Japanese, English, Korean, Chinese).', license: 'SIL Open Font License 1.1 (OFL-1.1)' },
@@ -1719,6 +1810,13 @@
         relTomorrow: '내일',
         relNext: '다음',
         installGuideBtn: '앱 설치 방법 (iPhone·Android·Windows·Mac·iPad·ChromeOS 지원)',
+        open3DCityBtn: '3D 도시 지도 보기',
+        mapMode2D: '2D 지도',
+        mapMode3D: '3D 도시',
+        city3DHint: '우클릭 드래그/두 손가락으로 3D 기울기·회전 · 스크롤 확대',
+        city3DPresetSea: '시이다(바다 쪽)',
+        city3DPresetMountain: '시이다(산 쪽)',
+        city3DPresetTsuiki: '쓰이키 지구',
         searchTitle: '쓰레기·가전제품 이름으로 검색',
         searchSubtitle: '버리고 싶은 쓰레기 이름을 입력하세요. 일본어·English·한국어·中文 검색을 지원합니다.',
         searchPlaceholder: '예: 페트병, TV, 냉장고, 塑料瓶, 우산, 책상',
@@ -1800,8 +1898,9 @@
           subtitle: '본 앱(CHIKUJO ECO)의 개발사 정보 및 연동·사용하는 지도 데이터·외부 서비스·라이브러리·Web API 목록입니다.',
           developerLabel: '개발사·운영사: ',
           items: [
-            { name: 'OpenStreetMap (OSM)', category: '지도 타일 데이터', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation / OpenStreetMap contributors', desc: '지역·주소 설정 화면의 지쿠조마치 지도 및 현재 위치 표시에 사용됩니다.', license: '© OpenStreetMap contributors (ODbL)' },
-            { name: 'Leaflet (v1.9.4)', category: 'JavaScript 지도 라이브러리', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: '지도 렌더링, 줌 조작, 마커 및 팝업 표시에 사용됩니다.', license: 'BSD 2-Clause License' },
+            { name: 'OpenStreetMap (OSM)', category: '지도 데이터', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation / OpenStreetMap contributors', desc: '지쿠조마치의 실제 도로망·건물·철도·시설명 지도에 사용됩니다.', license: '© OpenStreetMap contributors (ODbL)' },
+            { name: 'Leaflet (v1.9.4)', category: 'JavaScript 지도 라이브러리', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: '2D 지도 렌더링, 줌 조작, 마커 및 팝업 표시에 사용됩니다.', license: 'BSD 2-Clause License' },
+            { name: 'MapLibre GL JS (v4.7.1) & OpenFreeMap / Terrain DEM', category: '3D 벡터 지도·실제 고도 지형 엔진', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'MapLibre Organization / OpenFreeMap / OpenStreetMap contributors', desc: '3D 도시 모드에서 실제 OpenStreetMap 건물 입체·도로·닛포 본선·역명·시설명 및 실제 표고(DEM) 3D 지형 표시에 사용됩니다.', license: 'BSD 3-Clause License / © OpenStreetMap contributors (ODbL)' },
             { name: 'Google 지도 (Google Maps 외부 링크 연동)', category: '외부 지도 서비스 연동', badge: 'bg-teal-50 text-teal-800 border-teal-200', developer: 'Google LLC (Alphabet Inc.)', desc: '수거함 설치 장소 목록에서 5개 시설의 위치를 Google 지도로 여는 데 사용됩니다.', license: 'Google 지도 추가 서비스 약관' },
             { name: 'Google 설문지 (Google Forms 외부 링크 연동)', category: '문의 폼 서비스 연동', badge: 'bg-purple-50 text-purple-700 border-purple-200', developer: 'Google LLC (Alphabet Inc.)', desc: '초기화·문의하기 화면에서 분리배출 데이터 요청 및 오류 제보를 접수하는 데 사용됩니다.', license: 'Google 서비스 약관 및 개인정보처리방침' },
             { name: 'Google Fonts (Inter / Noto Sans JP)', category: '웹 폰트 서비스', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', developer: 'Google LLC / Adobe', desc: '일본어·영어·한국어·중국어 다국어 폰트 표시에 사용됩니다.', license: 'SIL Open Font License 1.1' },
@@ -1989,6 +2088,13 @@
         relTomorrow: '明天',
         relNext: '下次',
         installGuideBtn: '应用安装方法（支持 iPhone·Android·Windows·Mac·iPad·ChromeOS）',
+        open3DCityBtn: '查看3D城市地图',
+        mapMode2D: '2D地图',
+        mapMode3D: '3D城市',
+        city3DHint: '右键拖动/双指拖动可倾斜旋转3D视角 · 滚轮缩放',
+        city3DPresetSea: '椎田（海侧）',
+        city3DPresetMountain: '椎田（山侧）',
+        city3DPresetTsuiki: '筑城地区',
         searchTitle: '按垃圾·家电名称搜索',
         searchSubtitle: '请输入要丢弃的垃圾名称。支持日语、English、한국어、中文搜索。',
         searchPlaceholder: '例：塑料瓶, TV, 냉장고, 相机, 雨伞, 桌子',
@@ -2070,8 +2176,9 @@
           subtitle: '本应用（CHIKUJO ECO）的开发团队信息及联动使用的地图数据、外部服务、开源库、Web API 列表。',
           developerLabel: '开发商·运营公司：',
           items: [
-            { name: 'OpenStreetMap (OSM)', category: '地图瓦片数据', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation / OpenStreetMap contributors', desc: '用于“地区·地址设置”页面中筑上町周边地图及定位标记显示。', license: '© OpenStreetMap contributors (ODbL)' },
-            { name: 'Leaflet (v1.9.4)', category: 'JavaScript 地图库', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: '用于地图渲染、缩放操作、标记及弹窗显示。', license: 'BSD 2-Clause License' },
+            { name: 'OpenStreetMap (OSM)', category: '地图数据', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation / OpenStreetMap contributors', desc: '用于显示筑上町真实道路网、建筑轮廓、铁路与设施名称。', license: '© OpenStreetMap contributors (ODbL)' },
+            { name: 'Leaflet (v1.9.4)', category: 'JavaScript 地图库', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: '用于2D地图渲染、缩放操作、标记及弹窗显示。', license: 'BSD 2-Clause License' },
+            { name: 'MapLibre GL JS (v4.7.1) & OpenFreeMap / Terrain DEM', category: '3D矢量地图·真实高程地形引擎', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'MapLibre Organization / OpenFreeMap / OpenStreetMap contributors', desc: '用于在“3D城市”模式中渲染真实OpenStreetMap三维建筑、道路网、日丰本线、车站与设施名称及真实DEM高程地形。', license: 'BSD 3-Clause License / © OpenStreetMap contributors (ODbL)' },
             { name: 'Google 地图（Google Maps 外部链接联动）', category: '外部地图服务联动', badge: 'bg-teal-50 text-teal-800 border-teal-200', developer: 'Google LLC (Alphabet Inc.)', desc: '用于从“回收箱设置地点一览”打开町内5处设施的 Google 地图位置与路线。', license: 'Google 地图附加服务条款' },
             { name: 'Google 表单（Google Forms 外部链接联动）', category: '联系反馈表单联动', badge: 'bg-purple-50 text-purple-700 border-purple-200', developer: 'Google LLC (Alphabet Inc.)', desc: '用于“初始化·联系我们”页面接收垃圾分类补充请求与问题反馈。', license: 'Google 服务条款与隐私权政策' },
             { name: 'Google Fonts（Inter / Noto Sans JP）', category: '网络字体服务', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', developer: 'Google LLC / Adobe', desc: '用于日语、英语、韩语、中文多语言高清字体渲染。', license: 'SIL Open Font License 1.1' },
@@ -2692,17 +2799,17 @@
       const dict = t();
       document.title = dict.docTitle;
 
-      // ヘッダー
-      setText('headerAppTitle', dict.appTitle);
-      setText('headerAppSubtitle', dict.appSubtitle);
-      setText('headerDistrictText', getHeroDistrictBannerText());
-      setText('headerSettingsBtnText', dict.settingsBtn);
-      updateHomeLocationAlertBanner();
-
-      // ヒーローバナー＆インストールボタン
+      // ヒーローバナー＆インストールボタン＆3D都市ボタン
       setText('heroMainCatchcopy', dict.heroCatchcopy);
       setText('heroCheckScheduleText', getHeroScheduleSummaryText());
       setText('installGuideOpenBtnText', dict.installGuideBtn);
+      setText('open3DCityBtnText', dict.open3DCityBtn);
+      setText('mapMode2DBtn', dict.mapMode2D);
+      setText('mapMode3DBtn', dict.mapMode3D);
+      setText('city3DHintText', dict.city3DHint);
+      setText('city3DPresetSea', dict.city3DPresetSea);
+      setText('city3DPresetMountain', dict.city3DPresetMountain);
+      setText('city3DPresetTsuiki', dict.city3DPresetTsuiki);
 
       // 検索カード
       setText('searchMainTitle', dict.searchTitle);
@@ -3394,6 +3501,12 @@
       switchSettingsTab('area');
     }
 
+    function open3DCityFromHome() {
+      openSettingsModal();
+      switchSettingsTab('area');
+      setTimeout(() => setMapViewMode('3d'), 80);
+    }
+
     function scrollToTopHome() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -3675,6 +3788,7 @@
       updateHomeLocationAlertBanner();
       updateScheduleView(detectedKey);
       initOrUpdateMap(lat, lng, `${methodMsg} (${label})`, true);
+      update3DCityLocationPin();
       persistAllSettings(false);
       showToast(`${methodMsg}（${label}）`);
     }
@@ -3781,43 +3895,259 @@
           } catch (e) {}
         }, 60);
       }
+      resize3DCityRenderer();
     }
 
+    // =========================================================
+    // 5.5. 3D都市マップ（Three.js インタラクティブ立体都市ビュー）
+    // =========================================================
+    // 5.5. 本物のOpenStreetMap 3D都市＋DEM地形（MapLibre GL JS）
+    // =========================================================
+    let currentMapViewMode = '2d';
+    let maplibre3DInstance = null;
+    let maplibre3DUserMarker = null;
+    let maplibre3DFacilityMarkers = [];
+
+    function setMapViewMode(mode) {
+      currentMapViewMode = mode === '3d' ? '3d' : '2d';
+      const map2DEl = document.getElementById('chikujoMap');
+      const city3DEl = document.getElementById('chikujo3DCityWrapper');
+      const btn2D = document.getElementById('mapMode2DBtn');
+      const btn3D = document.getElementById('mapMode3DBtn');
+      if (!map2DEl || !city3DEl) return;
+
+      if (currentMapViewMode === '3d') {
+        map2DEl.classList.add('hidden');
+        city3DEl.classList.remove('hidden');
+        if (btn3D) btn3D.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-extrabold text-xs transition cursor-pointer';
+        if (btn2D) btn2D.className = 'px-3 py-1.5 rounded-lg bg-transparent hover:bg-slate-100 text-slate-700 font-extrabold text-xs transition cursor-pointer';
+        init3DCityScene();
+        resize3DCityRenderer();
+        update3DCityLocationPin();
+      } else {
+        city3DEl.classList.add('hidden');
+        map2DEl.classList.remove('hidden');
+        if (btn2D) btn2D.className = 'px-3 py-1.5 rounded-lg bg-[#1565c0] text-white font-extrabold text-xs transition cursor-pointer';
+        if (btn3D) btn3D.className = 'px-3 py-1.5 rounded-lg bg-transparent hover:bg-slate-100 text-slate-700 font-extrabold text-xs transition cursor-pointer';
+        refreshMapSize();
+      }
+    }
+
+    function getActiveTargetLatLng() {
+      if ((locationStatus === 'gps' || locationStatus === 'coords') && currentLat !== null && currentLng !== null) {
+        return { lat: currentLat, lng: currentLng };
+      }
+      const d = DISTRICT_DATA[currentDistrictKey] || DISTRICT_DATA.shiida_sea;
+      return { lat: d.lat, lng: d.lng };
+    }
+
+    function addReal3DTerrainAndBuildings(map) {
+      try {
+        // 実際の標高データ（DEM: AWS Terrarium タイル）によるリアルな3D地形起伏
+        if (!map.getSource('chikujo-dem-terrain')) {
+          map.addSource('chikujo-dem-terrain', {
+            type: 'raster-dem',
+            tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+            encoding: 'terrarium',
+            tileSize: 256,
+            maxzoom: 15
+          });
+        }
+        map.setTerrain({ source: 'chikujo-dem-terrain', exaggeration: 1.45 });
+
+        // スタイル内の建物レイヤー（3D押し出し）を強調または追加
+        const style = map.getStyle();
+        if (style && Array.isArray(style.layers)) {
+          style.layers.forEach(layer => {
+            if (layer.type === 'fill-extrusion') {
+              map.setPaintProperty(layer.id, 'fill-extrusion-opacity', 0.88);
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
+    function init3DCityScene() {
+      if (maplibre3DInstance || typeof maplibregl === 'undefined') return;
+      const containerEl = document.getElementById('chikujo3DMap');
+      if (!containerEl) return;
+
+      try {
+        // blob: URL環境で親フレームのlocation.href参照によるSecurityErrorを防ぐためワーカーURLを明示設定
+        if (!maplibregl.workerUrl) {
+          const workerBlob = new Blob(
+            ["importScripts('https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl-csp-worker.js');"],
+            { type: 'application/javascript' }
+          );
+          maplibregl.workerUrl = URL.createObjectURL(workerBlob);
+        }
+
+        const centerPos = getActiveTargetLatLng();
+
+        const map = new maplibregl.Map({
+          container: containerEl,
+          style: 'https://tiles.openfreemap.org/styles/liberty',
+          center: [centerPos.lng, centerPos.lat],
+          zoom: 15.2,
+          pitch: 62,
+          bearing: -18,
+          antialias: true,
+          attributionControl: false
+        });
+
+        map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
+
+        map.on('style.load', () => {
+          addReal3DTerrainAndBuildings(map);
+        });
+
+        // 万が一外部ベクタースタイルの取得が制限される環境向けのOSMラスター＋DEMフォールバック
+        map.on('error', (err) => {
+          if (err && err.error && !map.__fallbackApplied) {
+            map.__fallbackApplied = true;
+            map.setStyle({
+              version: 8,
+              sources: {
+                'osm-raster': {
+                  type: 'raster',
+                  tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+                  tileSize: 256
+                },
+                'chikujo-dem-terrain': {
+                  type: 'raster-dem',
+                  tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+                  encoding: 'terrarium',
+                  tileSize: 256,
+                  maxzoom: 15
+                }
+              },
+              terrain: { source: 'chikujo-dem-terrain', exaggeration: 1.45 },
+              layers: [
+                { id: 'osm-base', type: 'raster', source: 'osm-raster' }
+              ]
+            });
+          }
+        });
+
+        // 築上町内5施設の回収ボックス設置場所ピンも実際の座標に配置
+        const facilities = [
+          { name: '築上町役場 椎田本庁（回収BOX）', lng: 131.06065, lat: 33.65458 },
+          { name: '築上町役場 築城支所（回収BOX）', lng: 131.02280, lat: 33.66890 },
+          { name: '築上町文化会館コマーレ（回収BOX）', lng: 131.06285, lat: 33.65595 },
+          { name: '築上町コミュニティセンター ソピア（回収BOX）', lng: 131.01995, lat: 33.66735 },
+          { name: '築上町中央公民館（回収BOX）', lng: 131.04420, lat: 33.64980 }
+        ];
+        maplibre3DFacilityMarkers = facilities.map(f => {
+          return new maplibregl.Marker({ color: '#0d9488', scale: 0.85 })
+            .setLngLat([f.lng, f.lat])
+            .setPopup(new maplibregl.Popup({ offset: 20 }).setText(f.name))
+            .addTo(map);
+        });
+
+        maplibre3DInstance = map;
+        update3DCityLocationPin();
+      } catch (e) {
+        console.warn('3D Map initialization fallback:', e);
+      }
+    }
+
+    function resize3DCityRenderer() {
+      if (maplibre3DInstance) {
+        setTimeout(() => {
+          try {
+            maplibre3DInstance.resize();
+          } catch (e) {}
+        }, 60);
+      }
+    }
+
+    function update3DCityLocationPin() {
+      if (!maplibre3DInstance || typeof maplibregl === 'undefined') return;
+      const pos = getActiveTargetLatLng();
+      const label = getDistrictLabel(currentDistrictKey);
+      try {
+        if (!maplibre3DUserMarker) {
+          maplibre3DUserMarker = new maplibregl.Marker({ color: '#dc2626' })
+            .setLngLat([pos.lng, pos.lat])
+            .setPopup(new maplibregl.Popup({ offset: 24 }).setText(label))
+            .addTo(maplibre3DInstance);
+        } else {
+          maplibre3DUserMarker.setLngLat([pos.lng, pos.lat]);
+          const popup = maplibre3DUserMarker.getPopup();
+          if (popup) popup.setText(label);
+        }
+        maplibre3DInstance.flyTo({
+          center: [pos.lng, pos.lat],
+          zoom: 15.4,
+          pitch: 62,
+          duration: 900
+        });
+      } catch (e) {}
+    }
+
+    function focus3DCityDistrict(districtKey) {
+      if (!DISTRICT_DATA[districtKey]) return;
+      const d = DISTRICT_DATA[districtKey];
+      if (!maplibre3DInstance) init3DCityScene();
+      if (maplibre3DInstance) {
+        try {
+          maplibre3DInstance.flyTo({
+            center: [d.lng, d.lat],
+            zoom: 15.5,
+            pitch: 64,
+            bearing: -15,
+            duration: 1000
+          });
+        } catch (e) {}
+      }
+    }
+
+    function zoom3DCity(delta) {
+      if (!maplibre3DInstance) return;
+      try {
+        if (delta > 0) maplibre3DInstance.zoomIn({ duration: 250 });
+        else maplibre3DInstance.zoomOut({ duration: 250 });
+      } catch (e) {}
+    }
+
+    function reset3DCityPitch() {
+      if (!maplibre3DInstance) return;
+      try {
+        maplibre3DInstance.easeTo({ pitch: 62, bearing: -18, duration: 500 });
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // 6. 収集曜日スケジュール描画・通知予約・初期化処理
+    // =========================================================
     function updateScheduleView(districtKey) {
       const dict = t();
-      const grid = document.getElementById('scheduleCardsGrid');
-      const subheadingEl = document.getElementById('scheduleSubheading');
-      const footnoteEl = document.getElementById('scheduleFootnote');
-      if (!grid) return;
+      const labels = dict.scheduleLabels;
+      const headingEl = document.getElementById('scheduleHeading');
+      const gridEl = document.getElementById('scheduleCardsGrid');
+      if (!headingEl || !gridEl) return;
 
       if (locationStatus === 'unset' || locationStatus === 'gps_error') {
-        setText('scheduleHeading', dict.scheduleUnsetHeading);
-        if (subheadingEl) subheadingEl.classList.add('hidden');
-        if (footnoteEl) footnoteEl.classList.add('hidden');
-        grid.innerHTML = `
-          <div class="rounded-2xl border border-amber-300 bg-amber-50/90 p-5 text-amber-950 font-bold text-xs sm:text-sm flex items-center gap-3 shadow-2xs">
-            <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-8.18 14.17A1.99 1.99 0 003.82 21h16.36a1.99 1.99 0 001.71-2.97L13.71 3.86a1.99 1.99 0 00-3.42 0z" />
-            </svg>
-            <span>${dict.scheduleUnsetMessage}</span>
+        headingEl.textContent = dict.scheduleUnsetHeading;
+        gridEl.innerHTML = `
+          <div class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm font-bold text-amber-900">
+            ${dict.scheduleUnsetMessage}
           </div>
         `;
         return;
       }
 
-      if (subheadingEl) subheadingEl.classList.remove('hidden');
-      if (footnoteEl) footnoteEl.classList.remove('hidden');
       const data = DISTRICT_DATA[districtKey] || DISTRICT_DATA.shiida_sea;
-      setText('scheduleHeading', dict.scheduleHeading(getDistrictLabel(districtKey)));
+      headingEl.textContent = dict.scheduleHeading(getDistrictLabel(districtKey));
 
-      grid.innerHTML = data.schedules.map(item => `
-        <div class="rounded-2xl border border-emerald-200 bg-white p-4 shadow-2xs space-y-2">
-          <span class="inline-block px-2.5 py-1 rounded-md border text-xs font-extrabold ${item.badgeClass}">
-            ${dict.scheduleLabels[item.titleKey]}
+      gridEl.innerHTML = data.schedules.map(item => `
+        <div class="rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+          <span class="inline-block w-fit px-3 py-1 rounded-lg border text-xs sm:text-sm font-extrabold ${item.badgeClass}">
+            ${labels[item.titleKey] || item.titleKey}
           </span>
-          <p class="text-sm sm:text-base font-extrabold text-slate-900">
-            ${dict.scheduleLabels[item.dayKey]}
-          </p>
+          <span class="text-xs sm:text-sm font-extrabold text-slate-800">
+            ${labels[item.dayKey] || item.dayKey}
+          </span>
         </div>
       `).join('');
     }
@@ -3825,32 +4155,32 @@
     function initNotificationTimeSelectors() {
       const hourSel = document.getElementById('notifyHourSelect');
       const minSel = document.getElementById('notifyMinuteSelect');
-      if (!hourSel || !minSel) return;
-
-      hourSel.innerHTML = Array.from({ length: 24 }, (_, i) => {
-        const val = String(i).padStart(2, '0');
-        return `<option value="${val}" ${val === '20' ? 'selected' : ''}>${val}</option>`;
-      }).join('');
-
-      minSel.innerHTML = Array.from({ length: 60 }, (_, i) => {
-        const val = String(i).padStart(2, '0');
-        return `<option value="${val}" ${val === '00' ? 'selected' : ''}>${val}</option>`;
-      }).join('');
+      if (hourSel) {
+        hourSel.innerHTML = Array.from({ length: 24 }, (_, h) => {
+          const hh = String(h).padStart(2, '0');
+          return `<option value="${hh}" ${h === 20 ? 'selected' : ''}>${hh}</option>`;
+        }).join('');
+      }
+      if (minSel) {
+        minSel.innerHTML = Array.from({ length: 60 }, (_, m) => {
+          const mm = String(m).padStart(2, '0');
+          return `<option value="${mm}" ${m === 0 ? 'selected' : ''}>${mm}</option>`;
+        }).join('');
+      }
     }
 
     function selectNotifyDayType(dayType) {
-      selectedNotifyDayType = dayType;
+      selectedNotifyDayType = dayType === 'same' ? 'same' : 'prev';
       const prevBtn = document.getElementById('notifyDayPrevBtn');
       const sameBtn = document.getElementById('notifyDaySameBtn');
-      setText('heroCheckScheduleText', getHeroScheduleSummaryText());
-      if (!prevBtn || !sameBtn) return;
-
-      if (dayType === 'prev') {
-        prevBtn.className = 'w-full py-3.5 px-4 rounded-xl border-2 border-chikujo-500 bg-blue-50/70 text-chikujo-700 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
-        sameBtn.className = 'w-full py-3.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
-      } else {
-        sameBtn.className = 'w-full py-3.5 px-4 rounded-xl border-2 border-chikujo-500 bg-blue-50/70 text-chikujo-700 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
-        prevBtn.className = 'w-full py-3.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
+      if (prevBtn && sameBtn) {
+        if (selectedNotifyDayType === 'prev') {
+          prevBtn.className = 'w-full py-3.5 px-4 rounded-xl border-2 border-chikujo-500 bg-blue-50/70 text-chikujo-700 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
+          sameBtn.className = 'w-full py-3.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
+        } else {
+          sameBtn.className = 'w-full py-3.5 px-4 rounded-xl border-2 border-chikujo-500 bg-blue-50/70 text-chikujo-700 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
+          prevBtn.className = 'w-full py-3.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
+        }
       }
     }
 
@@ -3865,9 +4195,9 @@
       }
       if (Notification.permission !== 'denied') {
         try {
-          const result = await Notification.requestPermission();
+          const res = await Notification.requestPermission();
           updateOsNotificationStatusBadge();
-          return result === 'granted';
+          return res === 'granted';
         } catch (e) {}
       }
       updateOsNotificationStatusBadge();
@@ -3875,23 +4205,58 @@
     }
 
     function updateOsNotificationStatusBadge() {
+      const dict = t();
       const badge = document.getElementById('osNotificationStatusBadge');
       if (!badge) return;
-      const dict = t();
-
       if (typeof Notification === 'undefined') {
         badge.textContent = dict.osStatusUnsupported;
-        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-300';
       } else if (Notification.permission === 'granted') {
         badge.textContent = dict.osStatusGranted;
-        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-300';
       } else if (Notification.permission === 'denied') {
         badge.textContent = dict.osStatusDenied;
-        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-300';
       } else {
         badge.textContent = dict.osStatusDefault;
-        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-chikujo-700 border border-blue-200';
       }
+    }
+
+    async function sendTestPushNotification() {
+      const dict = t();
+      const granted = await ensureOsNotificationPermission();
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const items = getGarbageItemsForDate(tomorrow, currentDistrictKey);
+      const districtName = getDistrictLabel(currentDistrictKey);
+      dispatchPushNotification({
+        title: dict.testNotifTitle(districtName),
+        body: dict.testNotifBody(items),
+        badgeText: granted ? dict.testBadgeOs : dict.testBadgeApp
+      });
+    }
+
+    function checkScheduledNotifications() {
+      if (!notificationReservations || notificationReservations.length === 0) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const minuteKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()} ${hh}:${mm}`;
+      if (lastTriggeredMinuteKey === minuteKey) return;
+
+      const dict = t();
+      const matched = notificationReservations.filter(r => r.hour === hh && r.minute === mm);
+      if (matched.length === 0) return;
+      lastTriggeredMinuteKey = minuteKey;
+
+      matched.forEach(r => {
+        const targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (r.dayType === 'prev' ? 1 : 0));
+        const items = getGarbageItemsForDate(targetDate, currentDistrictKey);
+        const dayPrefix = r.dayType === 'prev' ? dict.dayTomorrow : dict.dayToday;
+        const districtName = getDistrictLabel(currentDistrictKey);
+        dispatchPushNotification({
+          title: dict.schedNotifTitle(districtName, dayPrefix),
+          body: dict.schedNotifBody(dayPrefix, items, r.hour, r.minute),
+          badgeText: r.dayType === 'prev' ? dict.badgePrev : dict.badgeSame
+        });
+      });
     }
 
     function saveReservationsToStorage() {
@@ -3900,96 +4265,29 @@
       } catch (e) {}
     }
 
-    function persistAllSettings(notifyUser = false) {
-      const selectEl = document.getElementById('districtSelect');
-      if (selectEl && selectEl.value && DISTRICT_DATA[selectEl.value]) {
-        currentDistrictKey = selectEl.value;
-      }
-      const dict = t();
-      const label = getDistrictLabel(currentDistrictKey);
+    function persistAllSettings(showFeedback = false) {
       try {
+        localStorage.setItem('chikujo_eco_district', currentDistrictKey);
         localStorage.setItem('chikujo_eco_location_status', locationStatus);
-        if (locationStatus === 'manual' || locationStatus === 'gps' || locationStatus === 'coords') {
-          localStorage.setItem('chikujo_eco_district', currentDistrictKey);
-        } else {
-          localStorage.removeItem('chikujo_eco_district');
-        }
-        if ((locationStatus === 'gps' || locationStatus === 'coords') && currentLat !== null && currentLng !== null) {
+        if (currentLat !== null && currentLng !== null) {
           localStorage.setItem('chikujo_eco_lat', String(currentLat));
           localStorage.setItem('chikujo_eco_lng', String(currentLng));
         } else {
           localStorage.removeItem('chikujo_eco_lat');
           localStorage.removeItem('chikujo_eco_lng');
         }
-        localStorage.setItem('chikujo_eco_notifications', JSON.stringify(notificationReservations));
+        saveReservationsToStorage();
         localStorage.setItem('chikujo_eco_lang', currentLang);
         localStorage.setItem('chikujo_eco_fontsize', currentFontSize);
       } catch (e) {}
-      setText('headerDistrictText', getHeroDistrictBannerText());
-      setText('heroCheckScheduleText', getHeroScheduleSummaryText());
-      updateHomeLocationAlertBanner();
-      if (notifyUser) {
-        const areaPart = (locationStatus === 'gps' || locationStatus === 'coords' || locationStatus === 'manual')
-          ? dict.toastSummaryAreaSet(label)
-          : dict.toastSummaryAreaUnset;
-        const notifPart = dict.toastSummaryNotif(notificationReservations.length);
-        const langPart = dict.toastSummaryLang;
-        const fontLabel = currentFontSize === 'large'
-          ? dict.fontSizeLarge
-          : currentFontSize === 'small'
-            ? dict.fontSizeSmall
-            : dict.fontSizeMedium;
-        const fontPart = dict.toastSummaryFont(fontLabel);
-        showToast(dict.toastSaved(`${areaPart} ／ ${notifPart} ／ ${langPart} ／ ${fontPart}`));
-      }
-    }
 
-    async function sendTestPushNotification() {
-      const dict = t();
-      const granted = await ensureOsNotificationPermission();
-      const districtLabel = getDistrictLabel(currentDistrictKey);
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      const tomorrowItems = getGarbageItemsForDate(tomorrow, currentDistrictKey);
-
-      dispatchPushNotification({
-        title: dict.testNotifTitle(districtLabel),
-        body: dict.testNotifBody(tomorrowItems),
-        badgeText: granted ? dict.testBadgeOs : dict.testBadgeApp
-      });
-    }
-
-    function startNotificationScheduler() {
-      setInterval(() => {
-        if (!notificationReservations || notificationReservations.length === 0) return;
-        const now = new Date();
-        const hh = String(now.getHours()).padStart(2, '0');
-        const mm = String(now.getMinutes()).padStart(2, '0');
-        const minuteKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}_${hh}:${mm}`;
-        if (lastTriggeredMinuteKey === minuteKey) return;
-
-        const matched = notificationReservations.filter(r => r.hour === hh && r.minute === mm);
-        if (matched.length === 0) return;
-
-        lastTriggeredMinuteKey = minuteKey;
+      if (showFeedback) {
         const dict = t();
-        const districtLabel = getDistrictLabel(currentDistrictKey);
-
-        matched.forEach(res => {
-          const targetDate = new Date(now);
-          if (res.dayType === 'prev') {
-            targetDate.setDate(targetDate.getDate() + 1);
-          }
-          const items = getGarbageItemsForDate(targetDate, currentDistrictKey);
-          const dayPrefix = res.dayType === 'prev' ? dict.dayTomorrow : dict.dayToday;
-
-          dispatchPushNotification({
-            title: dict.schedNotifTitle(districtLabel, dayPrefix),
-            body: dict.schedNotifBody(dayPrefix, items, hh, mm),
-            badgeText: res.dayType === 'prev' ? dict.badgePrev : dict.badgeSame
-          });
-        });
-      }, 1000);
+        const areaText = (locationStatus === 'unset' || locationStatus === 'gps_error')
+          ? dict.toastSummaryAreaUnset
+          : dict.toastSummaryAreaSet(getDistrictLabel(currentDistrictKey));
+        showToast(dict.toastSaved(`${areaText} / ${dict.toastSummaryNotif(notificationReservations.length)}`));
+      }
     }
 
     function showToast(message) {
@@ -4001,162 +4299,53 @@
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
-      }, 3000);
+      }, 3200);
     }
 
-    // =========================================================
-    // 6. Webファビコン＆PWAインストール用高解像度PNGアイコン生成
-    // =========================================================
-    function renderEcoIconCanvas(size) {
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return null;
-
-      const cx = size / 2;
-      const cy = size / 2;
-      const radius = size * 0.46;
-
-      // 背景円（エメラルドグリーン）
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.fillStyle = '#059669';
-      ctx.fill();
-
-      // 白い外枠リング
-      ctx.lineWidth = Math.max(2, size * 0.045);
-      ctx.strokeStyle = '#ffffff';
-      ctx.stroke();
-
-      // リサイクルマーク（SVGパスを24x24座標系からスケーリング描画）
-      ctx.save();
-      const iconScale = (size * 0.48) / 24;
-      ctx.translate(cx - 12 * iconScale, size * 0.17);
-      ctx.scale(iconScale, iconScale);
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2.3;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-
-      const paths = [
-        'M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5',
-        'M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12',
-        'm14 16-3 3 3 3',
-        'M8.293 13.596 7.196 9.5 3.1 10.598',
-        'm9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843',
-        'm13.378 9.633 4.096 1.098 1.097-4.096'
-      ];
-      paths.forEach(d => {
-        if (typeof Path2D !== 'undefined') {
-          ctx.stroke(new Path2D(d));
-        }
-      });
-      ctx.restore();
-
-      // 下部「ECO」テキスト
-      ctx.fillStyle = '#ffffff';
-      ctx.font = `800 ${Math.round(size * 0.18)}px Inter, "Noto Sans JP", sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('ECO', cx, size * 0.78);
-
-      return canvas;
-    }
-
-    function setupAppIconsAndManifest() {
-      const sizes = [180, 192, 512];
-      const blobUrls = {};
-      let completed = 0;
-
-      sizes.forEach(size => {
-        const canvas = renderEcoIconCanvas(size);
-        if (!canvas || !canvas.toBlob) return;
-        canvas.toBlob(blob => {
-          if (blob) {
-            blobUrls[size] = URL.createObjectURL(blob);
-          }
-          completed++;
-          if (completed === sizes.length) {
-            const appleLink = document.getElementById('appleTouchIconLink');
-            if (appleLink && blobUrls[180]) {
-              appleLink.href = blobUrls[180];
-            }
-            const manifestLink = document.getElementById('appManifestLink');
-            if (manifestLink && blobUrls[192] && blobUrls[512]) {
-              const manifestObj = {
-                name: 'CHIKUJO ECO | 築上町ごみ分別ガイド',
-                short_name: 'CHIKUJO ECO',
-                start_url: window.location.href,
-                display: 'standalone',
-                background_color: '#1565c0',
-                theme_color: '#1565c0',
-                icons: [
-                  { src: blobUrls[192], sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-                  { src: blobUrls[512], sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-                ]
-              };
-              const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-              manifestLink.href = URL.createObjectURL(manifestBlob);
-            }
-          }
-        }, 'image/png');
-      });
-    }
-
-    // 初期化処理
-    window.addEventListener('DOMContentLoaded', () => {
-      setupAppIconsAndManifest();
+    function loadSavedSettingsOnBoot() {
       try {
         const savedLang = localStorage.getItem('chikujo_eco_lang');
-        if (savedLang && I18N[savedLang]) {
-          currentLang = savedLang;
-        }
-        const savedFontSize = localStorage.getItem('chikujo_eco_fontsize');
-        if (savedFontSize && FONT_SIZE_SCALE_MAP[savedFontSize]) {
-          currentFontSize = savedFontSize;
-        }
-        const savedStatus = localStorage.getItem('chikujo_eco_location_status');
-        const saved = localStorage.getItem('chikujo_eco_district');
-        const savedLat = parseFloat(localStorage.getItem('chikujo_eco_lat'));
-        const savedLng = parseFloat(localStorage.getItem('chikujo_eco_lng'));
+        if (savedLang && I18N[savedLang]) currentLang = savedLang;
 
-        if ((savedStatus === 'gps' || savedStatus === 'coords') && saved && DISTRICT_DATA[saved] && !Number.isNaN(savedLat) && !Number.isNaN(savedLng)) {
-          locationStatus = savedStatus;
-          currentDistrictKey = saved;
-          currentLat = savedLat;
-          currentLng = savedLng;
-        } else if (savedStatus === 'manual' && saved && DISTRICT_DATA[saved]) {
-          locationStatus = 'manual';
-          currentDistrictKey = saved;
-          currentLat = null;
-          currentLng = null;
-        } else if (savedStatus === 'gps_error') {
-          locationStatus = 'gps_error';
-          currentLat = null;
-          currentLng = null;
-        } else {
-          locationStatus = 'unset';
-          currentLat = null;
-          currentLng = null;
+        const savedFont = localStorage.getItem('chikujo_eco_fontsize');
+        if (savedFont && FONT_SIZE_SCALE_MAP[savedFont]) currentFontSize = savedFont;
+
+        const savedDistrict = localStorage.getItem('chikujo_eco_district');
+        if (savedDistrict && DISTRICT_DATA[savedDistrict]) currentDistrictKey = savedDistrict;
+
+        const savedStatus = localStorage.getItem('chikujo_eco_location_status');
+        if (savedStatus) locationStatus = savedStatus;
+
+        const savedLat = localStorage.getItem('chikujo_eco_lat');
+        const savedLng = localStorage.getItem('chikujo_eco_lng');
+        if (savedLat !== null && savedLng !== null && !Number.isNaN(parseFloat(savedLat)) && !Number.isNaN(parseFloat(savedLng))) {
+          currentLat = parseFloat(savedLat);
+          currentLng = parseFloat(savedLng);
         }
+
         const savedNotifs = localStorage.getItem('chikujo_eco_notifications');
         if (savedNotifs) {
           const parsed = JSON.parse(savedNotifs);
           if (Array.isArray(parsed)) notificationReservations = parsed;
         }
       } catch (e) {}
+    }
 
+    window.addEventListener('resize', () => {
+      refreshMapSize();
+    });
+
+    window.onload = function () {
       initNotificationTimeSelectors();
-      selectNotifyDayType('prev');
+      loadSavedSettingsOnBoot();
       applyFontSizeToEntireApp(currentFontSize);
       applyLanguageToEntireApp(currentLang);
-      syncDistrictSelectUI();
-      setTimeout(() => syncDistrictSelectUI(), 0);
-      window.addEventListener('pageshow', () => syncDistrictSelectUI());
-      startNotificationScheduler();
-      setupHomeSwipeGestures();
-    });
+      setText('headerDistrictText', getHeroDistrictBannerText());
+      setText('heroCheckScheduleText', getHeroScheduleSummaryText());
+      updateHomeLocationAlertBanner();
+      selectNotifyDayType('prev');
+      setInterval(checkScheduledNotifications, 15000);
+    };
   </script>
 </body>
 </html>
