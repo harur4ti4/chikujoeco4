@@ -361,12 +361,12 @@
                   <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="4" y="7" width="16" height="3" rx="0.5" fill="#f3e8ff" />
                     <line x1="6" y1="10" x2="6" y2="19" />
-                    <line x1="18" y1="10" x2="18" y2="19" />
-                    <line x1="6" y1="13" x2="18" y2="13" />
-                  </svg>
-                </div>
-                <span id="catItemDesk" class="text-xs font-bold text-slate-800 text-center">机</span>
-              </button>
+          <!-- 画面下まで広がるOpenStreetMap地図コンテナ -->
+          <div class="flex-1 flex flex-col min-h-[380px] w-full rounded-xl overflow-hidden border border-slate-300 relative bg-slate-200">
+            <div id="chikujoMap" class="flex-1 w-full h-full min-h-[380px]"></div>
+
+            <div class="pointer-events-auto absolute bottom-1.5 right-1.5 z-[500] bg-white/90 px-2 py-0.5 rounded text-[11px] font-semibold text-slate-700 border border-slate-300 shadow-2xs">
+              © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline hover:text-chikujo-700">OpenStreetMap</a> contributors
             </div>
           </div>
         </div>
@@ -682,12 +682,12 @@
             </div>
           </div>
 
-          <!-- 画面下まで広がるOpenStreetMap地図コンテナ -->
+          <!-- 画面下まで広がる国土地理院地図コンテナ -->
           <div class="flex-1 flex flex-col min-h-[380px] w-full rounded-xl overflow-hidden border border-slate-300 relative bg-slate-200">
             <div id="chikujoMap" class="flex-1 w-full h-full min-h-[380px]"></div>
 
             <div class="pointer-events-auto absolute bottom-1.5 right-1.5 z-[500] bg-white/90 px-2 py-0.5 rounded text-[11px] font-semibold text-slate-700 border border-slate-300 shadow-2xs">
-              &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline hover:text-chikujo-700">OpenStreetMap</a> contributors
+              出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-chikujo-700">国土地理院</a>（地理院タイル）
             </div>
           </div>
         </div>
@@ -1194,7 +1194,7 @@
               name: 'OpenStreetMap (OSM)',
               category: '地図タイルデータ',
               badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-              developer: 'OpenStreetMap Foundation / OpenStreetMap contributors',
+              developer: 'OpenStreetMap Foundation & Contributors',
               desc: '「地域・住所設定」画面における築上町周辺の地図表示および現在地マーカー表示に使用しています。',
               license: '© OpenStreetMap contributors（Open Data Commons Open Database License / ODbL）'
             },
@@ -1203,7 +1203,7 @@
               category: 'JavaScript 地図ライブラリ',
               badge: 'bg-blue-50 text-chikujo-700 border-blue-200',
               developer: 'Volodymyr Agafonkin / Leaflet Open Source Contributors',
-              desc: 'OpenStreetMap地図の描画・ズーム操作・ピン（マーカー）表示およびポップアップ表示に使用しています。',
+              desc: '地理院タイルの描画・ズーム操作・ピン（マーカー）表示およびポップアップ表示に使用しています。',
               license: 'Copyright (c) 2010-2023, Volodymyr Agafonkin / BSD 2-Clause License'
             },
             {
@@ -1542,7 +1542,7 @@
           subtitle: 'Developer information for CHIKUJO ECO and the complete list of external services, map data, libraries, and Web APIs used.',
           developerLabel: 'Developer / Operator: ',
           items: [
-            { name: 'OpenStreetMap (OSM)', category: 'Map Data', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation / OpenStreetMap contributors', desc: 'Used for map tiles, roads, buildings, railways, and place labels in Chikujo Town.', license: '© OpenStreetMap contributors (ODbL)' },
+            { name: 'OpenStreetMap (OSM)', category: 'Map Data', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation & Contributors', desc: 'Used for displaying maps, roads, railways, and place labels in Chikujo Town.', license: '© OpenStreetMap contributors (ODbL)' },
             { name: 'Leaflet (v1.9.4)', category: 'Map Library', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: 'Used for interactive map rendering, zooming, markers, and popups.', license: 'Copyright (c) 2010-2023, Volodymyr Agafonkin / BSD 2-Clause License' },
             { name: 'Google Maps (External Link Integration)', category: 'External Map Service', badge: 'bg-teal-50 text-teal-800 border-teal-200', developer: 'Google LLC (Alphabet Inc.)', desc: 'Used to open directions and locations for the 5 collection box facilities in Google Maps.', license: 'Google Maps / Google Earth Additional Terms of Service' },
             { name: 'Google Forms (External Link Integration)', category: 'Feedback Form Service', badge: 'bg-purple-50 text-purple-700 border-purple-200', developer: 'Google LLC (Alphabet Inc.)', desc: 'Used in Reset & Contact to submit item requests and bug reports.', license: 'Google Terms of Service & Privacy Policy' },
@@ -1812,7 +1812,7 @@
           subtitle: '본 앱(CHIKUJO ECO)의 개발사 정보 및 연동·사용하는 지도 데이터·외부 서비스·라이브러리·Web API 목록입니다.',
           developerLabel: '개발사·운영사: ',
           items: [
-            { name: 'OpenStreetMap (OSM)', category: '지도 데이터', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation / OpenStreetMap contributors', desc: '지쿠조마치의 실제 도로망·건물·철도·시설명 지도에 사용됩니다.', license: '© OpenStreetMap contributors (ODbL)' },
+            { name: 'OpenStreetMap (OSM)', category: '지도 데이터', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation & Contributors', desc: '지쿠조마치의 도로·철도·시설명 지도에 사용됩니다.', license: '© OpenStreetMap contributors (ODbL)' },
             { name: 'Leaflet (v1.9.4)', category: 'JavaScript 지도 라이브러리', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: '지도 렌더링, 줌 조작, 마커 및 팝업 표시에 사용됩니다.', license: 'BSD 2-Clause License' },
             { name: 'Google 지도 (Google Maps 외부 링크 연동)', category: '외부 지도 서비스 연동', badge: 'bg-teal-50 text-teal-800 border-teal-200', developer: 'Google LLC (Alphabet Inc.)', desc: '수거함 설치 장소 목록에서 5개 시설의 위치를 Google 지도로 여는 데 사용됩니다.', license: 'Google 지도 추가 서비스 약관' },
             { name: 'Google 설문지 (Google Forms 외부 링크 연동)', category: '문의 폼 서비스 연동', badge: 'bg-purple-50 text-purple-700 border-purple-200', developer: 'Google LLC (Alphabet Inc.)', desc: '초기화·문의하기 화면에서 분리배출 데이터 요청 및 오류 제보를 접수하는 데 사용됩니다.', license: 'Google 서비스 약관 및 개인정보처리방침' },
@@ -2082,7 +2082,7 @@
           subtitle: '本应用（CHIKUJO ECO）的开发团队信息及联动使用的地图数据、外部服务、开源库、Web API 列表。',
           developerLabel: '开发商·运营公司：',
           items: [
-            { name: 'OpenStreetMap (OSM)', category: '地图数据', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation / OpenStreetMap contributors', desc: '用于显示筑上町真实道路网、建筑轮廓、铁路与设施名称。', license: '© OpenStreetMap contributors (ODbL)' },
+            { name: 'OpenStreetMap (OSM)', category: '地图数据', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation & Contributors', desc: '用于显示筑上町的道路、铁路与地名信息。', license: '© OpenStreetMap contributors (ODbL)' },
             { name: 'Leaflet (v1.9.4)', category: 'JavaScript 地图库', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: '用于地图渲染、缩放操作、标记及弹窗显示。', license: 'BSD 2-Clause License' },
             { name: 'Google 地图（Google Maps 外部链接联动）', category: '外部地图服务联动', badge: 'bg-teal-50 text-teal-800 border-teal-200', developer: 'Google LLC (Alphabet Inc.)', desc: '用于从“回收箱设置地点一览”打开町内5处设施的 Google 地图位置与路线。', license: 'Google 地图附加服务条款' },
             { name: 'Google 表单（Google Forms 外部链接联动）', category: '联系反馈表单联动', badge: 'bg-purple-50 text-purple-700 border-purple-200', developer: 'Google LLC (Alphabet Inc.)', desc: '用于“初始化·联系我们”页面接收垃圾分类补充请求与问题反馈。', license: 'Google 服务条款与隐私权政策' },
@@ -3782,8 +3782,9 @@
         chikujoMapInstance = L.map(mapEl, { attributionControl: false }).setView([lat, lng], zoomLevel);
 
         const primaryLayer = L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
-          attribution: '&copy; OpenStreetMap contributors',
-          maxZoom: 18
+          attribution: '© OpenStreetMap contributors',
+          maxZoom: 18,
+          referrerPolicy: 'no-referrer'
         });
 
         let switchedToFallback = false;
@@ -3792,9 +3793,10 @@
           switchedToFallback = true;
           try {
             chikujoMapInstance.removeLayer(primaryLayer);
-            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-              attribution: '&copy; OpenStreetMap contributors',
-              maxZoom: 18
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+              attribution: '© OpenStreetMap contributors',
+              maxZoom: 19,
+              referrerPolicy: 'no-referrer'
             }).addTo(chikujoMapInstance);
           } catch (e) {}
         });
