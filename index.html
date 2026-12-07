@@ -404,7 +404,7 @@
     </div>
 
     <!-- スクロールエリア -->
-    <div class="flex-1 overflow-y-auto px-3 sm:px-5 py-4 pb-20">
+    <div class="flex-1 overflow-y-auto px-3 sm:px-5 py-4 pb-8">
       <div class="w-full space-y-4">
         <!-- 緑枠案内バナー -->
         <div id="installModalBanner" class="bg-emerald-50 border border-emerald-400 rounded-xl px-4 py-3 text-emerald-900 font-bold text-xs sm:text-sm">
@@ -425,18 +425,6 @@
         <!-- 手順カード一覧（JSで言語ごとに描画） -->
         <div id="installCardsContainer" class="space-y-4"></div>
       </div>
-    </div>
-
-    <!-- 右下固定閉じるボタン -->
-    <div class="fixed bottom-4 right-4 z-50">
-      <button
-        id="installModalCloseBtn"
-        type="button"
-        onclick="closeInstallModal()"
-        class="px-5 py-2.5 rounded-xl bg-slate-600 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer"
-      >
-        閉じる
-      </button>
     </div>
   </div>
 
@@ -460,13 +448,14 @@
     </div>
 
     <!-- スクロールエリア -->
-    <div class="flex-1 overflow-y-auto px-3 sm:px-5 py-4 pb-20">
+    <div class="flex-1 overflow-y-auto px-3 sm:px-5 py-4 pb-8">
       <div class="w-full space-y-4">
         <div id="boxModalBanner" class="bg-emerald-50 border border-emerald-400 rounded-xl px-4 py-3 text-emerald-950 font-bold text-xs sm:text-sm">
           ※以下の5施設すべてで「使用済小型家電」「小型充電式電池」「乾電池」の3種類すべてに対応しています。
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-300 overflow-hidden shadow-2xs">
+          <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse min-w-[720px]">
               <thead>
                 <tr class="bg-slate-800 text-white text-xs sm:text-sm">
@@ -483,18 +472,6 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- 右下固定閉じるボタン -->
-    <div class="fixed bottom-4 right-4 z-50">
-      <button
-        id="boxModalCloseBtn"
-        type="button"
-        onclick="closeCollectionBoxModal()"
-        class="px-5 py-2.5 rounded-xl bg-slate-600 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer"
-      >
-        閉じる
-      </button>
     </div>
   </div>
 
@@ -623,40 +600,76 @@
         </nav>
       </aside>
 
-      <!-- 右側ページ表示エリア（1ページずつ切り替え・PC版は画面端ギリギリまで表示） -->
-      <div class="flex-1 overflow-y-auto p-2.5 sm:p-3 pb-4 flex flex-col">
-        <!-- ページ1：地域・住所設定（地図を一番下まで表示） -->
-        <div id="settingsAreaPage" class="settings-tab-page flex-1 flex flex-col bg-white rounded-2xl border-l-4 border-l-chikujo-600 border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-3">
+      <!-- 右側設定コンテンツエリア -->
+      <div class="flex-1 overflow-y-auto p-3 sm:p-5 pb-8 flex flex-col space-y-4">
+        <!-- ページ1：地域・住所設定 -->
+        <div id="settingsAreaPage" class="settings-tab-page flex-1 flex flex-col bg-white rounded-2xl border-l-4 border-l-[#1565c0] border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-4">
           <div class="space-y-1">
-            <h3 id="areaPageTitle" class="text-base sm:text-lg font-extrabold text-chikujo-600">お住まいの収集区域を選択</h3>
+            <h3 id="areaPageTitle" class="text-base sm:text-lg font-extrabold text-[#1565c0]">お住まいの収集区域を選択</h3>
             <p id="areaPageSubtitle" class="text-xs text-slate-600">地域を選ぶと、その地域の収集区域に合わせた収集区分・曜日を確認できます。</p>
           </div>
 
-          <button
-            id="areaGeolocateBtn"
-            type="button"
-            onclick="detectDistrictByGeolocation()"
-            class="w-full py-3 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-300 text-chikujo-700 font-bold text-xs sm:text-sm transition cursor-pointer"
-          >
-            現在地から地区と住所を取得する
-          </button>
-
-          <div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
             <select
               id="districtSelect"
-              autocomplete="off"
               onchange="onDistrictSelectChange()"
-              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-chikujo-500 cursor-pointer"
+              aria-label="お住まいの収集区域を選択"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-chikujo-500 cursor-pointer"
             >
-              <option value="" selected>未設定または位置情報を取得できない可能性があります。時間を置いて再度お試しください。</option>
+              <option value="">未設定または位置情報を取得できない可能性があります。時間を置いて再度お試しください。</option>
+              <option value="shiida_sea">椎田地区（JR沿線・海側）</option>
+              <option value="shiida_mountain">椎田地区（JR沿線・山側）</option>
+              <option value="tsuiki">築城地区</option>
             </select>
+
+            <button
+              type="button"
+              onclick="detectDistrictByGeolocation()"
+              class="w-full px-4 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-2xs transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span id="areaGeolocateBtn">現在地から地区と住所を取得する</span>
+            </button>
           </div>
 
-          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 space-y-0.5">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 space-y-1">
             <p id="latLngCaption" class="text-[11px] font-bold text-slate-500">取得した緯度・経度</p>
+            <p id="latLngMethodBadge" class="hidden inline-block px-2.5 py-0.5 rounded-md text-xs font-extrabold"></p>
             <p id="latLngDisplay" class="text-xs sm:text-sm font-bold text-slate-800">
               位置情報の設定が未設定です。設定から「地域･住所設定」を押して「現在地から地区と住所を取得する」ボタンを押してください。
             </p>
+          </div>
+
+          <!-- 緯度・経度から直接取得・判定するフォーム（GPS非搭載端末向け） -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+            <p id="manualCoordTitle" class="text-xs font-extrabold text-slate-700">緯度・経度を指定して取得（GPS非搭載端末向け）</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input
+                id="manualLatInput"
+                type="number"
+                step="0.00001"
+                placeholder="緯度（例: 33.65458）"
+                class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-chikujo-500"
+              />
+              <input
+                id="manualLngInput"
+                type="number"
+                step="0.00001"
+                placeholder="経度（例: 131.06065）"
+                class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-chikujo-500"
+              />
+              <button
+                id="manualCoordApplyBtn"
+                type="button"
+                onclick="applyManualCoordinates()"
+                class="px-4 py-2 rounded-lg bg-chikujo-600 hover:bg-chikujo-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer"
+              >
+                経度と経緯で取得する
+              </button>
+            </div>
           </div>
 
           <!-- 画面下まで広がる地図コンテナ -->
@@ -938,70 +951,16 @@
           </div>
         </div>
 
-        <!-- ページ9：初期化・お問い合わせ -->
-        <div id="settingsResetContactPage" class="settings-tab-page hidden space-y-4">
-          <!-- 設定の初期化カード -->
-          <div class="rounded-2xl border border-rose-300 bg-rose-50/40 p-4 sm:p-6 shadow-2xs space-y-3">
-            <h3 id="resetCardTitle" class="text-base sm:text-lg font-extrabold text-rose-700">設定の初期化</h3>
-            <p id="resetCardDesc" class="text-xs sm:text-sm text-slate-700">
-              保存されている地区設定・予約通知・文字サイズ・言語設定を初期状態に戻します。
-            </p>
-            <div class="pt-1 flex flex-wrap items-center gap-2.5">
-              <button
-                id="resetSettingsTriggerBtn"
-                type="button"
-                onclick="showResetConfirmBar()"
-                class="px-4 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-extrabold text-xs sm:text-sm transition cursor-pointer"
-              >
-                設定を初期化する
-              </button>
-
-              <!-- アプリ内確認バー（confirm()不使用） -->
-              <div id="resetConfirmBar" class="hidden flex flex-wrap items-center gap-2 bg-white border border-rose-300 rounded-xl px-3.5 py-2 shadow-2xs">
-                <span id="resetConfirmPrompt" class="text-xs font-extrabold text-rose-700">本当にすべての設定を初期化しますか？</span>
-                <button
-                  id="resetConfirmYesBtn"
-                  type="button"
-                  onclick="executeResetAllSettings()"
-                  class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition cursor-pointer"
-                >
-                  初期化する
-                </button>
-                <button
-                  id="resetConfirmCancelBtn"
-                  type="button"
-                  onclick="hideResetConfirmBar()"
-                  class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs transition cursor-pointer"
-                >
-                  キャンセル
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- お問い合わせ・ご意見カード -->
-          <div class="rounded-2xl border border-emerald-300 bg-emerald-50/40 p-4 sm:p-6 shadow-2xs space-y-3">
-            <h3 id="contactCardTitle" class="text-base sm:text-lg font-extrabold text-emerald-700">お問い合わせ・ご意見</h3>
-            <p id="contactCardDesc" class="text-xs sm:text-sm text-slate-700">
-              分別データの追加要望や不具合のご報告は、下記のお問い合わせフォームよりお寄せください。
-            </p>
-            <div class="pt-0.5">
-              <a
-                id="contactFormLink"
-                href="https://forms.gle/K34ynm3HyUj2P2G39"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-chikujo-600 hover:text-chikujo-700 underline underline-offset-4"
-              >
-                <span id="contactFormLinkText">お問い合わせ・ご意見フォームを開く</span>
-                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <polyline points="15 3 21 3 21 9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg>
-              </a>
-            </div>
-          </div>
+        <!-- 設定保存ボタン（スクロール領域内の通常配置） -->
+        <div class="flex justify-end pt-2">
+          <button
+            id="settingsSaveBtn"
+            type="button"
+            onclick="persistAllSettings(true)"
+            class="px-6 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-xs transition cursor-pointer"
+          >
+            設定を保存する
+          </button>
         </div>
       </div>
     </div>
@@ -1069,8 +1028,11 @@
         heroCatchcopy: 'ごみを正しく分別して、きれいな築上町にしよう！',
         heroDistrictUnset: '取得できないまたは未設定の可能性があります。',
         heroCheckSchedule: '収集曜日を確認する',
-        heroNearToday: (items) => `【当日】本日は「${items.join('・')}」の収集日です`,
-        heroNearTomorrow: (items) => `【前日】明日は「${items.join('・')}」の収集日です`,
+        weekdaysShort: ['日', '月', '火', '水', '木', '金', '土'],
+        heroNextGarbage: (relLabel, m, d, w, items) => `${relLabel} ${m}月${d}日（${w}）：${items.join('・')}`,
+        relToday: '本日',
+        relTomorrow: '明日',
+        relNext: '次回',
         installGuideBtn: 'アプリのインストールのしかた（iPhone・Android・Windows・Mac・iPad・ChromeOS対応）',
         searchTitle: 'ごみ・家電の名前から検索',
         searchSubtitle: '捨てたいごみの名前を入力してください。日本語・English・한국어・中文の検索に対応しています。',
@@ -1206,7 +1168,7 @@
               category: 'ブラウザ標準 Web API',
               badge: 'bg-slate-100 text-slate-700 border-slate-300',
               developer: 'W3C（World Wide Web Consortium）/ 各Webブラウザ開発元',
-              desc: '端末のGPS・Wi-Fi情報から緯度・経度を取得し、椎田地区（海側・山側）・築城地区を自動判定するために使用しています（外部サーバーへ座標は送信されません）。',
+              desc: '端末のGPS測位および緯度・経度座標から、椎田地区（海側・山側）・築城地区を自動判定するために使用しています（外部サーバーへ座標は送信されません）。',
               license: 'W3C Geolocation API Specification'
             },
             {
@@ -1269,8 +1231,15 @@
         latLngCaption: '取得した緯度・経度',
         latLngUnset: '位置情報の設定が未設定です。設定から「地域･住所設定」を押して「現在地から地区と住所を取得する」ボタンを押してください。',
         latLngGpsError: 'GPS非搭載または経度経緯が取得できません。',
+        acquiredByGps: 'GPSで取得しました。',
+        acquiredByCoords: '経度と経緯で取得しました。',
+        manualCoordTitle: '緯度・経度を指定して取得（GPS非搭載端末向け）',
+        manualLatPlaceholder: '緯度（例: 33.65458）',
+        manualLngPlaceholder: '経度（例: 131.06065）',
+        manualCoordBtn: '経度と経緯で取得する',
+        invalidCoordError: '正しい緯度・経度の数値を入力してください。',
         latLngFormat: (lat, lng, label) => `緯度: ${lat} / 経度: ${lng}（自動判定: ${label}）`,
-        latLngManualFormat: (label) => `手動選択中（${label}）※GPS座標は未取得です`,
+        latLngManualFormat: (label) => `手動選択中（${label}）※座標は未取得です`,
         districtSelectUnset: '未設定または位置情報を取得できない可能性があります。時間を置いて再度お試しください。',
         districts: {
           shiida_sea: '椎田地区（JR沿線・海側）',
@@ -1308,9 +1277,9 @@
         bagPricesSubtitle: '築上町の指定ごみ袋・粗大ごみシールの価格一覧です。',
         bagHeaders: ['ごみの種類', 'サイズ・容量', '袋の色・文字', '1枚あたりの料金', '販売単位（セット価格）', '主な対象品目'],
         bagRows: [
-          { type: '可燃性ごみ', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '大（50L）', color: '緑袋・赤字', price: '31円', set: '10枚入（310円）', items: '生ごみ、紙くず、ペットボトル、プラ製容器包装など' },
-          { type: '可燃性ごみ', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '小（25L）', color: '緑袋・赤字', price: '16円', set: '10枚入（160円）', items: '（同上）' },
-          { type: '可燃性ごみ', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '特小（15L）', color: '緑袋・赤字', price: '13円', set: '10枚入（130円）', items: '（同上）' },
+          { type: '可燃性ごみ', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '大（50L）', color: '白色または青色', price: '31円', set: '10枚入（310円）', items: '生ごみ、紙くず、ペットボトル、プラ製容器包装など' },
+          { type: '可燃性ごみ', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '小（25L）', color: '白色または青色', price: '16円', set: '10枚入（160円）', items: '（同上）' },
+          { type: '可燃性ごみ', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '特小（15L）', color: '白色または青色', price: '13円', set: '10枚入（130円）', items: '（同上）' },
           { type: '不燃性ごみ（その他類）', badge: 'bg-amber-50 text-amber-800 border-amber-300', size: '大（50L）', color: '黄色袋・黒文字（旧：透明袋・黄字）', price: '42円', set: '10枚入（420円）', items: 'プラスチック製品、小型家電、おもちゃ、金属類、飲食料以外の缶・びんなど' },
           { type: '不燃性ごみ（缶類）', badge: 'bg-emerald-50 text-emerald-800 border-emerald-300', size: '大（50L）', color: '透明袋・緑字', price: '42円', set: '10枚入（420円）', items: '飲食料用の缶（ジュース、ビール、缶詰など）' },
           { type: '不燃性ごみ（びん類）', badge: 'bg-rose-50 text-rose-700 border-rose-300', size: '小（25L）', color: '透明袋・赤字', price: '30円', set: '10枚入（300円）', items: '飲食料用のびん（ジュース、酒、調味料のびんなど）' },
@@ -1410,8 +1379,11 @@
         heroCatchcopy: 'Sort your garbage properly to keep Chikujo Town clean!',
         heroDistrictUnset: 'Unable to retrieve or location may not be set.',
         heroCheckSchedule: 'Check Collection Days',
-        heroNearToday: (items) => `[Same Day] Today is collection day for: ${items.join(', ')}`,
-        heroNearTomorrow: (items) => `[Day Before] Tomorrow is collection day for: ${items.join(', ')}`,
+        weekdaysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        heroNextGarbage: (relLabel, m, d, w, items) => `${relLabel} ${m}/${d} (${w}): ${items.join(', ')}`,
+        relToday: 'Today',
+        relTomorrow: 'Tomorrow',
+        relNext: 'Next',
         installGuideBtn: 'How to Install App (iPhone, Android, Windows, Mac, iPad, ChromeOS)',
         searchTitle: 'Search by Garbage / Appliance Name',
         searchSubtitle: 'Enter the item name you want to dispose of. Supports Japanese, English, Korean, and Chinese.',
@@ -1533,8 +1505,15 @@
         latLngCaption: 'Detected Latitude / Longitude',
         latLngUnset: 'Location is not set. Please go to Settings -> Area & Address and tap "Detect Area & Address from Current Location".',
         latLngGpsError: 'GPS is not supported or latitude/longitude could not be retrieved.',
+        acquiredByGps: 'Acquired via GPS.',
+        acquiredByCoords: 'Acquired via latitude and longitude.',
+        manualCoordTitle: 'Acquire via Latitude & Longitude (For non-GPS devices)',
+        manualLatPlaceholder: 'Latitude (e.g., 33.65458)',
+        manualLngPlaceholder: 'Longitude (e.g., 131.06065)',
+        manualCoordBtn: 'Acquire via Lat/Lng',
+        invalidCoordError: 'Please enter valid latitude and longitude numbers.',
         latLngFormat: (lat, lng, label) => `Lat: ${lat} / Lng: ${lng} (Detected: ${label})`,
-        latLngManualFormat: (label) => `Manually selected (${label}) *GPS coordinates not acquired`,
+        latLngManualFormat: (label) => `Manually selected (${label}) *Coordinates not acquired`,
         districtSelectUnset: 'Unset or unable to retrieve location. Please try again later.',
         districts: {
           shiida_sea: 'Shiida Area (JR Line - Sea Side)',
@@ -1572,9 +1551,9 @@
         bagPricesSubtitle: 'Price list for Chikujo Town designated garbage bags and bulky waste stickers.',
         bagHeaders: ['Garbage Type', 'Size / Capacity', 'Bag Color / Text', 'Price per Bag', 'Sales Unit (Set Price)', 'Main Target Items'],
         bagRows: [
-          { type: 'Burnable Garbage', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: 'Large (50L)', color: 'Green bag / Red text', price: '¥31', set: '10 bags (¥310)', items: 'Food waste, paper scraps, PET bottles, plastic packaging, etc.' },
-          { type: 'Burnable Garbage', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: 'Small (25L)', color: 'Green bag / Red text', price: '¥16', set: '10 bags (¥160)', items: '(Same as above)' },
-          { type: 'Burnable Garbage', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: 'Extra Small (15L)', color: 'Green bag / Red text', price: '¥13', set: '10 bags (¥130)', items: '(Same as above)' },
+          { type: 'Burnable Garbage', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: 'Large (50L)', color: 'White or Blue bag', price: '¥31', set: '10 bags (¥310)', items: 'Food waste, paper scraps, PET bottles, plastic packaging, etc.' },
+          { type: 'Burnable Garbage', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: 'Small (25L)', color: 'White or Blue bag', price: '¥16', set: '10 bags (¥160)', items: '(Same as above)' },
+          { type: 'Burnable Garbage', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: 'Extra Small (15L)', color: 'White or Blue bag', price: '¥13', set: '10 bags (¥130)', items: '(Same as above)' },
           { type: 'Non-burnable (Others)', badge: 'bg-amber-50 text-amber-800 border-amber-300', size: 'Large (50L)', color: 'Yellow bag / Black text (Old: Clear / Yellow)', price: '¥42', set: '10 bags (¥420)', items: 'Plastic products, small appliances, toys, metals, non-food/drink cans & bottles, etc.' },
           { type: 'Non-burnable (Cans)', badge: 'bg-emerald-50 text-emerald-800 border-emerald-300', size: 'Large (50L)', color: 'Clear bag / Green text', price: '¥42', set: '10 bags (¥420)', items: 'Food and drink cans (juice, beer, canned food, etc.)' },
           { type: 'Non-burnable (Bottles)', badge: 'bg-rose-50 text-rose-700 border-rose-300', size: 'Small (25L)', color: 'Clear bag / Red text', price: '¥30', set: '10 bags (¥300)', items: 'Food and drink glass bottles (juice, liquor, seasoning bottles, etc.)' },
@@ -1670,8 +1649,11 @@
         heroCatchcopy: '쓰레기를 올바르게 분리배출하여 깨끗한 지쿠조마치를 만들어요!',
         heroDistrictUnset: '가져올 수 없거나 미설정 상태일 수 있습니다.',
         heroCheckSchedule: '수거 요일 확인하기',
-        heroNearToday: (items) => `[당일] 오늘은 "${items.join('·')}" 수거일입니다`,
-        heroNearTomorrow: (items) => `[전날] 내일은 "${items.join('·')}" 수거일입니다`,
+        weekdaysShort: ['일', '월', '화', '수', '목', '금', '토'],
+        heroNextGarbage: (relLabel, m, d, w, items) => `${relLabel} ${m}월 ${d}일(${w}): ${items.join('·')}`,
+        relToday: '오늘',
+        relTomorrow: '내일',
+        relNext: '다음',
         installGuideBtn: '앱 설치 방법 (iPhone·Android·Windows·Mac·iPad·ChromeOS 지원)',
         searchTitle: '쓰레기·가전제품 이름으로 검색',
         searchSubtitle: '버리고 싶은 쓰레기 이름을 입력하세요. 일본어·English·한국어·中文 검색을 지원합니다.',
@@ -1793,8 +1775,15 @@
         latLngCaption: '가져온 위도·경도',
         latLngUnset: '위치 정보가 미설정 상태입니다. 설정에서 "지역·주소 설정"을 누른 뒤 "현재 위치에서 지구와 주소 가져오기" 버튼을 눌러 주세요.',
         latLngGpsError: 'GPS 미탑재 또는 위도·경도를 가져올 수 없습니다.',
+        acquiredByGps: 'GPS로 가져왔습니다.',
+        acquiredByCoords: '위도와 경도로 가져왔습니다.',
+        manualCoordTitle: '위도·경도를 지정하여 가져오기 (GPS 미탑재 기기용)',
+        manualLatPlaceholder: '위도 (예: 33.65458)',
+        manualLngPlaceholder: '경도 (예: 131.06065)',
+        manualCoordBtn: '위도와 경도로 가져오기',
+        invalidCoordError: '올바른 위도·경도 숫자를 입력해 주세요.',
         latLngFormat: (lat, lng, label) => `위도: ${lat} / 경도: ${lng} (자동 판별: ${label})`,
-        latLngManualFormat: (label) => `수동 선택 중 (${label}) ※GPS 좌표 미취득`,
+        latLngManualFormat: (label) => `수동 선택 중 (${label}) ※좌표 미취득`,
         districtSelectUnset: '미설정 또는 위치 정보를 가져올 수 없습니다. 잠시 후 다시 시도해 주세요.',
         districts: {
           shiida_sea: '시이다 지구 (JR 연선·바다 쪽)',
@@ -1832,9 +1821,9 @@
         bagPricesSubtitle: '지쿠조마치 지정 쓰레기봉투·대형 쓰레기 스티커 가격 일람입니다.',
         bagHeaders: ['쓰레기 종류', '크기·용량', '봉투 색상·글씨', '1장당 요금', '판매 단위 (세트 가격)', '주요 대상 품목'],
         bagRows: [
-          { type: '가연성 쓰레기', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '대 (50L)', color: '초록 봉투·빨간 글씨', price: '31엔', set: '10장입 (310엔)', items: '음식물 쓰레기, 종이 조각, 페트병, 플라스틱 용기포장 등' },
-          { type: '가연성 쓰레기', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '소 (25L)', color: '초록 봉투·빨간 글씨', price: '16엔', set: '10장입 (160엔)', items: '(상동)' },
-          { type: '가연성 쓰레기', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '특소 (15L)', color: '초록 봉투·빨간 글씨', price: '13엔', set: '10장입 (130엔)', items: '(상동)' },
+          { type: '가연성 쓰레기', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '대 (50L)', color: '흰색 또는 파란색 봉투', price: '31엔', set: '10장입 (310엔)', items: '음식물 쓰레기, 종이 조각, 페트병, 플라스틱 용기포장 등' },
+          { type: '가연성 쓰레기', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '소 (25L)', color: '흰색 또는 파란색 봉투', price: '16엔', set: '10장입 (160엔)', items: '(상동)' },
+          { type: '가연성 쓰레기', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '특소 (15L)', color: '흰색 또는 파란색 봉투', price: '13엔', set: '10장입 (130엔)', items: '(상동)' },
           { type: '불연성 쓰레기 (기타류)', badge: 'bg-amber-50 text-amber-800 border-amber-300', size: '대 (50L)', color: '노란 봉투·검정 글씨 (구: 투명 봉투·노란 글씨)', price: '42엔', set: '10장입 (420엔)', items: '플라스틱 제품, 소형가전, 장난감, 금속류, 음식료 외 캔·병 등' },
           { type: '불연성 쓰레기 (캔류)', badge: 'bg-emerald-50 text-emerald-800 border-emerald-300', size: '대 (50L)', color: '투명 봉투·초록 글씨', price: '42엔', set: '10장입 (420엔)', items: '음식료용 캔 (주스, 맥주, 통조림 등)' },
           { type: '불연성 쓰레기 (병류)', badge: 'bg-rose-50 text-rose-700 border-rose-300', size: '소 (25L)', color: '투명 봉투·빨간 글씨', price: '30엔', set: '10장입 (300엔)', items: '음식료용 병 (주스, 술, 조미료 병 등)' },
@@ -1930,8 +1919,11 @@
         heroCatchcopy: '正确分类垃圾，共建美丽筑上町！',
         heroDistrictUnset: '无法获取或可能尚未设置。',
         heroCheckSchedule: '查看收集星期',
-        heroNearToday: (items) => `【当天】今天是“${items.join('·')}”收集日`,
-        heroNearTomorrow: (items) => `【前一天】明天是“${items.join('·')}”收集日`,
+        weekdaysShort: ['日', '一', '二', '三', '四', '五', '六'],
+        heroNextGarbage: (relLabel, m, d, w, items) => `${relLabel} ${m}月${d}日（周${w}）：${items.join('·')}`,
+        relToday: '今天',
+        relTomorrow: '明天',
+        relNext: '下次',
         installGuideBtn: '应用安装方法（支持 iPhone·Android·Windows·Mac·iPad·ChromeOS）',
         searchTitle: '按垃圾·家电名称搜索',
         searchSubtitle: '请输入要丢弃的垃圾名称。支持日语、English、한국어、中文搜索。',
@@ -2053,8 +2045,15 @@
         latLngCaption: '获取的纬度·经度',
         latLngUnset: '位置信息尚未设置。请在设置中点击“地区·地址设置”，然后点击“从当前位置获取地区和地址”按钮。',
         latLngGpsError: '未搭载GPS或无法获取经纬度。',
+        acquiredByGps: '已通过GPS获取。',
+        acquiredByCoords: '已通过经纬度获取。',
+        manualCoordTitle: '指定纬度·经度获取（适用于无GPS设备）',
+        manualLatPlaceholder: '纬度（例: 33.65458）',
+        manualLngPlaceholder: '经度（例: 131.06065）',
+        manualCoordBtn: '通过经纬度获取',
+        invalidCoordError: '请输入正确的纬度·经度数值。',
         latLngFormat: (lat, lng, label) => `纬度: ${lat} / 经度: ${lng}（自动判定: ${label}）`,
-        latLngManualFormat: (label) => `手动选择中（${label}）※未获取GPS坐标`,
+        latLngManualFormat: (label) => `手动选择中（${label}）※未获取坐标`,
         districtSelectUnset: '未设置或可能无法获取位置信息，请稍后再试。',
         districts: {
           shiida_sea: '椎田地区（JR沿线·海侧）',
@@ -2092,9 +2091,9 @@
         bagPricesSubtitle: '筑上町指定垃圾袋及大件垃圾贴纸价格一览表。',
         bagHeaders: ['垃圾种类', '尺寸·容量', '袋子颜色·字样', '单张价格', '销售单位（套装价）', '主要适用物品'],
         bagRows: [
-          { type: '可燃垃圾', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '大（50L）', color: '绿袋·红字', price: '31日元', set: '10只装（310日元）', items: '厨余垃圾、废纸屑、塑料瓶、塑料包装容器等' },
-          { type: '可燃垃圾', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '小（25L）', color: '绿袋·红字', price: '16日元', set: '10只装（160日元）', items: '（同上）' },
-          { type: '可燃垃圾', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '特小（15L）', color: '绿袋·红字', price: '13日元', set: '10只装（130日元）', items: '（同上）' },
+          { type: '可燃垃圾', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '大（50L）', color: '白色或蓝色袋', price: '31日元', set: '10只装（310日元）', items: '厨余垃圾、废纸屑、塑料瓶、塑料包装容器等' },
+          { type: '可燃垃圾', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '小（25L）', color: '白色或蓝色袋', price: '16日元', set: '10只装（160日元）', items: '（同上）' },
+          { type: '可燃垃圾', badge: 'bg-blue-50 text-blue-700 border-blue-200', size: '特小（15L）', color: '白色或蓝色袋', price: '13日元', set: '10只装（130日元）', items: '（同上）' },
           { type: '不可燃垃圾（其他类）', badge: 'bg-amber-50 text-amber-800 border-amber-300', size: '大（50L）', color: '黄色袋·黑字（旧：透明袋·黄字）', price: '42日元', set: '10只装（420日元）', items: '塑料制品、小型家电、玩具、金属类、非饮料食品罐·瓶等' },
           { type: '不可燃垃圾（罐类）', badge: 'bg-emerald-50 text-emerald-800 border-emerald-300', size: '大（50L）', color: '透明袋·绿字', price: '42日元', set: '10只装（420日元）', items: '饮料食品用罐（果汁、啤酒、罐头等）' },
           { type: '不可燃垃圾（瓶类）', badge: 'bg-rose-50 text-rose-700 border-rose-300', size: '小（25L）', color: '透明袋·红字', price: '30日元', set: '10只装（300日元）', items: '饮料食品用玻璃瓶（果汁、酒、调味品瓶等）' },
@@ -2189,20 +2188,20 @@
         keywords: ['ペットボトル', 'pet', 'pet bottle', '페트병', '塑料瓶', '饮料瓶'],
         hasCollectionBox: false,
         i18n: {
-          ja: { name: 'ペットボトル', category: '資源ごみ（資源物）', bag: '指定袋不要（透明・半透明の袋等）', howTo: 'キャップとラベルを外し、中を軽く水洗いしてつぶし、「資源物」の収集日にお出しください。', note: '※ペットボトルは可燃性ごみではなく「資源ごみ」です。外したキャップやラベル等のプラスチック製容器包装は「不燃性ごみ（その他類・黄色袋・黒文字）」へ分別してください。' },
-          en: { name: 'PET Bottle', category: 'Recyclable Garbage (Resources)', bag: 'No designated bag (Clear/translucent bag)', howTo: 'Remove cap and label, rinse inside lightly, crush, and put out on Recyclables collection day.', note: '* PET bottles go into Recyclables, not burnable garbage. Plastic caps/labels go into Non-burnable (Others - Yellow bag / Black text).' },
-          ko: { name: '페트병', category: '자원 쓰레기 (자원물)', bag: '지정 봉투 불필요 (투명·반투명 봉투)', howTo: '뚜껑과 라벨을 제거하고 안을 물로 가볍게 헹군 뒤 찌그러뜨려 자원물 수거일에 배출하세요.', note: '※페트병은 가연성이 아닌 자원 쓰레기입니다. 분리한 뚜껑과 라벨 등 플라스틱 용기포장은 불연성 쓰레기(기타류·노란색 봉투·검정 글씨)로 배출하세요.' },
-          zh: { name: '塑料瓶（PET瓶）', category: '资源垃圾（资源物）', bag: '无需指定垃圾袋（透明或半透明袋）', howTo: '取下瓶盖和标签，用水简单冲洗内部并压扁后，在“资源物”收集日投放。', note: '※塑料瓶属于“资源垃圾”而非可燃垃圾。取下的塑料瓶盖和标签等塑料包装容器请分入“不可燃垃圾（其他类·黄色袋·黑字）”。' }
+          ja: { name: 'ペットボトル', category: '可燃性ごみ', bag: '可燃性ごみ指定袋（白色または青色）', howTo: 'キャップとラベルを外し、中を軽く水洗いしてつぶし、可燃性ごみ指定袋（白色または青色）に入れてお出しください。', note: '※築上町ではペットボトルは「可燃性ごみ」です。外したキャップやラベル等のプラスチック製容器包装は「不燃性ごみ（その他類・黄色袋・黒文字）」へ分別してください。' },
+          en: { name: 'PET Bottle', category: 'Burnable Garbage', bag: 'Burnable Garbage Designated Bag (White or Blue bag)', howTo: 'Remove cap and label, rinse inside lightly, crush, and put into the burnable garbage designated bag (White or Blue bag).', note: '* In Chikujo Town, PET bottles go into Burnable Garbage. Plastic caps and labels go into Non-burnable (Others - Yellow bag / Black text).' },
+          ko: { name: '페트병', category: '가연성 쓰레기', bag: '가연성 쓰레기 지정 봉투 (흰색 또는 파란색 봉투)', howTo: '뚜껑과 라벨을 제거하고 안을 물로 가볍게 헹군 뒤 찌그러뜨려 가연성 쓰레기 지정 봉투(흰색 또는 파란색 봉투)에 넣어 배출하세요.', note: '※지쿠조마치에서 페트병은 가연성 쓰레기입니다. 분리한 뚜껑과 라벨 등 플라스틱 용기포장은 불연성 쓰레기(기타류·노란색 봉투·검정 글씨)로 배출하세요.' },
+          zh: { name: '塑料瓶（PET瓶）', category: '可燃垃圾', bag: '可燃垃圾指定袋（白色或蓝色袋）', howTo: '取下瓶盖和标签，用水简单冲洗内部并压扁后，装入可燃垃圾指定袋（白色或蓝色袋）投放。', note: '※在筑上町，塑料瓶属于“可燃垃圾”。取下的瓶盖和标签等塑料包装容器请分入“不可燃垃圾（其他类·黄色袋·黑字）”。' }
         }
       },
       {
         keywords: ['プラスチック製容器包装', 'プラスチック', 'プラ容器包装', 'プラごみ', '食品トレイ', 'レジ袋', 'plastic', 'plastic packaging', '플라스틱', '塑料包装', '塑料袋'],
         hasCollectionBox: false,
         i18n: {
-          ja: { name: 'プラスチック製容器包装（トレイ・袋・パック・ボトルキャップ等）', category: '不燃性ごみ（その他類）', bag: '不燃性ごみ指定袋【その他類】（黄色袋・黒文字）', howTo: '汚れを軽く洗い流すか拭き取り、黄色袋・黒文字の「その他類」指定袋に入れてお出しください。', note: '※ペットボトル本体は「資源ごみ」へ分別してください。汚れが落ちないものは可燃性ごみになります。' },
-          en: { name: 'Plastic Containers & Packaging (Trays, Bags, Caps, etc.)', category: 'Non-burnable Garbage (Others)', bag: 'Non-burnable Designated Bag [Others] (Yellow bag / Black text)', howTo: 'Rinse or wipe off food residue and place in the yellow designated bag with black text.', note: '* PET bottle bodies go into Recyclable Garbage. Heavily soiled plastics go into Burnable Garbage.' },
-          ko: { name: '플라스틱 제 용기포장 (트레이·비닐봉지·팩·병뚜껑 등)', category: '불연성 쓰레기 (기타류)', bag: '불연성 지정 봉투 [기타류] (노란색 봉투·검정 글씨)', howTo: '이물질을 가볍게 헹구거나 닦아낸 뒤 노란색 봉투·검정 글씨의 기타류 지정 봉투에 넣어 배출하세요.', note: '※페트병 본체는 자원 쓰레기로 배출하세요. 오염이 지워지지 않는 것은 가연성 쓰레기입니다.' },
-          zh: { name: '塑料包装容器（托盘·塑料袋·包装盒·瓶盖等）', category: '不可燃垃圾（其他类）', bag: '不可燃垃圾指定袋【其他类】（黄色袋·黑字）', howTo: '将污渍简单冲洗或擦拭干净后，装入黄色袋·黑字的“其他类”指定袋投放。', note: '※塑料瓶瓶身请分入“资源垃圾”。无法清洗干净的塑料制品请按可燃垃圾处理。' }
+          ja: { name: 'プラスチック製容器包装（トレイ・袋・パック・ボトルキャップ等）', category: '不燃性ごみ（その他類）', bag: '不燃性ごみ指定袋【その他類】（黄色袋・黒文字）', howTo: '汚れを軽く洗い流すか拭き取り、黄色袋・黒文字の「その他類」指定袋に入れてお出しください。', note: '※ペットボトル本体は「可燃性ごみ（白色または青色）」へ分別してください。汚れが落ちないものも可燃性ごみになります。' },
+          en: { name: 'Plastic Containers & Packaging (Trays, Bags, Caps, etc.)', category: 'Non-burnable Garbage (Others)', bag: 'Non-burnable Designated Bag [Others] (Yellow bag / Black text)', howTo: 'Rinse or wipe off food residue and place in the yellow designated bag with black text.', note: '* PET bottle bodies go into Burnable Garbage (White or Blue bag). Heavily soiled plastics also go into Burnable Garbage.' },
+          ko: { name: '플라스틱 제 용기포장 (트레이·비닐봉지·팩·병뚜껑 등)', category: '불연성 쓰레기 (기타류)', bag: '불연성 지정 봉투 [기타류] (노란색 봉투·검정 글씨)', howTo: '이물질을 가볍게 헹구거나 닦아낸 뒤 노란색 봉투·검정 글씨의 기타류 지정 봉투에 넣어 배출하세요.', note: '※페트병 본체는 가연성 쓰레기(흰색 또는 파란색 봉투)로 배출하세요. 오염이 지워지지 않는 것도 가연성 쓰레기입니다.' },
+          zh: { name: '塑料包装容器（托盘·塑料袋·包装盒·瓶盖等）', category: '不可燃垃圾（其他类）', bag: '不可燃垃圾指定袋【其他类】（黄色袋·黑字）', howTo: '将污渍简单冲洗或擦拭干净后，装入黄色袋·黑字的“其他类”指定袋投放。', note: '※塑料瓶瓶身请分入“可燃垃圾（白色或蓝色袋）”。无法清洗干净的塑料制品也请按可燃垃圾处理。' }
         }
       },
       {
@@ -2515,7 +2514,7 @@
     let currentDistrictKey = 'shiida_sea';
     let currentLat = null;
     let currentLng = null;
-    let locationStatus = 'unset'; // 'unset' | 'gps_error' | 'manual' | 'gps'
+    let locationStatus = 'unset'; // 'unset' | 'gps_error' | 'manual' | 'gps' | 'coords'
     let currentFontSize = 'medium';
     let selectedNotifyDayType = 'prev';
     let notificationReservations = [];
@@ -2541,10 +2540,26 @@
       if (locationStatus === 'gps_error') {
         return dict.latLngGpsError;
       }
-      if (locationStatus === 'gps' && currentLat !== null && currentLng !== null) {
+      if ((locationStatus === 'gps' || locationStatus === 'coords') && currentLat !== null && currentLng !== null) {
         return dict.latLngFormat(currentLat.toFixed(5), currentLng.toFixed(5), getDistrictLabel(currentDistrictKey));
       }
       return dict.latLngManualFormat(getDistrictLabel(currentDistrictKey));
+    }
+
+    function updateLocationMethodBadge() {
+      const dict = t();
+      const badgeEl = document.getElementById('latLngMethodBadge');
+      if (!badgeEl) return;
+      if (locationStatus === 'gps') {
+        badgeEl.textContent = dict.acquiredByGps;
+        badgeEl.className = 'inline-block px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
+      } else if (locationStatus === 'coords') {
+        badgeEl.textContent = dict.acquiredByCoords;
+        badgeEl.className = 'inline-block px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-blue-100 text-chikujo-700 border border-blue-300';
+      } else {
+        badgeEl.className = 'hidden';
+        badgeEl.textContent = '';
+      }
     }
 
     function getHeroDistrictBannerText() {
@@ -2561,22 +2576,24 @@
         return dict.heroCheckSchedule;
       }
 
-      const today = new Date();
-      const tomorrow = new Date(today);
-      tomorrow.setDate(today.getDate() + 1);
+      const now = new Date();
+      // 朝の収集締め切り（8:00以降はその日の収集が終了したとみなし、次の収集曜日を表示）
+      const startOffset = now.getHours() >= 8 ? 1 : 0;
 
-      const todayItems = getGarbageItemsForDate(today, currentDistrictKey);
-      const tomorrowItems = getGarbageItemsForDate(tomorrow, currentDistrictKey);
-
-      const hasPrev = selectedNotifyDayType === 'prev' || notificationReservations.some(r => r.dayType === 'prev');
-      const hasSame = selectedNotifyDayType === 'same' || notificationReservations.some(r => r.dayType === 'same');
-
-      if (selectedNotifyDayType === 'same') {
-        if (hasSame && todayItems.length > 0) return dict.heroNearToday(todayItems);
-        if (hasPrev && tomorrowItems.length > 0) return dict.heroNearTomorrow(tomorrowItems);
-      } else {
-        if (hasPrev && tomorrowItems.length > 0) return dict.heroNearTomorrow(tomorrowItems);
-        if (hasSame && todayItems.length > 0) return dict.heroNearToday(todayItems);
+      for (let offset = startOffset; offset <= 31; offset++) {
+        const targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+        const items = getGarbageItemsForDate(targetDate, currentDistrictKey);
+        if (items.length > 0) {
+          const month = targetDate.getMonth() + 1;
+          const day = targetDate.getDate();
+          const weekday = dict.weekdaysShort[targetDate.getDay()];
+          const relLabel = offset === 0
+            ? dict.relToday
+            : offset === 1
+              ? dict.relTomorrow
+              : dict.relNext;
+          return dict.heroNextGarbage(relLabel, month, day, weekday, items);
+        }
       }
 
       return dict.heroCheckSchedule;
@@ -2782,7 +2799,14 @@
       setText('areaPageSubtitle', dict.areaPageSubtitle);
       setText('areaGeolocateBtn', dict.areaGeolocateBtn);
       setText('latLngCaption', dict.latLngCaption);
+      setText('manualCoordTitle', dict.manualCoordTitle);
+      setText('manualCoordApplyBtn', dict.manualCoordBtn);
+      const latIn = document.getElementById('manualLatInput');
+      const lngIn = document.getElementById('manualLngInput');
+      if (latIn) latIn.placeholder = dict.manualLatPlaceholder;
+      if (lngIn) lngIn.placeholder = dict.manualLngPlaceholder;
       syncDistrictSelectUI();
+      updateLocationMethodBadge();
       setText('latLngDisplay', getLocationStatusSummaryText());
 
       // 設定 -> 収集区分の曜日
@@ -3400,9 +3424,10 @@
       if (home) home.classList.add('hidden');
       if (modal) modal.classList.remove('hidden');
       syncDistrictSelectUI();
+      updateLocationMethodBadge();
       setText('latLngDisplay', getLocationStatusSummaryText());
       setTimeout(() => {
-        if (locationStatus === 'gps' && currentLat !== null && currentLng !== null) {
+        if ((locationStatus === 'gps' || locationStatus === 'coords') && currentLat !== null && currentLng !== null) {
           initOrUpdateMap(currentLat, currentLng, getDistrictLabel(currentDistrictKey), true);
         } else if (locationStatus === 'manual') {
           const d = DISTRICT_DATA[currentDistrictKey] || DISTRICT_DATA.shiida_sea;
@@ -3459,9 +3484,10 @@
 
       if (tabKey === 'area') {
         syncDistrictSelectUI();
+        updateLocationMethodBadge();
         setText('latLngDisplay', getLocationStatusSummaryText());
         setTimeout(() => {
-          if (locationStatus === 'gps' && currentLat !== null && currentLng !== null) {
+          if ((locationStatus === 'gps' || locationStatus === 'coords') && currentLat !== null && currentLng !== null) {
             initOrUpdateMap(currentLat, currentLng, getDistrictLabel(currentDistrictKey), true);
           } else if (locationStatus === 'manual') {
             const d = DISTRICT_DATA[currentDistrictKey] || DISTRICT_DATA.shiida_sea;
@@ -3545,6 +3571,7 @@
       currentLng = null;
       locationStatus = 'manual';
       const label = getDistrictLabel(key);
+      updateLocationMethodBadge();
       setText('latLngDisplay', getLocationStatusSummaryText());
       setText('headerDistrictText', getHeroDistrictBannerText());
       setText('heroCheckScheduleText', getHeroScheduleSummaryText());
@@ -3554,12 +3581,58 @@
       persistAllSettings(false);
     }
 
+    function resolveDistrictFromCoordinates(lat, lng) {
+      if (lng < 131.04) return 'tsuiki';
+      if (lat < 33.642) return 'shiida_mountain';
+      return 'shiida_sea';
+    }
+
+    function applyAcquiredLocation(lat, lng, methodType) {
+      const dict = t();
+      const detectedKey = resolveDistrictFromCoordinates(lat, lng);
+      currentLat = lat;
+      currentLng = lng;
+      currentDistrictKey = detectedKey;
+      locationStatus = methodType; // 'gps' or 'coords'
+
+      const selectEl = document.getElementById('districtSelect');
+      if (selectEl) selectEl.value = detectedKey;
+      const latIn = document.getElementById('manualLatInput');
+      const lngIn = document.getElementById('manualLngInput');
+      if (latIn) latIn.value = lat.toFixed(5);
+      if (lngIn) lngIn.value = lng.toFixed(5);
+
+      const label = getDistrictLabel(detectedKey);
+      const methodMsg = methodType === 'gps' ? dict.acquiredByGps : dict.acquiredByCoords;
+      updateLocationMethodBadge();
+      setText('latLngDisplay', dict.latLngFormat(lat.toFixed(5), lng.toFixed(5), label));
+      setText('headerDistrictText', getHeroDistrictBannerText());
+      setText('heroCheckScheduleText', getHeroScheduleSummaryText());
+      updateHomeLocationAlertBanner();
+      updateScheduleView(detectedKey);
+      initOrUpdateMap(lat, lng, `${methodMsg} (${label})`, true);
+      persistAllSettings(false);
+      showToast(`${methodMsg}（${label}）`);
+    }
+
+    function applyManualCoordinates() {
+      const dict = t();
+      const latVal = parseFloat(document.getElementById('manualLatInput')?.value);
+      const lngVal = parseFloat(document.getElementById('manualLngInput')?.value);
+      if (Number.isNaN(latVal) || Number.isNaN(lngVal) || latVal < -90 || latVal > 90 || lngVal < -180 || lngVal > 180) {
+        showToast(dict.invalidCoordError);
+        return;
+      }
+      applyAcquiredLocation(latVal, lngVal, 'coords');
+    }
+
     function detectDistrictByGeolocation() {
       const dict = t();
       if (!navigator.geolocation) {
         currentLat = null;
         currentLng = null;
         locationStatus = 'gps_error';
+        updateLocationMethodBadge();
         setText('latLngDisplay', dict.latLngGpsError);
         setText('headerDistrictText', getHeroDistrictBannerText());
         setText('heroCheckScheduleText', getHeroScheduleSummaryText());
@@ -3574,28 +3647,10 @@
         pos => {
           const lat = pos.coords.latitude;
           const lng = pos.coords.longitude;
-          currentLat = lat;
-          currentLng = lng;
-          locationStatus = 'gps';
-
-          let detectedKey = 'shiida_sea';
-          if (lng < 131.04) {
-            detectedKey = 'tsuiki';
-          } else if (lat < 33.642) {
-            detectedKey = 'shiida_mountain';
-          }
-          currentDistrictKey = detectedKey;
-          const selectEl = document.getElementById('districtSelect');
-          if (selectEl) selectEl.value = detectedKey;
-          const label = getDistrictLabel(detectedKey);
-          setText('latLngDisplay', dict.latLngFormat(lat.toFixed(5), lng.toFixed(5), label));
-          setText('headerDistrictText', getHeroDistrictBannerText());
-          setText('heroCheckScheduleText', getHeroScheduleSummaryText());
-          updateHomeLocationAlertBanner();
-          updateScheduleView(detectedKey);
-          initOrUpdateMap(lat, lng, label, true);
-          persistAllSettings(false);
-          showToast(dict.toastGeoSuccess(label));
+          const accuracy = typeof pos.coords.accuracy === 'number' ? pos.coords.accuracy : 9999;
+          // 高精度GPS衛星測位（誤差150m以内）はGPS、それ以外の座標測位は経度と経緯として判定
+          const methodType = accuracy <= 150 ? 'gps' : 'coords';
+          applyAcquiredLocation(lat, lng, methodType);
         },
         () => {
           currentLat = null;
@@ -3603,6 +3658,7 @@
           locationStatus = 'gps_error';
           const selectEl = document.getElementById('districtSelect');
           if (selectEl) selectEl.value = '';
+          updateLocationMethodBadge();
           setText('latLngDisplay', dict.latLngGpsError);
           setText('headerDistrictText', getHeroDistrictBannerText());
           setText('heroCheckScheduleText', getHeroScheduleSummaryText());
@@ -3611,7 +3667,7 @@
           persistAllSettings(false);
           showToast(dict.latLngGpsError);
         },
-        { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
       );
     }
 
@@ -3789,12 +3845,12 @@
       const label = getDistrictLabel(currentDistrictKey);
       try {
         localStorage.setItem('chikujo_eco_location_status', locationStatus);
-        if (locationStatus === 'manual' || locationStatus === 'gps') {
+        if (locationStatus === 'manual' || locationStatus === 'gps' || locationStatus === 'coords') {
           localStorage.setItem('chikujo_eco_district', currentDistrictKey);
         } else {
           localStorage.removeItem('chikujo_eco_district');
         }
-        if (locationStatus === 'gps' && currentLat !== null && currentLng !== null) {
+        if ((locationStatus === 'gps' || locationStatus === 'coords') && currentLat !== null && currentLng !== null) {
           localStorage.setItem('chikujo_eco_lat', String(currentLat));
           localStorage.setItem('chikujo_eco_lng', String(currentLng));
         } else {
@@ -3809,7 +3865,7 @@
       setText('heroCheckScheduleText', getHeroScheduleSummaryText());
       updateHomeLocationAlertBanner();
       if (notifyUser) {
-        const areaPart = (locationStatus === 'gps' || locationStatus === 'manual')
+        const areaPart = (locationStatus === 'gps' || locationStatus === 'coords' || locationStatus === 'manual')
           ? dict.toastSummaryAreaSet(label)
           : dict.toastSummaryAreaUnset;
         const notifPart = dict.toastSummaryNotif(notificationReservations.length);
@@ -4001,8 +4057,8 @@
         const savedLat = parseFloat(localStorage.getItem('chikujo_eco_lat'));
         const savedLng = parseFloat(localStorage.getItem('chikujo_eco_lng'));
 
-        if (savedStatus === 'gps' && saved && DISTRICT_DATA[saved] && !Number.isNaN(savedLat) && !Number.isNaN(savedLng)) {
-          locationStatus = 'gps';
+        if ((savedStatus === 'gps' || savedStatus === 'coords') && saved && DISTRICT_DATA[saved] && !Number.isNaN(savedLat) && !Number.isNaN(savedLng)) {
+          locationStatus = savedStatus;
           currentDistrictKey = saved;
           currentLat = savedLat;
           currentLng = savedLng;
