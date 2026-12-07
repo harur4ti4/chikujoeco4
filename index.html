@@ -110,7 +110,7 @@
           <button
             type="button"
             onclick="openScheduleFromHero()"
-            class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/60 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+            class="inline-flex flex-wrap items-center justify-center gap-2 px-5 py-2.5 rounded-2xl sm:rounded-full bg-white/15 hover:bg-white/25 border border-white/60 text-white text-xs sm:text-sm font-bold transition cursor-pointer max-w-full"
           >
             <span id="headerDistrictText">取得できないまたは未設定の可能性があります。</span>
             <span class="opacity-70">|</span>
@@ -1069,6 +1069,8 @@
         heroCatchcopy: 'ごみを正しく分別して、きれいな築上町にしよう！',
         heroDistrictUnset: '取得できないまたは未設定の可能性があります。',
         heroCheckSchedule: '収集曜日を確認する',
+        heroNearToday: (items) => `【当日】本日は「${items.join('・')}」の収集日です`,
+        heroNearTomorrow: (items) => `【前日】明日は「${items.join('・')}」の収集日です`,
         installGuideBtn: 'アプリのインストールのしかた（iPhone・Android・Windows・Mac・iPad・ChromeOS対応）',
         searchTitle: 'ごみ・家電の名前から検索',
         searchSubtitle: '捨てたいごみの名前を入力してください。日本語・English・한국어・中文の検索に対応しています。',
@@ -1148,35 +1150,96 @@
         },
         licensePage: {
           title: 'ライセンス情報・使用API・外部連携',
-          subtitle: '本アプリ（CHIKUJO ECO）で使用している地図データ・オープンソースライブラリ・Web API・外部サービスの一覧です。',
+          subtitle: '本アプリ（CHIKUJO ECO）の開発元情報および、連携・使用している地図データ・外部サービス・ライブラリ・Web APIの一覧です。',
+          developerLabel: '開発元・運営会社：',
           items: [
             {
               name: '国土地理院 地理院タイル（標準地図）',
               category: '地図タイルデータ',
               badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-              desc: '「地域・住所設定」画面における築上町周辺の地図表示に使用しています。',
+              developer: '国土交通省 国土地理院（Geospatial Information Authority of Japan）',
+              desc: '「地域・住所設定」画面における築上町周辺の地図表示および現在地マーカー表示に使用しています。',
               license: '出典：国土地理院（国土地理院コンテンツ利用規約に基づく利用）'
             },
             {
               name: 'Leaflet (v1.9.4)',
               category: 'JavaScript 地図ライブラリ',
               badge: 'bg-blue-50 text-chikujo-700 border-blue-200',
-              desc: '地図の描画・ズーム操作・ピン（マーカー）表示に使用しています。',
+              developer: 'Volodymyr Agafonkin / Leaflet Open Source Contributors',
+              desc: '地図の描画・ズーム操作・ピン（マーカー）表示およびポップアップ表示に使用しています。',
               license: 'Copyright (c) 2010-2023, Volodymyr Agafonkin / BSD 2-Clause License'
             },
             {
-              name: 'Tailwind CSS (Play CDN) & Google Fonts (Inter / Noto Sans JP)',
-              category: 'UIスタイリング・Webフォント',
-              badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-              desc: '画面レイアウトおよび多言語フォント表示に使用しています。',
-              license: 'Tailwind CSS: MIT License / Google Fonts: SIL Open Font License 1.1'
+              name: 'Google マップ（Google Maps 外部リンク連携）',
+              category: '外部地図サービス連携',
+              badge: 'bg-teal-50 text-teal-800 border-teal-200',
+              developer: 'Google LLC（Alphabet Inc.）',
+              desc: '「回収ボックス設置場所一覧」から町内5施設（築上町役場 椎田本庁・築城支所・コマーレ・ソピア・中央公民館）の経路・場所をGoogleマップで開く連携に使用しています。',
+              license: 'Google マップ / Google Earth 追加利用規約'
             },
             {
-              name: 'ブラウザ標準 Web API（Geolocation API / Notification API / Web Audio API / localStorage）',
-              category: 'ブラウザ内蔵機能',
+              name: 'Google フォーム（Google Forms 外部リンク連携）',
+              category: 'お問い合わせフォーム連携',
+              badge: 'bg-purple-50 text-purple-700 border-purple-200',
+              developer: 'Google LLC（Alphabet Inc.）',
+              desc: '「初期化・お問い合わせ」画面から分別データの追加要望や不具合報告を受け付ける外部フォーム連携に使用しています。',
+              license: 'Google 利用規約・プライバシーポリシー'
+            },
+            {
+              name: 'Google Fonts（Inter / Noto Sans JP）',
+              category: 'Webフォント配信サービス',
+              badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+              developer: 'Google LLC / Adobe（Noto Sans JP 共同開発）',
+              desc: '日本語・英語・韓国語・中国語を視認性高く表示するためのWebフォント読み込みに使用しています。',
+              license: 'SIL Open Font License 1.1 (OFL-1.1)'
+            },
+            {
+              name: 'Tailwind CSS (Play CDN)',
+              category: 'CSSフレームワーク',
+              badge: 'bg-sky-50 text-sky-700 border-sky-200',
+              developer: 'Tailwind Labs Inc.',
+              desc: 'スマートフォン・タブレット・PC画面に最適化したレスポンシブUIスタイリングに使用しています。',
+              license: 'Copyright (c) Tailwind Labs, Inc. / MIT License'
+            },
+            {
+              name: 'Geolocation API（位置情報・緯度経度取得）',
+              category: 'ブラウザ標準 Web API',
               badge: 'bg-slate-100 text-slate-700 border-slate-300',
-              desc: '現在地からの地区判定、ごみ出し日のプッシュ通知・チャイム再生、設定保存に使用しています。',
-              license: 'W3C / WHATWG Web Standard APIs（外部サーバーへの個人情報送信なし）'
+              developer: 'W3C（World Wide Web Consortium）/ 各Webブラウザ開発元',
+              desc: '端末のGPS・Wi-Fi情報から緯度・経度を取得し、椎田地区（海側・山側）・築城地区を自動判定するために使用しています（外部サーバーへ座標は送信されません）。',
+              license: 'W3C Geolocation API Specification'
+            },
+            {
+              name: 'Web Notifications API & Web Audio API',
+              category: '通知・音声合成 Web API',
+              badge: 'bg-slate-100 text-slate-700 border-slate-300',
+              developer: 'WHATWG / W3C / 各Webブラウザ開発元',
+              desc: 'ごみ出し日の前日・当日リマインダー通知（OSプッシュ通知およびアプリ内チャイム音再生）に使用しています。',
+              license: 'WHATWG Notifications Standard / W3C Web Audio API'
+            },
+            {
+              name: 'Web Storage API (localStorage) & Web App Manifest (PWA)',
+              category: 'データ保存・アプリ化技術',
+              badge: 'bg-slate-100 text-slate-700 border-slate-300',
+              developer: 'WHATWG / W3C / 各Webブラウザ開発元',
+              desc: '選択した地区・通知予約・言語・文字サイズの端末内保存、およびホーム画面・デスクトップへのPWAアイコン生成・インストールに使用しています。',
+              license: 'WHATWG HTML Living Standard / W3C Web App Manifest'
+            },
+            {
+              name: '築上町 ごみ分別・収集日程公開データ（参考資料）',
+              category: '自治体公開ルールデータ',
+              badge: 'bg-amber-50 text-amber-800 border-amber-300',
+              developer: '福岡県築上町（Chikujo Town）',
+              desc: '本アプリは築上町が公開しているごみ分別区分・指定袋規格・収集日程をもとに作成した非公式ガイドアプリです。',
+              license: '出典：福岡県築上町 公式公開情報'
+            },
+            {
+              name: 'CHIKUJO ECO（本アプリ）',
+              category: 'アプリケーション本体（非公式ガイド）',
+              badge: 'bg-blue-100 text-chikujo-700 border-blue-300',
+              developer: 'ちくじょうECO部',
+              desc: '福岡県築上町（椎田地区・築城地区）の住民向けに、ごみの分別区分・収集曜日・指定袋価格・回収ボックス設置場所を検索・通知できるWebアプリです。',
+              license: '※本アプリは築上町公式の公開情報をもとに作成した非公式アプリです。'
             }
           ]
         },
@@ -1347,6 +1410,8 @@
         heroCatchcopy: 'Sort your garbage properly to keep Chikujo Town clean!',
         heroDistrictUnset: 'Unable to retrieve or location may not be set.',
         heroCheckSchedule: 'Check Collection Days',
+        heroNearToday: (items) => `[Same Day] Today is collection day for: ${items.join(', ')}`,
+        heroNearTomorrow: (items) => `[Day Before] Tomorrow is collection day for: ${items.join(', ')}`,
         installGuideBtn: 'How to Install App (iPhone, Android, Windows, Mac, iPad, ChromeOS)',
         searchTitle: 'Search by Garbage / Appliance Name',
         searchSubtitle: 'Enter the item name you want to dispose of. Supports Japanese, English, Korean, and Chinese.',
@@ -1426,12 +1491,20 @@
         },
         licensePage: {
           title: 'Licenses, APIs & External Services',
-          subtitle: 'Map data, open-source libraries, Web APIs, and external services used in CHIKUJO ECO.',
+          subtitle: 'Developer information for CHIKUJO ECO and the complete list of external services, map data, libraries, and Web APIs used.',
+          developerLabel: 'Developer / Operator: ',
           items: [
-            { name: 'Geospatial Information Authority of Japan (GSI Tiles)', category: 'Map Tile Data', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', desc: 'Used to display maps of Chikujo Town in Area & Address settings.', license: 'Source: Geospatial Information Authority of Japan (GSI)' },
-            { name: 'Leaflet (v1.9.4)', category: 'Map Library', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', desc: 'Used for map rendering, zooming, and location pins.', license: 'Copyright (c) 2010-2023, Volodymyr Agafonkin / BSD 2-Clause License' },
-            { name: 'Tailwind CSS & Google Fonts (Inter / Noto Sans JP)', category: 'Styling & Web Fonts', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', desc: 'Used for responsive UI layout and multilingual typography.', license: 'Tailwind CSS: MIT License / Google Fonts: SIL Open Font License 1.1' },
-            { name: 'Browser Web APIs (Geolocation, Notification, Web Audio, localStorage)', category: 'Built-in Browser APIs', badge: 'bg-slate-100 text-slate-700 border-slate-300', desc: 'Used for GPS district detection, reminders, chime audio, and local preference storage.', license: 'W3C / WHATWG Standard Web APIs' }
+            { name: 'Geospatial Information Authority of Japan (GSI Tiles)', category: 'Map Tile Data', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'Geospatial Information Authority of Japan (MLIT)', desc: 'Used to display maps of Chikujo Town and location pins in Area & Address settings.', license: 'Source: Geospatial Information Authority of Japan (GSI)' },
+            { name: 'Leaflet (v1.9.4)', category: 'Map Library', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: 'Used for interactive map rendering, zooming, markers, and popups.', license: 'Copyright (c) 2010-2023, Volodymyr Agafonkin / BSD 2-Clause License' },
+            { name: 'Google Maps (External Link Integration)', category: 'External Map Service', badge: 'bg-teal-50 text-teal-800 border-teal-200', developer: 'Google LLC (Alphabet Inc.)', desc: 'Used to open directions and locations for the 5 collection box facilities in Google Maps.', license: 'Google Maps / Google Earth Additional Terms of Service' },
+            { name: 'Google Forms (External Link Integration)', category: 'Feedback Form Service', badge: 'bg-purple-50 text-purple-700 border-purple-200', developer: 'Google LLC (Alphabet Inc.)', desc: 'Used in Reset & Contact to submit item requests and bug reports.', license: 'Google Terms of Service & Privacy Policy' },
+            { name: 'Google Fonts (Inter / Noto Sans JP)', category: 'Web Font Delivery', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', developer: 'Google LLC / Adobe', desc: 'Used for high-legibility multilingual typography (Japanese, English, Korean, Chinese).', license: 'SIL Open Font License 1.1 (OFL-1.1)' },
+            { name: 'Tailwind CSS (Play CDN)', category: 'CSS Framework', badge: 'bg-sky-50 text-sky-700 border-sky-200', developer: 'Tailwind Labs Inc.', desc: 'Used for responsive UI layout across smartphones, tablets, and PCs.', license: 'Copyright (c) Tailwind Labs, Inc. / MIT License' },
+            { name: 'Geolocation API', category: 'Browser Web API', badge: 'bg-slate-100 text-slate-700 border-slate-300', developer: 'W3C (World Wide Web Consortium) / Browser Vendors', desc: 'Used to detect latitude/longitude on the device to determine your Chikujo district locally.', license: 'W3C Geolocation API Specification' },
+            { name: 'Web Notifications API & Web Audio API', category: 'Push & Audio Web APIs', badge: 'bg-slate-100 text-slate-700 border-slate-300', developer: 'WHATWG / W3C / Browser Vendors', desc: 'Used for garbage collection day reminders and in-app notification chimes.', license: 'WHATWG Notifications Standard / W3C Web Audio API' },
+            { name: 'Web Storage API (localStorage) & Web App Manifest (PWA)', category: 'Storage & PWA Standards', badge: 'bg-slate-100 text-slate-700 border-slate-300', developer: 'WHATWG / W3C / Browser Vendors', desc: 'Used to store preferences locally on your device and generate PWA home screen icons.', license: 'WHATWG HTML Living Standard / W3C Web App Manifest' },
+            { name: 'Chikujo Town Public Waste Sorting & Schedule Data', category: 'Municipal Reference Data', badge: 'bg-amber-50 text-amber-800 border-amber-300', developer: 'Chikujo Town, Fukuoka Prefecture', desc: 'Unofficial guide compiled from public waste sorting rules and collection schedules issued by Chikujo Town.', license: 'Source: Chikujo Town Official Information' },
+            { name: 'CHIKUJO ECO (This Application)', category: 'Core Application (Unofficial Guide)', badge: 'bg-blue-100 text-chikujo-700 border-blue-300', developer: 'ちくじょうECO部 (Chikujo ECO Club)', desc: 'A web application providing waste sorting rules, collection schedules, designated bag prices, and collection box maps for residents of Chikujo Town, Fukuoka.', license: 'Unofficial community guide created based on public information from Chikujo Town.' }
           ]
         },
         resetContact: {
@@ -1597,6 +1670,8 @@
         heroCatchcopy: '쓰레기를 올바르게 분리배출하여 깨끗한 지쿠조마치를 만들어요!',
         heroDistrictUnset: '가져올 수 없거나 미설정 상태일 수 있습니다.',
         heroCheckSchedule: '수거 요일 확인하기',
+        heroNearToday: (items) => `[당일] 오늘은 "${items.join('·')}" 수거일입니다`,
+        heroNearTomorrow: (items) => `[전날] 내일은 "${items.join('·')}" 수거일입니다`,
         installGuideBtn: '앱 설치 방법 (iPhone·Android·Windows·Mac·iPad·ChromeOS 지원)',
         searchTitle: '쓰레기·가전제품 이름으로 검색',
         searchSubtitle: '버리고 싶은 쓰레기 이름을 입력하세요. 일본어·English·한국어·中文 검색을 지원합니다.',
@@ -1676,12 +1751,20 @@
         },
         licensePage: {
           title: '라이선스 정보·사용 API·외부 연동',
-          subtitle: '본 앱(CHIKUJO ECO)에서 사용하는 지도 데이터·오픈소스 라이브러리·Web API 목록입니다.',
+          subtitle: '본 앱(CHIKUJO ECO)의 개발사 정보 및 연동·사용하는 지도 데이터·외부 서비스·라이브러리·Web API 목록입니다.',
+          developerLabel: '개발사·운영사: ',
           items: [
-            { name: '국토지리원 지리원 타일(표준 지도)', category: '지도 타일 데이터', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', desc: '지역·주소 설정 화면의 지쿠조마치 지도 표시에 사용됩니다.', license: '출처: 국토지리원 (GSI)' },
-            { name: 'Leaflet (v1.9.4)', category: 'JavaScript 지도 라이브러리', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', desc: '지도 렌더링, 줌 및 핀 표시에 사용됩니다.', license: 'BSD 2-Clause License' },
-            { name: 'Tailwind CSS & Google Fonts', category: 'UI 스타일링·웹 폰트', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', desc: '화면 레이아웃 및 다국어 폰트 표시에 사용됩니다.', license: 'MIT License / SIL Open Font License 1.1' },
-            { name: '브라우저 표준 Web API (Geolocation / Notification / Web Audio / localStorage)', category: '브라우저 내장 기능', badge: 'bg-slate-100 text-slate-700 border-slate-300', desc: '현재 위치 판별, 푸시 알림·차임벨 재생 및 설정 저장에 사용됩니다.', license: 'W3C / WHATWG Web Standard APIs' }
+            { name: '국토지리원 지리원 타일(표준 지도)', category: '지도 타일 데이터', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: '일본 국토교통성 국토지리원 (GSI)', desc: '지역·주소 설정 화면의 지쿠조마치 지도 및 현재 위치 표시에 사용됩니다.', license: '출처: 국토지리원 (GSI 콘텐츠 이용약관)' },
+            { name: 'Leaflet (v1.9.4)', category: 'JavaScript 지도 라이브러리', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: '지도 렌더링, 줌 조작, 마커 및 팝업 표시에 사용됩니다.', license: 'BSD 2-Clause License' },
+            { name: 'Google 지도 (Google Maps 외부 링크 연동)', category: '외부 지도 서비스 연동', badge: 'bg-teal-50 text-teal-800 border-teal-200', developer: 'Google LLC (Alphabet Inc.)', desc: '수거함 설치 장소 목록에서 5개 시설의 위치를 Google 지도로 여는 데 사용됩니다.', license: 'Google 지도 추가 서비스 약관' },
+            { name: 'Google 설문지 (Google Forms 외부 링크 연동)', category: '문의 폼 서비스 연동', badge: 'bg-purple-50 text-purple-700 border-purple-200', developer: 'Google LLC (Alphabet Inc.)', desc: '초기화·문의하기 화면에서 분리배출 데이터 요청 및 오류 제보를 접수하는 데 사용됩니다.', license: 'Google 서비스 약관 및 개인정보처리방침' },
+            { name: 'Google Fonts (Inter / Noto Sans JP)', category: '웹 폰트 서비스', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', developer: 'Google LLC / Adobe', desc: '일본어·영어·한국어·중국어 다국어 폰트 표시에 사용됩니다.', license: 'SIL Open Font License 1.1' },
+            { name: 'Tailwind CSS (Play CDN)', category: 'CSS 프레임워크', badge: 'bg-sky-50 text-sky-700 border-sky-200', developer: 'Tailwind Labs Inc.', desc: '모바일·태블릿·PC 반응형 UI 레이아웃 구성에 사용됩니다.', license: 'MIT License' },
+            { name: 'Geolocation API (위치 정보·위경도 취득)', category: '브라우저 표준 Web API', badge: 'bg-slate-100 text-slate-700 border-slate-300', developer: 'W3C / 각 웹 브라우저 개발사', desc: '단말기 위치 정보로부터 위도·경도를 취득하여 지쿠조마치 구역을 자동 판별합니다.', license: 'W3C Geolocation API Specification' },
+            { name: 'Web Notifications API & Web Audio API', category: '알림·오디오 Web API', badge: 'bg-slate-100 text-slate-700 border-slate-300', developer: 'WHATWG / W3C / 각 웹 브라우저 개발사', desc: '쓰레기 배출일 전날·당일 푸시 알림 및 알림음 재생에 사용됩니다.', license: 'WHATWG Notifications Standard / W3C Web Audio API' },
+            { name: 'Web Storage API (localStorage) & Web App Manifest (PWA)', category: '저장·앱 설치 표준', badge: 'bg-slate-100 text-slate-700 border-slate-300', developer: 'WHATWG / W3C / 각 웹 브라우저 개발사', desc: '설정 정보의 기기 내 저장 및 홈 화면·바탕화면 PWA 아이콘 생성에 사용됩니다.', license: 'WHATWG HTML Living Standard / W3C Web App Manifest' },
+            { name: '지쿠조마치 쓰레기 분리배출·수거 일정 공개 데이터', category: '지자체 공개 데이터', badge: 'bg-amber-50 text-amber-800 border-amber-300', developer: '후쿠오카현 지쿠조마치 (Chikujo Town)', desc: '지쿠조마치 공식 분리배출 규정 및 수거 일정을 바탕으로 제작된 비공식 안내 앱입니다.', license: '출처: 후쿠오카현 지쿠조마치 공식 공개 정보' },
+            { name: 'CHIKUJO ECO (본 애플리케이션)', category: '애플리케이션 본체 (비공식 가이드)', badge: 'bg-blue-100 text-chikujo-700 border-blue-300', developer: 'ちくじょうECO部 (지쿠조 ECO부)', desc: '후쿠오카현 지쿠조마치(시이다·쓰이키 지구) 주민을 위해 쓰레기 분리배출 구분, 수거 요일, 지정 봉투 가격, 수거함 위치를 안내하는 웹 앱입니다.', license: '※본 앱은 지쿠조마치 공식 공개 정보를 바탕으로 제작된 비공식 앱입니다.' }
           ]
         },
         resetContact: {
@@ -1847,6 +1930,8 @@
         heroCatchcopy: '正确分类垃圾，共建美丽筑上町！',
         heroDistrictUnset: '无法获取或可能尚未设置。',
         heroCheckSchedule: '查看收集星期',
+        heroNearToday: (items) => `【当天】今天是“${items.join('·')}”收集日`,
+        heroNearTomorrow: (items) => `【前一天】明天是“${items.join('·')}”收集日`,
         installGuideBtn: '应用安装方法（支持 iPhone·Android·Windows·Mac·iPad·ChromeOS）',
         searchTitle: '按垃圾·家电名称搜索',
         searchSubtitle: '请输入要丢弃的垃圾名称。支持日语、English、한국어、中文搜索。',
@@ -1926,12 +2011,20 @@
         },
         licensePage: {
           title: '许可信息·使用API·外部联动',
-          subtitle: '本应用（CHIKUJO ECO）使用的地图数据、开源库及 Web API 列表。',
+          subtitle: '本应用（CHIKUJO ECO）的开发团队信息及联动使用的地图数据、外部服务、开源库、Web API 列表。',
+          developerLabel: '开发商·运营公司：',
           items: [
-            { name: '国土地理院 地理院瓦片（标准地图）', category: '地图瓦片数据', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', desc: '用于“地区·地址设置”页面中筑上町周边地图显示。', license: '来源：国土地理院 (GSI)' },
-            { name: 'Leaflet (v1.9.4)', category: 'JavaScript 地图库', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', desc: '用于地图渲染、缩放及标记显示。', license: 'BSD 2-Clause License' },
-            { name: 'Tailwind CSS & Google Fonts', category: '界面样式·网络字体', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', desc: '用于响应式布局及多语言字体渲染。', license: 'MIT License / SIL Open Font License 1.1' },
-            { name: '浏览器标准 Web API (Geolocation / Notification / Web Audio / localStorage)', category: '浏览器内置功能', badge: 'bg-slate-100 text-slate-700 border-slate-300', desc: '用于当前位置判断、推送提醒及本地设置保存。', license: 'W3C / WHATWG Web Standard APIs' }
+            { name: '国土地理院 地理院瓦片（标准地图）', category: '地图瓦片数据', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: '日本国土交通省 国土地理院 (GSI)', desc: '用于“地区·地址设置”页面中筑上町周边地图及定位标记显示。', license: '来源：国土地理院 (GSI 内容使用条款)' },
+            { name: 'Leaflet (v1.9.4)', category: 'JavaScript 地图库', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: '用于地图渲染、缩放操作、标记及弹窗显示。', license: 'BSD 2-Clause License' },
+            { name: 'Google 地图（Google Maps 外部链接联动）', category: '外部地图服务联动', badge: 'bg-teal-50 text-teal-800 border-teal-200', developer: 'Google LLC (Alphabet Inc.)', desc: '用于从“回收箱设置地点一览”打开町内5处设施的 Google 地图位置与路线。', license: 'Google 地图附加服务条款' },
+            { name: 'Google 表单（Google Forms 外部链接联动）', category: '联系反馈表单联动', badge: 'bg-purple-50 text-purple-700 border-purple-200', developer: 'Google LLC (Alphabet Inc.)', desc: '用于“初始化·联系我们”页面接收垃圾分类补充请求与问题反馈。', license: 'Google 服务条款与隐私权政策' },
+            { name: 'Google Fonts（Inter / Noto Sans JP）', category: '网络字体服务', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200', developer: 'Google LLC / Adobe', desc: '用于日语、英语、韩语、中文多语言高清字体渲染。', license: 'SIL Open Font License 1.1' },
+            { name: 'Tailwind CSS (Play CDN)', category: 'CSS 界面框架', badge: 'bg-sky-50 text-sky-700 border-sky-200', developer: 'Tailwind Labs Inc.', desc: '用于适配手机、平板及电脑屏幕的响应式界面布局。', license: 'MIT License' },
+            { name: 'Geolocation API（定位·经纬度获取）', category: '浏览器标准 Web API', badge: 'bg-slate-100 text-slate-700 border-slate-300', developer: 'W3C / 各浏览器开发商', desc: '用于获取设备经纬度并在本地自动判定筑上町所属收集区域。', license: 'W3C Geolocation API Specification' },
+            { name: 'Web Notifications API & Web Audio API', category: '通知·音频 Web API', badge: 'bg-slate-100 text-slate-700 border-slate-300', developer: 'WHATWG / W3C / 各浏览器开发商', desc: '用于倒垃圾前一天·当天推送提醒及应用内提示音播放。', license: 'WHATWG Notifications Standard / W3C Web Audio API' },
+            { name: 'Web Storage API (localStorage) & Web App Manifest (PWA)', category: '本地存储·PWA应用标准', badge: 'bg-slate-100 text-slate-700 border-slate-300', developer: 'WHATWG / W3C / 各浏览器开发商', desc: '用于在设备本地保存设置并生成主屏幕/桌面 PWA 应用图标。', license: 'WHATWG HTML Living Standard / W3C Web App Manifest' },
+            { name: '筑上町垃圾分类·收集日程公开数据', category: '地方政府公开数据', badge: 'bg-amber-50 text-amber-800 border-amber-300', developer: '福冈县筑上町 (Chikujo Town)', desc: '本应用基于筑上町官方发布的垃圾分类规则与收集日程制作。', license: '来源：福冈县筑上町官方公开信息' },
+            { name: 'CHIKUJO ECO（本应用程序）', category: '应用程序本体（非官方指南）', badge: 'bg-blue-100 text-chikujo-700 border-blue-300', developer: 'ちくじょうECO部（筑上ECO部）', desc: '面向福冈县筑上町（椎田地区·筑城地区）居民提供垃圾分类查询、收集星期、指定垃圾袋价格及回收箱地图的Web应用。', license: '※本应用是基于筑上町官方公开信息制作的非官方应用。' }
           ]
         },
         resetContact: {
@@ -2462,6 +2555,33 @@
       return getDistrictLabel(currentDistrictKey);
     }
 
+    function getHeroScheduleSummaryText() {
+      const dict = t();
+      if (locationStatus === 'unset' || locationStatus === 'gps_error') {
+        return dict.heroCheckSchedule;
+      }
+
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+
+      const todayItems = getGarbageItemsForDate(today, currentDistrictKey);
+      const tomorrowItems = getGarbageItemsForDate(tomorrow, currentDistrictKey);
+
+      const hasPrev = selectedNotifyDayType === 'prev' || notificationReservations.some(r => r.dayType === 'prev');
+      const hasSame = selectedNotifyDayType === 'same' || notificationReservations.some(r => r.dayType === 'same');
+
+      if (selectedNotifyDayType === 'same') {
+        if (hasSame && todayItems.length > 0) return dict.heroNearToday(todayItems);
+        if (hasPrev && tomorrowItems.length > 0) return dict.heroNearTomorrow(tomorrowItems);
+      } else {
+        if (hasPrev && tomorrowItems.length > 0) return dict.heroNearTomorrow(tomorrowItems);
+        if (hasSame && todayItems.length > 0) return dict.heroNearToday(todayItems);
+      }
+
+      return dict.heroCheckSchedule;
+    }
+
     function updateHomeLocationAlertBanner() {
       const dict = t();
       const bannerEl = document.getElementById('homeLocationAlertBanner');
@@ -2500,7 +2620,7 @@
 
       // ヒーローバナー＆インストールボタン
       setText('heroMainCatchcopy', dict.heroCatchcopy);
-      setText('heroCheckScheduleText', dict.heroCheckSchedule);
+      setText('heroCheckScheduleText', getHeroScheduleSummaryText());
       setText('installGuideOpenBtnText', dict.installGuideBtn);
 
       // 検索カード
@@ -2622,6 +2742,9 @@
                   ${item.category}
                 </span>
               </div>
+              <p class="text-xs font-extrabold text-chikujo-700">
+                ${dict.licensePage.developerLabel}${item.developer}
+              </p>
               <p class="text-xs text-slate-700 leading-relaxed">${item.desc}</p>
               <p class="text-[11px] font-bold text-slate-500 bg-white border border-slate-200 rounded-lg px-3 py-1.5">
                 ${item.license}
@@ -2861,6 +2984,7 @@
 
       saveReservationsToStorage();
       renderNotificationReservations();
+      setText('heroCheckScheduleText', getHeroScheduleSummaryText());
 
       const dayLabel = selectedNotifyDayType === 'prev' ? dict.notifPrev : dict.notifSame;
       if (granted) {
@@ -2874,6 +2998,7 @@
       notificationReservations = notificationReservations.filter(r => r.id !== id);
       saveReservationsToStorage();
       renderNotificationReservations();
+      setText('heroCheckScheduleText', getHeroScheduleSummaryText());
       showToast(t().toastRemovedNotif);
     }
 
@@ -3422,6 +3547,7 @@
       const label = getDistrictLabel(key);
       setText('latLngDisplay', getLocationStatusSummaryText());
       setText('headerDistrictText', getHeroDistrictBannerText());
+      setText('heroCheckScheduleText', getHeroScheduleSummaryText());
       updateHomeLocationAlertBanner();
       updateScheduleView(key);
       initOrUpdateMap(DISTRICT_DATA[key].lat, DISTRICT_DATA[key].lng, label, true);
@@ -3436,6 +3562,7 @@
         locationStatus = 'gps_error';
         setText('latLngDisplay', dict.latLngGpsError);
         setText('headerDistrictText', getHeroDistrictBannerText());
+        setText('heroCheckScheduleText', getHeroScheduleSummaryText());
         updateHomeLocationAlertBanner();
         updateScheduleView(currentDistrictKey);
         persistAllSettings(false);
@@ -3463,6 +3590,7 @@
           const label = getDistrictLabel(detectedKey);
           setText('latLngDisplay', dict.latLngFormat(lat.toFixed(5), lng.toFixed(5), label));
           setText('headerDistrictText', getHeroDistrictBannerText());
+          setText('heroCheckScheduleText', getHeroScheduleSummaryText());
           updateHomeLocationAlertBanner();
           updateScheduleView(detectedKey);
           initOrUpdateMap(lat, lng, label, true);
@@ -3477,6 +3605,7 @@
           if (selectEl) selectEl.value = '';
           setText('latLngDisplay', dict.latLngGpsError);
           setText('headerDistrictText', getHeroDistrictBannerText());
+          setText('heroCheckScheduleText', getHeroScheduleSummaryText());
           updateHomeLocationAlertBanner();
           updateScheduleView(currentDistrictKey);
           persistAllSettings(false);
@@ -3593,6 +3722,7 @@
       selectedNotifyDayType = dayType;
       const prevBtn = document.getElementById('notifyDayPrevBtn');
       const sameBtn = document.getElementById('notifyDaySameBtn');
+      setText('heroCheckScheduleText', getHeroScheduleSummaryText());
       if (!prevBtn || !sameBtn) return;
 
       if (dayType === 'prev') {
@@ -3676,6 +3806,7 @@
         localStorage.setItem('chikujo_eco_fontsize', currentFontSize);
       } catch (e) {}
       setText('headerDistrictText', getHeroDistrictBannerText());
+      setText('heroCheckScheduleText', getHeroScheduleSummaryText());
       updateHomeLocationAlertBanner();
       if (notifyUser) {
         const areaPart = (locationStatus === 'gps' || locationStatus === 'manual')
