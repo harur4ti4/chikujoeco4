@@ -360,12 +360,13 @@
                 <div class="w-16 h-16 rounded-2xl bg-purple-100/80 group-hover:bg-purple-200/80 flex items-center justify-center text-purple-700 transition">
                   <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="4" y="7" width="16" height="3" rx="0.5" fill="#f3e8ff" />
-          <!-- 画面下まで広がるOpenStreetMap地図コンテナ -->
-          <div class="w-full h-[420px] min-h-[360px] rounded-xl overflow-hidden border border-slate-300 relative bg-slate-200">
-            <div id="chikujoMap" class="w-full h-full"></div>
-
-            <div class="pointer-events-auto absolute bottom-1.5 right-1.5 z-[500] bg-white/90 px-2 py-0.5 rounded text-[11px] font-semibold text-slate-700 border border-slate-300 shadow-2xs">
-              © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline hover:text-chikujo-700">OpenStreetMap</a> contributors
+                    <line x1="6" y1="10" x2="6" y2="19" />
+                    <line x1="18" y1="10" x2="18" y2="19" />
+                    <rect x="13" y="10" width="5" height="5" fill="#e9d5ff" />
+                  </svg>
+                </div>
+                <span id="catItemDesk" class="text-xs font-bold text-slate-800 text-center">机</span>
+              </button>
             </div>
           </div>
         </div>
@@ -1198,12 +1199,12 @@
           developerLabel: '開発元・運営会社：',
           items: [
             {
-              name: 'OpenStreetMap (OSM)',
+              name: '国土地理院（地理院タイル・標準地図）',
               category: '地図タイルデータ',
               badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-              developer: 'OpenStreetMap Foundation & Contributors',
+              developer: '国土交通省 国土地理院（Geospatial Information Authority of Japan）',
               desc: '「地域・住所設定」画面における築上町周辺の道路・鉄道・地名の地図表示および現在地マーカー表示に使用しています。',
-              license: '© OpenStreetMap contributors（Open Data Commons Open Database License / ODbL）'
+              license: '出典：国土地理院（国土地理院コンテンツ利用規約に準拠）'
             },
             {
               name: 'Leaflet (v1.9.4)',
@@ -1549,7 +1550,7 @@
           subtitle: 'Developer information for CHIKUJO ECO and the complete list of external services, map data, libraries, and Web APIs used.',
           developerLabel: 'Developer / Operator: ',
           items: [
-            { name: 'OpenStreetMap (OSM)', category: 'Map Data', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation & Contributors', desc: 'Used for displaying roads, railways, and place labels in Chikujo Town.', license: '© OpenStreetMap contributors (ODbL)' },
+            { name: 'Geospatial Information Authority of Japan (GSI Tiles)', category: 'Map Data', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'Geospatial Information Authority of Japan (MLIT)', desc: 'Used for displaying roads, railways, and place labels in Chikujo Town.', license: 'Source: Geospatial Information Authority of Japan (GSI)' },
             { name: 'Leaflet (v1.9.4)', category: 'Map Library', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: 'Used for interactive map rendering, zooming, markers, and popups.', license: 'Copyright (c) 2010-2023, Volodymyr Agafonkin / BSD 2-Clause License' },
             { name: 'Google Maps (External Link Integration)', category: 'External Map Service', badge: 'bg-teal-50 text-teal-800 border-teal-200', developer: 'Google LLC (Alphabet Inc.)', desc: 'Used to open directions and locations for the 5 collection box facilities in Google Maps.', license: 'Google Maps / Google Earth Additional Terms of Service' },
             { name: 'Google Forms (External Link Integration)', category: 'Feedback Form Service', badge: 'bg-purple-50 text-purple-700 border-purple-200', developer: 'Google LLC (Alphabet Inc.)', desc: 'Used in Reset & Contact to submit item requests and bug reports.', license: 'Google Terms of Service & Privacy Policy' },
@@ -1819,7 +1820,7 @@
           subtitle: '본 앱(CHIKUJO ECO)의 개발사 정보 및 연동·사용하는 지도 데이터·외부 서비스·라이브러리·Web API 목록입니다.',
           developerLabel: '개발사·운영사: ',
           items: [
-            { name: 'OpenStreetMap (OSM)', category: '지도 데이터', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation & Contributors', desc: '지쿠조마치의 도로·철도·시설명 지도에 사용됩니다.', license: '© OpenStreetMap contributors (ODbL)' },
+            { name: '국토지리원 (지리원 타일·표준지도)', category: '지도 데이터', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: '일본 국토교통성 국토지리원 (GSI)', desc: '지쿠조마치의 도로·철도·시설명 지도에 사용됩니다.', license: '출처: 일본 국토지리원 (GSI)' },
             { name: 'Leaflet (v1.9.4)', category: 'JavaScript 지도 라이브러리', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: '지도 렌더링, 줌 조작, 마커 및 팝업 표시에 사용됩니다.', license: 'BSD 2-Clause License' },
             { name: 'Google 지도 (Google Maps 외부 링크 연동)', category: '외부 지도 서비스 연동', badge: 'bg-teal-50 text-teal-800 border-teal-200', developer: 'Google LLC (Alphabet Inc.)', desc: '수거함 설치 장소 목록에서 5개 시설의 위치를 Google 지도로 여는 데 사용됩니다.', license: 'Google 지도 추가 서비스 약관' },
             { name: 'Google 설문지 (Google Forms 외부 링크 연동)', category: '문의 폼 서비스 연동', badge: 'bg-purple-50 text-purple-700 border-purple-200', developer: 'Google LLC (Alphabet Inc.)', desc: '초기화·문의하기 화면에서 분리배출 데이터 요청 및 오류 제보를 접수하는 데 사용됩니다.', license: 'Google 서비스 약관 및 개인정보처리방침' },
@@ -2089,7 +2090,7 @@
           subtitle: '本应用（CHIKUJO ECO）的开发团队信息及联动使用的地图数据、外部服务、开源库、Web API 列表。',
           developerLabel: '开发商·运营公司：',
           items: [
-            { name: 'OpenStreetMap (OSM)', category: '地图数据', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation & Contributors', desc: '用于显示筑上町的道路、铁路与地名信息。', license: '© OpenStreetMap contributors (ODbL)' },
+            { name: '国土地理院（地理院瓦片·标准地图）', category: '地图数据', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: '日本国土交通省 国土地理院 (GSI)', desc: '用于显示筑上町的道路、铁路与地名信息。', license: '来源：日本国土地理院 (GSI)' },
             { name: 'Leaflet (v1.9.4)', category: 'JavaScript 地图库', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: '用于地图渲染、缩放操作、标记及弹窗显示。', license: 'BSD 2-Clause License' },
             { name: 'Google 地图（Google Maps 外部链接联动）', category: '外部地图服务联动', badge: 'bg-teal-50 text-teal-800 border-teal-200', developer: 'Google LLC (Alphabet Inc.)', desc: '用于从“回收箱设置地点一览”打开町内5处设施的 Google 地图位置与路线。', license: 'Google 地图附加服务条款' },
             { name: 'Google 表单（Google Forms 外部链接联动）', category: '联系反馈表单联动', badge: 'bg-purple-50 text-purple-700 border-purple-200', developer: 'Google LLC (Alphabet Inc.)', desc: '用于“初始化·联系我们”页面接收垃圾分类补充请求与问题反馈。', license: 'Google 服务条款与隐私权政策' },
@@ -3792,10 +3793,9 @@
       if (!chikujoMapInstance) {
         chikujoMapInstance = L.map(mapEl, { attributionControl: false }).setView([lat, lng], zoomLevel);
 
-        const primaryLayer = L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
-          attribution: '&copy; OpenStreetMap contributors',
-          maxZoom: 18,
-          referrerPolicy: 'no-referrer'
+        const primaryLayer = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
+          attribution: '出典：国土地理院',
+          maxZoom: 18
         });
 
         let switchedToFallback = false;
@@ -3804,10 +3804,9 @@
           switchedToFallback = true;
           try {
             chikujoMapInstance.removeLayer(primaryLayer);
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-              attribution: '&copy; OpenStreetMap contributors',
-              maxZoom: 19,
-              referrerPolicy: 'no-referrer'
+            L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+              attribution: '出典：国土地理院',
+              maxZoom: 18
             }).addTo(chikujoMapInstance);
           } catch (e) {}
         });
