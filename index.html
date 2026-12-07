@@ -1542,7 +1542,6 @@
           subtitle: 'Developer information for CHIKUJO ECO and the complete list of external services, map data, libraries, and Web APIs used.',
           developerLabel: 'Developer / Operator: ',
           items: [
-            { name: 'OpenStreetMap (OSM)', category: 'Map Data', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation / OpenStreetMap contributors', desc: 'Used for 2D and 3D map tiles, roads, buildings, railways, and place labels in Chikujo Town.', license: '© OpenStreetMap contributors (ODbL)' },
             { name: 'OpenStreetMap (OSM)', category: 'Map Data', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', developer: 'OpenStreetMap Foundation / OpenStreetMap contributors', desc: 'Used for map tiles, roads, buildings, railways, and place labels in Chikujo Town.', license: '© OpenStreetMap contributors (ODbL)' },
             { name: 'Leaflet (v1.9.4)', category: 'Map Library', badge: 'bg-blue-50 text-chikujo-700 border-blue-200', developer: 'Volodymyr Agafonkin / Leaflet Contributors', desc: 'Used for interactive map rendering, zooming, markers, and popups.', license: 'Copyright (c) 2010-2023, Volodymyr Agafonkin / BSD 2-Clause License' },
             { name: 'Google Maps (External Link Integration)', category: 'External Map Service', badge: 'bg-teal-50 text-teal-800 border-teal-200', developer: 'Google LLC (Alphabet Inc.)', desc: 'Used to open directions and locations for the 5 collection box facilities in Google Maps.', license: 'Google Maps / Google Earth Additional Terms of Service' },
@@ -3781,11 +3780,28 @@
 
       if (!chikujoMapInstance) {
         chikujoMapInstance = L.map(mapEl, { attributionControl: false }).setView([lat, lng], zoomLevel);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+
+        const primaryLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
           attribution: '&copy; OpenStreetMap contributors',
           subdomains: 'abcd',
-          maxZoom: 19
-        }).addTo(chikujoMapInstance);
+          maxZoom: 19,
+          referrerPolicy: 'no-referrer-when-downgrade'
+        });
+
+        let switchedToFallback = false;
+        primaryLayer.on('tileerror', () => {
+          if (switchedToFallback) return;
+          switchedToFallback = true;
+          try {
+            chikujoMapInstance.removeLayer(primaryLayer);
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+              attribution: '&copy; OpenStreetMap contributors',
+              maxZoom: 19
+            }).addTo(chikujoMapInstance);
+          } catch (e) {}
+        });
+
+        primaryLayer.addTo(chikujoMapInstance);
 
         if (typeof ResizeObserver !== 'undefined') {
           chikujoMapResizeObserver = new ResizeObserver(() => refreshMapSize());
