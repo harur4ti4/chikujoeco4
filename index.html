@@ -644,7 +644,7 @@
           <div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 flex flex-col gap-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <p id="latLngDisplay" class="text-xs font-bold text-slate-700">
-                未設定（上のメニューから選択するか、現在地から取得してください）
+                位置情報を設定してください
               </p>
               <button
                 type="button"
@@ -1265,10 +1265,11 @@
           shiida_mountain: '椎田地区（JR沿線・山側）',
           tsuiki: '築城地区'
         },
-        latLngUnset: '位置情報の設定が未設定です。設定から「地域･住所設定」を押して「現在地から地区と住所を取得する」ボタンを押してください。',
+        homeLocationAlert: '位置情報の設定が未設定です。設定から「地域･住所設定」を押して「現在地から地区と住所を取得する」ボタンを押してください。',
+        latLngUnset: '位置情報を設定してください',
         latLngGpsError: '現在地を取得できませんでした。位置情報の許可を確認するか、上のリストから地区を選択してください。',
         latLngFormat: (lat, lng, dist) => `取得済み：緯度 ${lat} / 経度 ${lng}（判定地区：${dist}）`,
-        latLngManualFormat: (dist) => `選択中の地区：${dist}（手動選択）`,
+        latLngManualFormat: (dist) => `選択中の地区：${dist}（手動選択・ピン未設定）`,
         acquiredByGps: 'GPS衛星測位で取得',
         acquiredByCoords: '緯度・経度座標から判定',
         invalidCoordError: '正しい緯度（-90〜90）と経度（-180〜180）を入力してください。',
@@ -1538,10 +1539,11 @@
           shiida_mountain: 'Shiida District (JR Line / Mountain Side)',
           tsuiki: 'Tsuiki District'
         },
-        latLngUnset: 'Location is not set. Open Settings -> Area & Address and tap "Detect District from Current Location".',
+        homeLocationAlert: 'Location is not set. Open Settings -> Area & Address and tap "Detect District from Current Location".',
+        latLngUnset: 'Please set your location.',
         latLngGpsError: 'Could not obtain current location. Check location permissions or select your district above.',
         latLngFormat: (lat, lng, dist) => `Acquired: Lat ${lat} / Lng ${lng} (District: ${dist})`,
-        latLngManualFormat: (dist) => `Selected District: ${dist} (Manual)`,
+        latLngManualFormat: (dist) => `Selected District: ${dist} (Manual / No Pin)`,
         acquiredByGps: 'Acquired via GPS',
         acquiredByCoords: 'Resolved from Coordinates',
         invalidCoordError: 'Please enter valid latitude (-90 to 90) and longitude (-180 to 180).',
@@ -1801,10 +1803,11 @@
           shiida_mountain: '시이다 지구 (JR선·산 쪽)',
           tsuiki: '쓰이키 지구'
         },
-        latLngUnset: '위치 정보가 설정되지 않았습니다. 설정에서 지역을 선택하거나 현재 위치를 가져와 주세요.',
+        homeLocationAlert: '위치 정보가 설정되지 않았습니다. 설정에서 지역을 선택하거나 현재 위치를 가져와 주세요.',
+        latLngUnset: '위치 정보를 설정해 주세요.',
         latLngGpsError: '현재 위치를 가져올 수 없습니다. 위 목록에서 지역을 선택해 주세요.',
         latLngFormat: (lat, lng, dist) => `확인됨: 위도 ${lat} / 경도 ${lng} (${dist})`,
-        latLngManualFormat: (dist) => `선택된 지역: ${dist} (수동 선택)`,
+        latLngManualFormat: (dist) => `선택된 지역: ${dist} (수동 선택·핀 미설정)`,
         acquiredByGps: 'GPS로 확인됨',
         acquiredByCoords: '좌표로 확인됨',
         invalidCoordError: '올바른 위도와 경도를 입력해 주세요.',
@@ -2060,10 +2063,11 @@
           shiida_mountain: '椎田地区（JR沿线・山侧）',
           tsuiki: '筑城地区'
         },
-        latLngUnset: '尚未设置位置信息。请在设置中选择地区或获取当前位置。',
+        homeLocationAlert: '尚未设置位置信息。请在设置中选择地区或获取当前位置。',
+        latLngUnset: '请设置位置信息。',
         latLngGpsError: '无法获取当前位置，请检查定位权限或从上方列表手动选择地区。',
         latLngFormat: (lat, lng, dist) => `已获取：纬度 ${lat} / 经度 ${lng}（所属地区：${dist}）`,
-        latLngManualFormat: (dist) => `已选地区：${dist}（手动选择）`,
+        latLngManualFormat: (dist) => `已选地区：${dist}（手动选择·未设图钉）`,
         acquiredByGps: '通过GPS定位获取',
         acquiredByCoords: '通过经纬度坐标识别',
         invalidCoordError: '请输入有效的纬度和经度。',
@@ -2863,33 +2867,75 @@
     // =========================================================
     // 6. 地域・住所設定 & 国土地理院地図
     // =========================================================
-    function initOrRefreshMap() {
+    function createCustomPinIcon() {
+      return L.divIcon({
+        className: 'custom-chikujo-pin',
+        html: `<div style="width:32px;height:42px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.35));">
+          <svg width="32" height="42" viewBox="0 0 32 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 1C8.268 1 2 7.268 2 15C2 25.5 16 40 16 40C16 40 30 25.5 30 15C30 7.268 23.732 1 16 1Z" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5"/>
+            <circle cx="16" cy="15" r="5.5" fill="#FFFFFF"/>
+          </svg>
+        </div>`,
+        iconSize: [32, 42],
+        iconAnchor: [16, 40],
+        popupAnchor: [0, -38]
+      });
+    }
+
+    function updateMapMarkerVisibility(openPopupNow = false) {
+      if (!chikujoMapInstance || typeof window.L === 'undefined') return;
+
+      if (savedCoords && typeof savedCoords.lat === 'number' && typeof savedCoords.lng === 'number') {
+        const coords = [savedCoords.lat, savedCoords.lng];
+        const t = I18N[currentLang] || I18N.ja;
+        const distName = selectedDistrict ? (t.districts[selectedDistrict] || selectedDistrict) : '';
+        const popupHtml = `<div style="font-weight:800;font-size:12px;color:#1565c0;">${escapeHtml(distName)}</div><div style="font-size:11px;color:#334155;">${savedCoords.lat}, ${savedCoords.lng}</div>`;
+
+        if (!chikujoMarkerInstance) {
+          chikujoMarkerInstance = L.marker(coords, { icon: createCustomPinIcon() }).addTo(chikujoMapInstance);
+        } else {
+          chikujoMarkerInstance.setLatLng(coords);
+        }
+        chikujoMarkerInstance.bindPopup(popupHtml);
+        chikujoMapInstance.setView(coords, 16);
+        if (openPopupNow) {
+          chikujoMarkerInstance.openPopup();
+        }
+      } else {
+        // 位置情報未設定時はピン（マーカー）を非表示にする
+        if (chikujoMarkerInstance) {
+          chikujoMapInstance.removeLayer(chikujoMarkerInstance);
+          chikujoMarkerInstance = null;
+        }
+        chikujoMapInstance.setView([33.65458, 131.06065], 13);
+      }
+    }
+
+    function initOrRefreshMap(openPopupNow = false) {
       const mapEl = document.getElementById('chikujoMap');
       if (!mapEl || typeof window.L === 'undefined') return;
 
       const defaultCenter = savedCoords
         ? [savedCoords.lat, savedCoords.lng]
-        : [33.65458, 131.06065]; // 築上町役場付近
+        : [33.65458, 131.06065]; // 築上町周辺（表示中心のみ・ピンは非表示）
 
       if (!chikujoMapInstance) {
-        chikujoMapInstance = L.map('chikujoMap').setView(defaultCenter, 13);
+        chikujoMapInstance = L.map('chikujoMap').setView(defaultCenter, savedCoords ? 16 : 13);
         L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
           attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>',
           maxZoom: 18
         }).addTo(chikujoMapInstance);
-
-        chikujoMarkerInstance = L.marker(defaultCenter).addTo(chikujoMapInstance);
-      } else {
-        setTimeout(() => {
-          chikujoMapInstance.invalidateSize();
-          if (savedCoords) {
-            chikujoMapInstance.setView([savedCoords.lat, savedCoords.lng], 15);
-            if (chikujoMarkerInstance) {
-              chikujoMarkerInstance.setLatLng([savedCoords.lat, savedCoords.lng]);
-            }
-          }
-        }, 120);
       }
+
+      // 即座にサイズ再計算とピン表示を実行
+      chikujoMapInstance.invalidateSize();
+      updateMapMarkerVisibility(openPopupNow);
+
+      setTimeout(() => {
+        if (!chikujoMapInstance) return;
+        chikujoMapInstance.invalidateSize();
+        updateMapMarkerVisibility(openPopupNow);
+      }, 120);
     }
 
     function classifyDistrictByCoords(lat, lng) {
@@ -2910,6 +2956,71 @@
       savedCoords = null;
       saveAppSettings();
       updateAreaAndHeroUI();
+      updateMapMarkerVisibility(false);
+      showToastNotification();
+    }
+
+    function detectDistrictByGeolocation() {
+      const t = I18N[currentLang] || I18N.ja;
+      if (!navigator.geolocation) {
+        const disp = document.getElementById('latLngDisplay');
+        if (disp) disp.textContent = t.latLngGpsError;
+        return;
+      }
+
+      showToastMessage(t.toastGeoLoading);
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const lat = Number(pos.coords.latitude.toFixed(5));
+          const lng = Number(pos.coords.longitude.toFixed(5));
+          const dist = classifyDistrictByCoords(lat, lng);
+          selectedDistrict = dist;
+          savedCoords = { lat, lng, method: 'gps' };
+
+          const select = document.getElementById('districtSelect');
+          if (select) select.value = dist;
+
+          saveAppSettings();
+          updateAreaAndHeroUI();
+          initOrRefreshMap(true);
+          showToastNotification();
+        },
+        () => {
+          const disp = document.getElementById('latLngDisplay');
+          if (disp) disp.textContent = t.latLngGpsError;
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function toggleManualCoordBox() {
+      const box = document.getElementById('manualCoordBox');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function applyManualCoordinates() {
+      const t = I18N[currentLang] || I18N.ja;
+      const latInput = document.getElementById('manualLatInput');
+      const lngInput = document.getElementById('manualLngInput');
+      if (!latInput || !lngInput) return;
+
+      const lat = parseFloat(latInput.value);
+      const lng = parseFloat(lngInput.value);
+      if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+        showToastMessage(t.invalidCoordError);
+        return;
+      }
+
+      const dist = classifyDistrictByCoords(lat, lng);
+      selectedDistrict = dist;
+      savedCoords = { lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)), method: 'manual' };
+
+      const select = document.getElementById('districtSelect');
+      if (select) select.value = dist;
+
+      saveAppSettings();
+      updateAreaAndHeroUI();
+      initOrRefreshMap(true);
       showToastNotification();
     }
 
@@ -3456,7 +3567,7 @@
       setText('headerSettingsBtnText', t.settingsBtn);
       setText('heroMainCatchcopy', t.heroCatchcopy);
       setText('heroCheckScheduleText', t.heroCheckSchedule);
-      setText('homeLocationAlertText', t.latLngUnset);
+      setText('homeLocationAlertText', t.homeLocationAlert || t.latLngUnset);
       setText('installGuideOpenBtnText', t.installGuideBtn);
       setText('searchMainTitle', t.searchTitle);
       setText('searchMainSubtitle', t.searchSubtitle);
@@ -3640,6 +3751,7 @@
       hideResetConfirmBar();
       selectAppFontSize('medium');
       selectAppLanguage('ja');
+      updateMapMarkerVisibility();
 
       const t = I18N.ja;
       showToastMessage(t.resetContact.toastResetDone);
