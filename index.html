@@ -392,6 +392,17 @@
     </footer>
   </div>
 
+  <!-- 右下フローティング「Gemini に相談」ボタン（Version 3.1 アップデートで有効化） -->
+  <button
+    id="geminiFloatingBtn"
+    type="button"
+    onclick="openGeminiConsultModal()"
+    class="hidden fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 px-4 py-2.5 rounded-2xl bg-white hover:bg-blue-50 active:scale-[0.98] border border-slate-200 shadow-lg text-slate-800 font-extrabold text-xs sm:text-sm leading-tight text-center transition cursor-pointer"
+  >
+    <span id="geminiBtnLine1" class="block">Gemini に</span>
+    <span id="geminiBtnLine2" class="block">相談</span>
+  </button>
+
   <!-- ========================================================= -->
   <!-- モーダル1：アプリのインストールのしかた（完全不透明フル画面） -->
   <!-- ========================================================= -->
@@ -1100,6 +1111,88 @@
     <span id="toastMessage">設定を保存しました</span>
   </div>
 
+  <!-- サイト更新・自動再読み込みオーバーレイ -->
+  <div
+    id="siteReloadOverlay"
+    class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 text-center space-y-3.5">
+      <div class="w-11 h-11 mx-auto rounded-full border-4 border-blue-100 border-t-[#1565c0] animate-spin"></div>
+      <p id="siteReloadOverlayText" class="text-base sm:text-lg font-extrabold text-[#1565c0]">サイトを更新しています…</p>
+      <p id="siteReloadOverlaySub" class="text-xs text-slate-600">最新バージョンとアップデート内容を反映するため自動で再読み込みします。</p>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- モーダル6：Gemini に相談（築上町ごみ分別AIチャット） -->
+  <!-- ========================================================= -->
+  <div id="geminiConsultModal" class="hidden fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="w-full max-w-2xl h-[82vh] max-h-[680px] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+      <!-- ヘッダー -->
+      <div class="bg-[#1565c0] text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="geminiModalTitle" class="text-sm sm:text-base font-extrabold tracking-tight">Gemini に相談（築上町ごみ分別AI）</h2>
+            <p id="geminiModalSubtitle" class="text-[11px] text-blue-100">捨て方に迷うごみや出し方を気軽に質問できます</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeGeminiConsultModal()"
+          aria-label="閉じる"
+          class="w-9 h-9 rounded-full border border-white/50 hover:bg-white/15 flex items-center justify-center transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- チャット履歴表示エリア -->
+      <div id="geminiChatMessages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 bg-slate-50">
+        <div class="flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-[#1565c0] text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
+          <div class="rounded-2xl rounded-tl-xs bg-white border border-slate-200 px-4 py-3 text-xs sm:text-sm text-slate-800 shadow-2xs leading-relaxed">
+            こんにちは！築上町のごみ分別アシスタントです。<br />
+            「これは何ごみ？」「モバイルバッテリーはどこに捨てる？」「粗大ごみシールの値段は？」など、気になることを入力してください。
+          </div>
+        </div>
+      </div>
+
+      <!-- よくある質問クイックチップ -->
+      <div class="px-4 py-2 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto shrink-0">
+        <button type="button" onclick="sendGeminiQuickQuestion('モバイルバッテリーの捨て方は？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">モバイルバッテリーの捨て方は？</button>
+        <button type="button" onclick="sendGeminiQuickQuestion('ペットボトルのキャップとラベルは何ごみ？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">ペットボトルのキャップは？</button>
+        <button type="button" onclick="sendGeminiQuickQuestion('傘は何袋で出せばいいですか？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">傘は何ごみ？</button>
+        <button type="button" onclick="sendGeminiQuickQuestion('粗大ごみシールの値段と貼り方は？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">粗大ごみシールの値段は？</button>
+      </div>
+
+      <!-- 質問入力フォーム -->
+      <div class="p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+        <input
+          id="geminiConsultInput"
+          type="text"
+          placeholder="例：壊れた傘やドライヤーは何ごみですか？"
+          onkeydown="if (event.key === 'Enter') { submitGeminiQuestion(); }"
+          class="flex-1 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]"
+        />
+        <button
+          id="geminiSendBtn"
+          type="button"
+          onclick="submitGeminiQuestion()"
+          class="px-4 sm:px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer shrink-0"
+        >
+          送信
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Leaflet JS（unpkg失敗時はcdnjsへ自動フォールバック） -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
@@ -1124,9 +1217,9 @@
       AUTO_UPDATE: 'chikujo_eco_auto_update_v3'
     };
 
-    // 初期表示バージョン(2.9) → 手動アップデート実行後の最新バージョン(3.0)
-    const BASE_APP_VERSION = '2.9';
-    const APP_VERSION = '3.0';
+    // 初期表示バージョン(3.0) → 手動アップデート実行後の最新バージョン(3.1)
+    const BASE_APP_VERSION = '3.0';
+    const APP_VERSION = '3.1';
     let latestAppVersion = APP_VERSION;
     let currentAppVersion = BASE_APP_VERSION;
 
@@ -1279,9 +1372,15 @@
         updateLatestTitle: '最新バージョン（{cur}）で実行中です。',
         updateLatestDesc: '現在お使いのアプリは最新の状態です。',
         updateCompleteReload: '最新バージョン（{latest}）へのアップデートが完了しました！',
+        siteReloadingTitle: 'サイトを更新しています…',
+        siteReloadingSub: '最新バージョンとアップデート内容を反映するため自動で再読み込みします。',
         updateInProgressTitle: '最新バージョンへアップデート中（約2〜3分で完了します）...',
         releaseNotesTitle: '新機能や修正内容について',
         releaseNotesBanner: '今回のアップデートで追加された新機能や修正された内容の一覧です。',
+        geminiBtnLine1: 'Gemini に',
+        geminiBtnLine2: '相談',
+        geminiModalTitle: 'Gemini に相談（築上町ごみ分別AI）',
+        geminiModalSubtitle: '捨て方に迷うごみや出し方を気軽に質問できます',
         toastSaved: '設定を保存しました'
       },
       en: {
@@ -1411,9 +1510,15 @@
         updateLatestTitle: 'Running the latest version ({cur}).',
         updateLatestDesc: 'Your app is up to date.',
         updateCompleteReload: 'Updated to the latest version ({latest})!',
+        siteReloadingTitle: 'Updating the site…',
+        siteReloadingSub: 'Reloading automatically to apply the latest version and update contents.',
         updateInProgressTitle: 'Updating to latest version (takes ~2-3 mins)...',
         releaseNotesTitle: 'What’s New & Bug Fixes',
         releaseNotesBanner: 'List of new features and fixes included in recent updates.',
+        geminiBtnLine1: 'Ask',
+        geminiBtnLine2: 'Gemini',
+        geminiModalTitle: 'Ask Gemini (Chikujo Sorting AI)',
+        geminiModalSubtitle: 'Ask how to sort or dispose of any item in Chikujo Town',
         toastSaved: 'Settings saved'
       },
       ko: {
@@ -1543,9 +1648,15 @@
         updateLatestTitle: '최신 버전({cur})으로 실행 중입니다.',
         updateLatestDesc: '현재 사용 중인 앱은 최신 상태입니다.',
         updateCompleteReload: '최신 버전({latest})으로 업데이트가 완료되었습니다!',
+        siteReloadingTitle: '사이트를 업데이트하고 있습니다…',
+        siteReloadingSub: '최신 버전과 업데이트 내용을 반영하기 위해 자동으로 새로고침합니다.',
         updateInProgressTitle: '최신 버전으로 업데이트 중 (약 2~3분 소요)...',
         releaseNotesTitle: '새 기능 및 수정 내용 안내',
         releaseNotesBanner: '이번 업데이트에서 추가된 새 기능과 수정된 내용 목록입니다.',
+        geminiBtnLine1: 'Gemini에',
+        geminiBtnLine2: '상담',
+        geminiModalTitle: 'Gemini에 상담 (지쿠조마치 분리배출 AI)',
+        geminiModalSubtitle: '버리는 방법이 헷갈리는 쓰레기를 편하게 질문해 보세요',
         toastSaved: '설정이 저장되었습니다'
       },
       zh: {
@@ -1675,9 +1786,15 @@
         updateLatestTitle: '当前已是最新版本（{cur}）。',
         updateLatestDesc: '您使用的应用已是最新状态。',
         updateCompleteReload: '已成功更新至最新版本（{latest}）！',
+        siteReloadingTitle: '正在更新网站…',
+        siteReloadingSub: '正在自动重新加载以应用最新版本和更新内容。',
         updateInProgressTitle: '正在更新至最新版本（约需2〜3分钟）...',
         releaseNotesTitle: '新功能与修复内容说明',
         releaseNotesBanner: '本次更新新增的功能与修复内容一览。',
+        geminiBtnLine1: '咨询',
+        geminiBtnLine2: 'Gemini',
+        geminiModalTitle: '咨询 Gemini（筑上町垃圾分类AI）',
+        geminiModalSubtitle: '随时提问任何垃圾的分类与丢弃方法',
         toastSaved: '设置已保存'
       }
     };
@@ -3094,26 +3211,41 @@
     // =========================================================
     const RELEASE_NOTES_HISTORY = [
       {
-        version: '3.0',
-        isLatest: true,
+        version: '3.1',
         items: {
           ja: [
-            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '最新バージョン 3.0 に対応しました。ホーム画面のデザインを復元し、自動アップデートがOFFの状態で勝手にバージョンが切り替わらないよう改善しています。' }
+            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'ホーム画面右下に「Gemini に相談」ボタンを追加し、築上町のごみ分別区分や捨て方に迷ったときにAIアシスタントへ直接質問・相談できるようになりました。' }
           ],
           en: [
-            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Updated to Version 3.0, restoring the classic home screen design and ensuring updates only apply when manually triggered while Auto Update is OFF.' }
+            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Added the "Ask Gemini" floating button at the bottom right of the home screen so you can consult the AI assistant about Chikujo Town sorting rules anytime.' }
           ],
           ko: [
-            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '최신 버전 3.0에 대응했습니다. 홈 화면 디자인을 복원하고 자동 업데이트가 OFF일 때 임의로 버전이 변경되지 않도록 개선했습니다.' }
+            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '홈 화면 오른쪽 아래에 "Gemini에 상담" 버튼을 추가하여 지쿠조마치 쓰레기 분리배출 방법을 AI 어시스턴트에게 바로 질문할 수 있게 되었습니다.' }
           ],
           zh: [
-            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '已更新至最新版本 3.0，恢复了主屏幕设计，并确保在自动更新为 OFF 时不会自动切换版本。' }
+            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '在主屏幕右下角新增“咨询 Gemini”按钮，可随时向AI助手咨询筑上町垃圾分类与丢弃规则。' }
+          ]
+        }
+      },
+      {
+        version: '3.0',
+        items: {
+          ja: [
+            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '最新バージョン 3.0 に対応しました。アップデート完了時に「サイトを更新しています…」と表示して一定時間後に自動でサイトを再読み込みし、最新バージョンとアップデート内容が同時に反映されるよう改善しました。' }
+          ],
+          en: [
+            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Updated to Version 3.0. Displays "Updating the site…" upon completion and refreshes automatically so both the latest version and release notes apply together.' }
+          ],
+          ko: [
+            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '최신 버전 3.0에 대응했습니다. 업데이트 완료 시 "사이트를 업데이트하고 있습니다…" 표시 후 자동으로 새로고침하여 최신 버전과 업데이트 내용이 함께 반영됩니다.' }
+          ],
+          zh: [
+            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '已更新至最新版本 3.0。更新完成后将显示“正在更新网站…”并自动重新加载，同时应用最新版本与更新内容。' }
           ]
         }
       },
       {
         version: '2.9',
-        isLatest: false,
         items: {
           ja: [
             { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '起動時および操作時のスクリプト参照エラー（scrollToTopHome / currentFontSize）を修正し、検索・地図・収集曜日・多言語表示がすべて正常に動作するよう改善しました。' }
@@ -3131,7 +3263,6 @@
       },
       {
         version: '2.6',
-        isLatest: false,
         items: {
           ja: [
             { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '「築上町指定ごみ袋の値段」画面の料金一覧表を、5列構成（ごみの区分・サイズ・袋のデザイン・料金（1枚 / 10枚入）・主な対象品目・出し方）および粗大ごみシール「1枚 54円」（剪定枝を含む）の正確な内容に修正しました。' }
@@ -3149,7 +3280,6 @@
       },
       {
         version: '2.4',
-        isLatest: false,
         items: {
           ja: [
             { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '年末年始のごみ収集日程表における「椎田地区（JR沿線・海側／山側）」「築城地区」の各品目日程および備考を最新内容に修正しました。' }
@@ -3167,7 +3297,6 @@
       },
       {
         version: '1.9',
-        isLatest: false,
         items: {
           ja: [
             { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'PWAおよびGitHub公開環境においてすべてのボタン・タブ操作が確実に動作するよう修正し、新しいアップデートがある場合に起動時「お知らせ」画面が表示されるように改善しました。' }
@@ -3189,6 +3318,7 @@
       const headerBadge = document.getElementById('headerVersionBadge');
       const updateBadge = document.getElementById('updateCurrentVersionBadge');
       const navDot = document.getElementById('navUpdateDot');
+      const geminiBtn = document.getElementById('geminiFloatingBtn');
       const t = I18N[currentLang] || I18N.ja;
 
       if (headerBadge) headerBadge.textContent = currentAppVersion;
@@ -3198,6 +3328,159 @@
       if (navDot) {
         if (currentAppVersion !== latestAppVersion) navDot.classList.remove('hidden');
         else navDot.classList.add('hidden');
+      }
+      // Version 3.1 アップデート適用後に右下の「Gemini に相談」ボタンを表示
+      if (geminiBtn) {
+        if ((parseFloat(currentAppVersion) || 0) >= 3.1) {
+          geminiBtn.classList.remove('hidden');
+        } else {
+          geminiBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    // =========================================================
+    // 10-B. Gemini に相談（築上町ごみ分別AIチャット）
+    // =========================================================
+    let isGeminiConsulting = false;
+
+    function openGeminiConsultModal() {
+      const modal = document.getElementById('geminiConsultModal');
+      if (modal) modal.classList.remove('hidden');
+      const input = document.getElementById('geminiConsultInput');
+      if (input) setTimeout(() => input.focus(), 100);
+    }
+
+    function closeGeminiConsultModal() {
+      const modal = document.getElementById('geminiConsultModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function sendGeminiQuickQuestion(text) {
+      const input = document.getElementById('geminiConsultInput');
+      if (!input) return;
+      input.value = text;
+      submitGeminiQuestion();
+    }
+
+    function appendGeminiChatBubble(sender, text, isTyping = false) {
+      const container = document.getElementById('geminiChatMessages');
+      if (!container) return null;
+
+      const wrapper = document.createElement('div');
+      if (sender === 'user') {
+        wrapper.className = 'flex items-start justify-end gap-2.5';
+        wrapper.innerHTML = `
+          <div class="max-w-[82%] rounded-2xl rounded-tr-xs bg-[#1565c0] text-white px-4 py-3 text-xs sm:text-sm font-medium shadow-2xs leading-relaxed whitespace-pre-wrap">${escapeHtmlText(text)}</div>
+        `;
+      } else {
+        wrapper.className = 'flex items-start gap-2.5';
+        wrapper.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-[#1565c0] text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
+          <div class="gemini-bubble-body max-w-[85%] rounded-2xl rounded-tl-xs bg-white border border-slate-200 px-4 py-3 text-xs sm:text-sm text-slate-800 shadow-2xs leading-relaxed whitespace-pre-wrap">${isTyping ? '考え中…' : escapeHtmlText(text)}</div>
+        `;
+      }
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+      return wrapper;
+    }
+
+    function escapeHtmlText(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildLocalChikujoFallbackReply(question) {
+      const q = question.toLowerCase();
+      if (q.includes('モバイルバッテリー') || q.includes('充電池') || q.includes('リチウム')) {
+        return '【拠点回収（回収ボックス）】\nモバイルバッテリーや小型充電式電池は火災防止のため指定袋には絶対に入れないでください。\n端子にビニールテープ等を貼って絶縁し、築上町内5施設（築上町役場本庁・築城支所・寒田出張所・ソピア・築上町立図書館）の回収ボックスへ投入してください。';
+      }
+      if (q.includes('ペットボトル') || q.includes('キャップ') || q.includes('ラベル')) {
+        return '【ペットボトルの出し方】\n・本体：キャップとラベルを外し、中を軽く水洗いして潰してから「可燃性ごみ指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）」へ入れてください。\n・外したキャップとラベル：プラスチック類として「その他類（黄色指定袋）」へ出してください。';
+      }
+      if (q.includes('粗大') || q.includes('シール') || q.includes('椅子') || q.includes('机') || q.includes('布団')) {
+        return '【粗大ごみの出し方】\n指定袋に入らない大型ごみは「粗大ごみ」です。\n取扱店で「粗大ごみ処理シール（1枚54円）」を購入し、1点につき1枚を見やすい場所に貼って、お住まいの地区の粗大ごみ収集日の朝7:30までに出してください。';
+      }
+      const matched = GARBAGE_ITEMS.find(item =>
+        [item.name, ...(item.aliases || [])].some(alias => q.includes(alias.toLowerCase()))
+      );
+      if (matched) {
+        return `【${matched.name}】\n・区分：${matched.category}\n・袋・出し方：${matched.bag}\n・詳細：${matched.howTo}`;
+      }
+      return '築上町のごみ収集は朝7:30までに出してください。\n・可燃性ごみ：指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）\n・飲食料用の缶：透明袋（緑字）\n・飲食料用のびん：透明袋（赤字）\n・その他類：黄色指定袋（透明に黄字）\n・粗大ごみ：粗大ごみ処理シール（1枚54円）\n・小型家電や充電池：町内5施設の回収ボックスへ。\n具体的な品目名を入力していただくと詳しくお答えします！';
+    }
+
+    async function callGeminiWithRetry(promptText) {
+      const apiKey = '';
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const systemPrompt =
+        'あなたは福岡県築上町（椎田地区・築城地区）の公式分別ルールに詳しいごみ分別アシスタント「CHIKUJO ECO」です。' +
+        '以下の築上町ルールに基づき、簡潔かつ親切に日本語で回答してください。' +
+        '1.可燃性ごみ（大：乳白色に赤字、小・特小：緑袋に赤字）：生ごみ、紙くず、潰したペットボトル（キャップ・ラベルはその他類へ）、草花など。' +
+        '2.飲食料用の缶（透明袋に緑字）：中を水洗い。' +
+        '3.飲食料用のびん（透明袋に赤字）：キャップを外し水洗い。' +
+        '4.その他類（黄色指定袋・透明に黄字）：プラスチック容器包装、傘、金属類、陶器ガラス、小型家電など。' +
+        '5.粗大ごみ：指定袋に入らないものは粗大ごみ処理シール（1枚54円）を貼付。' +
+        '6.拠点回収ボックス（築上町役場本庁・築城支所・寒田出張所・ソピア・築上町立図書館）：使用済小型家電、小型充電式電池（モバイルバッテリー等）、乾電池。' +
+        '7.家電リサイクル法対象（テレビ・冷蔵庫・洗濯機・エアコン）：町では収集不可。収集時間は朝7:30まで。';
+
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const result = await response.json();
+          const replyText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (replyText) return replyText.trim();
+          throw new Error('Empty response');
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(resolve => setTimeout(resolve, delays[attempt]));
+          } else {
+            return buildLocalChikujoFallbackReply(promptText);
+          }
+        }
+      }
+      return buildLocalChikujoFallbackReply(promptText);
+    }
+
+    async function submitGeminiQuestion() {
+      if (isGeminiConsulting) return;
+      const input = document.getElementById('geminiConsultInput');
+      if (!input) return;
+      const question = input.value.trim();
+      if (!question) return;
+
+      isGeminiConsulting = true;
+      input.value = '';
+      appendGeminiChatBubble('user', question, false);
+      const loadingBubble = appendGeminiChatBubble('ai', '', true);
+
+      try {
+        const answer = await callGeminiWithRetry(question);
+        if (loadingBubble) {
+          const bodyEl = loadingBubble.querySelector('.gemini-bubble-body');
+          if (bodyEl) bodyEl.textContent = answer;
+        }
+      } finally {
+        isGeminiConsulting = false;
+        const container = document.getElementById('geminiChatMessages');
+        if (container) container.scrollTop = container.scrollHeight;
       }
     }
 
@@ -3340,6 +3623,24 @@
       try {
         localStorage.setItem(STORAGE_KEYS.APP_VERSION, latestAppVersion);
       } catch (e) {}
+      try {
+        sessionStorage.setItem('chikujo_eco_just_updated', latestAppVersion);
+      } catch (e) {}
+      try {
+        const prevWinState = window.name ? JSON.parse(window.name) : {};
+        window.name = JSON.stringify({
+          ...prevWinState,
+          chikujoAppVersion: latestAppVersion,
+          chikujoJustUpdated: latestAppVersion
+        });
+      } catch (e) {
+        try {
+          window.name = JSON.stringify({
+            chikujoAppVersion: latestAppVersion,
+            chikujoJustUpdated: latestAppVersion
+          });
+        } catch (err) {}
+      }
 
       if (pendingServiceWorker) {
         try {
@@ -3351,18 +3652,23 @@
       const box = document.getElementById('updateStatusBox');
       if (box) {
         box.innerHTML = `
-          <div class="space-y-1 text-center">
-            <p class="text-sm sm:text-base font-extrabold text-emerald-700">${t.updateCompleteReload.replace('{latest}', latestAppVersion)}</p>
+          <div class="space-y-1.5 text-center">
+            <p class="text-sm sm:text-base font-extrabold text-[#1565c0]">${t.siteReloadingTitle}</p>
+            <p class="text-xs text-slate-600">${t.siteReloadingSub}</p>
           </div>
         `;
       }
-      updateVersionBadgesUI();
-      closeUpdateNoticeModal();
-      showToast(t.updateCompleteReload.replace('{latest}', latestAppVersion));
+
+      const overlay = document.getElementById('siteReloadOverlay');
+      const overlayTitle = document.getElementById('siteReloadOverlayText');
+      const overlaySub = document.getElementById('siteReloadOverlaySub');
+      if (overlayTitle) overlayTitle.textContent = t.siteReloadingTitle;
+      if (overlaySub) overlaySub.textContent = t.siteReloadingSub;
+      if (overlay) overlay.classList.remove('hidden');
 
       setTimeout(() => {
-        checkAppUpdates(false);
-      }, 900);
+        window.location.reload();
+      }, 1800);
     }
 
     function runInstantAutoUpdate() {
@@ -3427,13 +3733,20 @@
       if (bottomCloseBtn) bottomCloseBtn.textContent = t.noticeCloseBtn;
 
       if (!listContainer) return;
-      listContainer.innerHTML = RELEASE_NOTES_HISTORY.map(entry => {
+      const currentVerNum = parseFloat(currentAppVersion) || 0;
+      const appliedHistory = RELEASE_NOTES_HISTORY.filter(entry => {
+        const entryVerNum = parseFloat(entry.version) || 0;
+        return entryVerNum <= currentVerNum;
+      });
+
+      listContainer.innerHTML = appliedHistory.map((entry, idx) => {
         const items = entry.items[currentLang] || entry.items.ja;
-        const latestBadge = entry.isLatest
+        const isCurrentLatest = idx === 0;
+        const latestBadge = isCurrentLatest
           ? `<span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#1565c0] text-xs font-extrabold">LATEST</span>`
           : '';
         return `
-          <div class="rounded-2xl border ${entry.isLatest ? 'border-[#1565c0]' : 'border-slate-200'} bg-white p-5 shadow-2xs space-y-3">
+          <div class="rounded-2xl border ${isCurrentLatest ? 'border-[#1565c0]' : 'border-slate-200'} bg-white p-5 shadow-2xs space-y-3">
             <div class="flex items-center gap-2.5">
               <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Version ${entry.version}</h3>
               ${latestBadge}
@@ -3462,9 +3775,18 @@
       isChikujoAppInitialized = true;
 
       let storedVer = '';
+      let winState = {};
+      try {
+        if (window.name) {
+          winState = JSON.parse(window.name) || {};
+        }
+      } catch (e) {}
       try {
         storedVer = localStorage.getItem(STORAGE_KEYS.APP_VERSION) || '';
       } catch (e) {}
+      if (!storedVer && winState.chikujoAppVersion) {
+        storedVer = winState.chikujoAppVersion;
+      }
       currentAppVersion = storedVer === APP_VERSION ? APP_VERSION : BASE_APP_VERSION;
 
       try {
@@ -3507,7 +3829,25 @@
 
       // 起動時は動画と同じクリアなホーム画面を表示（自動アップデートがONの場合のみ即時更新）
       closeUpdateNoticeModal();
-      if (currentAppVersion !== latestAppVersion && autoUpdateEnabled) {
+      let justUpdatedVer = '';
+      try {
+        justUpdatedVer = sessionStorage.getItem('chikujo_eco_just_updated') || '';
+        if (justUpdatedVer) {
+          sessionStorage.removeItem('chikujo_eco_just_updated');
+        }
+      } catch (e) {}
+      if (!justUpdatedVer && winState.chikujoJustUpdated) {
+        justUpdatedVer = winState.chikujoJustUpdated;
+        try {
+          delete winState.chikujoJustUpdated;
+          window.name = JSON.stringify(winState);
+        } catch (e) {}
+      }
+
+      if (justUpdatedVer) {
+        const t = I18N[currentLang] || I18N.ja;
+        showToast(t.updateCompleteReload.replace('{latest}', justUpdatedVer));
+      } else if (currentAppVersion !== latestAppVersion && autoUpdateEnabled) {
         runInstantAutoUpdate();
       }
     }
@@ -3661,6 +4001,11 @@
       setText('updateNoticeCloseBtn', t.noticeCloseBtn);
       setText('updateNoticeGoBtn', t.noticeGoUpdateBtn);
 
+      setText('geminiBtnLine1', t.geminiBtnLine1 || 'Gemini に');
+      setText('geminiBtnLine2', t.geminiBtnLine2 || '相談');
+      setText('geminiModalTitle', t.geminiModalTitle || 'Gemini に相談（築上町ごみ分別AI）');
+      setText('geminiModalSubtitle', t.geminiModalSubtitle || '捨て方に迷うごみや出し方を気軽に質問できます');
+
       updateAreaAndHeroUI();
       updateOsNotificationBadge();
       renderScheduleCards();
@@ -3756,6 +4101,10 @@
       startManualAppUpdate,
       openReleaseNotesModal,
       closeReleaseNotesModal,
+      openGeminiConsultModal,
+      closeGeminiConsultModal,
+      sendGeminiQuickQuestion,
+      submitGeminiQuestion,
       applyQuickSearchTag,
       selectCategoryItemByKey,
       handleSearchInput,
