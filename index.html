@@ -97,7 +97,7 @@
             <span class="text-[7px] font-extrabold leading-none tracking-tighter">ECO</span>
           </div>
           <span id="headerAppTitle" class="text-base sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">CHIKUJO ECO</span>
-          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[11px] font-extrabold text-white whitespace-nowrap">2.8</span>
+          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[11px] font-extrabold text-white whitespace-nowrap">2.9</span>
         </button>
 
         <!-- 右側ナビゲーション（設定のみ・青色カードボタン） -->
@@ -819,7 +819,7 @@
               <p id="updatePageSubtitle" class="text-xs sm:text-sm text-slate-600">アプリの最新バージョンを確認し、新しい更新がある場合はアップデートを実行できます。</p>
             </div>
             <span id="updateCurrentVersionBadge" class="px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1565c0] text-xs font-extrabold">
-              現在のバージョン：2.8
+              現在のバージョン：2.9
             </span>
           </div>
 
@@ -1120,13 +1120,13 @@
       NOTIFS: 'chikujo_eco_notifs_v2',
       LANG: 'chikujo_eco_lang_v2',
       FONT_SIZE: 'chikujo_eco_fontsize_v2',
-      APP_VERSION: 'chikujo_eco_app_version_v2',
-      AUTO_UPDATE: 'chikujo_eco_auto_update_v2'
+      APP_VERSION: 'chikujo_eco_app_version_v3',
+      AUTO_UPDATE: 'chikujo_eco_auto_update_v3'
     };
 
-    // 前回適用済みバージョン(2.8) → 今回の更新バージョン(2.9)
-    const BASE_APP_VERSION = '2.8';
-    const APP_VERSION = '2.9';
+    // 初期表示バージョン(2.9) → 手動アップデート実行後の最新バージョン(3.0)
+    const BASE_APP_VERSION = '2.9';
+    const APP_VERSION = '3.0';
     let latestAppVersion = APP_VERSION;
     let currentAppVersion = BASE_APP_VERSION;
 
@@ -3094,25 +3094,25 @@
     // =========================================================
     const RELEASE_NOTES_HISTORY = [
       {
-        version: '2.9',
+        version: '3.0',
         isLatest: true,
         items: {
           ja: [
-            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '「収集区分の曜日」画面において、位置情報・地域設定から取得した地区（椎田地区・海側／山側、築城地区）に応じた最新の6区分（可燃性ごみ・飲食料用の缶・飲食料用のびん・その他類・粗大ごみ・資源ごみ）の収集曜日がカード形式で表示されるよう更新しました。' }
+            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '最新バージョン 3.0 に対応しました。ホーム画面のデザインを復元し、自動アップデートがOFFの状態で勝手にバージョンが切り替わらないよう改善しています。' }
           ],
           en: [
-            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Updated the Collection Schedule screen to display all 6 categories (including Recyclables) in a card layout tailored to your detected or selected district.' }
+            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Updated to Version 3.0, restoring the classic home screen design and ensuring updates only apply when manually triggered while Auto Update is OFF.' }
           ],
           ko: [
-            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '수거 구분 요일 화면에서 위치 정보・지역 설정으로 취득한 지구에 맞춰 최신 6개 구분(재활용 쓰레기 포함)의 수거 요일이 카드 형식으로 표시되도록 업데이트했습니다.' }
+            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '최신 버전 3.0에 대응했습니다. 홈 화면 디자인을 복원하고 자동 업데이트가 OFF일 때 임의로 버전이 변경되지 않도록 개선했습니다.' }
           ],
           zh: [
-            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '更新了“收集分类星期”页面，根据位置信息或地区设置所获取的地区，以卡片形式展示最新6类垃圾（含资源垃圾）的收集日期。' }
+            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '已更新至最新版本 3.0，恢复了主屏幕设计，并确保在自动更新为 OFF 时不会自动切换版本。' }
           ]
         }
       },
       {
-        version: '2.8',
+        version: '2.9',
         isLatest: false,
         items: {
           ja: [
@@ -3238,12 +3238,8 @@
       } catch (e) {}
       updateAutoUpdateToggleUI();
 
-      if (autoUpdateEnabled && currentAppVersion !== latestAppVersion) {
-        runInstantAutoUpdate();
-      } else {
-        const t = I18N[currentLang] || I18N.ja;
-        showToast(t.toastSaved);
-      }
+      const t = I18N[currentLang] || I18N.ja;
+      showToast(t.toastSaved);
     }
 
     function openUpdateNoticeModal() {
@@ -3509,15 +3505,10 @@
 
       setInterval(checkScheduledNotificationsLoop, 15000);
 
-      // 未適用アップデートがある場合は、自動アップデートONなら即時更新、OFFなら「お知らせ」画面を表示
-      if (currentAppVersion !== latestAppVersion) {
-        if (autoUpdateEnabled) {
-          runInstantAutoUpdate();
-        } else {
-          openUpdateNoticeModal();
-        }
-      } else {
-        closeUpdateNoticeModal();
+      // 起動時は動画と同じクリアなホーム画面を表示（自動アップデートがONの場合のみ即時更新）
+      closeUpdateNoticeModal();
+      if (currentAppVersion !== latestAppVersion && autoUpdateEnabled) {
+        runInstantAutoUpdate();
       }
     }
 
