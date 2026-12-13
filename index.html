@@ -8,7 +8,44 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="CHIKUJO ECO" />
   <meta name="description" content="福岡県築上町（椎田地区・築城地区）の非公式ごみ分別ガイドアプリ。ごみの名前から分別区分や収集曜日、指定ごみ袋の値段、回収ボックスの場所を簡単に検索できます。" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>CHIKUJO ECO | 築上町ごみ分別ガイド</title>
+  <script>
+    // 旧バージョン（3.5等）のService Workerキャッシュが残っている場合に即座に解除して最新HTMLへ切り替える
+    (function () {
+      try {
+        var swCleanedKey = 'chikujo_eco_sw_force_cleaned_v43';
+        var hadSwOrCache = false;
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            if (regs && regs.length > 0) {
+              hadSwOrCache = true;
+              Promise.all(regs.map(function (r) { return r.unregister(); })).then(function () {
+                if (!sessionStorage.getItem(swCleanedKey)) {
+                  sessionStorage.setItem(swCleanedKey, '1');
+                  window.location.reload();
+                }
+              });
+            }
+          }).catch(function () {});
+        }
+        if ('caches' in window) {
+          caches.keys().then(function (keys) {
+            if (keys && keys.length > 0) {
+              Promise.all(keys.map(function (k) { return caches.delete(k); })).then(function () {
+                if (!sessionStorage.getItem(swCleanedKey)) {
+                  sessionStorage.setItem(swCleanedKey, '1');
+                  window.location.reload();
+                }
+              });
+            }
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    })();
+  </script>
   <!-- ファビコン・アプリアイコン（初期SVG指定） -->
   <link id="appFaviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Ccircle cx='64' cy='64' r='60' fill='%23059669' stroke='%23ffffff' stroke-width='6'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(28,16) scale(3)'%3E%3Cpath d='M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5'/%3E%3Cpath d='M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12'/%3E%3Cpath d='m14 16-3 3 3 3'/%3E%3Cpath d='M8.293 13.596 7.196 9.5 3.1 10.598'/%3E%3Cpath d='m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843'/%3E%3Cpath d='m13.378 9.633 4.096 1.098 1.097-4.096'/%3E%3C/g%3E%3Ctext x='64' y='108' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='22'%3EECO%3C/text%3E%3C/svg%3E" />
   <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="" />
@@ -3455,6 +3492,23 @@
     // 10. お知らせ画面・手動/自動アップデート確認＆新機能案内画面制御
     // =========================================================
     const RELEASE_NOTES_HISTORY = [
+      {
+        version: '4.3',
+        items: {
+          ja: [
+            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'GitHub Pages等で旧バージョンのService Workerキャッシュが残って3.5のまま更新されない不具合を解消し、古いキャッシュを自動解除して最新バージョン（4.2→4.3）へ確実にアップデートできるよう修正しました。' }
+          ],
+          en: [
+            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Fixed an issue where old Service Worker caches kept the app stuck on v3.5 on GitHub Pages by automatically unregistering legacy caches on load.' }
+          ],
+          ko: [
+            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'GitHub Pages 등에서 이전 버전의 Service Worker 캐시가 남아 3.5에 머무르던 문제를 해결하고 자동 캐시 정리를 추가했습니다.' }
+          ],
+          zh: [
+            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '修复了在 GitHub Pages 等环境下因旧版 Service Worker 缓存残留而停留在 3.5 的问题，加载时自动清除旧缓存。' }
+          ]
+        }
+      },
       {
         version: '4.2',
         items: {
