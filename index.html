@@ -134,7 +134,7 @@
             <span class="text-[7px] font-extrabold leading-none tracking-tighter">ECO</span>
           </div>
           <span id="headerAppTitle" class="text-sm sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">CHIKUJO ECO</span>
-          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">4.5</span>
+          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">4.6</span>
         </button>
 
         <!-- 右側ナビゲーション（Gemini に相談 丸形カード ＋ 設定ボタン） -->
@@ -871,7 +871,7 @@
               <p id="updatePageSubtitle" class="text-xs sm:text-sm text-slate-600">アプリの最新バージョンを確認し、新しい更新がある場合はアップデートを実行できます。</p>
             </div>
             <span id="updateCurrentVersionBadge" class="px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1565c0] text-xs font-extrabold">
-              現在のバージョン：4.5
+              現在のバージョン：4.6
             </span>
           </div>
 
@@ -1305,16 +1305,18 @@
       NOTIFS: 'chikujo_eco_notifs_v2',
       LANG: 'chikujo_eco_lang_v2',
       FONT_SIZE: 'chikujo_eco_fontsize_v2',
-      APP_VERSION: 'chikujo_eco_app_version_v46',
-      AUTO_UPDATE: 'chikujo_eco_auto_update_v3'
+      APP_VERSION: 'chikujo_eco_app_version_v47',
+      AUTO_UPDATE: 'chikujo_eco_auto_update_v3',
+      CONTACT_RESPONSE_COUNT: 'chikujo_eco_contact_response_count_v1'
     };
 
-    // 前バージョン(4.5) と 最新バージョン(4.6)
-    // プレビュー画面・GitHub Pages共にアップデートを実行・完了するまで旧バージョン(4.5)の状態を維持
-    const BASE_APP_VERSION = '4.5';
-    const APP_VERSION = '4.6';
+    // 前バージョン(4.6) と 最新バージョン(4.7)
+    // プレビュー画面・GitHub Pages共にアップデートを実行・完了するまで旧バージョン(4.6)の状態を維持
+    const BASE_APP_VERSION = '4.6';
+    const APP_VERSION = '4.7';
     let latestAppVersion = APP_VERSION;
     let currentAppVersion = BASE_APP_VERSION;
+    let contactResponseCount = 0;
 
     // ユーザー設定・実行時状態変数
     let currentLang = 'ja';
@@ -3335,6 +3337,37 @@
     const GOOGLE_FORM_PUBLIC_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ';
     const GOOGLE_FORM_ENTRY_ID = 'entry.821759365';
 
+    function triggerContactResponsePushNotification(newCount, previewMessage) {
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const shortSnippet = previewMessage.length > 36 ? `${previewMessage.slice(0, 36)}…` : previewMessage;
+      const title = `お問い合わせ・ご意見の回答が増えました（累計 ${newCount} 件）`;
+      const body = `新しい回答が送信されました：「${shortSnippet}」`;
+
+      // アプリ内プッシュ通知バナー＆チャイム音を即時表示
+      showInAppPushBanner(title, body, timeStr);
+
+      // OSプッシュ通知も送信（未許可の場合は許可確認して送信）
+      if ('Notification' in window) {
+        if (Notification.permission === 'granted') {
+          try {
+            new Notification(title, { body });
+          } catch (e) {}
+        } else if (Notification.permission === 'default') {
+          Notification.requestPermission()
+            .then(perm => {
+              updateOsNotificationBadge();
+              if (perm === 'granted') {
+                try {
+                  new Notification(title, { body });
+                } catch (e) {}
+              }
+            })
+            .catch(() => {});
+        }
+      }
+    }
+
     async function submitInAppContactForm() {
       const msgEl = document.getElementById('contactMessageTextarea');
       const btnEl = document.getElementById('contactDirectSubmitBtn');
@@ -3395,12 +3428,19 @@
           } catch (e) {}
         }, 2000);
 
+        // 回答カウントを増加し、回答数増加のプッシュ通知を送信
+        contactResponseCount += 1;
+        try {
+          localStorage.setItem(STORAGE_KEYS.CONTACT_RESPONSE_COUNT, String(contactResponseCount));
+        } catch (e) {}
+        triggerContactResponsePushNotification(contactResponseCount, messageBody);
+
         msgEl.value = '';
         if (statusEl) {
-          statusEl.textContent = '送信が完了しました！ご入力いただいた内容がGoogleフォームへ記録されました。';
+          statusEl.textContent = `送信が完了しました！回答数が増えたためプッシュ通知を送信しました（累計 ${contactResponseCount} 件）。`;
           statusEl.className = 'text-xs font-extrabold text-emerald-700';
         }
-        showToast('お問い合わせ・ご意見内容をGoogleフォームへ送信しました！');
+        showToast('お問い合わせ・ご意見内容を送信しました！');
       } catch (e) {
         if (statusEl) {
           statusEl.textContent = '送信処理を実行しました。ご協力ありがとうございます。';
@@ -3451,6 +3491,23 @@
     // 10. お知らせ画面・手動/自動アップデート確認＆新機能案内画面制御
     // =========================================================
     const RELEASE_NOTES_HISTORY = [
+      {
+        version: '4.7',
+        items: {
+          ja: [
+            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'お問い合わせ・ご意見フォームで送信ボタンが押されて回答数が増えた際、アプリ内通知バナー・チャイム音およびOSプッシュ通知が自動で届く機能を追加しました。' }
+          ],
+          en: [
+            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Added automatic push notifications (in-app banner, chime, and OS notification) whenever a new inquiry or feedback response is submitted.' }
+          ],
+          ko: [
+            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '문의 및 의견 양식에서 전송 버튼이 눌려 응답 수가 증가할 때마다 앱 내 배너·알림음 및 OS 푸시 알림이 자동으로 전송되는 기능을 추가했습니다.' }
+          ],
+          zh: [
+            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '新增当联系与意见表单点击提交且回答数增加时，自动发送应用内横幅提示音及系统推送通知的功能。' }
+          ]
+        }
+      },
       {
         version: '4.6',
         items: {
@@ -4895,6 +4952,11 @@
         const savedAutoUpdate = localStorage.getItem(STORAGE_KEYS.AUTO_UPDATE);
         if (savedAutoUpdate === 'true') {
           autoUpdateEnabled = true;
+        }
+
+        const savedResponseCount = parseInt(localStorage.getItem(STORAGE_KEYS.CONTACT_RESPONSE_COUNT) || '0', 10);
+        if (!Number.isNaN(savedResponseCount) && savedResponseCount > 0) {
+          contactResponseCount = savedResponseCount;
         }
 
         const savedVer = localStorage.getItem(STORAGE_KEYS.APP_VERSION);
