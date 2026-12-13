@@ -134,7 +134,7 @@
             <span class="text-[7px] font-extrabold leading-none tracking-tighter">ECO</span>
           </div>
           <span id="headerAppTitle" class="text-sm sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">CHIKUJO ECO</span>
-          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">4.3</span>
+          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">4.5</span>
         </button>
 
         <!-- 右側ナビゲーション（Gemini に相談 丸形カード ＋ 設定ボタン） -->
@@ -871,7 +871,7 @@
               <p id="updatePageSubtitle" class="text-xs sm:text-sm text-slate-600">アプリの最新バージョンを確認し、新しい更新がある場合はアップデートを実行できます。</p>
             </div>
             <span id="updateCurrentVersionBadge" class="px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1565c0] text-xs font-extrabold">
-              現在のバージョン：4.3
+              現在のバージョン：4.5
             </span>
           </div>
 
@@ -1305,14 +1305,14 @@
       NOTIFS: 'chikujo_eco_notifs_v2',
       LANG: 'chikujo_eco_lang_v2',
       FONT_SIZE: 'chikujo_eco_fontsize_v2',
-      APP_VERSION: 'chikujo_eco_app_version_v44',
+      APP_VERSION: 'chikujo_eco_app_version_v46',
       AUTO_UPDATE: 'chikujo_eco_auto_update_v3'
     };
 
-    // 前バージョン(4.3) と 最新バージョン(4.4)
-    // プレビュー画面・GitHub Pages共にアップデートを実行・完了するまで旧バージョン(4.3)の状態を維持
-    const BASE_APP_VERSION = '4.3';
-    const APP_VERSION = '4.4';
+    // 前バージョン(4.5) と 最新バージョン(4.6)
+    // プレビュー画面・GitHub Pages共にアップデートを実行・完了するまで旧バージョン(4.5)の状態を維持
+    const BASE_APP_VERSION = '4.5';
+    const APP_VERSION = '4.6';
     let latestAppVersion = APP_VERSION;
     let currentAppVersion = BASE_APP_VERSION;
 
@@ -3332,47 +3332,8 @@
       if (bar) bar.classList.add('hidden');
     }
 
-    const GOOGLE_FORM_ID = '1rqUwz3Yb8kayasmwQKvsduH1MP7U-9bNcoi11OMxz6M';
-    let cachedGoogleFormEntryIds = null;
-
-    async function resolveGoogleFormEntryIds() {
-      if (cachedGoogleFormEntryIds && cachedGoogleFormEntryIds.length > 0) {
-        return cachedGoogleFormEntryIds;
-      }
-      const viewUrl = `https://docs.google.com/forms/d/${GOOGLE_FORM_ID}/viewform`;
-      const fetchUrls = [
-        viewUrl,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(viewUrl)}`
-      ];
-
-      for (const targetUrl of fetchUrls) {
-        try {
-          const res = await fetch(targetUrl, { mode: 'cors' });
-          if (!res.ok) continue;
-          const html = await res.text();
-          const loadDataMatch = html.match(/FB_PUBLIC_LOAD_DATA_\s*=\s*(\[[\s\S]*?\]);/);
-          if (loadDataMatch && loadDataMatch[1]) {
-            const parsed = JSON.parse(loadDataMatch[1]);
-            const fields = parsed?.[1]?.[1] || [];
-            const ids = [];
-            fields.forEach(f => {
-              const entryId = f?.[4]?.[0]?.[0];
-              if (entryId) ids.push(`entry.${entryId}`);
-            });
-            if (ids.length > 0) {
-              cachedGoogleFormEntryIds = ids;
-              return ids;
-            }
-          }
-          const regexIds = [...new Set([...html.matchAll(/entry\.(\d+)/g)].map(m => `entry.${m[1]}`))];
-          if (regexIds.length > 0) {
-            cachedGoogleFormEntryIds = regexIds;
-            return regexIds;
-          }
-        } catch (e) {}
-      }
-      return [];
-    }
+    const GOOGLE_FORM_PUBLIC_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ';
+    const GOOGLE_FORM_ENTRY_ID = 'entry.821759365';
 
     async function submitInAppContactForm() {
       const msgEl = document.getElementById('contactMessageTextarea');
@@ -3397,16 +3358,10 @@
         statusEl.className = 'text-xs font-extrabold text-[#1565c0]';
       }
 
-      const formResponseUrl = `https://docs.google.com/forms/d/${GOOGLE_FORM_ID}/formResponse`;
+      const formResponseUrl = `${GOOGLE_FORM_PUBLIC_URL}/formResponse`;
 
       try {
-        const entryIds = await resolveGoogleFormEntryIds();
-        const targetEntryIds =
-          entryIds.length > 0
-            ? entryIds
-            : ['entry.2005620554', 'entry.1045781291', 'entry.839337160', 'entry.1166974658', 'entry.1573068081'];
-
-        // fetch(no-cors)ではなくHTMLフォームのapplication/x-www-form-urlencoded実送信を非表示iframeへ実行し、回答本文を確実に記録
+        // 確定したフィールドID（entry.821759365）へHTMLフォーム実送信を行い、回答本文を確実に記録
         const hiddenForm = document.createElement('form');
         hiddenForm.method = 'POST';
         hiddenForm.action = formResponseUrl;
@@ -3414,13 +3369,11 @@
         hiddenForm.acceptCharset = 'UTF-8';
         hiddenForm.style.display = 'none';
 
-        targetEntryIds.forEach(entryName => {
-          const input = document.createElement('input');
-          input.type = 'hidden';
-          input.name = entryName;
-          input.value = messageBody;
-          hiddenForm.appendChild(input);
-        });
+        const entryInput = document.createElement('input');
+        entryInput.type = 'hidden';
+        entryInput.name = GOOGLE_FORM_ENTRY_ID;
+        entryInput.value = messageBody;
+        hiddenForm.appendChild(entryInput);
 
         const fvvInput = document.createElement('input');
         fvvInput.type = 'hidden';
@@ -3498,6 +3451,40 @@
     // 10. お知らせ画面・手動/自動アップデート確認＆新機能案内画面制御
     // =========================================================
     const RELEASE_NOTES_HISTORY = [
+      {
+        version: '4.6',
+        items: {
+          ja: [
+            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'お問い合わせ・ご意見フォームの送信パラメータを正式な質問ID（entry.821759365）に固定し、入力したご意見文が確実に Google フォームの回答欄へ記録されるよう修正しました。' }
+          ],
+          en: [
+            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Configured the exact Google Form field ID (entry.821759365) so submitted feedback text is reliably recorded in responses.' }
+          ],
+          ko: [
+            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '문의 및 의견 폼의 전송 항목 ID를 정확한 질문 ID(entry.821759365)로 지정하여 입력한 의견 내용이 Google 설문지 응답에 정확히 기록되도록 수정했습니다.' }
+          ],
+          zh: [
+            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '将联系与意见表单的提交字段指定为正式问题ID（entry.821759365），确保输入的意见内容准确记录到 Google 表单回答中。' }
+          ]
+        }
+      },
+      {
+        version: '4.5',
+        items: {
+          ja: [
+            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'お問い合わせ・ご意見内容の送信先を公開回答用 Google フォーム（/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ/formResponse）へ設定し、ご入力いただいたご意見文が確実に回答欄へ記録されるよう修正しました。' }
+          ],
+          en: [
+            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Updated the inquiry & feedback submission endpoint to the public Google Form (/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ/formResponse) so submitted messages are properly recorded.' }
+          ],
+          ko: [
+            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '문의 및 의견 내용의 전송 대상을 공개 응답용 Google 설문지 주소(/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ/formResponse)로 연결하여 입력 내용이 정확히 기록되도록 수정했습니다.' }
+          ],
+          zh: [
+            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '将咨询与意见内容的提交目标更正为公开回答版 Google 表单地址（/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ/formResponse），确保输入内容准确记录。' }
+          ]
+        }
+      },
       {
         version: '4.4',
         items: {
@@ -4423,7 +4410,7 @@
     function checkAppUpdates(showToastFeedback = true) {
       const t = I18N[currentLang] || I18N.ja;
       if (isUpdatingNow) return;
-      // 保存済みバージョンと最新バージョン(4.4)を再照合し、未完了なら確実にアップデート可能状態を検出する
+      // 保存済みバージョンと最新バージョン(4.6)を再照合し、未完了なら確実にアップデート可能状態を検出する
       try {
         const savedVer = localStorage.getItem(STORAGE_KEYS.APP_VERSION);
         currentAppVersion = savedVer === latestAppVersion ? latestAppVersion : BASE_APP_VERSION;
