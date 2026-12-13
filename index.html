@@ -134,7 +134,7 @@
             <span class="text-[7px] font-extrabold leading-none tracking-tighter">ECO</span>
           </div>
           <span id="headerAppTitle" class="text-sm sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">CHIKUJO ECO</span>
-          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">4.8</span>
+          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">4.9</span>
         </button>
 
         <!-- 右側ナビゲーション（Gemini に相談 丸形カード ＋ 設定ボタン） -->
@@ -871,7 +871,7 @@
               <p id="updatePageSubtitle" class="text-xs sm:text-sm text-slate-600">アプリの最新バージョンを確認し、新しい更新がある場合はアップデートを実行できます。</p>
             </div>
             <span id="updateCurrentVersionBadge" class="px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1565c0] text-xs font-extrabold">
-              現在のバージョン：4.8
+              現在のバージョン：4.9
             </span>
           </div>
 
@@ -1004,12 +1004,12 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- モーダル7：お問い合わせ・ご意見入力画面（フル画面） -->
+  <!-- モーダル7：お問い合わせ・ご意見入力画面（バージョン連動：4.9ではモーダル、5.0アップデート完了後にフル画面化） -->
   <!-- ========================================================= -->
-  <div id="contactFormModal" class="hidden fixed inset-0 z-[65] bg-slate-50 flex flex-col overflow-y-auto">
-    <!-- ヘッダー -->
-    <header class="bg-[#1565c0] text-white sticky top-0 z-30 border-b border-white/15 shrink-0">
-      <div class="w-full px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+  <div id="contactFormModal" class="hidden fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="contactFormModalCard" class="w-full max-w-2xl bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+      <!-- ヘッダー -->
+      <header id="contactFormModalHeader" class="bg-[#1565c0] text-white px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
           <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -1026,23 +1026,21 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
-      </div>
-    </header>
+      </header>
 
-    <!-- 入力フォーム本体 -->
-    <div class="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 space-y-5">
-      <div class="rounded-2xl border border-blue-200 bg-blue-50/80 p-4 text-xs sm:text-sm font-bold text-[#1565c0] leading-relaxed">
-        <p id="contactModalDesc">
-          分別データの追加要望や不具合のご報告などを入力してください。送信ボタンを押すと Google フォームの回答欄へ直接記録されます。
-        </p>
-      </div>
+      <!-- 入力フォーム本体 -->
+      <div id="contactFormModalBody" class="p-5 sm:p-7 space-y-5">
+        <div class="rounded-2xl border border-blue-200 bg-blue-50/80 p-4 text-xs sm:text-sm font-bold text-[#1565c0] leading-relaxed">
+          <p id="contactModalDesc">
+            分別データの追加要望や不具合のご報告などを入力してください。送信ボタンを押すと Google フォームの回答欄へ直接記録されます。
+          </p>
+        </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-5">
         <div class="space-y-2">
           <label for="contactMessageTextarea" id="contactMessageLabel" class="block text-sm sm:text-base font-extrabold text-slate-900">お問い合わせ・ご意見内容 <span class="text-rose-600">*</span></label>
           <textarea
             id="contactMessageTextarea"
-            rows="9"
+            rows="6"
             placeholder="例：「〇〇」の分別区分を追加してほしい／画面の表示についてなど"
             class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-3.5 text-sm sm:text-base font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]"
           ></textarea>
@@ -1068,73 +1066,9 @@
             送信する
           </button>
         </div>
-      </div>
 
-      <!-- Googleフォーム直接POST用（非表示iframe） -->
-      <iframe name="googleFormSilentTarget" id="googleFormSilentTarget" class="hidden" title="Google Form Submit Target"></iframe>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- モーダル4：お知らせ画面（後ろのホーム画面をぼかして重ね表示） -->
-  <!-- ========================================================= -->
-  <div id="updateNoticeModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-    <div class="w-full max-w-4xl bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
-      <!-- 青いカードヘッダー（「お知らせ」の隣に「利用可能なアップデートがあります。」を一列表示） -->
-      <div class="bg-[#1565c0] text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 min-w-0 overflow-x-auto">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <h2 class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap flex items-center gap-2">
-            <span id="updateNoticeModalTitle">お知らせ</span>
-            <span class="opacity-70">|</span>
-            <span id="updateNoticeHeaderSub">利用可能なアップデートがあります。</span>
-          </h2>
-        </div>
-        <button
-          type="button"
-          onclick="closeUpdateNoticeModal()"
-          aria-label="閉じる"
-          class="w-8 h-8 rounded-full border border-white/50 hover:bg-white/15 flex items-center justify-center shrink-0 transition cursor-pointer"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- お知らせ本文エリア -->
-      <div class="p-5 sm:p-7 space-y-5">
-        <div class="flex items-center gap-3.5 overflow-x-auto pb-1">
-          <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-[#1565c0] flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
-          </div>
-          <p id="updateNoticeModalBody" class="text-sm sm:text-base font-bold text-slate-900 whitespace-nowrap">
-            右下の「アップデート確認へ移動」を押し、アップデートを実行してください。
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-slate-100">
-          <button
-            id="updateNoticeCloseBtn"
-            type="button"
-            onclick="closeUpdateNoticeModal()"
-            class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer"
-          >
-            閉じる
-          </button>
-          <button
-            id="updateNoticeGoBtn"
-            type="button"
-            onclick="goToUpdateFromNotice()"
-            class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
-          >
-            アップデート確認へ移動
-          </button>
-        </div>
+        <!-- Googleフォーム直接POST用（非表示iframe） -->
+        <iframe name="googleFormSilentTarget" id="googleFormSilentTarget" class="hidden" title="Google Form Submit Target"></iframe>
       </div>
     </div>
   </div>
@@ -1366,44 +1300,332 @@
       NOTIFS: 'chikujo_eco_notifs_v2',
       LANG: 'chikujo_eco_lang_v2',
       FONT_SIZE: 'chikujo_eco_fontsize_v2',
-      APP_VERSION: 'chikujo_eco_app_version_v49',
+      APP_VERSION: 'chikujo_eco_app_version_v50',
       AUTO_UPDATE: 'chikujo_eco_auto_update_v3',
       CONTACT_RESPONSE_COUNT: 'chikujo_eco_contact_response_count_v1'
     };
 
-    // 前バージョン(4.8) と 最新バージョン(4.9)
-    // プレビュー画面・GitHub Pages共にアップデートを実行・完了するまで旧バージョン(4.8)の状態を維持
-    const BASE_APP_VERSION = '4.8';
-    const APP_VERSION = '4.9';
+    // 前バージョン(4.9) と 最新バージョン(5.0)
+    // GitHub Pages(index.html)やプレビュー画面でも、アップデートを実行・完了するまでは旧バージョン(4.9)の機能・UIのまま動作する
+    const BASE_APP_VERSION = '4.9';
+    const APP_VERSION = '5.0';
     let latestAppVersion = APP_VERSION;
     let currentAppVersion = BASE_APP_VERSION;
     let contactResponseCount = 0;
 
-    // ユーザー設定・実行時状態変数
+    function isVersionFeatureUnlocked(minVersion) {
+      const cur = Number(parseFloat(currentAppVersion).toFixed(2)) || Number(parseFloat(BASE_APP_VERSION).toFixed(2));
+      const req = Number(parseFloat(minVersion).toFixed(2));
+      return cur >= req;
+    }
+
+    // アプリ状態変数および基本データ定義（QUICK_SEARCH_KEYWORDS / GARBAGE_ITEMS / DISTRICT_SCHEDULES / COLLECTION_BOX_FACILITIES / INSTALL_GUIDES / I18N）
     let currentLang = 'ja';
     let currentFontSize = 'medium';
     let selectedDistrict = '';
     let savedCoords = null;
-    let notificationReservations = [];
+    let chikujoMap = null;
+    let chikujoMarker = null;
+    let currentInstallOsFilter = 'all';
     let notifyDayType = 'prev';
+    let notificationReservations = [];
     let triggeredNotifLogs = {};
+    let pushBannerTimeoutId = null;
+    let toastTimeoutId = null;
     let autoUpdateEnabled = false;
     let isUpdatingNow = false;
     let updateTimerInterval = null;
     let pendingServiceWorker = null;
-    let chikujoMap = null;
-    let chikujoMarker = null;
-    let pushBannerTimeoutId = null;
-    let toastTimeoutId = null;
-    let currentInstallOsFilter = 'all';
 
-    // =========================================================
-    // 1. 多言語翻訳辞書（日本語・English・한국어・中文）
-    // =========================================================
+    function scrollToTopHome() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const QUICK_SEARCH_KEYWORDS = [
+      'ペットボトル',
+      'モバイルバッテリー',
+      '傘',
+      '乾電池',
+      'テレビ',
+      '椅子',
+      '机',
+      '空き缶',
+      '空きびん',
+      '生ごみ'
+    ];
+
+    const GARBAGE_ITEMS = [
+      {
+        key: 'petBottle',
+        name: 'ペットボトル（本体・ラベル・キャップ）',
+        aliases: ['pet', 'bottle', 'plastic bottle', '페트병', '塑料瓶', 'ペットボトル'],
+        category: '可燃性ごみ / その他類',
+        badgeCls: 'bg-blue-50 text-[#1565c0] border-blue-200',
+        bag: '本体・ラベル：可燃性ごみ指定袋 ／ キャップ：その他類（黄色指定袋）',
+        howTo: '中身を軽く水洗いし、キャップ（ふた）を外してラベルを剥がしてから潰してください。本体とラベルは可燃性ごみ指定袋（大：青色に赤字／小：乳白色に赤字／特小：緑袋に赤字）、キャップはその他類（黄色指定袋）へ入れて出してください。',
+        showBoxButton: false
+      },
+      {
+        key: 'foodWaste',
+        name: '生ごみ（野菜くず・食べ残し・茶がら）',
+        aliases: ['food waste', 'kitchen garbage', '음식물 쓰레기', '厨余垃圾', '生ごみ'],
+        category: '可燃性ごみ',
+        badgeCls: 'bg-blue-50 text-[#1565c0] border-blue-200',
+        bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）',
+        howTo: 'よく水切りをしてから可燃性ごみ指定袋に入れ、収集日の朝7:30までに出してください。',
+        showBoxButton: false
+      },
+      {
+        key: 'paperWaste',
+        name: '紙くず・ティッシュ・紙パック・汚れた紙',
+        aliases: ['paper', 'tissue', '종이', '废纸', '紙くず'],
+        category: '可燃性ごみ',
+        badgeCls: 'bg-blue-50 text-[#1565c0] border-blue-200',
+        bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）',
+        howTo: '汚れた紙やティッシュ、紙パック等は可燃性ごみ指定袋へ入れてください。新聞・雑誌・段ボールは地域の集団回収や資源回収をご利用ください。',
+        showBoxButton: false
+      },
+      {
+        key: 'can',
+        name: '飲食料用の缶（ジュース缶・ビール缶・缶詰・お菓子缶）',
+        aliases: ['can', 'aluminum can', 'steel can', '캔', '易拉罐', '空き缶', '飲料缶', '缶詰'],
+        category: '飲食料用の缶',
+        badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        bag: '飲食料用のかん指定袋（透明袋に緑字・1枚42円）',
+        howTo: '中身を空にして軽く水洗いし、透明袋に緑字の指定袋に入れて収集日の朝7:30までに出してください。スプレー缶やカセットボンベは中身を使い切り火気のない風通しの良い場所で穴を開けて「その他類（黄色指定袋）」へ出してください。',
+        showBoxButton: false
+      },
+      {
+        key: 'bottle',
+        name: '飲食料用のびん（飲料びん・調味料びん・ジャムびん）',
+        aliases: ['glass bottle', 'jar', '병', '玻璃瓶', '空きびん', '飲料びん', 'ジャムびん'],
+        category: '飲食料用のびん',
+        badgeCls: 'bg-rose-50 text-red-700 border-rose-200',
+        bag: '飲食料用のびん指定袋（透明袋に赤字・1枚30円）',
+        howTo: 'キャップ（ふた）を外し、中を水洗いして透明袋に赤字の指定袋に入れてください。割れた飲食料用のびんも対象です。化粧品・薬品のびんや耐熱ガラスは「その他類（黄色指定袋）」へ出してください。',
+        showBoxButton: false
+      },
+      {
+        key: 'umbrella',
+        name: '傘（ビニール傘・折りたたみ傘）',
+        aliases: ['umbrella', '우산', '雨伞', '傘'],
+        category: 'その他類（2本以上は粗大ごみ）',
+        badgeCls: 'bg-amber-50 text-amber-800 border-amber-200',
+        bag: '1本の場合：その他類（黄色指定袋） ／ 2本以上まとめる場合：粗大ごみシール（1枚54円）',
+        howTo: '1本の場合は黄色指定袋（黄色の袋に黒文字）に入れて出せます（はみ出しても可）。2本以上束ねて出す場合は粗大ごみ扱いとなり、ごみシール（1枚54円）を貼付してください。',
+        showBoxButton: false
+      },
+      {
+        key: 'plasticWrap',
+        name: 'プラスチック製容器包装・食品トレイ・レジ袋',
+        aliases: ['plastic', 'tray', '비닐', '塑料包装', 'プラ容器包装'],
+        category: '可燃性ごみ',
+        badgeCls: 'bg-blue-50 text-[#1565c0] border-blue-200',
+        bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）',
+        howTo: '汚れを軽く落として可燃性ごみ指定袋に入れて出してください。',
+        showBoxButton: false
+      },
+      {
+        key: 'chair',
+        name: '椅子（ダイニングチェア・事務椅子・座椅子）',
+        aliases: ['chair', '의자', '椅子'],
+        category: '粗大ごみ',
+        badgeCls: 'bg-purple-50 text-purple-700 border-purple-200',
+        bag: '粗大ごみ処理シール（1枚54円）',
+        howTo: '指定袋に入らないため粗大ごみです。取扱店で「ごみシール（1枚54円）」を購入し、1点につき1枚を見やすい場所に貼って地区の粗大ごみ収集日の朝7:30までに出してください。',
+        showBoxButton: false
+      },
+      {
+        key: 'desk',
+        name: '机（学習机・事務机・テーブル）',
+        aliases: ['desk', 'table', '책상', '桌子', '机'],
+        category: '粗大ごみ',
+        badgeCls: 'bg-purple-50 text-purple-700 border-purple-200',
+        bag: '粗大ごみ処理シール（1枚54円）',
+        howTo: '指定袋に入らない大型家具は粗大ごみです。ごみシール（1枚54円）を1点につき1枚貼付して、地区の粗大ごみ収集日の朝7:30までに出してください。',
+        showBoxButton: false
+      },
+      {
+        key: 'mobileBattery',
+        name: 'モバイルバッテリー・小型充電式電池（リチウムイオン電池）',
+        aliases: ['mobile battery', 'lithium', 'charger', '보조배터리', '充电宝', 'モバイルバッテリー'],
+        category: '拠点回収（回収ボックス）',
+        badgeCls: 'bg-teal-50 text-teal-800 border-teal-200',
+        bag: '指定袋に入れない（町内5施設の回収ボックスへ投入）',
+        howTo: '火災事故防止のため、指定ごみ袋には絶対に入れないでください。端子部分をビニールテープ等で絶縁し、町内5施設の回収ボックスへ入れてください（小型充電式電池は黄色のリサイクルBOX、モバイルバッテリー本体は緑色の小型家電回収ボックスへ）。',
+        showBoxButton: true
+      },
+      {
+        key: 'dryBattery',
+        name: '乾電池（アルカリ・マンガン乾電池・ボタン電池）',
+        aliases: ['battery', 'dry cell', '건전지', '干电池', '乾電池'],
+        category: '拠点回収（回収ボックス）',
+        badgeCls: 'bg-teal-50 text-teal-800 border-teal-200',
+        bag: '指定袋に入れない（町内5施設の乾電池回収ボックスへ投入）',
+        howTo: 'プラス極とマイナス極をセロハンテープやビニールテープで絶縁し、町内5施設に設置された乾電池回収ボックスへ入れてください。',
+        showBoxButton: true
+      },
+      {
+        key: 'smallAppliance',
+        name: '使用済小型家電（スマホ・ドライヤー・ゲーム機・Alexa・コード類）',
+        aliases: ['alexa', 'smartphone', 'dryer', '소형가전', '小家电', '小型家電'],
+        category: '拠点回収ボックス / その他類',
+        badgeCls: 'bg-teal-50 text-teal-800 border-teal-200',
+        bag: '回収ボックス投入口（15cm×30cm）に入るもの：回収ボックス ／ 入らないもの：その他類（黄色指定袋）',
+        howTo: '投入口に入る小型家電は町内5施設の回収ボックスへ無料で投入できます（電池・バッテリーは取り外してください）。入らないものはその他類（黄色指定袋）へ出してください。',
+        showBoxButton: true
+      },
+      {
+        key: 'tv',
+        name: 'テレビ（TV）・冷蔵庫・洗濯機・エアコン（家電4品目）',
+        aliases: ['tv', 'television', 'refrigerator', 'washing machine', 'air conditioner', '냉장고', '电视', 'テレビ'],
+        category: '家電リサイクル法対象品（町では収集不可）',
+        badgeCls: 'bg-rose-50 text-rose-800 border-rose-200',
+        bag: '町のごみ収集では出せません（販売店または指定引取場所へ）',
+        howTo: '家電リサイクル法対象品目のため、築上町では収集できません。購入した販売店、買い替え先の販売店に引き取りを依頼するか、郵便局で家電リサイクル券を購入のうえ指定引取場所へ持ち込んでください。',
+        showBoxButton: false
+      },
+      {
+        key: 'toiletBowl',
+        name: '便器・建築廃材・タイヤ・消火器（適正処理困難物）',
+        aliases: ['toilet', 'tire', '便器'],
+        category: '町では収集できないもの（専門業者へ依頼）',
+        badgeCls: 'bg-rose-50 text-rose-800 border-rose-200',
+        bag: '町のごみ収集では出せません',
+        howTo: '便器（衛生陶器）やリフォーム廃材・タイヤ・バッテリー・消火器などは町では収集できません。購入した販売店または専門の処理業者へ引き取りを依頼してください。',
+        showBoxButton: false
+      }
+    ];
+
+    const DISTRICT_SCHEDULES = {
+      shiida_sea: [
+        { category: '可燃性ごみ', bag: '可燃性ごみ指定袋（大：青色に赤字／小：乳白色に赤字／特小：緑袋に赤字）', days: '毎週 月曜日・木曜日', badgeCls: 'bg-blue-50 text-[#1565c0] border-blue-200' },
+        { category: '飲食料用の缶', bag: '透明袋に緑字（1枚42円）', days: '第2・第4 月曜日', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+        { category: '飲食料用のびん', bag: '透明袋に赤字（1枚30円）', days: '第1・第3 月曜日', badgeCls: 'bg-rose-50 text-red-700 border-rose-200' },
+        { category: 'その他類（不燃性ごみ）', bag: '黄色指定袋（黄色の袋に黒文字）', days: '第2・第4 木曜日', badgeCls: 'bg-amber-50 text-amber-800 border-amber-200' },
+        { category: '粗大ごみ', bag: '粗大ごみ処理シール（1枚54円）', days: '第1・第3 水曜日（※1月は収集なし）', badgeCls: 'bg-purple-50 text-purple-700 border-purple-200' }
+      ],
+      shiida_mountain: [
+        { category: '可燃性ごみ', bag: '可燃性ごみ指定袋（大：青色に赤字／小：乳白色に赤字／特小：緑袋に赤字）', days: '毎週 火曜日・金曜日', badgeCls: 'bg-blue-50 text-[#1565c0] border-blue-200' },
+        { category: '飲食料用の缶', bag: '透明袋に緑字（1枚42円）', days: '第2・第4 火曜日', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+        { category: '飲食料用のびん', bag: '透明袋に赤字（1枚30円）', days: '第1・第3 火曜日', badgeCls: 'bg-rose-50 text-red-700 border-rose-200' },
+        { category: 'その他類（不燃性ごみ）', bag: '黄色指定袋（黄色の袋に黒文字）', days: '第2・第4 金曜日', badgeCls: 'bg-amber-50 text-amber-800 border-amber-200' },
+        { category: '粗大ごみ', bag: '粗大ごみ処理シール（1枚54円）', days: '第1・第2・第4 水曜日（※1月は収集なし）', badgeCls: 'bg-purple-50 text-purple-700 border-purple-200' }
+      ],
+      tsuiki: [
+        { category: '可燃性ごみ', bag: '可燃性ごみ指定袋（大：青色に赤字／小：乳白色に赤字／特小：緑袋に赤字）', days: '毎週 火曜日・金曜日', badgeCls: 'bg-blue-50 text-[#1565c0] border-blue-200' },
+        { category: '飲食料用の缶', bag: '透明袋に緑字（1枚42円）', days: '第2・第4 木曜日', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+        { category: '飲食料用のびん', bag: '透明袋に赤字（1枚30円）', days: '第1・第3 木曜日', badgeCls: 'bg-rose-50 text-red-700 border-rose-200' },
+        { category: 'その他類（不燃性ごみ）', bag: '黄色指定袋（黄色の袋に黒文字）', days: '第2・第4 月曜日', badgeCls: 'bg-amber-50 text-amber-800 border-amber-200' },
+        { category: '粗大ごみ', bag: '粗大ごみ処理シール（1枚54円）', days: '第4 水曜日（偶数月：可燃性／奇数月：不燃性）', badgeCls: 'bg-purple-50 text-purple-700 border-purple-200' }
+      ]
+    };
+
+    const COLLECTION_BOX_FACILITIES = [
+      {
+        name: '築上町役場 椎田本庁',
+        address: '福岡県築上郡築上町大字椎田891-2',
+        location: '1階 住民課・正面玄関ロビー付近',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=築上町役場+福岡県築上郡築上町椎田891-2'
+      },
+      {
+        name: '築上町役場 築城支所',
+        address: '福岡県築上郡築上町大字築城254-1',
+        location: '1階 窓口ロビー付近',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=築上町役場築城支所+福岡県築上郡築上町築城254-1'
+      },
+      {
+        name: '築上町文化会館 コマーレ',
+        address: '福岡県築上郡築上町大字椎田962-8',
+        location: '1階 エントランスロビー内',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=築上町文化会館コマーレ'
+      },
+      {
+        name: '築上町コミュニティセンター ソピア',
+        address: '福岡県築上郡築上町大字築城255-1',
+        location: '1階 玄関ロビー内',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=築上町コミュニティセンターソピア'
+      },
+      {
+        name: '築上町中央公民館',
+        address: '福岡県築上郡築上町大字椎田962-1',
+        location: '1階 ロビー入口付近',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=築上町中央公民館'
+      }
+    ];
+
+    const INSTALL_GUIDES = [
+      {
+        os: 'iphone',
+        title: 'iPhone（Safari）',
+        badge: 'iOS',
+        steps: [
+          'Safari でこのページ（CHIKUJO ECO）を開きます。',
+          '画面下の「共有」アイコン（四角から上矢印）をタップします。',
+          'メニューを下へスクロールし、「ホーム画面に追加」をタップします。',
+          '右上の「追加」をタップするとホーム画面にアプリアイコンが追加されます。'
+        ]
+      },
+      {
+        os: 'ipad',
+        title: 'iPad（Safari）',
+        badge: 'iPadOS',
+        steps: [
+          'Safari でこのページを開きます。',
+          '画面上部のアドレスバー右横にある「共有」ボタンをタップします。',
+          '「ホーム画面に追加」を選択し、「追加」をタップします。'
+        ]
+      },
+      {
+        os: 'android',
+        title: 'Android（Google Chrome）',
+        badge: 'Android',
+        steps: [
+          'Google Chrome でこのページを開きます。',
+          '右上の「⋮（メニュー）」ボタンをタップします。',
+          '「アプリをインストール」または「ホーム画面に追加」をタップします。',
+          '確認画面で「インストール（追加）」をタップするとホーム画面に追加されます。'
+        ]
+      },
+      {
+        os: 'windows',
+        title: 'Windows（Edge / Chrome）',
+        badge: 'Windows',
+        steps: [
+          'Microsoft Edge または Google Chrome でこのページを開きます。',
+          'アドレスバー右端に表示される「アプリのインストール」アイコンをクリックします。',
+          '「インストール」をクリックするとデスクトップやスタートメニューに追加されます。'
+        ]
+      },
+      {
+        os: 'mac',
+        title: 'Mac（Safari / Chrome）',
+        badge: 'macOS',
+        steps: [
+          'Safari の場合はメニューバーの「ファイル」＞「Dockに追加」をクリックします。',
+          'Google Chrome の場合はアドレスバー右端のインストールアイコンから「インストール」を選択します。'
+        ]
+      },
+      {
+        os: 'chromeos',
+        title: 'ChromeOS（Chromebook）',
+        badge: 'ChromeOS',
+        steps: [
+          'Google Chrome でこのページを開きます。',
+          'アドレスバー右端のインストールアイコン（または右上の「⋮」＞「キャスト、保存、共有」＞「ページをアプリとしてインストール」）を選択します。',
+          '「インストール」をクリックするとシェルフ（ランチャー）に追加されます。'
+        ]
+      }
+    ];
+
     const I18N = {
       ja: {
         docTitle: 'CHIKUJO ECO | 築上町ごみ分別ガイド',
         appTitle: 'CHIKUJO ECO',
+        geminiBtnLine1: 'Gemini に',
+        geminiBtnLine2: '相談',
+        geminiModalTitle: 'Gemini に相談（築上町ごみ分別AI）',
+        geminiModalSubtitle: '「Hey Gemini」と呼びかけるか、マイクボタンで音声会話できます',
         settingsBtn: '設定',
         homeLocationAlert: '位置情報の設定が未設定です。設定から「地域･住所設定」を押して「現在地から地区と住所を取得する」ボタンを押してください。',
         heroCheckSchedule: '収集曜日を確認する',
@@ -1414,9 +1636,9 @@
         searchBtn: '検索する',
         delimiterNote: '区切り例：ペットボトル、傘 / 机 ※スペース・読点・カンマ・スラッシュで複数検索できます。',
         searchPrompt: 'キーワードを入力して検索してください',
-        searchResultCount: '検索結果：{count}件が見つかりました',
-        searchNoResult: '該当する分別データが見つかりませんでした。別の表現でお試しいただくか、お問い合わせフォームより追加をご要望ください。',
-        openBoxModalBtn: '回収ボックス設置場所一覧（町内5施設）を見る',
+        searchResultCount: '検索結果：{count} 件',
+        searchNoResult: '該当するごみ分別データが見つかりませんでした。別の言い方や「Gemini に相談」でお試しください。',
+        openBoxModalBtn: '回収ボックス設置場所一覧を見る（町内5施設）',
         catTitle: '築上町の指定ごみ袋・区分',
         catSubtitle: '収集区分ごとの主なごみの例です。分別して指定袋または処理シールでお出しください。',
         catCards: ['可燃性ごみ', '飲食料用の缶', '飲食料用のびん', 'その他類', '粗大ごみ'],
@@ -1463,14 +1685,14 @@
         },
         areaGeolocateBtn: '現在地から地区と住所を取得する',
         latLngUnset: '位置情報を設定してください',
-        latLngFormat: '現在の設定座標：緯度 {lat} / 経度 {lng}（{dist}）',
+        latLngFormat: '設定済み：{dist}（緯度 {lat} / 経度 {lng}）',
         manualCoordTitle: '緯度・経度を手入力 ▾',
         manualLatPlaceholder: '緯度（例: 33.65458）',
         manualLngPlaceholder: '経度（例: 131.06065）',
         manualCoordBtn: '経度と経緯で取得する',
         scheduleHeadingFormat: '収集区分の曜日（{dist}）',
         scheduleSubheading: '通常期の収集曜日一覧です。収集日の朝7:30までに出してください。',
-        scheduleFootnoteText: '※年末年始（12月下旬〜1月上旬）は収集日程が変更になります。詳しくは左メニューの「年末年始のごみ収集」をご確認ください。',
+        scheduleFootnoteText: '※祝日も原則として通常通り収集されますが、年末年始は特別日程となります。朝7:30までにごみステーションへ出してください。',
         bagPricesTitle: '築上町指定ごみ袋の値段',
         bagPricesSubtitle: '築上町の指定ごみ袋・粗大ごみ処理シールの料金一覧表です。',
         newYearTitle: '年末年始のごみ収集日程（3地区・5品目）',
@@ -1484,10 +1706,10 @@
         notifHourUnit: '時',
         notifMinuteUnit: '分',
         notifAddBtn: '＋ 予約追加',
+        notifEmpty: '現在登録されている通知予約はありません。',
+        notifDeleteBtn: '削除',
         notifTestBtn: 'プッシュ通知のテスト通知を送信する',
         notifFootnote: '※ブラウザの通知許可を有効にすると、アプリ内バナー・チャイム音とともにOS通知にも届きます。（許可されない場合はアプリ内のみで表示されます）',
-        notifEmpty: '現在、予約されているプッシュ通知はありません。',
-        notifDeleteBtn: '削除',
         langTitle: '表示言語 / Language',
         langSubtitle: '対応している言語から選択してください（上から順に並んでいます）。',
         fontSizeTitle: '文字の大きさ',
@@ -1509,80 +1731,80 @@
         contactDesc: '分別データの追加要望や不具合のご報告は、以下のボタンから入力画面を開いて送信できます（外部サイトへ移動せずこのアプリからそのまま回答が送信されます）。',
         contactOpenBtn: 'お問い合わせ・ご意見',
         contactFormBtn: '送信する',
-        noticeModalTitle: 'お知らせ',
-        noticeHeaderSub: '利用可能なアップデートがあります。',
-        homeUpdateAlert: '右下の「アップデート確認へ移動」を押し、アップデートを実行してください。',
+        noticeModalTitle: 'アップデートのお知らせ',
+        noticeHeaderSub: '新しいバージョンが公開されています',
+        homeUpdateAlert: '新しいバージョンのアップデートが利用可能です。',
         noticeCloseBtn: '閉じる',
-        noticeGoUpdateBtn: 'アップデート確認へ移動',
-        updateCurrentVerLabel: '現在のバージョン：{ver}',
-        autoUpdateTitle: '自動アップデート',
-        autoUpdateDesc: 'ONにすると、新しいバージョンが公開された際に2〜3分待機せず自動で最新バージョンへ更新します。（初期設定：OFF）',
+        noticeGoUpdateBtn: 'アップデート画面へ',
         updatePageTitle: 'アップデート確認',
         updatePageSubtitle: 'アプリの最新バージョンを確認し、新しい更新がある場合はアップデートを実行できます。',
+        updateCurrentVerLabel: '現在のバージョン：{ver}',
         updateCheckBtn: 'アップデートを確認する',
-        releaseNotesBtn: '新機能を確認する',
         updateIdleText: '「アップデートを確認する」ボタンを押して、最新バージョンをチェックしてください。',
         updateAvailableTitle: '利用可能なアップデートがあります。',
         updateAvailableDetail: '現在 {cur} で実行中です。最新の {latest} にアップデートできます。',
         updateDoNowBtn: 'アップデートをする',
         updateNotNowBtn: '今はしない',
-        updateLatestTitle: '最新バージョン（{cur}）で実行中です。',
+        updateLatestTitle: '最新バージョン（{cur}）です。',
         updateLatestDesc: '現在お使いのアプリは最新の状態です。',
-        updateCompleteReload: '最新バージョン（{latest}）へのアップデートが完了しました！',
+        updateInProgressTitle: '最新バージョンへアップデート中...',
         siteReloadingTitle: 'サイトを更新しています…',
         siteReloadingSub: '最新バージョンとアップデート内容を反映するため自動で再読み込みします。',
-        updateInProgressTitle: '最新バージョンへアップデート中...',
+        updateCompleteReload: '最新バージョン（{latest}）へのアップデートが完了しました。',
+        autoUpdateTitle: '自動アップデート',
+        autoUpdateDesc: 'ONにすると、新しいバージョンが公開された際に2〜3分待機せず自動で最新バージョンへ更新します。（初期設定：OFF）',
+        releaseNotesBtn: '新機能を確認する',
         releaseNotesTitle: '新機能や修正内容について',
         releaseNotesBanner: '今回のアップデートで追加された新機能や修正された内容の一覧です。',
-        geminiBtnLine1: 'Gemini に',
-        geminiBtnLine2: '相談',
-        geminiModalTitle: 'Gemini に相談（築上町ごみ分別AI）',
-        geminiModalSubtitle: '「Hey Gemini」と呼びかけるか、マイクボタンで音声会話できます',
         toastSaved: '設定を保存しました'
       },
       en: {
         docTitle: 'CHIKUJO ECO | Chikujo Town Garbage Sorting Guide',
         appTitle: 'CHIKUJO ECO',
+        geminiBtnLine1: 'Ask',
+        geminiBtnLine2: 'Gemini',
+        geminiModalTitle: 'Ask Gemini (Chikujo Sorting AI)',
+        geminiModalSubtitle: 'Say "Hey Gemini" or tap the mic button for voice chat',
         settingsBtn: 'Settings',
-        homeLocationAlert: 'Location is not set. Open Settings > Area & Address and tap "Detect District & Address from Current Location".',
+        homeLocationAlert: 'Location is not set. Open Settings > Area & Address Settings and tap "Detect District & Address from Current Location".',
         heroCheckSchedule: 'Check Collection Days',
         installGuideBtn: 'How to Install App (iPhone, Android, Windows, Mac, iPad, ChromeOS)',
         searchTitle: 'Search by Garbage / Appliance Name',
-        searchSubtitle: 'Enter the item name you want to dispose of. Supports Japanese, English, Korean, and Chinese.',
-        searchPlaceholder: 'e.g. PET bottle, TV, Refrigerator, Umbrella, Chair',
+        searchSubtitle: 'Enter the item name. Supports Japanese, English, Korean, and Chinese.',
+        searchPlaceholder: 'e.g. PET bottle, TV, 냉장고, 塑料瓶, 便器, Alexa',
         searchBtn: 'Search',
-        delimiterNote: 'Example: PET bottle, Umbrella / Desk (Separate multiple keywords with space, comma, or slash)',
-        searchPrompt: 'Enter keywords to search sorting rules',
-        searchResultCount: 'Search Results: {count} item(s) found',
-        searchNoResult: 'No matching sorting rules found. Please try another keyword or contact us.',
-        openBoxModalBtn: 'View Collection Box Locations (5 Facilities in Town)',
-        catTitle: 'Chikujo Town Designated Garbage Bags & Categories',
-        catSubtitle: 'Examples of items per collection category. Sort properly and use designated bags or stickers.',
-        catCards: ['Burnable Garbage', 'Beverage/Food Cans', 'Beverage/Food Bottles', 'Other Waste', 'Oversized Garbage'],
+        delimiterNote: 'Separators: space, comma, slash to search multiple items at once.',
+        searchPrompt: 'Enter a keyword to search',
+        searchResultCount: 'Results: {count}',
+        searchNoResult: 'No matching items found. Try another keyword or ask Gemini.',
+        openBoxModalBtn: 'View Collection Box Locations (5 Facilities)',
+        catTitle: 'Designated Bags & Categories',
+        catSubtitle: 'Examples by collection category. Please use designated bags or oversized stickers.',
+        catCards: ['Burnable', 'Beverage Cans', 'Glass Bottles', 'Other / Non-burnable', 'Oversized'],
         catItems: {
           foodWaste: 'Food Waste',
           paperWaste: 'Waste Paper',
           drinkCan: 'Drink Can',
           cannedFood: 'Food Can',
-          drinkBottle: 'Glass Bottle',
+          drinkBottle: 'Drink Bottle',
           jamJar: 'Jam Jar',
           umbrella: 'Umbrella',
-          plasticWrap: 'Plastic Packaging',
+          plasticWrap: 'Plastic Wrap',
           chair: 'Chair',
           desk: 'Desk'
         },
         disclaimerTitle: 'Disclaimer',
-        disclaimerBody: 'CHIKUJO ECO is an unofficial garbage sorting guide based on Chikujo Town rules. While we strive for accuracy, please refer to the official Chikujo Town website or printed collection calendar for final confirmation.',
+        disclaimerBody: 'CHIKUJO ECO is an unofficial guide created based on Chikujo Town sorting rules and schedules. Please verify exact dates and rules on the official Chikujo Town website or calendar.',
         installTitle: 'How to Install the App',
         installBanner: 'Add the CHIKUJO ECO icon to your home screen or desktop for quick app-like access.',
         installAll: 'Show All',
         boxTitle: 'Collection Box Locations',
-        boxBanner: '*All 5 facilities below accept Small Home Appliances, Rechargeable Batteries, and Dry Cell Batteries.',
-        boxHeaders: ['Facility Name', 'Address', 'Box Location', 'Map'],
+        boxBanner: '* All 5 facilities below accept Small Home Appliances, Rechargeable Batteries, and Dry Batteries.',
+        boxHeaders: ['Facility', 'Address', 'Box Location', 'Map'],
         settingsTitle: 'Settings',
         navItems: {
           area: 'Area & Address',
-          schedule: 'Collection Schedule',
+          schedule: 'Collection Days',
           bagPrices: 'Designated Bag Prices',
           newYear: 'Year-End / New Year',
           notifications: 'Notifications',
@@ -1592,111 +1814,111 @@
           resetContact: 'Reset & Contact',
           update: 'Check for Updates'
         },
-        areaPageTitle: 'Select Your Collection Area',
-        areaPageSubtitle: 'Choose your district manually or detect automatically from your current location.',
-        districtSelectUnset: 'Please select a district (Not Set)',
+        areaPageTitle: 'Select Your Collection District',
+        areaPageSubtitle: 'Choose a district or detect automatically from current location.',
+        districtSelectUnset: 'Select a district (Not set)',
         districts: {
           shiida_sea: 'Shiida District (JR Line / Sea Side)',
           shiida_mountain: 'Shiida District (JR Line / Mountain Side)',
           tsuiki: 'Tsuiki District'
         },
         areaGeolocateBtn: 'Detect District & Address from Current Location',
-        latLngUnset: 'Please configure your location',
-        latLngFormat: 'Coordinates: Lat {lat} / Lng {lng} ({dist})',
-        manualCoordTitle: 'Enter Latitude & Longitude Manually ▾',
+        latLngUnset: 'Please set your location',
+        latLngFormat: 'Configured: {dist} (Lat {lat} / Lng {lng})',
+        manualCoordTitle: 'Enter Latitude / Longitude Manually ▾',
         manualLatPlaceholder: 'Latitude (e.g. 33.65458)',
         manualLngPlaceholder: 'Longitude (e.g. 131.06065)',
         manualCoordBtn: 'Apply Coordinates',
         scheduleHeadingFormat: 'Collection Days ({dist})',
-        scheduleSubheading: 'Regular collection days. Please put garbage out by 7:30 AM.',
-        scheduleFootnoteText: '*Schedules change during Year-End / New Year holidays. Check "Year-End / New Year" in the menu.',
-        bagPricesTitle: 'Chikujo Town Designated Garbage Bag Prices',
-        bagPricesSubtitle: 'Official prices for Chikujo Town designated garbage bags and oversized garbage stickers.',
-        newYearTitle: 'Year-End / New Year Garbage Collection (3 Districts)',
-        newYearSubtitle: 'Last collection day in December and first collection day in January.',
-        notifTitle: 'Push Notification Schedule (00:00 - 23:59)',
-        notifSubtitle: '1. Choose "Day Before" or "Same Day", 2. Set the time and add.',
+        scheduleSubheading: 'Regular collection schedule. Put garbage out by 7:30 AM.',
+        scheduleFootnoteText: '* Regular collection applies on most holidays except Year-End/New Year.',
+        bagPricesTitle: 'Chikujo Designated Garbage Bag Prices',
+        bagPricesSubtitle: 'Official price list for designated garbage bags and oversized stickers.',
+        newYearTitle: 'Year-End & New Year Collection Schedule',
+        newYearSubtitle: 'Last collection date of the year and first collection date of the new year.',
+        notifTitle: 'Push Notification Schedule (00:00–23:59)',
+        notifSubtitle: '1. Select Day Before or Same Day, 2. Set time and add.',
         notifStep1: '1. Select Notification Day',
         notifDayPrev: 'Day Before',
         notifDaySame: 'Same Day',
         notifStep2: '2. Set Notification Time',
-        notifHourUnit: 'h',
-        notifMinuteUnit: 'm',
-        notifAddBtn: '+ Add Schedule',
-        notifTestBtn: 'Send Test Push Notification',
-        notifFootnote: '*When browser notifications are allowed, alerts appear both as in-app banners and OS notifications.',
-        notifEmpty: 'No scheduled notifications yet.',
+        notifHourUnit: 'hr',
+        notifMinuteUnit: 'min',
+        notifAddBtn: '+ Add Reminder',
+        notifEmpty: 'No scheduled reminders yet.',
         notifDeleteBtn: 'Delete',
+        notifTestBtn: 'Send Test Push Notification',
+        notifFootnote: '* Enabling browser notifications sends OS alerts along with in-app banner and chime.',
         langTitle: 'Display Language',
         langSubtitle: 'Select your preferred language.',
         fontSizeTitle: 'Font Size',
-        fontSizeSubtitle: 'Choose app font size from Small, Medium, or Large.',
+        fontSizeSubtitle: 'Choose Small, Medium, or Large text size.',
         fontSizes: {
           small: { label: 'Small', desc: 'Compact view' },
           medium: { label: 'Medium', desc: 'Standard size' },
-          large: { label: 'Large', desc: 'Larger text for easy reading' }
+          large: { label: 'Large', desc: 'Larger readable text' }
         },
         licenseTitle: 'Licenses, APIs & External Services',
-        licenseSubtitle: 'Information about CHIKUJO ECO, map data, open-source libraries, and external services.',
+        licenseSubtitle: 'Data sources, libraries, and Web APIs used in CHIKUJO ECO.',
         resetTitle: 'Reset Settings',
-        resetDesc: 'Reset saved area, notification schedules, font size, and language settings.',
-        resetTriggerBtn: 'Reset All Settings',
+        resetDesc: 'Reset saved district, reminders, font size, and language settings.',
+        resetTriggerBtn: 'Reset Settings',
         resetConfirmPrompt: 'Are you sure you want to reset all settings?',
-        resetConfirmYes: 'Reset',
+        resetConfirmYes: 'Reset Now',
         resetConfirmCancel: 'Cancel',
-        contactTitle: 'Contact & Feedback',
-        contactDesc: 'Click the button below to open the inquiry & feedback form and submit directly within this app.',
+        contactTitle: 'Inquiry & Feedback',
+        contactDesc: 'Open the inquiry form below to send feedback directly without leaving the app.',
         contactOpenBtn: 'Inquiry & Feedback',
-        contactFormBtn: 'Send Feedback',
-        noticeModalTitle: 'Notice',
-        noticeHeaderSub: 'An update is available.',
-        homeUpdateAlert: 'Tap "Go to Update Check" at the bottom right to perform the update.',
+        contactFormBtn: 'Submit',
+        noticeModalTitle: 'Update Available',
+        noticeHeaderSub: 'A new version is available',
+        homeUpdateAlert: 'A new version update is available.',
         noticeCloseBtn: 'Close',
-        noticeGoUpdateBtn: 'Go to Update Check',
-        updateCurrentVerLabel: 'Current Version: {ver}',
-        autoUpdateTitle: 'Auto Update',
-        autoUpdateDesc: 'When ON, updates to the latest version immediately without waiting 2-3 minutes. (Default: OFF)',
+        noticeGoUpdateBtn: 'Go to Updates',
         updatePageTitle: 'Check for Updates',
-        updatePageSubtitle: 'Check for the latest app version and update when available.',
+        updatePageSubtitle: 'Check the latest app version and run updates.',
+        updateCurrentVerLabel: 'Current Version: {ver}',
         updateCheckBtn: 'Check for Updates',
-        releaseNotesBtn: 'View New Features',
-        updateIdleText: 'Press "Check for Updates" to check for the latest version.',
+        updateIdleText: 'Press "Check for Updates" to check the latest version.',
         updateAvailableTitle: 'An update is available.',
-        updateAvailableDetail: 'Currently running {cur}. You can update to the latest {latest}.',
+        updateAvailableDetail: 'Currently running {cur}. Update to latest {latest}.',
         updateDoNowBtn: 'Update Now',
         updateNotNowBtn: 'Not Now',
-        updateLatestTitle: 'Running the latest version ({cur}).',
+        updateLatestTitle: 'You are on the latest version ({cur}).',
         updateLatestDesc: 'Your app is up to date.',
-        updateCompleteReload: 'Updated to the latest version ({latest})!',
-        siteReloadingTitle: 'Updating the site…',
-        siteReloadingSub: 'Reloading automatically to apply the latest version and update contents.',
         updateInProgressTitle: 'Updating to latest version...',
-        releaseNotesTitle: 'What’s New & Bug Fixes',
-        releaseNotesBanner: 'List of new features and fixes included in recent updates.',
-        geminiBtnLine1: 'Ask',
-        geminiBtnLine2: 'Gemini',
-        geminiModalTitle: 'Ask Gemini (Chikujo Sorting AI)',
-        geminiModalSubtitle: 'Say "Hey Gemini" or tap the mic to talk by voice',
+        siteReloadingTitle: 'Updating site…',
+        siteReloadingSub: 'Reloading automatically to apply the latest version.',
+        updateCompleteReload: 'Updated to version {latest}.',
+        autoUpdateTitle: 'Auto Update',
+        autoUpdateDesc: 'When ON, updates automatically without waiting 2-3 minutes. (Default: OFF)',
+        releaseNotesBtn: 'View New Features',
+        releaseNotesTitle: 'What’s New & Release Notes',
+        releaseNotesBanner: 'List of new features and fixes added in updates.',
         toastSaved: 'Settings saved'
       },
       ko: {
         docTitle: 'CHIKUJO ECO | 지쿠조마치 쓰레기 분리배출 가이드',
         appTitle: 'CHIKUJO ECO',
+        geminiBtnLine1: 'Gemini에',
+        geminiBtnLine2: '상담',
+        geminiModalTitle: 'Gemini에 상담 (지쿠조마치 분리배출 AI)',
+        geminiModalSubtitle: '"Hey Gemini"라고 부르거나 마이크 버튼으로 음성 대화 가능',
         settingsBtn: '설정',
-        homeLocationAlert: '위치 정보가 설정되지 않았습니다. 설정에서 "지역・주소 설정"을 눌러 현재 위치로 설정해 주세요.',
+        homeLocationAlert: '위치 정보가 설정되지 않았습니다. 설정 > 지역・주소 설정에서 현재 위치를 설정해 주세요.',
         heroCheckSchedule: '수거 요일 확인하기',
-        installGuideBtn: '앱 설치 방법 (iPhone・Android・Windows・Mac・iPad・ChromeOS 지원)',
-        searchTitle: '쓰레기・가전제품 이름으로 검색',
-        searchSubtitle: '버릴 쓰레기 이름을 입력해 주세요. 일본어・English・한국어・中文 검색을 지원합니다.',
-        searchPlaceholder: '예: 페트병, TV, 냉장고, 우산, 의자',
+        installGuideBtn: '앱 설치 방법 (iPhone・Android・Windows・Mac・iPad・ChromeOS)',
+        searchTitle: '쓰레기・가전 이름으로 검색',
+        searchSubtitle: '버릴 품목 이름을 입력하세요. 일본어・English・한국어・中文 검색을 지원합니다.',
+        searchPlaceholder: '예: 페트병, TV, 냉장고, 塑料瓶, 便器, Alexa',
         searchBtn: '검색하기',
-        delimiterNote: '구분 예: 페트병, 우산 / 책상 ※공백・쉼표・슬래시로 복수 검색이 가능합니다.',
+        delimiterNote: '구분 예: 공백, 쉼표, 슬래시로 여러 품목을 동시에 검색할 수 있습니다.',
         searchPrompt: '키워드를 입력하여 검색해 주세요',
-        searchResultCount: '검색 결과: {count}건이 검색되었습니다',
-        searchNoResult: '일치하는 분리배출 정보가 없습니다. 다른 단어로 검색하거나 문의 폼으로 요청해 주세요.',
-        openBoxModalBtn: '수거함 설치 장소 목록(관내 5개 시설) 보기',
+        searchResultCount: '검색 결과: {count}건',
+        searchNoResult: '일치하는 항목이 없습니다. 다른 검색어나 Gemini에 상담을 이용해 주세요.',
+        openBoxModalBtn: '수거함 설치 장소 목록 보기 (관내 5개 시설)',
         catTitle: '지쿠조마치 지정 쓰레기봉투・구분',
-        catSubtitle: '수거 구분별 주요 쓰레기 예시입니다. 분리하여 지정 봉투 또는 스티커로 배출해 주세요.',
+        catSubtitle: '수거 구분별 주요 품목 예시입니다. 지정 봉투 또는 처리 스티커로 배출하세요.',
         catCards: ['가연성 쓰레기', '음식료용 캔', '음식료용 병', '기타류', '대형 쓰레기'],
         catItems: {
           foodWaste: '음식물 쓰레기',
@@ -1706,18 +1928,18 @@
           drinkBottle: '음료 병',
           jamJar: '잼 병',
           umbrella: '우산',
-          plasticWrap: '플라스틱 용기포장',
+          plasticWrap: '플라스틱 포장',
           chair: '의자',
           desk: '책상'
         },
         disclaimerTitle: '면책 조항',
-        disclaimerBody: '본 앱(CHIKUJO ECO)은 지쿠조마치 공식 분리배출 규칙을 바탕으로 제작된 비공식 안내 가이드입니다. 정확한 수거일과 배출 방법은 지쿠조마치 공식 홈페이지 또는 배포된 수거 달력을 확인해 주세요.',
+        disclaimerBody: '본 앱(CHIKUJO ECO)은 지쿠조마치 공식 분리배출 규칙을 바탕으로 제작된 비공식 안내 가이드입니다. 정확한 일정은 공식 홈페이지를 확인해 주세요.',
         installTitle: '앱 설치 방법',
-        installBanner: '스마트폰이나 PC 홈 화면에 "CHIKUJO ECO" 아이콘을 추가하여 앱처럼 바로 실행할 수 있습니다.',
+        installBanner: '스마트폰이나 PC 홈 화면에 CHIKUJO ECO 아이콘을 추가하여 앱처럼 실행할 수 있습니다.',
         installAll: '전체 보기',
         boxTitle: '수거함 설치 장소 목록',
-        boxBanner: '※아래 5개 시설 모두에서 "폐소형가전", "소형충전지", "건전지" 3종류를 수거합니다.',
-        boxHeaders: ['시설명', '소재지', '수거함 설치 장소', '지도'],
+        boxBanner: '※ 아래 5개 시설 모두 소형가전・소형충전지・건전지 수거가 가능합니다.',
+        boxHeaders: ['시설명', '주소', '설치 장소', '지도'],
         settingsTitle: '설정',
         navItems: {
           area: '지역・주소 설정',
@@ -1731,9 +1953,9 @@
           resetContact: '초기화・문의하기',
           update: '업데이트 확인'
         },
-        areaPageTitle: '거주 중인 수거 구역 선택',
-        areaPageSubtitle: '지구를 선택하거나 현재 위치에서 자동 판별할 수 있습니다.',
-        districtSelectUnset: '지구를 선택해 주세요 (미설정)',
+        areaPageTitle: '거주지 수거 구역 선택',
+        areaPageSubtitle: '지역을 선택하거나 현재 위치로 자동 판별할 수 있습니다.',
+        districtSelectUnset: '지역을 선택하세요 (미설정)',
         districts: {
           shiida_sea: '시이다 지구 (JR 연선・바다 쪽)',
           shiida_mountain: '시이다 지구 (JR 연선・산 쪽)',
@@ -1741,121 +1963,121 @@
         },
         areaGeolocateBtn: '현재 위치에서 지구와 주소 가져오기',
         latLngUnset: '위치 정보를 설정해 주세요',
-        latLngFormat: '현재 설정 좌표: 위도 {lat} / 경도 {lng} ({dist})',
+        latLngFormat: '설정됨: {dist} (위도 {lat} / 경도 {lng})',
         manualCoordTitle: '위도・경도 직접 입력 ▾',
         manualLatPlaceholder: '위도 (예: 33.65458)',
         manualLngPlaceholder: '경도 (예: 131.06065)',
-        manualCoordBtn: '위도・경도로 가져오기',
+        manualCoordBtn: '좌표로 설정하기',
         scheduleHeadingFormat: '수거 구분 요일 ({dist})',
-        scheduleSubheading: '평상시 수거 요일 목록입니다. 수거일 아침 7:30까지 배출해 주세요.',
-        scheduleFootnoteText: '※연말연시에는 수거 일정이 변경됩니다. 왼쪽 메뉴의 "연말연시 쓰레기 수거"를 확인해 주세요.',
+        scheduleSubheading: '평상시 수거 요일입니다. 수거일 오전 7:30까지 배출해 주세요.',
+        scheduleFootnoteText: '※ 공휴일도 원칙적으로 정상 수거하며 연말연시는 별도 일정이 적용됩니다.',
         bagPricesTitle: '지쿠조마치 지정 쓰레기봉투 가격',
-        bagPricesSubtitle: '지쿠조마치 지정 쓰레기봉투 및 대형 쓰레기 처리 스티커 요금표입니다.',
-        newYearTitle: '연말연시 쓰레기 수거 일정 (3개 지구・5개 품목)',
-        newYearSubtitle: '지구별 연말 최종 수거일과 연시 수거 개시일 일람표입니다.',
-        notifTitle: '푸시 알림 예약 설정 (00:00〜23:59)',
-        notifSubtitle: '① "전날" 또는 "당일"을 선택하고 ② 알림 시각을 설정해 추가해 주세요.',
-        notifStep1: '① 알림 받을 날 선택',
+        bagPricesSubtitle: '지정 쓰레기봉투 및 대형 쓰레기 처리 스티커 요금표입니다.',
+        newYearTitle: '연말연시 쓰레기 수거 일정',
+        newYearSubtitle: '지구별 연말 최종 수거일 및 연시 수거 개시일입니다.',
+        notifTitle: '푸시 알림 예약 설정 (00:00~23:59)',
+        notifSubtitle: '① 전날 또는 당일을 선택하고 ② 알림 시각을 설정해 추가하세요.',
+        notifStep1: '① 알림 날짜 선택',
         notifDayPrev: '전날',
         notifDaySame: '당일',
-        notifStep2: '② 푸시 알림 예약 시간 설정',
+        notifStep2: '② 알림 시간 설정',
         notifHourUnit: '시',
         notifMinuteUnit: '분',
         notifAddBtn: '＋ 예약 추가',
-        notifTestBtn: '푸시 알림 테스트 전송하기',
-        notifFootnote: '※브라우저 알림을 허용하면 앱 내 배너 및 알림음과 함께 OS 알림으로도 수신됩니다.',
-        notifEmpty: '현재 예약된 푸시 알림이 없습니다.',
+        notifEmpty: '등록된 알림 예약이 없습니다.',
         notifDeleteBtn: '삭제',
+        notifTestBtn: '테스트 푸시 알림 보내기',
+        notifFootnote: '※ 브라우저 알림을 허용하면 OS 알림과 함께 배너・알림음이 표시됩니다.',
         langTitle: '표시 언어 / Language',
-        langSubtitle: '지원하는 언어 중 하나를 선택해 주세요.',
+        langSubtitle: '사용할 언어를 선택해 주세요.',
         fontSizeTitle: '글자 크기',
-        fontSizeSubtitle: '앱 전체 글자 크기를 "크게・보통・작게" 중에서 선택할 수 있습니다.',
+        fontSizeSubtitle: '앱 전체 글자 크기를 대・중・소 중에서 선택할 수 있습니다.',
         fontSizes: {
-          small: { label: '작게', desc: '컴팩트하게 표시' },
-          medium: { label: '보통', desc: '표준 글자 크기' },
-          large: { label: '크게', desc: '큰 글자로 보기 쉽게 표시' }
+          small: { label: '소', desc: '작게 표시' },
+          medium: { label: '중', desc: '표준 크기' },
+          large: { label: '대', desc: '크게 보기 쉽게 표시' }
         },
         licenseTitle: '라이선스 정보・사용 API・외부 연동',
-        licenseSubtitle: '본 앱(CHIKUJO ECO)의 제공처 및 사용 중인 지도 데이터・오픈소스 라이브러리 목록입니다.',
+        licenseSubtitle: 'CHIKUJO ECO에서 사용하는 데이터 및 라이브러리 목록입니다.',
         resetTitle: '설정 초기화',
-        resetDesc: '저장된 지구 설정・예약 알림・글자 크기・언어 설정을 초기 상태로 되돌립니다.',
+        resetDesc: '저장된 지역・알림・글자 크기・언어 설정을 초기화합니다.',
         resetTriggerBtn: '설정 초기화하기',
-        resetConfirmPrompt: '정말로 모든 설정을 초기화하시겠습니까?',
+        resetConfirmPrompt: '정말 모든 설정을 초기화하시겠습니까?',
         resetConfirmYes: '초기화',
         resetConfirmCancel: '취소',
-        contactTitle: '문의하기・의견 보내기',
-        contactDesc: '아래 버튼을 눌러 문의・의견 입력 화면을 열고 앱 내에서 바로 전송할 수 있습니다.',
+        contactTitle: '문의하기・의견',
+        contactDesc: '아래 버튼을 눌러 입력 화면에서 바로 의견을 전송할 수 있습니다.',
         contactOpenBtn: '문의하기・의견',
         contactFormBtn: '전송하기',
-        noticeModalTitle: '공지사항',
-        noticeHeaderSub: '사용 가능한 업데이트가 있습니다.',
-        homeUpdateAlert: '오른쪽 아래의 "업데이트 확인으로 이동"을 눌러 업데이트를 실행해 주세요.',
+        noticeModalTitle: '업데이트 알림',
+        noticeHeaderSub: '새 버전이 공개되었습니다',
+        homeUpdateAlert: '새 버전 업데이트를 이용할 수 있습니다.',
         noticeCloseBtn: '닫기',
-        noticeGoUpdateBtn: '업데이트 확인으로 이동',
-        updateCurrentVerLabel: '현재 버전: {ver}',
-        autoUpdateTitle: '자동 업데이트',
-        autoUpdateDesc: 'ON으로 설정하면 새 버전 공개 시 2~3분 대기 없이 자동으로 최신 버전으로 업데이트됩니다. (기본값: OFF)',
+        noticeGoUpdateBtn: '업데이트 화면으로',
         updatePageTitle: '업데이트 확인',
-        updatePageSubtitle: '최신 버전을 확인하고 새 업데이트가 있을 경우 업데이트를 실행할 수 있습니다.',
+        updatePageSubtitle: '최신 버전을 확인하고 업데이트를 실행할 수 있습니다.',
+        updateCurrentVerLabel: '현재 버전: {ver}',
         updateCheckBtn: '업데이트 확인하기',
-        releaseNotesBtn: '새 기능 확인하기',
-        updateIdleText: '"업데이트 확인하기" 버튼을 눌러 최신 버전을 확인해 주세요.',
+        updateIdleText: '"업데이트 확인하기" 버튼을 눌러 최신 버전을 확인하세요.',
         updateAvailableTitle: '사용 가능한 업데이트가 있습니다.',
-        updateAvailableDetail: '현재 {cur} 버전으로 실행 중입니다. 최신 {latest} 버전으로 업데이트할 수 있습니다.',
+        updateAvailableDetail: '현재 {cur} 실행 중입니다. 최신 {latest} 버전으로 업데이트할 수 있습니다.',
         updateDoNowBtn: '업데이트 실행',
         updateNotNowBtn: '나중에 하기',
-        updateLatestTitle: '최신 버전({cur})으로 실행 중입니다.',
-        updateLatestDesc: '현재 사용 중인 앱은 최신 상태입니다.',
-        updateCompleteReload: '최신 버전({latest})으로 업데이트가 완료되었습니다!',
-        siteReloadingTitle: '사이트를 업데이트하고 있습니다…',
-        siteReloadingSub: '최신 버전과 업데이트 내용을 반영하기 위해 자동으로 새로고침합니다.',
+        updateLatestTitle: '최신 버전({cur})입니다.',
+        updateLatestDesc: '현재 최신 버전을 사용 중입니다.',
         updateInProgressTitle: '최신 버전으로 업데이트 중...',
-        releaseNotesTitle: '새 기능 및 수정 내용 안내',
-        releaseNotesBanner: '이번 업데이트에서 추가된 새 기능과 수정된 내용 목록입니다.',
-        geminiBtnLine1: 'Gemini에',
-        geminiBtnLine2: '상담',
-        geminiModalTitle: 'Gemini에 상담 (지쿠조마치 분리배출 AI)',
-        geminiModalSubtitle: '"Hey Gemini"라고 부르거나 마이크 버튼으로 음성 대화하세요',
-        toastSaved: '설정이 저장되었습니다'
+        siteReloadingTitle: '사이트를 업데이트하고 있습니다…',
+        siteReloadingSub: '최신 버전을 반영하기 위해 자동으로 다시 불러옵니다.',
+        updateCompleteReload: '최신 버전({latest}) 업데이트가 완료되었습니다.',
+        autoUpdateTitle: '자동 업데이트',
+        autoUpdateDesc: 'ON으로 설정하면 대기 시간 없이 자동으로 최신 버전으로 업데이트합니다. (기본값: OFF)',
+        releaseNotesBtn: '새 기능 확인하기',
+        releaseNotesTitle: '새 기능 및 수정 내용',
+        releaseNotesBanner: '업데이트에서 추가된 새 기능과 수정 내역입니다.',
+        toastSaved: '설정을 저장했습니다'
       },
       zh: {
         docTitle: 'CHIKUJO ECO | 筑上町垃圾分类指南',
         appTitle: 'CHIKUJO ECO',
+        geminiBtnLine1: '咨询',
+        geminiBtnLine2: 'Gemini',
+        geminiModalTitle: '咨询 Gemini（筑上町垃圾分类AI）',
+        geminiModalSubtitle: '说出“Hey Gemini”或点击麦克风按钮进行语音对话',
         settingsBtn: '设置',
-        homeLocationAlert: '尚未设置位置信息。请点击“设置”>“地区与地址设置”获取当前地区。',
+        homeLocationAlert: '尚未设置位置信息。请前往 设置 > 地区与地址设置 中获取当前位置。',
         heroCheckSchedule: '查看收集日',
         installGuideBtn: '应用安装方法（支持 iPhone・Android・Windows・Mac・iPad・ChromeOS）',
         searchTitle: '按垃圾・家电名称搜索',
-        searchSubtitle: '请输入要丢弃的垃圾名称。支持日语・English・한국어・中文搜索。',
-        searchPlaceholder: '例：塑料瓶, 电视, 冰箱, 雨伞, 椅子',
+        searchSubtitle: '请输入要丢弃的物品名称。支持日语、English、한국어、中文搜索。',
+        searchPlaceholder: '例：塑料瓶, TV, 냉장고, 塑料瓶, 便器, Alexa',
         searchBtn: '搜索',
-        delimiterNote: '分隔示例：塑料瓶、雨伞 / 桌子 ※可用空格、顿号、逗号或斜杠进行多项搜索。',
+        delimiterNote: '分隔示例：可使用空格、逗号、斜杠同时搜索多个物品。',
         searchPrompt: '请输入关键词进行搜索',
-        searchResultCount: '搜索结果：共找到 {count} 项',
-        searchNoResult: '未找到匹配的分类信息。请尝试其他关键词或通过反馈表单提交需求。',
-        openBoxModalBtn: '查看回收箱设置地点一览（町内5处设施）',
-        catTitle: '筑上町指定垃圾袋・分类',
-        catSubtitle: '各类别的常见垃圾示例。请分类后装入指定垃圾袋或贴上处理贴纸丢弃。',
-        catCards: ['可燃性垃圾', '饮料食品罐', '饮料食品玻璃瓶', '其他类', '大件垃圾'],
+        searchResultCount: '搜索结果：{count} 条',
+        searchNoResult: '未找到匹配的分类数据，请尝试其他关键词或点击“咨询 Gemini”。',
+        openBoxModalBtn: '查看回收箱设置地点（町内5处设施）',
+        catTitle: '筑上町指定垃圾袋与分类',
+        catSubtitle: '各类收集垃圾示例，请使用指定垃圾袋或大件垃圾处理贴纸投放。',
+        catCards: ['可燃性垃圾', '饮料食品罐', '饮料食品瓶', '其他类', '大件垃圾'],
         catItems: {
           foodWaste: '厨余垃圾',
-          paperWaste: '废纸屑',
+          paperWaste: '废纸',
           drinkCan: '饮料罐',
           cannedFood: '罐头盒',
           drinkBottle: '饮料瓶',
           jamJar: '果酱瓶',
           umbrella: '雨伞',
-          plasticWrap: '塑料容器包装',
+          plasticWrap: '塑料包装',
           chair: '椅子',
           desk: '桌子'
         },
         disclaimerTitle: '免责声明',
-        disclaimerBody: '本应用（CHIKUJO ECO）是根据筑上町官方垃圾分类规则制作的非官方指南。准确收集日期及丢弃规则请以筑上町官方网站或发放的收集日历为准。',
+        disclaimerBody: '本应用（CHIKUJO ECO）依据筑上町官方垃圾分类规则制作，仅供参考。准确日程请以筑上町官方网站及分发日历为准。',
         installTitle: '应用安装方法',
-        installBanner: '将“CHIKUJO ECO”图标添加到手机主屏幕或电脑桌面，即可像原生应用一样快速打开。',
+        installBanner: '将 CHIKUJO ECO 图标添加到手机主屏幕或电脑桌面，即可像应用一样快速打开。',
         installAll: '显示全部',
         boxTitle: '回收箱设置地点一览',
-        boxBanner: '※以下5处设施均可回收“废旧小型家电”、“小型充电电池”和“干电池”。',
+        boxBanner: '※ 以下5处设施均支持投放“废旧小型家电”、“小型充电电池”和“干电池”。',
         boxHeaders: ['设施名称', '地址', '回收箱位置', '地图'],
         settingsTitle: '设置',
         navItems: {
@@ -1863,394 +2085,97 @@
           schedule: '收集分类星期',
           bagPrices: '指定垃圾袋价格',
           newYear: '年末年初垃圾收集',
-          notifications: '通知',
+          notifications: '通知提醒',
           language: '语言',
           fontSize: '字体大小',
-          license: '许可证信息',
+          license: '许可与API信息',
           resetContact: '初始化与联系我们',
           update: '检查更新'
         },
         areaPageTitle: '选择您居住的收集区域',
-        areaPageSubtitle: '可手动选择地区，或根据当前位置自动判断。',
+        areaPageSubtitle: '可手动选择地区或通过当前位置自动识别。',
         districtSelectUnset: '请选择地区（未设置）',
         districts: {
-          shiida_sea: '椎田地区（JR沿线・靠海侧）',
-          shiida_mountain: '椎田地区（JR沿线・靠山侧）',
+          shiida_sea: '椎田地区（JR沿线・海侧）',
+          shiida_mountain: '椎田地区（JR沿线・山侧）',
           tsuiki: '筑城地区'
         },
-        areaGeolocateBtn: '根据当前位置获取地区与地址',
+        areaGeolocateBtn: '通过当前位置获取地区和地址',
         latLngUnset: '请设置位置信息',
-        latLngFormat: '当前设置坐标：纬度 {lat} / 经度 {lng}（{dist}）',
-        manualCoordTitle: '手动输入纬度与经度 ▾',
+        latLngFormat: '已设置：{dist}（纬度 {lat} / 经度 {lng}）',
+        manualCoordTitle: '手动输入经纬度 ▾',
         manualLatPlaceholder: '纬度（例: 33.65458）',
         manualLngPlaceholder: '经度（例: 131.06065）',
         manualCoordBtn: '按经纬度获取',
         scheduleHeadingFormat: '收集分类星期（{dist}）',
-        scheduleSubheading: '常规时期收集星期一览。请在收集日早上7:30前放置到指定地点。',
-        scheduleFootnoteText: '※年末年初收集日程将有所调整，请查看左侧菜单的“年末年初垃圾收集”。',
+        scheduleSubheading: '常规收集日一览，请在收集日早上 7:30 前投放。',
+        scheduleFootnoteText: '※ 节假日原则上照常收集，年末年初实行特别日程。',
         bagPricesTitle: '筑上町指定垃圾袋价格',
         bagPricesSubtitle: '筑上町指定垃圾袋及大件垃圾处理贴纸价格一览表。',
-        newYearTitle: '年末年初垃圾收集日程（3地区・5品类）',
-        newYearSubtitle: '各地区年末最后收集日与年初开始收集日一览表。',
+        newYearTitle: '年末年初垃圾收集日程',
+        newYearSubtitle: '各地区年末最后收集日与年初开始收集日一览。',
         notifTitle: '推送通知预约设置（00:00〜23:59）',
-        notifSubtitle: '①选择“前一天”或“当天”，②设置通知时间并点击添加。',
+        notifSubtitle: '① 选择“前一天”或“当天”，② 设置提醒时间并添加。',
         notifStep1: '① 选择通知日期',
         notifDayPrev: '前一天',
         notifDaySame: '当天',
-        notifStep2: '② 推送通知预约时间设置',
+        notifStep2: '② 设置通知时间',
         notifHourUnit: '时',
         notifMinuteUnit: '分',
         notifAddBtn: '＋ 添加预约',
-        notifTestBtn: '发送测试推送通知',
-        notifFootnote: '※开启浏览器通知权限后，将同时通过应用内横幅提示音及系统通知提醒您。',
-        notifEmpty: '当前没有已预约的推送通知。',
+        notifEmpty: '暂无已登记的通知预约。',
         notifDeleteBtn: '删除',
+        notifTestBtn: '发送测试推送通知',
+        notifFootnote: '※ 开启浏览器通知权限后，将同时发送系统通知与应用内横幅提示音。',
         langTitle: '显示语言 / Language',
-        langSubtitle: '请从支持的语言中选择。',
+        langSubtitle: '请选择您要使用的界面语言。',
         fontSizeTitle: '字体大小',
-        fontSizeSubtitle: '可从“大・中・小”中选择应用整体字体大小。',
+        fontSizeSubtitle: '可选择“大・中・小”调整全应用文字大小。',
         fontSizes: {
           small: { label: '小', desc: '紧凑显示' },
           medium: { label: '中', desc: '标准字体大小' },
-          large: { label: '大', desc: '大号字体更易阅读' }
+          large: { label: '大', desc: '大号清晰显示' }
         },
-        licenseTitle: '许可证信息・使用API・外部服务',
-        licenseSubtitle: '本应用（CHIKUJO ECO）的提供方及所使用的地图数据、开源库一览。',
-        resetTitle: '初始化设置',
-        resetDesc: '将已保存的地区设置、预约通知、字体大小和语言恢复为初始状态。',
-        resetTriggerBtn: '初始化设置',
-        resetConfirmPrompt: '确定要将所有设置恢复为初始状态吗？',
-        resetConfirmYes: '确定初始化',
+        licenseTitle: '许可信息・使用API・外部服务',
+        licenseSubtitle: 'CHIKUJO ECO 使用的数据源、开源库与 Web API 列表。',
+        resetTitle: '重置设置',
+        resetDesc: '将已保存的地区、通知预约、字体大小及语言设置恢复为默认状态。',
+        resetTriggerBtn: '重置设置',
+        resetConfirmPrompt: '确定要重置所有设置吗？',
+        resetConfirmYes: '确认重置',
         resetConfirmCancel: '取消',
         contactTitle: '联系我们・意见反馈',
-        contactDesc: '点击下方按钮打开意见反馈输入界面，无需跳转外部网页即可直接提交。',
+        contactDesc: '点击下方按钮即可在应用内直接填写并提交反馈内容。',
         contactOpenBtn: '联系我们・意见反馈',
-        contactFormBtn: '提交反馈',
-        noticeModalTitle: '通知公告',
-        noticeHeaderSub: '有可用的更新。',
-        homeUpdateAlert: '请点击右下角的“前往检查更新”执行更新。',
+        contactFormBtn: '提交',
+        noticeModalTitle: '更新提醒',
+        noticeHeaderSub: '有新版本可用',
+        homeUpdateAlert: '有新版本更新可用。',
         noticeCloseBtn: '关闭',
-        noticeGoUpdateBtn: '前往检查更新',
-        updateCurrentVerLabel: '当前版本：{ver}',
-        autoUpdateTitle: '自动更新',
-        autoUpdateDesc: '开启后，发布新版本时无需等待2〜3分钟即可自动更新至最新版本。（默认：OFF）',
+        noticeGoUpdateBtn: '前往更新页面',
         updatePageTitle: '检查更新',
-        updatePageSubtitle: '检查应用最新版本，若有新版本可执行更新。',
+        updatePageSubtitle: '检查应用最新版本并执行更新。',
+        updateCurrentVerLabel: '当前版本：{ver}',
         updateCheckBtn: '检查更新',
-        releaseNotesBtn: '查看新功能',
-        updateIdleText: '请点击“检查更新”按钮检测最新版本。',
+        updateIdleText: '点击“检查更新”按钮检查最新版本。',
         updateAvailableTitle: '有可用的更新。',
-        updateAvailableDetail: '当前正在运行 {cur}。可更新至最新 {latest}。',
+        updateAvailableDetail: '当前正在运行 {cur}，可更新至最新 {latest}。',
         updateDoNowBtn: '立即更新',
         updateNotNowBtn: '暂不更新',
-        updateLatestTitle: '当前已是最新版本（{cur}）。',
-        updateLatestDesc: '您使用的应用已是最新状态。',
-        updateCompleteReload: '已成功更新至最新版本（{latest}）！',
-        siteReloadingTitle: '正在更新网站…',
-        siteReloadingSub: '正在自动重新加载以应用最新版本和更新内容。',
+        updateLatestTitle: '已是最新版本（{cur}）。',
+        updateLatestDesc: '您当前使用的已是最新版本。',
         updateInProgressTitle: '正在更新至最新版本...',
-        releaseNotesTitle: '新功能与修复内容说明',
-        releaseNotesBanner: '本次更新新增的功能与修复内容一览。',
-        geminiBtnLine1: '咨询',
-        geminiBtnLine2: 'Gemini',
-        geminiModalTitle: '咨询 Gemini（筑上町垃圾分类AI）',
-        geminiModalSubtitle: '说出“Hey Gemini”或点击麦克风即可语音对话',
+        siteReloadingTitle: '正在更新网站…',
+        siteReloadingSub: '为应用最新版本与更新内容，正在自动重新加载。',
+        updateCompleteReload: '已成功更新至最新版本（{latest}）。',
+        autoUpdateTitle: '自动更新',
+        autoUpdateDesc: '开启后，发布新版本时无需等待 2〜3 分钟即可自动更新。（默认：OFF）',
+        releaseNotesBtn: '查看新功能',
+        releaseNotesTitle: '新功能与修复内容',
+        releaseNotesBanner: '本次更新新增的功能及修复内容一览。',
         toastSaved: '设置已保存'
       }
     };
-
-    // =========================================================
-    // 2. 地区別収集曜日・回収ボックス・インストール手順・分別データ
-    // =========================================================
-    const DISTRICT_SCHEDULES = {
-      shiida_sea: [
-        { category: '可燃性ごみ', days: '毎週 月・木曜日', bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）', badgeCls: 'bg-blue-100 text-blue-800 border-blue-200' },
-        { category: '飲食料用の缶', days: '毎週 月曜日', bag: '透明袋（緑字）※中を軽く水洗い', badgeCls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
-        { category: '飲食料用のびん', days: '毎週 月曜日', bag: '透明袋（赤字）※キャップを外し水洗い', badgeCls: 'bg-rose-100 text-rose-800 border-rose-200' },
-        { category: 'その他類', days: '毎週 木曜日', bag: '黄色指定袋（黄色の袋に黒文字）', badgeCls: 'bg-amber-100 text-amber-900 border-amber-200' },
-        { category: '粗大ごみ', days: '偶数月の第1・第3水曜日 （※行政区ごとに固定）', bag: '粗大ごみ処理シール（1枚54円）を貼付', badgeCls: 'bg-purple-100 text-purple-800 border-purple-200' },
-        { category: '資源ごみ （古紙・ダンボール・衣類）', days: '毎週 水曜日 （※晴天時のみ収集）', bag: '種類ごとにひもで十文字に縛って出す（雨天時は次回へ）', badgeCls: 'bg-teal-100 text-teal-900 border-teal-200' }
-      ],
-      shiida_mountain: [
-        { category: '可燃性ごみ', days: '毎週 火・金曜日', bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）', badgeCls: 'bg-blue-100 text-blue-800 border-blue-200' },
-        { category: '飲食料用の缶', days: '毎週 火曜日', bag: '透明袋（緑字）※中を軽く水洗い', badgeCls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
-        { category: '飲食料用のびん', days: '毎週 火曜日', bag: '透明袋（赤字）※キャップを外し水洗い', badgeCls: 'bg-rose-100 text-rose-800 border-rose-200' },
-        { category: 'その他類', days: '毎週 金曜日', bag: '黄色指定袋（黄色の袋に黒文字）', badgeCls: 'bg-amber-100 text-amber-900 border-amber-200' },
-        { category: '粗大ごみ', days: '偶数月の第1・第2・第4水曜日 （※行政区ごとに固定）', bag: '粗大ごみ処理シール（1枚54円）を貼付', badgeCls: 'bg-purple-100 text-purple-800 border-purple-200' },
-        { category: '資源ごみ （古紙・ダンボール・衣類）', days: '毎週 水曜日 （※晴天時のみ収集）', bag: '種類ごとにひもで十文字に縛って出す（雨天時は次回へ）', badgeCls: 'bg-teal-100 text-teal-900 border-teal-200' }
-      ],
-      tsuiki: [
-        { category: '可燃性ごみ', days: '毎週 火・金曜日', bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）', badgeCls: 'bg-blue-100 text-blue-800 border-blue-200' },
-        { category: '飲食料用の缶', days: '毎週 木曜日', bag: '透明袋（緑字）※中を軽く水洗い', badgeCls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
-        { category: '飲食料用のびん', days: '毎週 木曜日', bag: '透明袋（赤字）※キャップを外し水洗い', badgeCls: 'bg-rose-100 text-rose-800 border-rose-200' },
-        { category: 'その他類', days: '毎週 月曜日', bag: '黄色指定袋（黄色の袋に黒文字）', badgeCls: 'bg-amber-100 text-amber-900 border-amber-200' },
-        { category: '粗大ごみ', days: '毎月 第4水曜日 （偶数月：可燃性／奇数月：不燃性）', bag: '粗大ごみ処理シール（1枚54円）を貼付', badgeCls: 'bg-purple-100 text-purple-800 border-purple-200' },
-        { category: '資源ごみ （古紙・ダンボール・衣類）', days: '毎週 月曜日 （※晴天時のみ収集）', bag: '種類ごとにひもで十文字に縛って出す（雨天時は次回へ）', badgeCls: 'bg-teal-100 text-teal-900 border-teal-200' }
-      ]
-    };
-
-    const COLLECTION_BOX_FACILITIES = [
-      {
-        name: '築上町役場 椎田本庁',
-        address: '福岡県築上郡築上町大字椎田891番地2',
-        location: '1階 正面玄関ロビー',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=福岡県築上郡築上町大字椎田891-2'
-      },
-      {
-        name: '築城支所',
-        address: '福岡県築上郡築上町大字築城255番地',
-        location: '1階 ロビー入口付近',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=福岡県築上郡築上町大字築城255'
-      },
-      {
-        name: '文化会館コマーレ',
-        address: '福岡県築上郡築上町大字築城254番地1',
-        location: '館内ロビー入口付近',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=福岡県築上郡築上町大字築城254-1'
-      },
-      {
-        name: 'コミュニティセンター ソピア',
-        address: '福岡県築上郡築上町大字椎田962番地8',
-        location: '館内ロビー',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=福岡県築上郡築上町大字椎田962-8'
-      },
-      {
-        name: '中央公民館',
-        address: '福岡県築上郡築上町大字椎田962番地8',
-        location: '館内ロビー入口付近',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=福岡県築上郡築上町大字椎田962-8'
-      }
-    ];
-
-    const INSTALL_GUIDES = [
-      {
-        os: 'iphone',
-        title: 'iPhone（Safari）',
-        badge: 'iOS',
-        steps: [
-          'Safari でこのページを開きます。',
-          '画面下の共有ボタン（四角から上矢印のアイコン）をタップします。',
-          'メニューを下へスクロールし「ホーム画面に追加」をタップします。',
-          '右上の「追加」を押すとホーム画面にアイコンが作成されます。'
-        ]
-      },
-      {
-        os: 'ipad',
-        title: 'iPad（Safari）',
-        badge: 'iPadOS',
-        steps: [
-          'Safari でこのページを開きます。',
-          '画面右上（アドレスバー横）の共有ボタンをタップします。',
-          '「ホーム画面に追加」を選択し、「追加」をタップします。'
-        ]
-      },
-      {
-        os: 'android',
-        title: 'Android（Google Chrome）',
-        badge: 'Android',
-        steps: [
-          'Chrome でこのページを開きます。',
-          '右上のメニュー（︙）をタップします。',
-          '「アプリをインストール」または「ホーム画面に追加」をタップし、「インストール」を押します。'
-        ]
-      },
-      {
-        os: 'windows',
-        title: 'Windows（Edge / Chrome）',
-        badge: 'Windows',
-        steps: [
-          'Microsoft Edge または Google Chrome でこのページを開きます。',
-          'アドレスバー右端の「アプリをインストール」アイコン（＋または画面アイコン）をクリックします。',
-          '「インストール」を押すとデスクトップやスタートメニューに追加されます。'
-        ]
-      },
-      {
-        os: 'mac',
-        title: 'Mac（Safari / Chrome）',
-        badge: 'macOS',
-        steps: [
-          'Safari の場合は「ファイル」＞「Dockに追加」をクリックします。',
-          'Chrome の場合はアドレスバー右端のインストールアイコンまたはメニュー「保存と共有」＞「インストール」を選択します。'
-        ]
-      },
-      {
-        os: 'chromeos',
-        title: 'ChromeOS（Chromebook）',
-        badge: 'ChromeOS',
-        steps: [
-          'Chrome ブラウザで開きます。',
-          'アドレスバー右側の「インストール」アイコンをクリックすると、シェルフ（ランチャー）にアプリとして追加されます。'
-        ]
-      }
-    ];
-
-    const GARBAGE_ITEMS = [
-      {
-        key: 'petBottle',
-        name: 'ペットボトル',
-        aliases: ['ペットボトル', 'pet', 'pet bottle', 'plastic bottle', '페트병', '塑料瓶', '飲料用ペットボトル'],
-        category: '可燃性ごみ（※キャップのみ不燃性ごみ・その他類へ）',
-        badgeCls: 'bg-blue-100 text-blue-800 border-blue-300',
-        bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）※キャップはその他類指定袋（黄色袋に黒字／旧：透明袋に黄字）',
-        howTo: '【ペットボトル本体】中身を軽く水洗いして潰し、可燃性ごみ指定袋へ入れてください。 【ラベル（フィルム類）】剥がして本体と同じ可燃性ごみ指定袋へ入れてください（築上町ではフィルム・トレイ・袋類などは可燃性ごみです）。 【キャップ（ふた）】必ず本体から外し、「不燃性ごみ（その他類）」の指定袋へ入れてください。'
-      },
-      {
-        key: 'tv',
-        name: 'テレビ（ブラウン管・液晶・有機EL・プラズマ）',
-        aliases: ['テレビ', 'tv', 'television', '텔레비전', '电视', '液晶テレビ'],
-        category: '家電リサイクル法対象品目（町では収集しません）',
-        badgeCls: 'bg-rose-100 text-rose-800 border-rose-300',
-        bag: '収集不可（郵便局でリサイクル料金を支払い、家電リサイクル券を貼付）',
-        howTo: '家電リサイクル法対象品目のため、築上町のごみ収集では出せません。購入した販売店（または買い替え先の販売店）に引き取りを依頼するか、郵便局で家電リサイクル券に必要事項を記入してリサイクル料金を支払い、指定引取場所へ持ち込んでください。'
-      },
-      {
-        key: 'fridge',
-        name: '冷蔵庫・冷凍庫',
-        aliases: ['冷蔵庫', '冷凍庫', 'refrigerator', 'fridge', '냉장고', '冰箱'],
-        category: '家電リサイクル法対象品目（町では収集しません）',
-        badgeCls: 'bg-rose-100 text-rose-800 border-rose-300',
-        bag: '収集不可（家電リサイクル券が必要）',
-        howTo: '家電リサイクル法対象品目のため、町では収集しません。購入した販売店・買い替え先の店舗へ引き取りを依頼するか、郵便局でリサイクル料金を支払い指定引取場所へ搬入してください。'
-      },
-      {
-        key: 'mobileBattery',
-        name: 'モバイルバッテリー・小型充電式電池',
-        aliases: ['モバイルバッテリー', '充電池', 'リチウムイオン電池', 'mobile battery', 'power bank', 'battery', '보조배터리', '充电宝', '锂电池'],
-        category: '拠点回収（回収ボックス）',
-        badgeCls: 'bg-teal-100 text-teal-900 border-teal-300',
-        bag: '町内5施設の回収ボックスへ投入（指定袋には絶対に入れないでください）',
-        howTo: 'ごみ収集車や処理施設での火災事故防止のため、指定袋には絶対に入れないでください。端子部分をビニールテープ等で絶縁し、町内5施設（役場椎田本庁・築城支所・文化会館コマーレ・コミュニティセンターソピア・中央公民館）の回収ボックスへ入れてください（※小型充電式電池は黄色の「小型充電式電池リサイクルBOX」、モバイルバッテリーは緑色の「小型家電回収ボックス」へ。膨張・破損しているものはボックスに入れず住民生活課環境衛生係へご相談ください）。',
-        showBoxButton: true
-      },
-      {
-        key: 'umbrella',
-        name: '傘（かさ）',
-        aliases: ['傘', 'かさ', 'umbrella', '우산', '雨伞', '伞'],
-        category: '不燃性ごみ（その他類）※2本以上まとめて出す場合は粗大ごみ',
-        badgeCls: 'bg-amber-100 text-amber-900 border-amber-300',
-        bag: 'その他類指定袋（黄色の袋に黒文字／旧：透明袋に黄字）※2本以上は粗大ごみシール（1枚54円）',
-        howTo: '金属の骨と布を分解せず、そのまま「不燃性ごみ（その他類）」の指定袋に入れて出してください。なお、かさが2本以上ある場合は、ひもでくくって粗大ごみ（ごみシールを貼付）として出してください。'
-      },
-      {
-        key: 'desk',
-        name: '机（つくえ・学習机・テーブル）',
-        aliases: ['机', 'つくえ', '学習机', 'テーブル', 'desk', 'table', '책상', '桌子'],
-        category: '粗大ごみ',
-        badgeCls: 'bg-purple-100 text-purple-900 border-purple-300',
-        bag: 'ごみシール（1枚54円）を貼付',
-        howTo: '指定袋に入らない大型家具は「粗大ごみ」です。取扱店でごみシール（1枚54円）を購入し、見やすい場所に貼って収集日の朝7時30分までに所定の粗大ごみ集積所へ出してください（※学習机と椅子・袖机などを一緒に出す場合は、1点ごとにシールを1枚貼ってください）。'
-      },
-      {
-        key: 'chair',
-        name: '椅子（いす・座椅子・オフィスチェア）',
-        aliases: ['椅子', 'いす', 'イス', '座椅子', 'chair', '의자', '椅子'],
-        category: '粗大ごみ',
-        badgeCls: 'bg-purple-100 text-purple-900 border-purple-300',
-        bag: '粗大ごみ処理シール（1枚54円）を貼付',
-        howTo: '粗大ごみ処理シール（1枚54円）を1点につき1枚貼り、地区ごとの粗大ごみ収集日の朝7:30までに出してください。'
-      },
-      {
-        key: 'bottle',
-        name: '飲食料用のびん（飲料びん・調味料びん・ジャムびん）',
-        aliases: ['びん', '瓶', 'ビン', '飲料びん', '調味料びん', 'ジャムびん', 'glass bottle', 'bottle', 'jar', '유리병', '병', '玻璃瓶'],
-        category: '飲食料用のびん',
-        badgeCls: 'bg-rose-100 text-rose-800 border-rose-300',
-        bag: '透明袋に赤字（飲食料用のびん指定袋・1枚30円）',
-        howTo: '金属やプラスチックのキャップを外し（キャップは不燃性ごみ・その他類へ）、中を水洗いしてから「飲食料用のびん（透明袋に赤字）」に入れて出してください。飲食料用のびんであれば割れたものも出せます。化粧品のびん・ガラス食器・陶器などは「その他類」です（※一升びん・ビールびん・牛乳びんなどは購入した販売店へ返却してください）。'
-      },
-      {
-        key: 'can',
-        name: '飲食料用の缶（ジュース缶・ビール缶・缶詰）',
-        aliases: ['缶', 'かん', 'カン', '飲料缶', '缶詰', 'can', 'aluminum can', '캔', '易拉罐', '罐头'],
-        category: '飲食料用の缶',
-        badgeCls: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-        bag: '透明袋に緑字（飲食料用の缶指定袋）',
-        howTo: '中を軽く水洗いし、飲食用・缶詰の空き缶のみを「飲食料用の缶（透明袋に緑字）」に入れて出してください。スプレー缶や塗料缶は「その他類」です。'
-      },
-      {
-        key: 'foodWaste',
-        name: '生ごみ（野菜くず・残飯・茶がら）',
-        aliases: ['生ごみ', '生ゴミ', '野菜くず', '残飯', 'food waste', 'kitchen waste', '음식물 쓰레기', '厨余垃圾'],
-        category: '可燃性ごみ',
-        badgeCls: 'bg-blue-100 text-blue-800 border-blue-300',
-        bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）',
-        howTo: '水分をしっかり切ってから可燃性ごみ指定袋に入れて出してください。'
-      },
-      {
-        key: 'paperWaste',
-        name: '紙くず（ティッシュ・レシート・汚れのある紙）',
-        aliases: ['紙くず', '紙', 'ティッシュ', 'レシート', 'paper', 'waste paper', '종이', '废纸'],
-        category: '可燃性ごみ',
-        badgeCls: 'bg-blue-100 text-blue-800 border-blue-300',
-        bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）',
-        howTo: '新聞紙・雑誌・段ボール・紙パックは地域の資源回収（集団回収）をご利用ください。汚れのついた紙やティッシュ等は可燃性ごみ指定袋へ入れてください。'
-      },
-      {
-        key: 'plasticWrap',
-        name: 'プラスチック製容器包装（お菓子の袋・レジ袋・カップ麺容器）',
-        aliases: ['プラ容器包装', 'プラスチック', 'お菓子の袋', 'レジ袋', 'plastic', 'plastic packaging', '플라스틱', '塑料包装'],
-        category: 'その他類',
-        badgeCls: 'bg-amber-100 text-amber-900 border-amber-300',
-        bag: '黄色指定袋（黄色の袋に黒文字）',
-        howTo: '汚れを軽く拭き取るか水洗いして「その他類（黄色指定袋）」へ入れてください。（※フィルム・白色発泡トレイなどは可燃性ごみ指定袋へ）'
-      },
-      {
-        key: 'dryBattery',
-        name: '乾電池（アルカリ・マンガン・ボタン電池）',
-        aliases: ['乾電池', '電池', 'dry battery', 'battery', '건전지', '干电池'],
-        category: '拠点回収（回収ボックス）またはその他類',
-        badgeCls: 'bg-teal-100 text-teal-900 border-teal-300',
-        bag: '町内5施設の回収ボックスへ投入（または透明小袋に入れてその他類）',
-        howTo: '町内5施設の回収ボックスへ無料で投入できます。ボタン電池や充電式電池は端子にテープを貼って絶縁してください。',
-        showBoxButton: true
-      },
-      {
-        key: 'smallAppliance',
-        name: 'スマートフォン・小型家電（ドライヤー・ゲーム・Alexa等）',
-        aliases: ['スマートフォン', 'スマホ', '携帯電話', '小型家電', 'ドライヤー', 'ゲーム', 'alexa', 'スマートスピーカー', 'smartphone', '스마트폰', '智能手机', '小家电'],
-        category: '拠点回収（回収ボックス）またはその他類',
-        badgeCls: 'bg-teal-100 text-teal-900 border-teal-300',
-        bag: '投入口（30cm×15cm）に入るものは町内5施設の回収ボックスへ',
-        howTo: '個人情報を消去したうえで、町内5施設設置の小型家電回収ボックスへ投入してください。ボックスに入らない大きさのものは「その他類（黄色指定袋）」へ出せます。',
-        showBoxButton: true
-      },
-      {
-        key: 'toiletBowl',
-        name: '便器（陶器製便器・ウォシュレット本体）',
-        aliases: ['便器', 'トイレ', 'toilet', '변기', '马桶'],
-        category: '適正処理困難物（町では収集しません）',
-        badgeCls: 'bg-rose-100 text-rose-800 border-rose-300',
-        bag: '収集不可（専門業者・リフォーム業者へ依頼）',
-        howTo: '便器は町の収集では処理できないため、交換工事を行った設備業者・販売店または許可業者へ処分を依頼してください。'
-      },
-      {
-        key: 'airconWasher',
-        name: 'エアコン・洗濯機・衣類乾燥機',
-        aliases: ['エアコン', '洗濯', '衣類乾燥', 'air conditioner', 'washing machine', '에어컨', '세탁기', '空调', '洗衣机'],
-        category: '家電リサイクル法対象品目（町では収集しません）',
-        badgeCls: 'bg-rose-100 text-rose-800 border-rose-300',
-        bag: '収集不可（家電リサイクル券が必要）',
-        howTo: '家電リサイクル法対象品目のため、買い替え先の家電販売店または郵便局でリサイクル券を購入のうえ指定引取場所へ引き渡してください。'
-      }
-    ];
-
-    const QUICK_SEARCH_KEYWORDS = [
-      'ペットボトル',
-      'テレビ',
-      '冷蔵庫',
-      'モバイルバッテリー',
-      '傘',
-      '机',
-      '椅子',
-      'びん'
-    ];
-
-    // =========================================================
-    // 3. ホーム画面・ナビゲーション・モーダル開閉制御
-    // =========================================================
-    function scrollToTopHome() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
 
     function openInstallModal() {
       currentInstallOsFilter = 'all';
@@ -3401,8 +3326,30 @@
 
     function openContactFormModal() {
       const modal = document.getElementById('contactFormModal');
+      const card = document.getElementById('contactFormModalCard');
+      const header = document.getElementById('contactFormModalHeader');
+      const body = document.getElementById('contactFormModalBody');
       const msgEl = document.getElementById('contactMessageTextarea');
       const statusEl = document.getElementById('contactSubmitStatusText');
+
+      // アップデート完了（5.0以上）の場合のみフル画面レイアウト・広めの入力欄を適用し、未アップデート(4.9)時は標準ダイアログ表示を維持
+      const isV5Unlocked = isVersionFeatureUnlocked('5.0');
+      if (modal && card && header && body) {
+        if (isV5Unlocked) {
+          modal.className = 'fixed inset-0 z-[65] bg-slate-50 flex flex-col overflow-y-auto';
+          card.className = 'w-full flex-1 flex flex-col bg-slate-50';
+          header.className = 'bg-[#1565c0] text-white sticky top-0 z-30 border-b border-white/15 shrink-0 px-4 sm:px-6 h-16 flex items-center justify-between gap-3';
+          body.className = 'flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 space-y-5 bg-white sm:my-5 sm:rounded-2xl sm:border sm:border-slate-200 sm:p-7 sm:shadow-xs';
+          if (msgEl) msgEl.rows = 10;
+        } else {
+          modal.className = 'fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto';
+          card.className = 'w-full max-w-2xl bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden';
+          header.className = 'bg-[#1565c0] text-white px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 shrink-0';
+          body.className = 'p-5 sm:p-7 space-y-5';
+          if (msgEl) msgEl.rows = 6;
+        }
+      }
+
       if (statusEl) {
         statusEl.textContent = '※送信するとGoogleフォームの回答一覧へ直接記録されます。';
         statusEl.className = 'text-xs font-bold text-slate-500';
@@ -3579,19 +3526,36 @@
     // =========================================================
     const RELEASE_NOTES_HISTORY = [
       {
+        version: '5.0',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'GitHub Pages（index.html）へアップロードした際、アップデートを実行・完了する前は新機能やレイアウト変更が先に適用されないようバージョンゲート制御を強化し、アップデート完了後にフル画面お問い合わせ入力画面などの新機能が有効化されるよう改善しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Enhanced version-gating so new features and full-screen UI updates remain locked until the user executes and completes the update.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'GitHub Pages 업로드 시 업데이트를 실행・완료하기 전에는 새 기능과 전체 화면 레이아웃이 미리 반영되지 않도록 버전 제어 기능을 강화했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '强化了版本锁定机制，在执行并完成更新前不会提前应用新功能及全屏界面布局，更新完成后正式解锁。' }
+          ]
+        }
+      },
+      {
         version: '4.9',
         items: {
           ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '「お問い合わせ・ご意見」の入力画面をフル画面表示に変更し、スマートフォンやPCでも広い入力欄で快適に入力・送信できるように改善しました。' }
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '「お問い合わせ・ご意見」の入力画面のレイアウトと操作性を改善しました。' }
           ],
           en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Changed the Inquiry & Feedback screen to a full-screen layout for more comfortable typing and submission.' }
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Improved the layout and usability of the Inquiry & Feedback screen.' }
           ],
           ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '문의하기・의견 입력 화면을 전체 화면(풀스크린)으로 변경하여 더욱 편리하게 입력 및 전송할 수 있도록 개선했습니다.' }
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '문의하기・의견 입력 화면의 레이아웃과 조작성을 개선했습니다.' }
           ],
           zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '将“联系我们・意见反馈”输入界面调整为全屏显示，输入和提交更加宽敞舒适。' }
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '优化了“联系我们・意见反馈”输入界面的布局与操作体验。' }
           ]
         }
       },
