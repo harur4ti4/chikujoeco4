@@ -134,7 +134,7 @@
             <span class="text-[7px] font-extrabold leading-none tracking-tighter">ECO</span>
           </div>
           <span id="headerAppTitle" class="text-sm sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">CHIKUJO ECO</span>
-          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">4.6</span>
+          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">4.8</span>
         </button>
 
         <!-- 右側ナビゲーション（Gemini に相談 丸形カード ＋ 設定ボタン） -->
@@ -871,7 +871,7 @@
               <p id="updatePageSubtitle" class="text-xs sm:text-sm text-slate-600">アプリの最新バージョンを確認し、新しい更新がある場合はアップデートを実行できます。</p>
             </div>
             <span id="updateCurrentVersionBadge" class="px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1565c0] text-xs font-extrabold">
-              現在のバージョン：4.6
+              現在のバージョン：4.8
             </span>
           </div>
 
@@ -983,34 +983,95 @@
 
           <div class="space-y-2">
             <h3 id="contactPageTitle" class="text-lg sm:text-xl font-extrabold text-[#1565c0]">お問い合わせ・ご意見</h3>
-            <p id="contactPageSubtitle" class="text-xs sm:text-sm text-slate-600">分別データの追加要望や不具合のご報告は、以下のフォームより直接送信できます（外部サイトへ移動せずこのアプリからそのまま回答が送信されます）。</p>
-            <div class="pt-2 space-y-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5">
-              <div class="space-y-1">
-                <label for="contactMessageTextarea" id="contactMessageLabel" class="block text-xs sm:text-sm font-extrabold text-slate-800">お問い合わせ・ご意見内容 <span class="text-rose-600">*</span></label>
-                <textarea
-                  id="contactMessageTextarea"
-                  rows="4"
-                  placeholder="例：「〇〇」の分別区分を追加してほしい／画面の表示についてなど"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]"
-                ></textarea>
-              </div>
-              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
-                <p id="contactSubmitStatusText" class="text-xs font-bold text-slate-500">※送信するとGoogleフォームの回答一覧へ直接記録されます。</p>
-                <button
-                  id="contactDirectSubmitBtn"
-                  type="button"
-                  onclick="submitInAppContactForm()"
-                  class="px-6 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer shrink-0 ml-auto"
-                >
-                  送信する
-                </button>
-              </div>
+            <p id="contactPageSubtitle" class="text-xs sm:text-sm text-slate-600">分別データの追加要望や不具合のご報告は、以下のボタンから入力画面を開いて送信できます（外部サイトへ移動せずこのアプリからそのまま回答が送信されます）。</p>
+            <div class="pt-1">
+              <button
+                id="openContactFormModalBtn"
+                type="button"
+                onclick="openContactFormModal()"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                <span id="openContactFormModalBtnText">お問い合わせ・ご意見</span>
+              </button>
             </div>
-            <!-- Googleフォーム直接POST用（非表示iframe） -->
-            <iframe name="googleFormSilentTarget" id="googleFormSilentTarget" class="hidden" title="Google Form Submit Target"></iframe>
           </div>
         </section>
       </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- モーダル7：お問い合わせ・ご意見入力画面（フル画面） -->
+  <!-- ========================================================= -->
+  <div id="contactFormModal" class="hidden fixed inset-0 z-[65] bg-slate-50 flex flex-col overflow-y-auto">
+    <!-- ヘッダー -->
+    <header class="bg-[#1565c0] text-white sticky top-0 z-30 border-b border-white/15 shrink-0">
+      <div class="w-full px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <h2 id="contactModalTitle" class="text-base sm:text-lg font-extrabold tracking-tight truncate">お問い合わせ・ご意見</h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeContactFormModal()"
+          aria-label="閉じる"
+          class="w-9 h-9 rounded-full border border-white/50 hover:bg-white/15 flex items-center justify-center shrink-0 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 入力フォーム本体 -->
+    <div class="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 space-y-5">
+      <div class="rounded-2xl border border-blue-200 bg-blue-50/80 p-4 text-xs sm:text-sm font-bold text-[#1565c0] leading-relaxed">
+        <p id="contactModalDesc">
+          分別データの追加要望や不具合のご報告などを入力してください。送信ボタンを押すと Google フォームの回答欄へ直接記録されます。
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-5">
+        <div class="space-y-2">
+          <label for="contactMessageTextarea" id="contactMessageLabel" class="block text-sm sm:text-base font-extrabold text-slate-900">お問い合わせ・ご意見内容 <span class="text-rose-600">*</span></label>
+          <textarea
+            id="contactMessageTextarea"
+            rows="9"
+            placeholder="例：「〇〇」の分別区分を追加してほしい／画面の表示についてなど"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-3.5 text-sm sm:text-base font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]"
+          ></textarea>
+        </div>
+
+        <p id="contactSubmitStatusText" class="text-xs sm:text-sm font-bold text-slate-500">※送信するとGoogleフォームの回答一覧へ直接記録されます。</p>
+
+        <div class="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-slate-100">
+          <button
+            id="contactModalCancelBtn"
+            type="button"
+            onclick="closeContactFormModal()"
+            class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+          >
+            閉じる
+          </button>
+          <button
+            id="contactDirectSubmitBtn"
+            type="button"
+            onclick="submitInAppContactForm()"
+            class="px-7 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
+          >
+            送信する
+          </button>
+        </div>
+      </div>
+
+      <!-- Googleフォーム直接POST用（非表示iframe） -->
+      <iframe name="googleFormSilentTarget" id="googleFormSilentTarget" class="hidden" title="Google Form Submit Target"></iframe>
     </div>
   </div>
 
@@ -1305,15 +1366,15 @@
       NOTIFS: 'chikujo_eco_notifs_v2',
       LANG: 'chikujo_eco_lang_v2',
       FONT_SIZE: 'chikujo_eco_fontsize_v2',
-      APP_VERSION: 'chikujo_eco_app_version_v47',
+      APP_VERSION: 'chikujo_eco_app_version_v49',
       AUTO_UPDATE: 'chikujo_eco_auto_update_v3',
       CONTACT_RESPONSE_COUNT: 'chikujo_eco_contact_response_count_v1'
     };
 
-    // 前バージョン(4.6) と 最新バージョン(4.7)
-    // プレビュー画面・GitHub Pages共にアップデートを実行・完了するまで旧バージョン(4.6)の状態を維持
-    const BASE_APP_VERSION = '4.6';
-    const APP_VERSION = '4.7';
+    // 前バージョン(4.8) と 最新バージョン(4.9)
+    // プレビュー画面・GitHub Pages共にアップデートを実行・完了するまで旧バージョン(4.8)の状態を維持
+    const BASE_APP_VERSION = '4.8';
+    const APP_VERSION = '4.9';
     let latestAppVersion = APP_VERSION;
     let currentAppVersion = BASE_APP_VERSION;
     let contactResponseCount = 0;
@@ -1445,7 +1506,8 @@
         resetConfirmYes: '初期化する',
         resetConfirmCancel: 'キャンセル',
         contactTitle: 'お問い合わせ・ご意見',
-        contactDesc: '分別データの追加要望や不具合のご報告は、以下のフォームより直接送信できます（外部サイトへ移動せずこのアプリからそのまま回答が送信されます）。',
+        contactDesc: '分別データの追加要望や不具合のご報告は、以下のボタンから入力画面を開いて送信できます（外部サイトへ移動せずこのアプリからそのまま回答が送信されます）。',
+        contactOpenBtn: 'お問い合わせ・ご意見',
         contactFormBtn: '送信する',
         noticeModalTitle: 'お知らせ',
         noticeHeaderSub: '利用可能なアップデートがあります。',
@@ -1583,7 +1645,8 @@
         resetConfirmYes: 'Reset',
         resetConfirmCancel: 'Cancel',
         contactTitle: 'Contact & Feedback',
-        contactDesc: 'Submit sorting data requests or bug reports directly within this app (automatically sent to Google Forms responses).',
+        contactDesc: 'Click the button below to open the inquiry & feedback form and submit directly within this app.',
+        contactOpenBtn: 'Inquiry & Feedback',
         contactFormBtn: 'Send Feedback',
         noticeModalTitle: 'Notice',
         noticeHeaderSub: 'An update is available.',
@@ -1721,7 +1784,8 @@
         resetConfirmYes: '초기화',
         resetConfirmCancel: '취소',
         contactTitle: '문의하기・의견 보내기',
-        contactDesc: '분리배출 데이터 추가 요청이나 오류 제보를 외부 사이트 이동 없이 앱 내에서 바로 전송할 수 있습니다.',
+        contactDesc: '아래 버튼을 눌러 문의・의견 입력 화면을 열고 앱 내에서 바로 전송할 수 있습니다.',
+        contactOpenBtn: '문의하기・의견',
         contactFormBtn: '전송하기',
         noticeModalTitle: '공지사항',
         noticeHeaderSub: '사용 가능한 업데이트가 있습니다.',
@@ -1859,7 +1923,8 @@
         resetConfirmYes: '确定初始化',
         resetConfirmCancel: '取消',
         contactTitle: '联系我们・意见反馈',
-        contactDesc: '无需跳转外部网页，可直接在应用内填写并提交垃圾分类需求或意见反馈。',
+        contactDesc: '点击下方按钮打开意见反馈输入界面，无需跳转外部网页即可直接提交。',
+        contactOpenBtn: '联系我们・意见反馈',
         contactFormBtn: '提交反馈',
         noticeModalTitle: '通知公告',
         noticeHeaderSub: '有可用的更新。',
@@ -3334,6 +3399,25 @@
       if (bar) bar.classList.add('hidden');
     }
 
+    function openContactFormModal() {
+      const modal = document.getElementById('contactFormModal');
+      const msgEl = document.getElementById('contactMessageTextarea');
+      const statusEl = document.getElementById('contactSubmitStatusText');
+      if (statusEl) {
+        statusEl.textContent = '※送信するとGoogleフォームの回答一覧へ直接記録されます。';
+        statusEl.className = 'text-xs font-bold text-slate-500';
+      }
+      if (modal) modal.classList.remove('hidden');
+      if (msgEl) {
+        setTimeout(() => msgEl.focus(), 100);
+      }
+    }
+
+    function closeContactFormModal() {
+      const modal = document.getElementById('contactFormModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
     const GOOGLE_FORM_PUBLIC_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ';
     const GOOGLE_FORM_ENTRY_ID = 'entry.821759365';
 
@@ -3441,6 +3525,9 @@
           statusEl.className = 'text-xs font-extrabold text-emerald-700';
         }
         showToast('お問い合わせ・ご意見内容を送信しました！');
+        setTimeout(() => {
+          closeContactFormModal();
+        }, 900);
       } catch (e) {
         if (statusEl) {
           statusEl.textContent = '送信処理を実行しました。ご協力ありがとうございます。';
@@ -3491,6 +3578,40 @@
     // 10. お知らせ画面・手動/自動アップデート確認＆新機能案内画面制御
     // =========================================================
     const RELEASE_NOTES_HISTORY = [
+      {
+        version: '4.9',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '「お問い合わせ・ご意見」の入力画面をフル画面表示に変更し、スマートフォンやPCでも広い入力欄で快適に入力・送信できるように改善しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Changed the Inquiry & Feedback screen to a full-screen layout for more comfortable typing and submission.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '문의하기・의견 입력 화면을 전체 화면(풀스크린)으로 변경하여 더욱 편리하게 입력 및 전송할 수 있도록 개선했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '将“联系我们・意见反馈”输入界面调整为全屏显示，输入和提交更加宽敞舒适。' }
+          ]
+        }
+      },
+      {
+        version: '4.8',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '「初期化・お問い合わせ」画面に「お問い合わせ・ご意見」ボタンを配置し、クリックすると専用のお問い合わせ・ご意見入力画面が開いて記入・送信できるように改善しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Added an "Inquiry & Feedback" button in Reset & Contact that opens a dedicated input dialog when clicked.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '초기화・문의하기 화면에 "문의하기・의견" 버튼을 배치하여 클릭 시 전용 입력 화면이 열리도록 개선했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '在“初始化与联系我们”页面中设置了“联系我们・意见反馈”按钮，点击后打开专用输入窗口进行填写和提交。' }
+          ]
+        }
+      },
       {
         version: '4.7',
         items: {
@@ -4814,6 +4935,8 @@
       setText('resetConfirmCancelBtn', t.resetConfirmCancel);
       setText('contactPageTitle', t.contactTitle);
       setText('contactPageSubtitle', t.contactDesc);
+      setText('openContactFormModalBtnText', t.contactOpenBtn);
+      setText('contactModalTitle', t.contactOpenBtn);
       setText('contactDirectSubmitBtn', t.contactFormBtn);
 
       setText('updateNoticeModalTitle', t.noticeModalTitle);
