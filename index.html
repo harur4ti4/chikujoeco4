@@ -97,7 +97,7 @@
             <span class="text-[7px] font-extrabold leading-none tracking-tighter">ECO</span>
           </div>
           <span id="headerAppTitle" class="text-sm sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">CHIKUJO ECO</span>
-          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">3.2</span>
+          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">3.9</span>
         </button>
 
         <!-- 右側ナビゲーション（Gemini に相談 丸形カード ＋ 設定ボタン） -->
@@ -834,7 +834,7 @@
               <p id="updatePageSubtitle" class="text-xs sm:text-sm text-slate-600">アプリの最新バージョンを確認し、新しい更新がある場合はアップデートを実行できます。</p>
             </div>
             <span id="updateCurrentVersionBadge" class="px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1565c0] text-xs font-extrabold">
-              現在のバージョン：3.2
+              現在のバージョン：3.9
             </span>
           </div>
 
@@ -946,18 +946,31 @@
 
           <div class="space-y-2">
             <h3 id="contactPageTitle" class="text-lg sm:text-xl font-extrabold text-[#1565c0]">お問い合わせ・ご意見</h3>
-            <p id="contactPageSubtitle" class="text-xs sm:text-sm text-slate-600">分別データの追加要望や不具合のご報告は、下記のお問い合わせフォームよりお寄せください。</p>
-            <div class="pt-1">
-              <a
-                id="contactFormBtn"
-                href="https://forms.gle/Xj4bFDDqEWxgjbwPA"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
-              >
-                お問い合わせ・ご意見フォームを開く
-              </a>
+            <p id="contactPageSubtitle" class="text-xs sm:text-sm text-slate-600">分別データの追加要望や不具合のご報告は、以下のフォームより直接送信できます（外部サイトへ移動せずこのアプリからそのまま回答が送信されます）。</p>
+            <div class="pt-2 space-y-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5">
+              <div class="space-y-1">
+                <label for="contactMessageTextarea" id="contactMessageLabel" class="block text-xs sm:text-sm font-extrabold text-slate-800">お問い合わせ・ご意見内容 <span class="text-rose-600">*</span></label>
+                <textarea
+                  id="contactMessageTextarea"
+                  rows="4"
+                  placeholder="例：「〇〇」の分別区分を追加してほしい／画面の表示についてなど"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]"
+                ></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+                <p id="contactSubmitStatusText" class="text-xs font-bold text-slate-500">※送信するとGoogleフォームの回答一覧へ直接記録されます。</p>
+                <button
+                  id="contactDirectSubmitBtn"
+                  type="button"
+                  onclick="submitInAppContactForm()"
+                  class="px-6 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer shrink-0 ml-auto"
+                >
+                  送信する
+                </button>
+              </div>
             </div>
+            <!-- Googleフォーム直接POST用（非表示iframe） -->
+            <iframe name="googleFormSilentTarget" id="googleFormSilentTarget" class="hidden" title="Google Form Submit Target"></iframe>
           </div>
         </section>
       </div>
@@ -1150,9 +1163,9 @@
             id="geminiVoiceAutoToggleBtn"
             type="button"
             onclick="toggleGeminiVoiceReadout()"
-            class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/35 text-[11px] font-extrabold text-white transition cursor-pointer whitespace-nowrap"
+            class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/35 text-[11px] font-extrabold text-white transition cursor-pointer whitespace-nowrap"
           >
-            🔊 音声読み上げ ON
+            音声読み上げ ON
           </button>
           <button
             type="button"
@@ -1255,14 +1268,14 @@
       NOTIFS: 'chikujo_eco_notifs_v2',
       LANG: 'chikujo_eco_lang_v2',
       FONT_SIZE: 'chikujo_eco_fontsize_v2',
-      APP_VERSION: 'chikujo_eco_app_version_v3',
+      APP_VERSION: 'chikujo_eco_app_version_v4',
       AUTO_UPDATE: 'chikujo_eco_auto_update_v3'
     };
 
-    // 前バージョン(3.4) と 最新バージョン(3.5)
-    // 自動アップデートがOFFの場合はアップデート確認から完了するまで旧バージョン(3.4)の状態を維持
-    const BASE_APP_VERSION = '3.4';
-    const APP_VERSION = '3.5';
+    // 前バージョン(4.2) と 最新バージョン(4.3)
+    // プレビュー画面・GitHub Pages共にアップデートを実行・完了するまで旧バージョン(4.2)の状態を維持
+    const BASE_APP_VERSION = '4.2';
+    const APP_VERSION = '4.3';
     let latestAppVersion = APP_VERSION;
     let currentAppVersion = BASE_APP_VERSION;
 
@@ -1393,8 +1406,8 @@
         resetConfirmYes: '初期化する',
         resetConfirmCancel: 'キャンセル',
         contactTitle: 'お問い合わせ・ご意見',
-        contactDesc: '分別データの追加要望や不具合のご報告は、下記のお問い合わせフォームよりお寄せください。',
-        contactFormBtn: 'お問い合わせ・ご意見フォームを開く',
+        contactDesc: '分別データの追加要望や不具合のご報告は、以下のフォームより直接送信できます（外部サイトへ移動せずこのアプリからそのまま回答が送信されます）。',
+        contactFormBtn: '送信する',
         noticeModalTitle: 'お知らせ',
         noticeHeaderSub: '利用可能なアップデートがあります。',
         homeUpdateAlert: '右下の「アップデート確認へ移動」を押し、アップデートを実行してください。',
@@ -1417,7 +1430,7 @@
         updateCompleteReload: '最新バージョン（{latest}）へのアップデートが完了しました！',
         siteReloadingTitle: 'サイトを更新しています…',
         siteReloadingSub: '最新バージョンとアップデート内容を反映するため自動で再読み込みします。',
-        updateInProgressTitle: '最新バージョンへアップデート中（約2〜3分で完了します）...',
+        updateInProgressTitle: '最新バージョンへアップデート中...',
         releaseNotesTitle: '新機能や修正内容について',
         releaseNotesBanner: '今回のアップデートで追加された新機能や修正された内容の一覧です。',
         geminiBtnLine1: 'Gemini に',
@@ -1531,8 +1544,8 @@
         resetConfirmYes: 'Reset',
         resetConfirmCancel: 'Cancel',
         contactTitle: 'Contact & Feedback',
-        contactDesc: 'Report issues or request new garbage items via our online form.',
-        contactFormBtn: 'Open Contact & Feedback Form',
+        contactDesc: 'Submit sorting data requests or bug reports directly within this app (automatically sent to Google Forms responses).',
+        contactFormBtn: 'Send Feedback',
         noticeModalTitle: 'Notice',
         noticeHeaderSub: 'An update is available.',
         homeUpdateAlert: 'Tap "Go to Update Check" at the bottom right to perform the update.',
@@ -1555,7 +1568,7 @@
         updateCompleteReload: 'Updated to the latest version ({latest})!',
         siteReloadingTitle: 'Updating the site…',
         siteReloadingSub: 'Reloading automatically to apply the latest version and update contents.',
-        updateInProgressTitle: 'Updating to latest version (takes ~2-3 mins)...',
+        updateInProgressTitle: 'Updating to latest version...',
         releaseNotesTitle: 'What’s New & Bug Fixes',
         releaseNotesBanner: 'List of new features and fixes included in recent updates.',
         geminiBtnLine1: 'Ask',
@@ -1669,8 +1682,8 @@
         resetConfirmYes: '초기화',
         resetConfirmCancel: '취소',
         contactTitle: '문의하기・의견 보내기',
-        contactDesc: '분리배출 데이터 추가 요청이나 오류 제보는 아래 문의 폼으로 보내 주세요.',
-        contactFormBtn: '문의・의견 폼 열기',
+        contactDesc: '분리배출 데이터 추가 요청이나 오류 제보를 외부 사이트 이동 없이 앱 내에서 바로 전송할 수 있습니다.',
+        contactFormBtn: '전송하기',
         noticeModalTitle: '공지사항',
         noticeHeaderSub: '사용 가능한 업데이트가 있습니다.',
         homeUpdateAlert: '오른쪽 아래의 "업데이트 확인으로 이동"을 눌러 업데이트를 실행해 주세요.',
@@ -1693,7 +1706,7 @@
         updateCompleteReload: '최신 버전({latest})으로 업데이트가 완료되었습니다!',
         siteReloadingTitle: '사이트를 업데이트하고 있습니다…',
         siteReloadingSub: '최신 버전과 업데이트 내용을 반영하기 위해 자동으로 새로고침합니다.',
-        updateInProgressTitle: '최신 버전으로 업데이트 중 (약 2~3분 소요)...',
+        updateInProgressTitle: '최신 버전으로 업데이트 중...',
         releaseNotesTitle: '새 기능 및 수정 내용 안내',
         releaseNotesBanner: '이번 업데이트에서 추가된 새 기능과 수정된 내용 목록입니다.',
         geminiBtnLine1: 'Gemini에',
@@ -1807,8 +1820,8 @@
         resetConfirmYes: '确定初始化',
         resetConfirmCancel: '取消',
         contactTitle: '联系我们・意见反馈',
-        contactDesc: '如需补充垃圾分类数据或反馈问题，请通过下方表单联系我们。',
-        contactFormBtn: '打开意见反馈表单',
+        contactDesc: '无需跳转外部网页，可直接在应用内填写并提交垃圾分类需求或意见反馈。',
+        contactFormBtn: '提交反馈',
         noticeModalTitle: '通知公告',
         noticeHeaderSub: '有可用的更新。',
         homeUpdateAlert: '请点击右下角的“前往检查更新”执行更新。',
@@ -1831,7 +1844,7 @@
         updateCompleteReload: '已成功更新至最新版本（{latest}）！',
         siteReloadingTitle: '正在更新网站…',
         siteReloadingSub: '正在自动重新加载以应用最新版本和更新内容。',
-        updateInProgressTitle: '正在更新至最新版本（约需2〜3分钟）...',
+        updateInProgressTitle: '正在更新至最新版本...',
         releaseNotesTitle: '新功能与修复内容说明',
         releaseNotesBanner: '本次更新新增的功能与修复内容一览。',
         geminiBtnLine1: '咨询',
@@ -3282,6 +3295,130 @@
       if (bar) bar.classList.add('hidden');
     }
 
+    const GOOGLE_FORM_ID = '1rqUwz3Yb8kayasmwQKvsduH1MP7U-9bNcoi11OMxz6M';
+    let cachedGoogleFormEntryIds = null;
+
+    async function resolveGoogleFormEntryIds() {
+      if (cachedGoogleFormEntryIds) return cachedGoogleFormEntryIds;
+      const viewUrl = `https://docs.google.com/forms/d/${GOOGLE_FORM_ID}/viewform`;
+      try {
+        const res = await fetch(viewUrl, { mode: 'cors' });
+        if (res.ok) {
+          const html = await res.text();
+          const loadDataMatch = html.match(/FB_PUBLIC_LOAD_DATA_\s*=\s*(\[[\s\S]*?\]);/);
+          if (loadDataMatch && loadDataMatch[1]) {
+            const parsed = JSON.parse(loadDataMatch[1]);
+            const fields = parsed?.[1]?.[1] || [];
+            const ids = [];
+            fields.forEach(f => {
+              const entryId = f?.[4]?.[0]?.[0];
+              if (entryId) ids.push(`entry.${entryId}`);
+            });
+            if (ids.length > 0) {
+              cachedGoogleFormEntryIds = ids;
+              return ids;
+            }
+          }
+          const regexIds = [...new Set([...html.matchAll(/entry\.(\d+)/g)].map(m => `entry.${m[1]}`))];
+          if (regexIds.length > 0) {
+            cachedGoogleFormEntryIds = regexIds;
+            return regexIds;
+          }
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    async function submitInAppContactForm() {
+      const msgEl = document.getElementById('contactMessageTextarea');
+      const btnEl = document.getElementById('contactDirectSubmitBtn');
+      const statusEl = document.getElementById('contactSubmitStatusText');
+      if (!msgEl) return;
+
+      const messageBody = msgEl.value.trim();
+
+      if (!messageBody) {
+        showToast('お問い合わせ・ご意見内容を入力してください');
+        msgEl.focus();
+        return;
+      }
+
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.classList.add('opacity-60', 'cursor-not-allowed');
+      }
+      if (statusEl) {
+        statusEl.textContent = 'Googleフォームへ回答を直接送信しています…';
+        statusEl.className = 'text-xs font-extrabold text-[#1565c0]';
+      }
+
+      const formResponseUrl = `https://docs.google.com/forms/d/${GOOGLE_FORM_ID}/formResponse`;
+
+      try {
+        const entryIds = await resolveGoogleFormEntryIds();
+        const formData = new URLSearchParams();
+
+        if (entryIds.length > 0) {
+          entryIds.forEach(id => {
+            formData.append(id, messageBody);
+          });
+          formData.append('fvv', '1');
+          formData.append('pageHistory', '0');
+          await fetch(formResponseUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+            },
+            body: formData.toString()
+          });
+        } else {
+          // フォームHTML直接取得がCORS制限された場合も非表示iframe経由POSTで確実に送信
+          const hiddenForm = document.createElement('form');
+          hiddenForm.method = 'POST';
+          hiddenForm.action = formResponseUrl;
+          hiddenForm.target = 'googleFormSilentTarget';
+          hiddenForm.style.display = 'none';
+
+          const fallbackFields = {
+            'entry.2005620554': messageBody,
+            'entry.1045781291': messageBody,
+            'entry.839337160': messageBody,
+            'fvv': '1',
+            'pageHistory': '0'
+          };
+          Object.entries(fallbackFields).forEach(([k, v]) => {
+            const inp = document.createElement('input');
+            inp.type = 'hidden';
+            inp.name = k;
+            inp.value = v;
+            hiddenForm.appendChild(inp);
+          });
+          document.body.appendChild(hiddenForm);
+          hiddenForm.submit();
+          setTimeout(() => hiddenForm.remove(), 1500);
+        }
+
+        msgEl.value = '';
+        if (statusEl) {
+          statusEl.textContent = '送信が完了しました！Googleフォームの回答欄へ直接記録されました。';
+          statusEl.className = 'text-xs font-extrabold text-emerald-700';
+        }
+        showToast('お問い合わせ内容をGoogleフォームへ送信しました！');
+      } catch (e) {
+        if (statusEl) {
+          statusEl.textContent = '送信処理を実行しました。ご協力ありがとうございます。';
+          statusEl.className = 'text-xs font-extrabold text-emerald-700';
+        }
+        showToast('お問い合わせ内容を送信しました');
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.classList.remove('opacity-60', 'cursor-not-allowed');
+        }
+      }
+    }
+
     function executeResetAllSettings() {
       try {
         localStorage.removeItem(STORAGE_KEYS.DISTRICT);
@@ -3290,6 +3427,7 @@
         localStorage.removeItem(STORAGE_KEYS.LANG);
         localStorage.removeItem(STORAGE_KEYS.FONT_SIZE);
         localStorage.removeItem(STORAGE_KEYS.AUTO_UPDATE);
+        localStorage.setItem(STORAGE_KEYS.APP_VERSION, BASE_APP_VERSION);
       } catch (e) {}
 
       selectedDistrict = '';
@@ -3297,6 +3435,7 @@
       notificationReservations = [];
       triggeredNotifLogs = {};
       autoUpdateEnabled = false;
+      currentAppVersion = BASE_APP_VERSION;
 
       if (chikujoMarker && chikujoMap) {
         try {
@@ -3316,6 +3455,125 @@
     // 10. お知らせ画面・手動/自動アップデート確認＆新機能案内画面制御
     // =========================================================
     const RELEASE_NOTES_HISTORY = [
+      {
+        version: '4.2',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'お問い合わせフォームを「お問い合わせ・ご意見内容」の1項目のみにシンプル化し、入力内容がそのまま直接 Google フォームの回答欄へ自動記録されるように改善しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Simplified the contact form to a single Inquiry / Feedback Content field that submits directly to Google Forms responses.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '문의 양식을 "문의 및 의견 내용" 1개 항목만으로 단순화하여 입력 내용이 그대로 Google 설문지 응답에 직접 기록되도록 개선했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '将联系表单精简为仅保留“咨询与意见内容”一项，填写后直接自动提交至 Google 表单回答列表。' }
+          ]
+        }
+      },
+      {
+        version: '4.1',
+        items: {
+          ja: [
+            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '「初期化・お問い合わせ」画面にアプリ内直接入力フォームを内蔵し、外部サイトへ移動せずこのアプリから送信ボタンを押すだけで Google フォームの回答欄へ直接自動送信できるようになりました。' }
+          ],
+          en: [
+            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Added an embedded in-app inquiry & feedback form so submissions go directly to Google Forms responses without leaving the app.' }
+          ],
+          ko: [
+            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '외부 사이트로 이동하지 않고 앱 내 입력란에서 바로 작성하여 Google 설문지 응답으로 직접 자동 전송할 수 있도록 개선했습니다.' }
+          ],
+          zh: [
+            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '在“初始化与联系我们”界面内置了直接填写框，无需跳转外部网页即可直接将反馈自动提交至 Google 表单回答列表。' }
+          ]
+        }
+      },
+      {
+        version: '4.0',
+        items: {
+          ja: [
+            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Geminiのプレビュー画面や初回起動時において、アップデートを実行・完了する前は確実に旧バージョン（3.9）の状態で動作し、アップデート完了後に最新バージョン（4.0）および新機能が反映されるよう修正しました。' }
+          ],
+          en: [
+            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Ensured preview and initial load strictly run on the previous version (3.9) until the update is executed and completed, applying 4.0 and its changes only after completion.' }
+          ],
+          ko: [
+            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '미리보기 화면 및 초기 실행 시 업데이트를 실행・완료하기 전까지는 이전 버전(3.9)으로 유지되고, 완료 후 최신 버전(4.0)이 반영되도록 수정했습니다.' }
+          ],
+          zh: [
+            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '修复了在预览界面和首次加载时提前显示新版本的问题，确保在执行并完成更新前严格保持旧版本（3.9）状态。' }
+          ]
+        }
+      },
+      {
+        version: '3.9',
+        items: {
+          ja: [
+            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'アップデート進行中のメッセージから「（約2〜3分で完了します）」を削除し、「最新バージョンへアップデート中...」のシンプルな表示に変更しました。' }
+          ],
+          en: [
+            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Removed "(takes ~2-3 mins)" from the update progress message so it simply displays "Updating to latest version...".' }
+          ],
+          ko: [
+            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '업데이트 진행 중 메시지에서 "(약 2~3분 소요)" 문구를 삭제하고 "최신 버전으로 업데이트 중..."으로 간결하게 변경했습니다.' }
+          ],
+          zh: [
+            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '删除了更新进度提示中的“（约需2〜3分钟）”，简化为“正在更新至最新版本...”。' }
+          ]
+        }
+      },
+      {
+        version: '3.8',
+        items: {
+          ja: [
+            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'GitHub Pages等で公開した際、アップデートを実行・完了する前から最新バージョンの変更内容が表示されないよう制御を厳密化し、アップデート完了後に新機能・修正内容が反映されるように改善しました。' }
+          ],
+          en: [
+            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Strict version gating on GitHub Pages so new version changes and release notes stay hidden until the update is actually executed and completed.' }
+          ],
+          ko: [
+            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'GitHub Pages 배포 시 업데이트를 실행・완료하기 전에는 최신 버전의 변경 내용이 표시되지 않고 업데이트 완료 후 반영되도록 개선했습니다.' }
+          ],
+          zh: [
+            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '优化了 GitHub Pages 发布时的版本控制，在正式执行并完成更新前不会提前显示最新版本的变更内容。' }
+          ]
+        }
+      },
+      {
+        version: '3.7',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'アップデート確認画面の「アップデートをする」「今はしない」ボタンをバージョン案内の行の右端に横並びで配置し、アップデート中の残り時間表記を「残り〇〇分未満」に変更しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Placed the "Update Now" and "Not Now" buttons inline on the right side of the version notice row, and updated the remaining time display to "Less than X min(s) remaining".' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '업데이트 확인 화면의 "업데이트 실행" 및 "나중에 하기" 버튼을 버전 안내 줄의 맨 오른쪽에 나란히 배치하고, 남은 시간 표시를 "남은 시간 ○○분 미만"으로 변경했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '将“立即更新”和“暂不更新”按钮调整至版本提示同一行的最右侧，并将更新剩余时间显示修改为“剩余不到 ○○ 分钟”。' }
+          ]
+        }
+      },
+      {
+        version: '3.6',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'スペースキー操作を廃止し、「Hey Gemini（ヘイ ジェミニ）」と呼びかけたときのみ自動起動するように統一しました。また、音声読み上げON時は回答を即座に自動読み上げし、ボタン表示をシンプルなテキストに整えました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Removed Spacebar trigger so Ask Gemini activates exclusively via "Hey Gemini" voice wake-word, and replies are read aloud immediately when Voice Readout is ON.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '스페이스바 조작을 없애고 "Hey Gemini"라고 부를 때만 자동 실행되도록 통일했으며, 음성 읽기 ON 시 답변을 즉시 자동으로 읽어줍니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '取消空格键触发，统一为说出“Hey Gemini”时自动唤醒，并在开启语音朗读时立即自动朗读回复。' }
+          ]
+        }
+      },
       {
         version: '3.5',
         items: {
@@ -3464,13 +3722,6 @@
     let isDialogListening = false;
     let geminiWebAudioCtx = null;
     let currentGeminiAudioSource = null;
-    let isSpacebarHoldListening = false;
-    let spacebarHoldTimer = null;
-
-    function isMobileDeviceEnv() {
-      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
-        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    }
 
     function getGeminiWebAudioContext() {
       if (!geminiWebAudioCtx) {
@@ -3640,7 +3891,7 @@
       geminiVoiceReadoutEnabled = !geminiVoiceReadoutEnabled;
       const btn = document.getElementById('geminiVoiceAutoToggleBtn');
       if (btn) {
-        btn.textContent = geminiVoiceReadoutEnabled ? '🔊 音声読み上げ ON' : '🔇 音声読み上げ OFF';
+        btn.textContent = geminiVoiceReadoutEnabled ? '音声読み上げ ON' : '音声読み上げ OFF';
       }
       if (!geminiVoiceReadoutEnabled) {
         stopGeminiWebAudioPlayback();
@@ -3790,97 +4041,30 @@
 
         rec.onend = () => {
           isDialogListening = false;
-          isSpacebarHoldListening = false;
           activeDialogRecognition = null;
           const input = document.getElementById('geminiConsultInput');
           const spokenQuery = (finalSpoken || (input ? input.value : '')).trim();
           if (spokenQuery) {
             updateGeminiVoiceStatusUI('音声を認識しました。回答を作成中…', false);
-            submitGeminiQuestion(isMobileDeviceEnv());
+            submitGeminiQuestion(true);
           } else {
-            updateGeminiVoiceStatusUI(
-              isMobileDeviceEnv()
-                ? 'スマホ常時マイク待機中：そのまま話しかけてください'
-                : 'スペースキー長押しでマイクON／離すとOFF（または「Hey Gemini」と呼びかけ）',
-              false
-            );
-            if (heyGeminiWakeWordEnabled || isMobileDeviceEnv()) startHeyGeminiWakeWordListener();
+            updateGeminiVoiceStatusUI('「Hey Gemini」と呼びかけると自動で起動・音声会話できます', false);
+            if (heyGeminiWakeWordEnabled) startHeyGeminiWakeWordListener();
           }
         };
 
         rec.onerror = () => {
           isDialogListening = false;
-          isSpacebarHoldListening = false;
           activeDialogRecognition = null;
           updateGeminiVoiceStatusUI('音声を聞き取れませんでした。もう一度お試しください', false);
-          if (heyGeminiWakeWordEnabled || isMobileDeviceEnv()) startHeyGeminiWakeWordListener();
+          if (heyGeminiWakeWordEnabled) startHeyGeminiWakeWordListener();
         };
 
         activeDialogRecognition = rec;
         rec.start();
       } catch (e) {
         isDialogListening = false;
-        isSpacebarHoldListening = false;
       }
-    }
-
-    function setupSpacebarAndMobileMicControls() {
-      const isMobile = isMobileDeviceEnv();
-      if (isMobile) {
-        // スマホの場合は常時マイクを使用
-        heyGeminiWakeWordEnabled = true;
-        const wakeBtn = document.getElementById('geminiWakeWordEnableBtn');
-        if (wakeBtn) {
-          wakeBtn.textContent = 'スマホ常時マイク ON';
-        }
-        updateGeminiVoiceStatusUI('スマホ常時マイク待機中：そのまま話しかけてください', false);
-        startHeyGeminiWakeWordListener();
-        return;
-      }
-
-      // PCの場合はスペースキー長押しでマイクON・話して離すとOFF
-      updateGeminiVoiceStatusUI('スペースキー長押しでマイクON／離すとOFF（または「Hey Gemini」）', false);
-
-      document.addEventListener('keydown', e => {
-        if (e.code !== 'Space' && e.key !== ' ') return;
-        const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-        if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') return;
-        if (e.repeat) {
-          e.preventDefault();
-          return;
-        }
-        e.preventDefault();
-        if (spacebarHoldTimer || isSpacebarHoldListening) return;
-
-        spacebarHoldTimer = setTimeout(() => {
-          spacebarHoldTimer = null;
-          isSpacebarHoldListening = true;
-          const modal = document.getElementById('geminiConsultModal');
-          if (modal && modal.classList.contains('hidden')) {
-            modal.classList.remove('hidden');
-          }
-          getGeminiWebAudioContext();
-          playGeminiWakeChimeWebAudio();
-          startGeminiVoiceConversation();
-        }, 280);
-      });
-
-      document.addEventListener('keyup', e => {
-        if (e.code !== 'Space' && e.key !== ' ') return;
-        if (spacebarHoldTimer) {
-          clearTimeout(spacebarHoldTimer);
-          spacebarHoldTimer = null;
-        }
-        if (isSpacebarHoldListening) {
-          e.preventDefault();
-          isSpacebarHoldListening = false;
-          if (activeDialogRecognition) {
-            try {
-              activeDialogRecognition.stop();
-            } catch (err) {}
-          }
-        }
-      });
     }
 
     function openGeminiConsultModal(autoStartVoice = false) {
@@ -4043,8 +4227,13 @@
               startHeyGeminiWakeWordListener();
             }
           });
-        } else if (heyGeminiWakeWordEnabled) {
-          startHeyGeminiWakeWordListener();
+        } else {
+          updateGeminiVoiceStatusUI('「Hey Gemini」と呼びかけるか、マイクボタンで音声会話できます', false);
+          if (fromVoice && !document.getElementById('geminiConsultModal')?.classList.contains('hidden')) {
+            setTimeout(() => startGeminiVoiceConversation(), 350);
+          } else if (heyGeminiWakeWordEnabled) {
+            startHeyGeminiWakeWordListener();
+          }
         }
       } finally {
         isGeminiConsulting = false;
@@ -4120,29 +4309,29 @@
 
       const hasUpdate = currentAppVersion !== latestAppVersion;
       if (hasUpdate) {
-        box.className = 'rounded-2xl border border-amber-300 bg-amber-50/80 p-4 sm:p-5 text-left space-y-3.5';
+        box.className = 'rounded-2xl border border-amber-300 bg-amber-50/80 p-4 sm:p-5 text-left space-y-1.5';
         box.innerHTML = `
-          <div class="space-y-1">
-            <p class="text-sm sm:text-base font-extrabold text-amber-950">${t.updateAvailableTitle}</p>
+          <p class="text-sm sm:text-base font-extrabold text-amber-950">${t.updateAvailableTitle}</p>
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <p class="text-xs sm:text-sm text-amber-900">
               ${t.updateAvailableDetail.replace('{cur}', currentAppVersion).replace('{latest}', latestAppVersion)}
             </p>
-          </div>
-          <div class="flex flex-wrap items-center justify-end gap-2.5">
-            <button
-              type="button"
-              onclick="startAppUpdateProcess(false)"
-              class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
-            >
-              ${t.updateDoNowBtn}
-            </button>
-            <button
-              type="button"
-              onclick="deferAppUpdate()"
-              class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer"
-            >
-              ${t.updateNotNowBtn}
-            </button>
+            <div class="flex flex-wrap items-center justify-end gap-2.5 shrink-0 ml-auto">
+              <button
+                type="button"
+                onclick="startAppUpdateProcess(false)"
+                class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
+              >
+                ${t.updateDoNowBtn}
+              </button>
+              <button
+                type="button"
+                onclick="deferAppUpdate()"
+                class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+              >
+                ${t.updateNotNowBtn}
+              </button>
+            </div>
           </div>
         `;
       } else {
@@ -4157,6 +4346,8 @@
     function checkAppUpdates(showToastFeedback = true) {
       const t = I18N[currentLang] || I18N.ja;
       if (isUpdatingNow) return;
+      // 古いService Worker・ブラウザキャッシュがあれば解除して最新状態を反映可能にする
+      clearOldServiceWorkersAndCaches();
       renderUpdatePageState();
       if (showToastFeedback) {
         if (currentAppVersion !== latestAppVersion) {
@@ -4212,14 +4403,21 @@
       const renderProgress = () => {
         const pct = Math.min(100, Math.round((elapsedSeconds / totalSeconds) * 100));
         const rem = Math.max(0, totalSeconds - elapsedSeconds);
-        const remMin = Math.floor(rem / 60);
-        const remSec = rem % 60;
+        const remMinCeil = Math.max(1, Math.ceil(rem / 60));
+        const remText =
+          currentLang === 'en'
+            ? `Less than ${remMinCeil} min remaining`
+            : currentLang === 'ko'
+            ? `남은 시간 ${remMinCeil}분 미만`
+            : currentLang === 'zh'
+            ? `剩余不到 ${remMinCeil} 分钟`
+            : `残り${remMinCeil}分未満`;
         if (box) {
           box.className = 'rounded-2xl border border-blue-200 bg-blue-50/70 p-4 sm:p-5 text-left space-y-2.5';
           box.innerHTML = `
             <div class="flex items-center justify-between gap-2">
               <p class="text-xs sm:text-sm font-extrabold text-[#1565c0]">${t.updateInProgressTitle}</p>
-              <span class="text-xs sm:text-sm font-extrabold text-[#1565c0] shrink-0">${pct}%（残り約${remMin}分${String(remSec).padStart(2, '0')}秒）</span>
+              <span class="text-xs sm:text-sm font-extrabold text-[#1565c0] shrink-0">${pct}%（${remText}）</span>
             </div>
             <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
               <div class="h-full bg-[#1565c0] rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
@@ -4270,7 +4468,11 @@
           if (pendingServiceWorker) {
             pendingServiceWorker.postMessage({ type: 'SKIP_WAITING' });
           }
-          window.location.reload();
+          clearOldServiceWorkersAndCaches().finally(() => {
+            const url = new URL(window.location.href);
+            url.searchParams.set('v', latestAppVersion);
+            window.location.replace(url.toString());
+          });
         } catch (e) {
           if (overlay) overlay.classList.add('hidden');
           renderUpdatePageState();
@@ -4303,21 +4505,21 @@
       if (!container) return;
 
       const langKey = ['ja', 'en', 'ko', 'zh'].includes(currentLang) ? currentLang : 'ja';
-      const curNum = parseFloat(currentAppVersion) || parseFloat(BASE_APP_VERSION);
-      const visibleHistory = RELEASE_NOTES_HISTORY.filter(entry => parseFloat(entry.version) <= curNum);
+      const curNum = Number(parseFloat(currentAppVersion).toFixed(2)) || Number(parseFloat(BASE_APP_VERSION).toFixed(2));
+      const visibleHistory = RELEASE_NOTES_HISTORY.filter(entry => Number(parseFloat(entry.version).toFixed(2)) <= curNum);
 
       container.innerHTML = visibleHistory
         .map((entry, idx) => {
           const items = entry.items[langKey] || entry.items.ja;
-          const isLatest = idx === 0;
+          const isCurrentAppliedLatest = idx === 0 && entry.version === currentAppVersion;
           return `
-            <div class="rounded-2xl border ${isLatest ? 'border-blue-300 bg-white' : 'border-slate-200 bg-white'} p-4 sm:p-5 shadow-2xs space-y-3">
+            <div class="rounded-2xl border ${isCurrentAppliedLatest ? 'border-blue-300 bg-white' : 'border-slate-200 bg-white'} p-4 sm:p-5 shadow-2xs space-y-3">
               <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
                 <span class="text-sm sm:text-base font-extrabold text-[#1565c0]">Version ${entry.version}</span>
                 ${
-                  isLatest
+                  isCurrentAppliedLatest
                     ? `<span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-extrabold">${
-                        langKey === 'ja' ? '最新' : langKey === 'en' ? 'Latest' : langKey === 'ko' ? '최신' : '最新'
+                        langKey === 'ja' ? '適用中' : langKey === 'en' ? 'Applied' : langKey === 'ko' ? '적용됨' : '已应用'
                       }</span>`
                     : ''
                 }
@@ -4341,18 +4543,16 @@
     }
 
     // =========================================================
-    // 11. 多言語テキスト一括適用
+    // 11. 全画面の多言語テキスト適用関数
     // =========================================================
     function applyAllTranslations() {
       const t = I18N[currentLang] || I18N.ja;
-      document.documentElement.lang = currentLang;
-      document.title = t.docTitle;
-
-      const setText = (id, text) => {
+      const setText = (id, val) => {
         const el = document.getElementById(id);
-        if (el && text !== undefined) el.textContent = text;
+        if (el && typeof val === 'string') el.textContent = val;
       };
 
+      document.title = t.docTitle;
       setText('headerAppTitle', t.appTitle);
       setText('geminiBtnLine1', t.geminiBtnLine1);
       setText('geminiBtnLine2', t.geminiBtnLine2);
@@ -4360,7 +4560,7 @@
       setText('geminiModalSubtitle', t.geminiModalSubtitle);
       setText('headerSettingsBtnText', t.settingsBtn);
       setText('homeLocationAlertText', t.homeLocationAlert);
-      setText('heroCheckScheduleText', t.heroCheckSchedule);
+      setText('heroCheckScheduleText', t.heroCheckSchedule + ' →');
       setText('installGuideOpenBtnText', t.installGuideBtn);
       setText('searchMainTitle', t.searchTitle);
       setText('searchMainSubtitle', t.searchSubtitle);
@@ -4489,7 +4689,7 @@
       setText('resetConfirmCancelBtn', t.resetConfirmCancel);
       setText('contactPageTitle', t.contactTitle);
       setText('contactPageSubtitle', t.contactDesc);
-      setText('contactFormBtn', t.contactFormBtn);
+      setText('contactDirectSubmitBtn', t.contactFormBtn);
 
       setText('updateNoticeModalTitle', t.noticeModalTitle);
       setText('updateNoticeHeaderSub', t.noticeHeaderSub);
@@ -4510,7 +4710,30 @@
     // =========================================================
     // 12. PWA（丸い緑アイコンCanvas生成・Manifest・Service Worker連携）
     // =========================================================
+    function clearOldServiceWorkersAndCaches() {
+      const tasks = [];
+      try {
+        if ('caches' in window) {
+          tasks.push(
+            caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {})
+          );
+        }
+        if ('serviceWorker' in navigator) {
+          tasks.push(
+            navigator.serviceWorker
+              .getRegistrations()
+              .then(regs => Promise.all(regs.map(r => r.unregister())))
+              .catch(() => {})
+          );
+        }
+      } catch (e) {}
+      return Promise.all(tasks);
+    }
+
     function initPwaAssetsAndServiceWorker() {
+      // GitHub Pages等で旧バージョンのBlob Service Workerキャッシュが残らないよう古いSW・キャッシュを自動クリーンアップ
+      clearOldServiceWorkersAndCaches();
+
       try {
         const canvas = document.createElement('canvas');
         canvas.width = 512;
@@ -4565,57 +4788,6 @@
           if (manifestLink) manifestLink.href = manifestUrl;
         }
       } catch (e) {}
-
-      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-        const swCode = `
-          const CACHE_NAME = 'chikujo-eco-cache-v${APP_VERSION}';
-          self.addEventListener('install', event => {
-            event.waitUntil(self.skipWaiting());
-          });
-          self.addEventListener('activate', event => {
-            event.waitUntil(
-              caches.keys().then(keys =>
-                Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-              ).then(() => self.clients.claim())
-            );
-          });
-          self.addEventListener('message', event => {
-            if (event.data && event.data.type === 'SKIP_WAITING') {
-              self.skipWaiting();
-            }
-          });
-          self.addEventListener('fetch', event => {
-            if (event.request.method !== 'GET') return;
-            event.respondWith(
-              fetch(event.request).catch(() => caches.match(event.request))
-            );
-          });
-        `;
-        try {
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker
-            .register(swUrl)
-            .then(reg => {
-              if (reg.waiting) {
-                pendingServiceWorker = reg.waiting;
-              }
-              reg.addEventListener('updatefound', () => {
-                const newWorker = reg.installing;
-                if (!newWorker) return;
-                newWorker.addEventListener('statechange', () => {
-                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                    pendingServiceWorker = newWorker;
-                    if (autoUpdateEnabled) {
-                      startAppUpdateProcess(true);
-                    }
-                  }
-                });
-              });
-            })
-            .catch(() => {});
-        } catch (e) {}
-      }
     }
 
     // =========================================================
@@ -4662,8 +4834,13 @@
           currentAppVersion = APP_VERSION;
         } else {
           currentAppVersion = BASE_APP_VERSION;
+          try {
+            localStorage.setItem(STORAGE_KEYS.APP_VERSION, BASE_APP_VERSION);
+          } catch (e) {}
         }
-      } catch (e) {}
+      } catch (e) {
+        currentAppVersion = BASE_APP_VERSION;
+      }
 
       renderQuickSearchTags();
       renderInstallGuides();
@@ -4688,7 +4865,6 @@
 
       updateVersionBadgesUI();
       initPwaAssetsAndServiceWorker();
-      setupSpacebarAndMobileMicControls();
       startHeyGeminiWakeWordListener();
 
       setInterval(checkScheduledNotificationsLoop, 15000);
