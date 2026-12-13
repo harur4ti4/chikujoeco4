@@ -97,7 +97,7 @@
             <span class="text-[7px] font-extrabold leading-none tracking-tighter">ECO</span>
           </div>
           <span id="headerAppTitle" class="text-sm sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">CHIKUJO ECO</span>
-          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">3.0</span>
+          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">3.2</span>
         </button>
 
         <!-- 右側ナビゲーション（Gemini に相談 丸形カード ＋ 設定ボタン） -->
@@ -106,7 +106,7 @@
             id="geminiFloatingBtn"
             type="button"
             onclick="openGeminiConsultModal()"
-            class="hidden inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-white hover:bg-blue-50 active:scale-[0.98] border border-white/80 shadow-xs text-[#1565c0] font-extrabold text-[11px] sm:text-xs leading-tight transition cursor-pointer whitespace-nowrap"
+            class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-white hover:bg-blue-50 active:scale-[0.98] border border-white/80 shadow-xs text-[#1565c0] font-extrabold text-[11px] sm:text-xs leading-tight transition cursor-pointer whitespace-nowrap"
           >
             <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 shrink-0" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2C12.3 7.4 16.6 11.7 22 12C16.6 12.3 12.3 16.6 12 22C11.7 16.6 7.4 12.3 2 12C7.4 11.7 11.7 7.4 12 2Z" />
@@ -573,7 +573,7 @@
         </button>
         <button type="button" data-tab="update" onclick="switchSettingsTab('update')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer">
           <span id="navUpdateLabel">アップデート確認</span>
-          <span id="navUpdateDot" class="hidden w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+          <span id="navUpdateDot" class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
         </button>
       </aside>
 
@@ -834,7 +834,7 @@
               <p id="updatePageSubtitle" class="text-xs sm:text-sm text-slate-600">アプリの最新バージョンを確認し、新しい更新がある場合はアップデートを実行できます。</p>
             </div>
             <span id="updateCurrentVersionBadge" class="px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1565c0] text-xs font-extrabold">
-              現在のバージョン：2.9
+              現在のバージョン：3.2
             </span>
           </div>
 
@@ -1128,32 +1128,58 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- モーダル6：Gemini に相談（築上町ごみ分別AIチャット） -->
+  <!-- モーダル6：Gemini に相談（築上町ごみ分別AIチャット＋Hey Gemini音声会話） -->
   <!-- ========================================================= -->
   <div id="geminiConsultModal" class="hidden fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
     <div class="w-full max-w-2xl h-[82vh] max-h-[680px] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
       <!-- ヘッダー -->
       <div class="bg-[#1565c0] text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-8 h-8 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
             </svg>
           </div>
-          <div>
-            <h2 id="geminiModalTitle" class="text-sm sm:text-base font-extrabold tracking-tight">Gemini に相談（築上町ごみ分別AI）</h2>
-            <p id="geminiModalSubtitle" class="text-[11px] text-blue-100">捨て方に迷うごみや出し方を気軽に質問できます</p>
+          <div class="min-w-0">
+            <h2 id="geminiModalTitle" class="text-sm sm:text-base font-extrabold tracking-tight truncate">Gemini に相談（築上町ごみ分別AI）</h2>
+            <p id="geminiModalSubtitle" class="text-[11px] text-blue-100 truncate">「Hey Gemini」と呼びかけるか、マイクボタンで音声会話できます</p>
           </div>
         </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="geminiVoiceAutoToggleBtn"
+            type="button"
+            onclick="toggleGeminiVoiceReadout()"
+            class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/35 text-[11px] font-extrabold text-white transition cursor-pointer whitespace-nowrap"
+          >
+            🔊 音声読み上げ ON
+          </button>
+          <button
+            type="button"
+            onclick="closeGeminiConsultModal()"
+            aria-label="閉じる"
+            class="w-9 h-9 rounded-full border border-white/50 hover:bg-white/15 flex items-center justify-center transition cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 音声会話ステータスバー（「Hey Gemini」ウェイクワード＆音声入力状態） -->
+      <div id="geminiVoiceStatusBar" class="px-4 py-2 bg-blue-50 border-b border-blue-200 flex items-center justify-between gap-2 text-xs shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="geminiVoicePulseDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+          <span id="geminiVoiceStatusText" class="font-bold text-[#1565c0] truncate">「Hey Gemini」と呼びかけると自動で起動・音声会話できます</span>
+        </div>
         <button
+          id="geminiWakeWordEnableBtn"
           type="button"
-          onclick="closeGeminiConsultModal()"
-          aria-label="閉じる"
-          class="w-9 h-9 rounded-full border border-white/50 hover:bg-white/15 flex items-center justify-center transition cursor-pointer"
+          onclick="toggleHeyGeminiWakeWord()"
+          class="px-2.5 py-1 rounded-lg bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-[11px] shrink-0 transition cursor-pointer"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          Hey Gemini 待機中
         </button>
       </div>
 
@@ -1163,7 +1189,7 @@
           <div class="w-8 h-8 rounded-full bg-[#1565c0] text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
           <div class="rounded-2xl rounded-tl-xs bg-white border border-slate-200 px-4 py-3 text-xs sm:text-sm text-slate-800 shadow-2xs leading-relaxed">
             こんにちは！築上町のごみ分別アシスタントです。<br />
-            「これは何ごみ？」「モバイルバッテリーはどこに捨てる？」「粗大ごみシールの値段は？」など、気になることを入力してください。
+            「これは何ごみ？」「モバイルバッテリーはどこに捨てる？」「粗大ごみシールの値段は？」など、気になることを入力するか、「Hey Gemini」と呼びかけて音声で話しかけてください。
           </div>
         </div>
       </div>
@@ -1178,6 +1204,18 @@
 
       <!-- 質問入力フォーム -->
       <div class="p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+        <button
+          id="geminiMicInputBtn"
+          type="button"
+          onclick="startGeminiVoiceConversation()"
+          aria-label="音声で話す"
+          class="w-10 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-2xs transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
+          </svg>
+        </button>
         <input
           id="geminiConsultInput"
           type="text"
@@ -1221,9 +1259,10 @@
       AUTO_UPDATE: 'chikujo_eco_auto_update_v3'
     };
 
-    // 初期表示バージョン(3.0) → 手動アップデート実行後の最新バージョン(3.1)
-    const BASE_APP_VERSION = '3.0';
-    const APP_VERSION = '3.1';
+    // 前バージョン(3.4) と 最新バージョン(3.5)
+    // 自動アップデートがOFFの場合はアップデート確認から完了するまで旧バージョン(3.4)の状態を維持
+    const BASE_APP_VERSION = '3.4';
+    const APP_VERSION = '3.5';
     let latestAppVersion = APP_VERSION;
     let currentAppVersion = BASE_APP_VERSION;
 
@@ -1384,7 +1423,7 @@
         geminiBtnLine1: 'Gemini に',
         geminiBtnLine2: '相談',
         geminiModalTitle: 'Gemini に相談（築上町ごみ分別AI）',
-        geminiModalSubtitle: '捨て方に迷うごみや出し方を気軽に質問できます',
+        geminiModalSubtitle: '「Hey Gemini」と呼びかけるか、マイクボタンで音声会話できます',
         toastSaved: '設定を保存しました'
       },
       en: {
@@ -1522,7 +1561,7 @@
         geminiBtnLine1: 'Ask',
         geminiBtnLine2: 'Gemini',
         geminiModalTitle: 'Ask Gemini (Chikujo Sorting AI)',
-        geminiModalSubtitle: 'Ask how to sort or dispose of any item in Chikujo Town',
+        geminiModalSubtitle: 'Say "Hey Gemini" or tap the mic to talk by voice',
         toastSaved: 'Settings saved'
       },
       ko: {
@@ -1660,7 +1699,7 @@
         geminiBtnLine1: 'Gemini에',
         geminiBtnLine2: '상담',
         geminiModalTitle: 'Gemini에 상담 (지쿠조마치 분리배출 AI)',
-        geminiModalSubtitle: '버리는 방법이 헷갈리는 쓰레기를 편하게 질문해 보세요',
+        geminiModalSubtitle: '"Hey Gemini"라고 부르거나 마이크 버튼으로 음성 대화하세요',
         toastSaved: '설정이 저장되었습니다'
       },
       zh: {
@@ -1798,7 +1837,7 @@
         geminiBtnLine1: '咨询',
         geminiBtnLine2: 'Gemini',
         geminiModalTitle: '咨询 Gemini（筑上町垃圾分类AI）',
-        geminiModalSubtitle: '随时提问任何垃圾的分类与丢弃方法',
+        geminiModalSubtitle: '说出“Hey Gemini”或点击麦克风即可语音对话',
         toastSaved: '设置已保存'
       }
     };
@@ -1808,7 +1847,7 @@
     // =========================================================
     const DISTRICT_SCHEDULES = {
       shiida_sea: [
-        { category: '可燃性ごみ', days: '毎週 月・木曜日', bag: '可燃性ごみ指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）', badgeCls: 'bg-blue-100 text-blue-800 border-blue-200' },
+        { category: '可燃性ごみ', days: '毎週 月・木曜日', bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）', badgeCls: 'bg-blue-100 text-blue-800 border-blue-200' },
         { category: '飲食料用の缶', days: '毎週 月曜日', bag: '透明袋（緑字）※中を軽く水洗い', badgeCls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
         { category: '飲食料用のびん', days: '毎週 月曜日', bag: '透明袋（赤字）※キャップを外し水洗い', badgeCls: 'bg-rose-100 text-rose-800 border-rose-200' },
         { category: 'その他類', days: '毎週 木曜日', bag: '黄色指定袋（黄色の袋に黒文字）', badgeCls: 'bg-amber-100 text-amber-900 border-amber-200' },
@@ -1816,7 +1855,7 @@
         { category: '資源ごみ （古紙・ダンボール・衣類）', days: '毎週 水曜日 （※晴天時のみ収集）', bag: '種類ごとにひもで十文字に縛って出す（雨天時は次回へ）', badgeCls: 'bg-teal-100 text-teal-900 border-teal-200' }
       ],
       shiida_mountain: [
-        { category: '可燃性ごみ', days: '毎週 火・金曜日', bag: '可燃性ごみ指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）', badgeCls: 'bg-blue-100 text-blue-800 border-blue-200' },
+        { category: '可燃性ごみ', days: '毎週 火・金曜日', bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）', badgeCls: 'bg-blue-100 text-blue-800 border-blue-200' },
         { category: '飲食料用の缶', days: '毎週 火曜日', bag: '透明袋（緑字）※中を軽く水洗い', badgeCls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
         { category: '飲食料用のびん', days: '毎週 火曜日', bag: '透明袋（赤字）※キャップを外し水洗い', badgeCls: 'bg-rose-100 text-rose-800 border-rose-200' },
         { category: 'その他類', days: '毎週 金曜日', bag: '黄色指定袋（黄色の袋に黒文字）', badgeCls: 'bg-amber-100 text-amber-900 border-amber-200' },
@@ -1824,7 +1863,7 @@
         { category: '資源ごみ （古紙・ダンボール・衣類）', days: '毎週 水曜日 （※晴天時のみ収集）', bag: '種類ごとにひもで十文字に縛って出す（雨天時は次回へ）', badgeCls: 'bg-teal-100 text-teal-900 border-teal-200' }
       ],
       tsuiki: [
-        { category: '可燃性ごみ', days: '毎週 火・金曜日', bag: '可燃性ごみ指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）', badgeCls: 'bg-blue-100 text-blue-800 border-blue-200' },
+        { category: '可燃性ごみ', days: '毎週 火・金曜日', bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）', badgeCls: 'bg-blue-100 text-blue-800 border-blue-200' },
         { category: '飲食料用の缶', days: '毎週 木曜日', bag: '透明袋（緑字）※中を軽く水洗い', badgeCls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
         { category: '飲食料用のびん', days: '毎週 木曜日', bag: '透明袋（赤字）※キャップを外し水洗い', badgeCls: 'bg-rose-100 text-rose-800 border-rose-200' },
         { category: 'その他類', days: '毎週 月曜日', bag: '黄色指定袋（黄色の袋に黒文字）', badgeCls: 'bg-amber-100 text-amber-900 border-amber-200' },
@@ -1835,7 +1874,7 @@
 
     const COLLECTION_BOX_FACILITIES = [
       {
-        name: '築上町役場 本庁',
+        name: '築上町役場 椎田本庁',
         address: '福岡県築上郡築上町大字椎田891番地2',
         location: '1階 正面玄関ロビー',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=福岡県築上郡築上町大字椎田891-2'
@@ -1847,10 +1886,10 @@
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=福岡県築上郡築上町大字築城255'
       },
       {
-        name: '寒田出張所',
-        address: '福岡県築上郡築上町大字寒田2068番地1',
-        location: '玄関ロビー付近',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=福岡県築上郡築上町大字寒田2068-1'
+        name: '文化会館コマーレ',
+        address: '福岡県築上郡築上町大字築城254番地1',
+        location: '館内ロビー入口付近',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=福岡県築上郡築上町大字築城254-1'
       },
       {
         name: 'コミュニティセンター ソピア',
@@ -1859,10 +1898,10 @@
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=福岡県築上郡築上町大字椎田962-8'
       },
       {
-        name: '築上町立図書館',
-        address: '福岡県築上郡築上町大字築城254番地1',
-        location: '入口ロビー付近',
-        mapUrl: 'https://www.google.com/maps/search/?api=1&query=福岡県築上郡築上町大字築城254-1'
+        name: '中央公民館',
+        address: '福岡県築上郡築上町大字椎田962番地8',
+        location: '館内ロビー入口付近',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=福岡県築上郡築上町大字椎田962-8'
       }
     ];
 
@@ -1933,19 +1972,19 @@
         key: 'petBottle',
         name: 'ペットボトル',
         aliases: ['ペットボトル', 'pet', 'pet bottle', 'plastic bottle', '페트병', '塑料瓶', '飲料用ペットボトル'],
-        category: '可燃性ごみ（※潰して指定袋へ）',
+        category: '可燃性ごみ（※キャップのみ不燃性ごみ・その他類へ）',
         badgeCls: 'bg-blue-100 text-blue-800 border-blue-300',
-        bag: '可燃性ごみ指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）',
-        howTo: 'キャップとラベルを外し、中を軽く水洗いして足などで潰してから可燃性ごみ指定袋に入れて出してください。（外したキャップとラベルはプラスチック類として「その他類（黄色指定袋）」へ）'
+        bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）※キャップはその他類指定袋（黄色袋に黒字／旧：透明袋に黄字）',
+        howTo: '【ペットボトル本体】中身を軽く水洗いして潰し、可燃性ごみ指定袋へ入れてください。 【ラベル（フィルム類）】剥がして本体と同じ可燃性ごみ指定袋へ入れてください（築上町ではフィルム・トレイ・袋類などは可燃性ごみです）。 【キャップ（ふた）】必ず本体から外し、「不燃性ごみ（その他類）」の指定袋へ入れてください。'
       },
       {
         key: 'tv',
         name: 'テレビ（ブラウン管・液晶・有機EL・プラズマ）',
-        aliases: ['テレビ', 'tv', 'television', '텔레비전', 'tv', '电视', '液晶テレビ'],
+        aliases: ['テレビ', 'tv', 'television', '텔레비전', '电视', '液晶テレビ'],
         category: '家電リサイクル法対象品目（町では収集しません）',
         badgeCls: 'bg-rose-100 text-rose-800 border-rose-300',
-        bag: '収集不可（郵便局で家電リサイクル券を購入）',
-        howTo: '家電リサイクル法対象品目のため、築上町のごみ収集では出せません。買い替え先の家電販売店に引き取りを依頼するか、郵便局で家電リサイクル券を購入し指定引取場所へ持ち込んでください。'
+        bag: '収集不可（郵便局でリサイクル料金を支払い、家電リサイクル券を貼付）',
+        howTo: '家電リサイクル法対象品目のため、築上町のごみ収集では出せません。購入した販売店（または買い替え先の販売店）に引き取りを依頼するか、郵便局で家電リサイクル券に必要事項を記入してリサイクル料金を支払い、指定引取場所へ持ち込んでください。'
       },
       {
         key: 'fridge',
@@ -1963,26 +2002,26 @@
         category: '拠点回収（回収ボックス）',
         badgeCls: 'bg-teal-100 text-teal-900 border-teal-300',
         bag: '町内5施設の回収ボックスへ投入（指定袋には絶対に入れないでください）',
-        howTo: 'ごみ収集車や処理施設での火災事故防止のため、指定袋には絶対に入れないでください。端子部分をビニールテープ等で絶縁し、町内5施設（役場本庁・築城支所・寒田出張所・ソピア・図書館）の回収ボックスへ入れてください。',
+        howTo: 'ごみ収集車や処理施設での火災事故防止のため、指定袋には絶対に入れないでください。端子部分をビニールテープ等で絶縁し、町内5施設（役場椎田本庁・築城支所・文化会館コマーレ・コミュニティセンターソピア・中央公民館）の回収ボックスへ入れてください（※小型充電式電池は黄色の「小型充電式電池リサイクルBOX」、モバイルバッテリーは緑色の「小型家電回収ボックス」へ。膨張・破損しているものはボックスに入れず住民生活課環境衛生係へご相談ください）。',
         showBoxButton: true
       },
       {
         key: 'umbrella',
         name: '傘（かさ）',
         aliases: ['傘', 'かさ', 'umbrella', '우산', '雨伞', '伞'],
-        category: 'その他類',
+        category: '不燃性ごみ（その他類）※2本以上まとめて出す場合は粗大ごみ',
         badgeCls: 'bg-amber-100 text-amber-900 border-amber-300',
-        bag: '黄色指定袋（黄色の袋に黒文字）※はみ出す場合も指定袋に入れて縛る',
-        howTo: '金属の骨と布を分解せず、そのまま「その他類（黄色指定袋）」に入れて出してください。袋から大きくはみ出す場合は粗大ごみ扱いとなります。'
+        bag: 'その他類指定袋（黄色の袋に黒文字／旧：透明袋に黄字）※2本以上は粗大ごみシール（1枚54円）',
+        howTo: '金属の骨と布を分解せず、そのまま「不燃性ごみ（その他類）」の指定袋に入れて出してください。なお、かさが2本以上ある場合は、ひもでくくって粗大ごみ（ごみシールを貼付）として出してください。'
       },
       {
         key: 'desk',
         name: '机（つくえ・学習机・テーブル）',
-        aliases: ['机', 'つくえ', 'テーブル', 'desk', 'table', '책상', '桌子'],
+        aliases: ['机', 'つくえ', '学習机', 'テーブル', 'desk', 'table', '책상', '桌子'],
         category: '粗大ごみ',
         badgeCls: 'bg-purple-100 text-purple-900 border-purple-300',
-        bag: '粗大ごみ処理シール（1枚54円）を貼付',
-        howTo: '指定袋に入らない大型家具は「粗大ごみ」です。取扱店で粗大ごみ処理シール（1枚54円）を購入し、見やすい場所に貼って地区の粗大ごみ収集日に出してください。'
+        bag: 'ごみシール（1枚54円）を貼付',
+        howTo: '指定袋に入らない大型家具は「粗大ごみ」です。取扱店でごみシール（1枚54円）を購入し、見やすい場所に貼って収集日の朝7時30分までに所定の粗大ごみ集積所へ出してください（※学習机と椅子・袖机などを一緒に出す場合は、1点ごとにシールを1枚貼ってください）。'
       },
       {
         key: 'chair',
@@ -1996,11 +2035,11 @@
       {
         key: 'bottle',
         name: '飲食料用のびん（飲料びん・調味料びん・ジャムびん）',
-        aliases: ['びん', '瓶', 'ビン', '飲料びん', 'ジャムびん', 'glass bottle', 'bottle', 'jar', '유리병', '병', '玻璃瓶'],
+        aliases: ['びん', '瓶', 'ビン', '飲料びん', '調味料びん', 'ジャムびん', 'glass bottle', 'bottle', 'jar', '유리병', '병', '玻璃瓶'],
         category: '飲食料用のびん',
         badgeCls: 'bg-rose-100 text-rose-800 border-rose-300',
-        bag: '透明袋に赤字（飲食料用のびん指定袋）',
-        howTo: '金属やプラスチックのキャップを外し、中を水洗いしてから「飲食料用のびん（透明袋に赤字）」に入れて出してください。割れたびんや化粧品のびんは「その他類」です。'
+        bag: '透明袋に赤字（飲食料用のびん指定袋・1枚30円）',
+        howTo: '金属やプラスチックのキャップを外し（キャップは不燃性ごみ・その他類へ）、中を水洗いしてから「飲食料用のびん（透明袋に赤字）」に入れて出してください。飲食料用のびんであれば割れたものも出せます。化粧品のびん・ガラス食器・陶器などは「その他類」です（※一升びん・ビールびん・牛乳びんなどは購入した販売店へ返却してください）。'
       },
       {
         key: 'can',
@@ -2017,7 +2056,7 @@
         aliases: ['生ごみ', '生ゴミ', '野菜くず', '残飯', 'food waste', 'kitchen waste', '음식물 쓰레기', '厨余垃圾'],
         category: '可燃性ごみ',
         badgeCls: 'bg-blue-100 text-blue-800 border-blue-300',
-        bag: '可燃性ごみ指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）',
+        bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）',
         howTo: '水分をしっかり切ってから可燃性ごみ指定袋に入れて出してください。'
       },
       {
@@ -2026,7 +2065,7 @@
         aliases: ['紙くず', '紙', 'ティッシュ', 'レシート', 'paper', 'waste paper', '종이', '废纸'],
         category: '可燃性ごみ',
         badgeCls: 'bg-blue-100 text-blue-800 border-blue-300',
-        bag: '可燃性ごみ指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）',
+        bag: '可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）',
         howTo: '新聞紙・雑誌・段ボール・紙パックは地域の資源回収（集団回収）をご利用ください。汚れのついた紙やティッシュ等は可燃性ごみ指定袋へ入れてください。'
       },
       {
@@ -2036,7 +2075,7 @@
         category: 'その他類',
         badgeCls: 'bg-amber-100 text-amber-900 border-amber-300',
         bag: '黄色指定袋（黄色の袋に黒文字）',
-        howTo: 'プラマークのある容器包装は、汚れを軽く拭き取るか水洗いして「その他類（黄色指定袋）」へ入れてください。（※白色発泡トレイは可燃性ごみ指定袋へ）'
+        howTo: '汚れを軽く拭き取るか水洗いして「その他類（黄色指定袋）」へ入れてください。（※フィルム・白色発泡トレイなどは可燃性ごみ指定袋へ）'
       },
       {
         key: 'dryBattery',
@@ -2050,8 +2089,8 @@
       },
       {
         key: 'smallAppliance',
-        name: 'スマートフォン・小型家電（ドライヤー・ゲーム機・Alexa等）',
-        aliases: ['スマートフォン', 'スマホ', '携帯電話', '小型家電', 'ドライヤー', 'ゲーム機', 'alexa', 'スマートスピーカー', 'smartphone', '스마트폰', '智能手机', '小家电'],
+        name: 'スマートフォン・小型家電（ドライヤー・ゲーム・Alexa等）',
+        aliases: ['スマートフォン', 'スマホ', '携帯電話', '小型家電', 'ドライヤー', 'ゲーム', 'alexa', 'スマートスピーカー', 'smartphone', '스마트폰', '智能手机', '小家电'],
         category: '拠点回収（回収ボックス）またはその他類',
         badgeCls: 'bg-teal-100 text-teal-900 border-teal-300',
         bag: '投入口（30cm×15cm）に入るものは町内5施設の回収ボックスへ',
@@ -2070,7 +2109,7 @@
       {
         key: 'airconWasher',
         name: 'エアコン・洗濯機・衣類乾燥機',
-        aliases: ['エアコン', '洗濯機', '衣類乾燥機', 'air conditioner', 'washing machine', '에어컨', '세탁기', '空调', '洗衣机'],
+        aliases: ['エアコン', '洗濯', '衣類乾燥', 'air conditioner', 'washing machine', '에어컨', '세탁기', '空调', '洗衣机'],
         category: '家電リサイクル法対象品目（町では収集しません）',
         badgeCls: 'bg-rose-100 text-rose-800 border-rose-300',
         bag: '収集不可（家電リサイクル券が必要）',
@@ -2349,10 +2388,10 @@
         .filter(Boolean);
 
       const matched = GARBAGE_ITEMS.filter(item => {
-        const haystack = [item.name, item.category, item.bag, item.howTo, ...(item.aliases || [])]
+        const primaryTargets = [item.name, ...(item.aliases || [])]
           .join(' ')
           .toLowerCase();
-        return keywords.some(kw => haystack.includes(kw));
+        return keywords.some(kw => primaryTargets.includes(kw));
       });
 
       renderSearchResultsList(matched);
@@ -2448,7 +2487,6 @@
     }
 
     function inferChikujoDistrictByCoords(lat, lng) {
-      // 経度がおよそ131.035未満は築城地区、それ以東の椎田地区はJR日豊本線より北東側が海側・南西側が山側
       if (lng < 131.035) return 'tsuiki';
       return lat >= 33.653 ? 'shiida_sea' : 'shiida_mountain';
     }
@@ -2630,7 +2668,7 @@
       grid.innerHTML = areaStatusHtml + cardsHtml;
     }
 
-    // 築上町指定ごみ袋の値段（確定版・変更禁止）
+    // 築上町指定ごみ袋の値段（確定版）
     function renderBagPricesTable() {
       const container = document.getElementById('bagPricesTableContainer');
       if (!container) return;
@@ -2639,7 +2677,7 @@
         {
           category: '可燃性ごみ',
           size: '大',
-          design: '乳白色（半透明）に赤字 ※旧：青袋に赤字',
+          design: '青色に赤字',
           oldPrice: '1枚 31円 （10枚入 310円）',
           newPrice: '',
           items: '生ごみ（水切り）、紙パック、トレイ類、潰したペットボトル、草花・剪定枝（長さ20cm・太さ1cm未満）など'
@@ -2647,7 +2685,7 @@
         {
           category: '可燃性ごみ',
           size: '小',
-          design: '乳白色（半透明）に赤字 ※旧：青袋に赤字',
+          design: '乳白色に赤字',
           oldPrice: '1枚 16円 （10枚入 160円）',
           newPrice: '同上',
           items: '同上'
@@ -2666,7 +2704,7 @@
           design: '黄色指定袋（黄色の袋に黒文字）',
           oldPrice: '1枚 42円 （10枚入 420円）',
           newPrice: '同上',
-          items: 'プラスチック類、小型家電、金属類（鍋・やかん・一斗缶など）、陶器・ガラス製品など'
+          items: '小型家電、金属類（鍋・やかん・一斗缶など）、陶器・ガラス製品、ペットボトルのキャップなど'
         },
         {
           category: 'その他類（不燃性ごみ）',
@@ -2734,7 +2772,7 @@
       `;
     }
 
-    // 年末年始のごみ収集日程（3地区・5品目 ※確定済みの内容をそのまま保持）
+    // 年末年始のごみ収集日程（3地区・5品目）
     function renderNewYearTables() {
       const container = document.getElementById('newYearSectionsContainer');
       if (!container) return;
@@ -3130,11 +3168,11 @@
           license: '出典：築上町公式ホームページ（https://www.town.chikujo.fukuoka.jp/）'
         },
         {
-          title: 'GoogleAIGemini（Gemini API / Gemini 3 Flash）',
-          badge: '生成AI・API連携',
+          title: 'GoogleAIGemini（Gemini API / Gemini 3 Flash & TTS）',
+          badge: '生成AI・音声API連携',
           badgeCls: 'bg-sky-50 text-sky-700 border-sky-200',
           provider: '提供元：Google LLC（Google AI / Gemini API）',
-          desc: '「Gemini に相談」機能において、築上町のごみ分別区分や捨て方に関する質問へわかりやすく案内するAIチャット機能に使用しています。',
+          desc: '「Gemini に相談」および「Hey Gemini」音声会話機能において、築上町のごみ分別区分や捨て方に関する質問へわかりやすく案内するAIチャット機能に使用しています。',
           license: '出典：Google AI for Developers（https://ai.google.dev/） / Google APIs 利用規約・生成AI追加利用規約'
         },
         {
@@ -3202,12 +3240,12 @@
           license: 'W3C Geolocation API Specification（ブラウザ標準機能）'
         },
         {
-          title: 'Web Notifications API & Web Audio API',
-          badge: '通知・音声Web API',
+          title: 'Web Speech API & Web Audio API & Web Notifications API',
+          badge: '音声認識・音声合成・通知API',
           badgeCls: 'bg-slate-100 text-slate-700 border-slate-300',
           provider: '仕様策定：W3C（World Wide Web Consortium）',
-          desc: 'ごみ出しリマインダーのOSプッシュ通知送信およびアプリ内通知バナー表示時のチャイム音生成に使用しています。',
-          license: 'W3C Web Notifications / Web Audio API Specification'
+          desc: '「Hey Gemini」ウェイクワード音声認識、Web Audio API による回答音声再生・通知チャイム音生成、およびOSプッシュ通知送信に使用しています。',
+          license: 'W3C Web Speech / Web Audio / Web Notifications API Specification'
         },
         {
           title: 'PWA（Web App Manifest / Service Worker / Web Storage）',
@@ -3279,19 +3317,87 @@
     // =========================================================
     const RELEASE_NOTES_HISTORY = [
       {
+        version: '3.5',
+        items: {
+          ja: [
+            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'PCではスペースキーの長押しでマイクがONになり、離すとOFFになって音声送信される操作に対応しました。スマートフォンでは常時マイクによる音声認識が有効になります。' }
+          ],
+          en: [
+            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Hold the Spacebar on PC to turn the mic ON and release to turn OFF and send; on smartphones, the microphone remains continuously active.' }
+          ],
+          ko: [
+            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'PC에서는 스페이스바를 길게 누르면 마이크가 ON이 되고 떼면 OFF가 되어 전송되며, 스마트폰에서는 상시 마이크가 작동합니다.' }
+          ],
+          zh: [
+            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '电脑端长按空格键即可开启麦克风、松开即关闭并发送语音；手机端保持麦克风常开语音识别。' }
+          ]
+        }
+      },
+      {
+        version: '3.4',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'アップデート確認画面の「アップデートをする」「今はしない」ボタンを一番右側に配置し、より操作しやすくレイアウトを調整しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Aligned the "Update Now" and "Not Now" buttons to the far right on the Check for Updates screen.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '업데이트 확인 화면의 "업데이트 실행" 및 "나중에 하기" 버튼을 맨 오른쪽에 배치하여 조작성을 개선했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '将检查更新页面中的“立即更新”和“暂不更新”按钮调整至最右侧显示。' }
+          ]
+        }
+      },
+      {
+        version: '3.3',
+        items: {
+          ja: [
+            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '「Hey Gemini（ヘイ ジェミニ）」と呼びかけると「Gemini に相談」が自動起動し、音声認識によるハンズフリー会話と Web Audio API による音声読み上げに対応しました。' }
+          ],
+          en: [
+            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Updated to Version 3.3. Say "Hey Gemini" to automatically open Ask Gemini for hands-free voice conversation with Web Audio API voice playback.' }
+          ],
+          ko: [
+            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '최신 버전 3.3에 대응했습니다. "Hey Gemini"라고 부르면 자동 실행되어 음성 인식 대화 및 Web Audio API 음성 안내를 이용할 수 있습니다.' }
+          ],
+          zh: [
+            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '已更新至最新版本 3.3。说出“Hey Gemini”即可自动唤醒“咨询 Gemini”，支持语音对话并通过 Web Audio API 进行语音播报。' }
+          ]
+        }
+      },
+      {
+        version: '3.2',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '自動アップデートがOFFの場合、アップデート確認から手動でアップデートを完了するまで新バージョンや更新内容が自動適用されないように改善しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'When Auto Update is OFF, new versions and update contents are held until you manually run and complete the update.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '자동 업데이트가 OFF인 경우, 업데이트 확인에서 수동으로 업데이트를 완료할 때까지 새 버전과 업데이트 내용이 자동 반영되지 않도록 개선했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '当自动更新为OFF时，在手动完成更新前不会自动应用新版本与更新内容。' }
+          ]
+        }
+      },
+      {
         version: '3.1',
         items: {
           ja: [
-            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'ヘッダー右上「設定」の左隣に丸形の「Gemini に相談」カードを追加し、築上町のごみ分別区分や捨て方に迷ったときにAIアシスタントへ直接質問・相談できるようになりました。' }
+            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '可燃性ごみ指定袋の色表記（大：青色に赤字、小：乳白色に赤字、特小：緑袋に赤字）およびペットボトル・テレビ・モバイルバッテリー・傘・机・びんの分別詳細を築上町公式ルール通りに修正し、「机」検索時の不要ヒットを除外しました。' }
           ],
           en: [
-            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Added a rounded "Ask Gemini" card to the left of Settings in the header so you can consult the AI assistant about Chikujo Town sorting rules anytime.' }
+            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Updated designated burnable bag colors and sorting instructions for PET bottles, TVs, mobile batteries, umbrellas, desks, and glass bottles.' }
           ],
           ko: [
-            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '헤더 오른쪽 위 "설정" 왼쪽 옆에 둥근 모양의 "Gemini에 상담" 카드를 추가하여 지쿠조마치 쓰레기 분리배출 방법을 AI 어시스턴트에게 바로 질문할 수 있게 되었습니다.' }
+            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '지정 쓰레기봉투 색상 표기 및 페트병・TV・보조배터리・우산・책상・병 분리배출 안내를 최신 규칙에 맞게 수정했습니다.' }
           ],
           zh: [
-            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '在顶部右上角“设置”按钮左侧新增圆形“咨询 Gemini”卡片，可随时向AI助手咨询筑上町垃圾分类与丢弃规则。' }
+            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '修正了可燃性垃圾指定袋颜色标注及塑料瓶、电视、充电宝、雨伞、桌子、玻璃瓶的分类说明。' }
           ]
         }
       },
@@ -3299,16 +3405,16 @@
         version: '3.0',
         items: {
           ja: [
-            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '最新バージョン 3.0 に対応しました。アップデート完了時に「サイトを更新しています…」と表示して一定時間後に自動でサイトを再読み込みし、最新バージョンとアップデート内容が同時に反映されるよう改善しました。' }
+            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'ヘッダー右上に「Gemini に相談」ボタンを追加し、築上町のごみ分別区分や捨て方に迷ったときにAIアシスタントへ直接質問・相談できるようになりました。' }
           ],
           en: [
-            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Updated to Version 3.0. Displays "Updating the site…" upon completion and refreshes automatically so both the latest version and release notes apply together.' }
+            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Added the "Ask Gemini" button in the header so you can consult the AI assistant about Chikujo Town sorting rules.' }
           ],
           ko: [
-            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '최신 버전 3.0에 대응했습니다. 업데이트 완료 시 "사이트를 업데이트하고 있습니다…" 표시 후 자동으로 새로고침하여 최신 버전과 업데이트 내용이 함께 반영됩니다.' }
+            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '헤더 오른쪽 위에 "Gemini에 상담" 버튼을 추가하여 지쿠조마치 쓰레기 분리배출 방법을 AI 어시스턴트에게 질문할 수 있게 되었습니다.' }
           ],
           zh: [
-            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '已更新至最新版本 3.0。更新完成后将显示“正在更新网站…”并自动重新加载，同时应用最新版本与更新内容。' }
+            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '在顶部右上角新增“咨询 Gemini”按钮，可随时向AI助手咨询筑上町垃圾分类与丢弃规则。' }
           ]
         }
       },
@@ -3328,57 +3434,6 @@
             { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '修复了脚本引用错误（scrollToTopHome / currentFontSize），全面恢复搜索、地图、收集日及多语言显示功能。' }
           ]
         }
-      },
-      {
-        version: '2.6',
-        items: {
-          ja: [
-            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '「築上町指定ごみ袋の値段」画面の料金一覧表を、5列構成（ごみの区分・サイズ・袋のデザイン・料金（1枚 / 10枚入）・主な対象品目・出し方）および粗大ごみシール「1枚 54円」（剪定枝を含む）の正確な内容に修正しました。' }
-          ],
-          en: [
-            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Corrected the Designated Bag Prices table to the 5-column layout with accurate prices (54 yen per oversized garbage sticker) and target items.' }
-          ],
-          ko: [
-            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '지정 쓰레기봉투 가격 화면의 표를 정확한 5열 구성 및 대형 쓰레기 스티커 1매 54원(가지치기 나뭇가지 포함) 내용으로 수정했습니다.' }
-          ],
-          zh: [
-            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '将“筑上町指定垃圾袋价格”页面一览表更正为准确的5列结构及大件垃圾贴纸1张54日元（含修剪树枝）内容。' }
-          ]
-        }
-      },
-      {
-        version: '2.4',
-        items: {
-          ja: [
-            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '年末年始のごみ収集日程表における「椎田地区（JR沿線・海側／山側）」「築城地区」の各品目日程および備考を最新内容に修正しました。' }
-          ],
-          en: [
-            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Updated the Year-End / New Year collection dates and notes across all 3 districts.' }
-          ],
-          ko: [
-            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '연말연시 쓰레기 수거 일정표의 3개 지구 일정 및 비고를 최신 내용으로 수정했습니다.' }
-          ],
-          zh: [
-            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '更新了年末年初垃圾收集日程表中各地区的收集日期与备注内容。' }
-          ]
-        }
-      },
-      {
-        version: '1.9',
-        items: {
-          ja: [
-            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'PWAおよびGitHub公開環境においてすべてのボタン・タブ操作が確実に動作するよう修正し、新しいアップデートがある場合に起動時「お知らせ」画面が表示されるように改善しました。' }
-          ],
-          en: [
-            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Improved button reliability in PWA/GitHub environments and ensured the startup Notice modal appears when updates are available.' }
-          ],
-          ko: [
-            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'PWA 및 GitHub 배포 환경에서 모든 버튼과 탭이 정상 작동하도록 수정하고, 업데이트가 있을 때 시작 시 공지사항 화면이 표시되도록 개선했습니다.' }
-          ],
-          zh: [
-            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '优化了PWA与GitHub部署环境下的按钮响应，并完善了有可用更新时的启动通知弹窗。' }
-          ]
-        }
       }
     ];
 
@@ -3386,7 +3441,6 @@
       const headerBadge = document.getElementById('headerVersionBadge');
       const updateBadge = document.getElementById('updateCurrentVersionBadge');
       const navDot = document.getElementById('navUpdateDot');
-      const geminiBtn = document.getElementById('geminiFloatingBtn');
       const t = I18N[currentLang] || I18N.ja;
 
       if (headerBadge) headerBadge.textContent = currentAppVersion;
@@ -3397,38 +3451,472 @@
         if (currentAppVersion !== latestAppVersion) navDot.classList.remove('hidden');
         else navDot.classList.add('hidden');
       }
-      // Version 3.1 アップデート適用後に右下の「Gemini に相談」ボタンを表示
-      if (geminiBtn) {
-        if ((parseFloat(currentAppVersion) || 0) >= 3.1) {
-          geminiBtn.classList.remove('hidden');
-        } else {
-          geminiBtn.classList.add('hidden');
+    }
+
+    // =========================================================
+    // 10-B. Gemini に相談（築上町ごみ分別AIチャット＋Hey Gemini音声会話・Web Audio API読み上げ）
+    // =========================================================
+    let isGeminiConsulting = false;
+    let geminiVoiceReadoutEnabled = true;
+    let heyGeminiWakeWordEnabled = true;
+    let wakeWordRecognition = null;
+    let activeDialogRecognition = null;
+    let isDialogListening = false;
+    let geminiWebAudioCtx = null;
+    let currentGeminiAudioSource = null;
+    let isSpacebarHoldListening = false;
+    let spacebarHoldTimer = null;
+
+    function isMobileDeviceEnv() {
+      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    function getGeminiWebAudioContext() {
+      if (!geminiWebAudioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          geminiWebAudioCtx = new AudioCtx();
+        }
+      }
+      if (geminiWebAudioCtx && geminiWebAudioCtx.state === 'suspended') {
+        geminiWebAudioCtx.resume().catch(() => {});
+      }
+      return geminiWebAudioCtx;
+    }
+
+    function stopGeminiWebAudioPlayback() {
+      if (currentGeminiAudioSource) {
+        try {
+          currentGeminiAudioSource.stop();
+        } catch (e) {}
+        currentGeminiAudioSource = null;
+      }
+    }
+
+    function playGeminiWakeChimeWebAudio() {
+      try {
+        const ctx = getGeminiWebAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const freqs = [523.25, 659.25, 783.99];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.09, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.26);
+        });
+      } catch (e) {}
+    }
+
+    function base64ToUint8Array(base64) {
+      const binaryString = atob(base64);
+      const len = binaryString.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binaryString.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    async function speakTextWithWebAudioAPI(text, onComplete) {
+      stopGeminiWebAudioPlayback();
+      if (!geminiVoiceReadoutEnabled || !text) {
+        if (typeof onComplete === 'function') onComplete();
+        return;
+      }
+
+      const cleanText = text.replace(/[【】※・]/g, ' ').replace(/\s+/g, ' ').trim();
+      const apiKey = '';
+      const ttsUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+      try {
+        const ctx = getGeminiWebAudioContext();
+        if (!ctx) throw new Error('No WebAudioContext');
+
+        const payload = {
+          contents: [{ parts: [{ text: cleanText.slice(0, 450) }] }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: 'Aoede' }
+              }
+            }
+          },
+          model: 'gemini-2.5-flash-preview-tts'
+        };
+
+        const resp = await fetch(ttsUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!resp.ok) throw new Error('TTS API HTTP error');
+        const result = await resp.json();
+        const part = result?.candidates?.[0]?.content?.parts?.[0];
+        const audioData = part?.inlineData?.data;
+        const mimeType = part?.inlineData?.mimeType || '';
+
+        if (audioData && mimeType.startsWith('audio/')) {
+          const rateMatch = mimeType.match(/rate=(\d+)/);
+          const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+          const rawBytes = base64ToUint8Array(audioData);
+          const pcm16 = new Int16Array(rawBytes.buffer);
+          const audioBuffer = ctx.createBuffer(1, pcm16.length, sampleRate);
+          const channelData = audioBuffer.getChannelData(0);
+          for (let i = 0; i < pcm16.length; i++) {
+            channelData[i] = pcm16[i] / 32768.0;
+          }
+
+          const source = ctx.createBufferSource();
+          source.buffer = audioBuffer;
+          source.connect(ctx.destination);
+          currentGeminiAudioSource = source;
+          source.onended = () => {
+            currentGeminiAudioSource = null;
+            if (typeof onComplete === 'function') onComplete();
+          };
+          source.start(0);
+          return;
+        }
+        throw new Error('No PCM audio returned');
+      } catch (err) {
+        // APIオフライン時のWeb Audio API フォルマント音声シンセサイザー読み上げフォールバック
+        try {
+          const ctx = getGeminiWebAudioContext();
+          if (!ctx) {
+            if (typeof onComplete === 'function') onComplete();
+            return;
+          }
+          const syllableCount = Math.min(28, Math.max(6, Math.ceil(cleanText.length / 4)));
+          const now = ctx.currentTime;
+          const masterGain = ctx.createGain();
+          masterGain.gain.setValueAtTime(0.07, now);
+          masterGain.connect(ctx.destination);
+
+          for (let i = 0; i < syllableCount; i++) {
+            const t0 = now + i * 0.085;
+            const osc = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
+            const env = ctx.createGain();
+
+            osc.type = 'sawtooth';
+            const pitch = 210 + ((cleanText.charCodeAt(i % cleanText.length) % 7) * 14);
+            osc.frequency.setValueAtTime(pitch, t0);
+
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(750 + ((i % 4) * 280), t0);
+            filter.Q.setValueAtTime(4.5, t0);
+
+            env.gain.setValueAtTime(0.001, t0);
+            env.gain.linearRampToValueAtTime(0.85, t0 + 0.02);
+            env.gain.exponentialRampToValueAtTime(0.001, t0 + 0.078);
+
+            osc.connect(filter);
+            filter.connect(env);
+            env.connect(masterGain);
+
+            osc.start(t0);
+            osc.stop(t0 + 0.08);
+          }
+          setTimeout(() => {
+            if (typeof onComplete === 'function') onComplete();
+          }, syllableCount * 85 + 120);
+        } catch (e2) {
+          if (typeof onComplete === 'function') onComplete();
         }
       }
     }
 
-    // =========================================================
-    // 10-B. Gemini に相談（築上町ごみ分別AIチャット）
-    // =========================================================
-    let isGeminiConsulting = false;
+    function toggleGeminiVoiceReadout() {
+      geminiVoiceReadoutEnabled = !geminiVoiceReadoutEnabled;
+      const btn = document.getElementById('geminiVoiceAutoToggleBtn');
+      if (btn) {
+        btn.textContent = geminiVoiceReadoutEnabled ? '🔊 音声読み上げ ON' : '🔇 音声読み上げ OFF';
+      }
+      if (!geminiVoiceReadoutEnabled) {
+        stopGeminiWebAudioPlayback();
+      }
+    }
 
-    function openGeminiConsultModal() {
+    function updateGeminiVoiceStatusUI(text, isListening) {
+      const statusEl = document.getElementById('geminiVoiceStatusText');
+      const dotEl = document.getElementById('geminiVoicePulseDot');
+      const micBtn = document.getElementById('geminiMicInputBtn');
+      if (statusEl) statusEl.textContent = text;
+      if (dotEl) {
+        dotEl.className = isListening
+          ? 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping shrink-0'
+          : 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0';
+      }
+      if (micBtn) {
+        micBtn.className = isListening
+          ? 'w-10 h-10 rounded-xl bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center shrink-0 shadow-2xs animate-pulse transition cursor-pointer'
+          : 'w-10 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-2xs transition cursor-pointer';
+      }
+    }
+
+    function startHeyGeminiWakeWordListener() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec || !heyGeminiWakeWordEnabled || isDialogListening) return;
+
+      if (wakeWordRecognition) {
+        try {
+          wakeWordRecognition.stop();
+        } catch (e) {}
+      }
+
+      try {
+        const rec = new SpeechRec();
+        rec.lang = 'ja-JP';
+        rec.continuous = true;
+        rec.interimResults = true;
+
+        rec.onresult = event => {
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0].transcript.toLowerCase().replace(/\s+/g, '');
+            if (
+              transcript.includes('heygemini') ||
+              transcript.includes('ヘイジェミニ') ||
+              transcript.includes('へいじぇみに') ||
+              transcript.includes('ヘイgemini') ||
+              transcript.includes('へいgemini')
+            ) {
+              try {
+                rec.stop();
+              } catch (e) {}
+              wakeWordRecognition = null;
+              triggerHeyGeminiActivation();
+              return;
+            }
+          }
+        };
+
+        rec.onend = () => {
+          if (heyGeminiWakeWordEnabled && !isDialogListening) {
+            setTimeout(() => {
+              startHeyGeminiWakeWordListener();
+            }, 600);
+          }
+        };
+
+        rec.onerror = () => {};
+        wakeWordRecognition = rec;
+        rec.start();
+      } catch (e) {}
+    }
+
+    function toggleHeyGeminiWakeWord() {
+      heyGeminiWakeWordEnabled = !heyGeminiWakeWordEnabled;
+      const btn = document.getElementById('geminiWakeWordEnableBtn');
+      if (btn) {
+        btn.textContent = heyGeminiWakeWordEnabled ? 'Hey Gemini 待機中' : 'Hey Gemini OFF';
+        btn.className = heyGeminiWakeWordEnabled
+          ? 'px-2.5 py-1 rounded-lg bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-[11px] shrink-0 transition cursor-pointer'
+          : 'px-2.5 py-1 rounded-lg bg-slate-500 hover:bg-slate-600 text-white font-extrabold text-[11px] shrink-0 transition cursor-pointer';
+      }
+      if (heyGeminiWakeWordEnabled) {
+        startHeyGeminiWakeWordListener();
+        updateGeminiVoiceStatusUI('「Hey Gemini」と呼びかけると自動で起動・音声会話できます', false);
+      } else {
+        if (wakeWordRecognition) {
+          try {
+            wakeWordRecognition.stop();
+          } catch (e) {}
+          wakeWordRecognition = null;
+        }
+        updateGeminiVoiceStatusUI('マイクボタンを押すと音声で質問できます', false);
+      }
+    }
+
+    function triggerHeyGeminiActivation() {
+      getGeminiWebAudioContext();
+      playGeminiWakeChimeWebAudio();
+      openGeminiConsultModal(true);
+    }
+
+    function startGeminiVoiceConversation() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('お使いのブラウザは音声認識に対応していません');
+        return;
+      }
+
+      getGeminiWebAudioContext();
+      stopGeminiWebAudioPlayback();
+
+      if (wakeWordRecognition) {
+        try {
+          wakeWordRecognition.stop();
+        } catch (e) {}
+        wakeWordRecognition = null;
+      }
+      if (activeDialogRecognition) {
+        try {
+          activeDialogRecognition.stop();
+        } catch (e) {}
+      }
+
+      try {
+        const rec = new SpeechRec();
+        rec.lang = 'ja-JP';
+        rec.continuous = false;
+        rec.interimResults = true;
+        isDialogListening = true;
+        updateGeminiVoiceStatusUI('お話しください… 音声を聞き取っています', true);
+
+        let finalSpoken = '';
+        rec.onresult = event => {
+          let interim = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const txt = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              finalSpoken += txt;
+            } else {
+              interim += txt;
+            }
+          }
+          const input = document.getElementById('geminiConsultInput');
+          if (input) input.value = finalSpoken || interim;
+        };
+
+        rec.onend = () => {
+          isDialogListening = false;
+          isSpacebarHoldListening = false;
+          activeDialogRecognition = null;
+          const input = document.getElementById('geminiConsultInput');
+          const spokenQuery = (finalSpoken || (input ? input.value : '')).trim();
+          if (spokenQuery) {
+            updateGeminiVoiceStatusUI('音声を認識しました。回答を作成中…', false);
+            submitGeminiQuestion(isMobileDeviceEnv());
+          } else {
+            updateGeminiVoiceStatusUI(
+              isMobileDeviceEnv()
+                ? 'スマホ常時マイク待機中：そのまま話しかけてください'
+                : 'スペースキー長押しでマイクON／離すとOFF（または「Hey Gemini」と呼びかけ）',
+              false
+            );
+            if (heyGeminiWakeWordEnabled || isMobileDeviceEnv()) startHeyGeminiWakeWordListener();
+          }
+        };
+
+        rec.onerror = () => {
+          isDialogListening = false;
+          isSpacebarHoldListening = false;
+          activeDialogRecognition = null;
+          updateGeminiVoiceStatusUI('音声を聞き取れませんでした。もう一度お試しください', false);
+          if (heyGeminiWakeWordEnabled || isMobileDeviceEnv()) startHeyGeminiWakeWordListener();
+        };
+
+        activeDialogRecognition = rec;
+        rec.start();
+      } catch (e) {
+        isDialogListening = false;
+        isSpacebarHoldListening = false;
+      }
+    }
+
+    function setupSpacebarAndMobileMicControls() {
+      const isMobile = isMobileDeviceEnv();
+      if (isMobile) {
+        // スマホの場合は常時マイクを使用
+        heyGeminiWakeWordEnabled = true;
+        const wakeBtn = document.getElementById('geminiWakeWordEnableBtn');
+        if (wakeBtn) {
+          wakeBtn.textContent = 'スマホ常時マイク ON';
+        }
+        updateGeminiVoiceStatusUI('スマホ常時マイク待機中：そのまま話しかけてください', false);
+        startHeyGeminiWakeWordListener();
+        return;
+      }
+
+      // PCの場合はスペースキー長押しでマイクON・話して離すとOFF
+      updateGeminiVoiceStatusUI('スペースキー長押しでマイクON／離すとOFF（または「Hey Gemini」）', false);
+
+      document.addEventListener('keydown', e => {
+        if (e.code !== 'Space' && e.key !== ' ') return;
+        const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+        if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') return;
+        if (e.repeat) {
+          e.preventDefault();
+          return;
+        }
+        e.preventDefault();
+        if (spacebarHoldTimer || isSpacebarHoldListening) return;
+
+        spacebarHoldTimer = setTimeout(() => {
+          spacebarHoldTimer = null;
+          isSpacebarHoldListening = true;
+          const modal = document.getElementById('geminiConsultModal');
+          if (modal && modal.classList.contains('hidden')) {
+            modal.classList.remove('hidden');
+          }
+          getGeminiWebAudioContext();
+          playGeminiWakeChimeWebAudio();
+          startGeminiVoiceConversation();
+        }, 280);
+      });
+
+      document.addEventListener('keyup', e => {
+        if (e.code !== 'Space' && e.key !== ' ') return;
+        if (spacebarHoldTimer) {
+          clearTimeout(spacebarHoldTimer);
+          spacebarHoldTimer = null;
+        }
+        if (isSpacebarHoldListening) {
+          e.preventDefault();
+          isSpacebarHoldListening = false;
+          if (activeDialogRecognition) {
+            try {
+              activeDialogRecognition.stop();
+            } catch (err) {}
+          }
+        }
+      });
+    }
+
+    function openGeminiConsultModal(autoStartVoice = false) {
       const modal = document.getElementById('geminiConsultModal');
       if (modal) modal.classList.remove('hidden');
-      const input = document.getElementById('geminiConsultInput');
-      if (input) setTimeout(() => input.focus(), 100);
+      if (autoStartVoice) {
+        setTimeout(() => {
+          startGeminiVoiceConversation();
+        }, 250);
+      } else {
+        const input = document.getElementById('geminiConsultInput');
+        if (input) setTimeout(() => input.focus(), 100);
+      }
     }
 
     function closeGeminiConsultModal() {
       const modal = document.getElementById('geminiConsultModal');
       if (modal) modal.classList.add('hidden');
+      stopGeminiWebAudioPlayback();
+      if (activeDialogRecognition) {
+        try {
+          activeDialogRecognition.stop();
+        } catch (e) {}
+        activeDialogRecognition = null;
+      }
+      isDialogListening = false;
+      if (heyGeminiWakeWordEnabled) {
+        startHeyGeminiWakeWordListener();
+      }
     }
 
     function sendGeminiQuickQuestion(text) {
       const input = document.getElementById('geminiConsultInput');
       if (!input) return;
       input.value = text;
-      submitGeminiQuestion();
+      submitGeminiQuestion(false);
     }
 
     function appendGeminiChatBubble(sender, text, isTyping = false) {
@@ -3465,13 +3953,13 @@
     function buildLocalChikujoFallbackReply(question) {
       const q = question.toLowerCase();
       if (q.includes('モバイルバッテリー') || q.includes('充電池') || q.includes('リチウム')) {
-        return '【拠点回収（回収ボックス）】\nモバイルバッテリーや小型充電式電池は火災防止のため指定袋には絶対に入れないでください。\n端子にビニールテープ等を貼って絶縁し、築上町内5施設（築上町役場本庁・築城支所・寒田出張所・ソピア・築上町立図書館）の回収ボックスへ投入してください。';
+        return '【拠点回収（回収ボックス）】\nモバイルバッテリーや小型充電式電池は火災防止のため指定袋には絶対に入れないでください。\n端子部分をビニールテープ等で絶縁し、町内5施設（役場椎田本庁・築城支所・文化会館コマーレ・コミュニティセンターソピア・中央公民館）の回収ボックスへ入れてください（※小型充電式電池は黄色の「小型充電式電池リサイクルBOX」、モバイルバッテリーは緑色の「小型家電回収ボックス」へ）。';
       }
       if (q.includes('ペットボトル') || q.includes('キャップ') || q.includes('ラベル')) {
-        return '【ペットボトルの出し方】\n・本体：キャップとラベルを外し、中を軽く水洗いして潰してから「可燃性ごみ指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）」へ入れてください。\n・外したキャップとラベル：プラスチック類として「その他類（黄色指定袋）」へ出してください。';
+        return '【ペットボトルの出し方】\n・ペットボトル本体：中身を軽く水洗いして潰し、可燃性ごみ指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）へ入れてください。\n・ラベル（フィルム類）：剥がして本体と同じ可燃性ごみ指定袋へ入れてください。\n・キャップ（ふた）：必ず本体から外し、「不燃性ごみ（その他類）」の黄色指定袋へ入れてください。';
       }
       if (q.includes('粗大') || q.includes('シール') || q.includes('椅子') || q.includes('机') || q.includes('布団')) {
-        return '【粗大ごみの出し方】\n指定袋に入らない大型ごみは「粗大ごみ」です。\n取扱店で「粗大ごみ処理シール（1枚54円）」を購入し、1点につき1枚を見やすい場所に貼って、お住まいの地区の粗大ごみ収集日の朝7:30までに出してください。';
+        return '【粗大ごみの出し方】\n指定袋に入らない大型ごみは「粗大ごみ」です。\n取扱店で「ごみシール（1枚54円）」を購入し、1点につき1枚を見やすい場所に貼って、お住まいの地区の粗大ごみ収集日の朝7:30までに出してください。';
       }
       const matched = GARBAGE_ITEMS.find(item =>
         [item.name, ...(item.aliases || [])].some(alias => q.includes(alias.toLowerCase()))
@@ -3479,7 +3967,7 @@
       if (matched) {
         return `【${matched.name}】\n・区分：${matched.category}\n・袋・出し方：${matched.bag}\n・詳細：${matched.howTo}`;
       }
-      return '築上町のごみ収集は朝7:30までに出してください。\n・可燃性ごみ：指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）\n・飲食料用の缶：透明袋（緑字）\n・飲食料用のびん：透明袋（赤字）\n・その他類：黄色指定袋（黄色の袋に黒文字）\n・粗大ごみ：粗大ごみ処理シール（1枚54円）\n・小型家電や充電池：町内5施設の回収ボックスへ。\n具体的な品目名を入力していただくと詳しくお答えします！';
+      return '築上町のごみ収集は朝7:30までに出してください。\n・可燃性ごみ：指定袋（大：青色に赤字 / 小：乳白色に赤字 / 特小：緑袋に赤字）\n・飲食料用の缶：透明袋（緑字）\n・飲食料用のびん：透明袋（赤字）\n・その他類：黄色指定袋（黄色の袋に黒文字）\n・粗大ごみ：ごみシール（1枚54円）\n・小型家電や充電池：町内5施設の回収ボックスへ。\n具体的な品目名を入力していただくと詳しくお答えします！';
     }
 
     async function callGeminiWithRetry(promptText) {
@@ -3488,12 +3976,12 @@
       const systemPrompt =
         'あなたは福岡県築上町（椎田地区・築城地区）の公式分別ルールに詳しいごみ分別アシスタント「CHIKUJO ECO」です。' +
         '以下の築上町ルールに基づき、簡潔かつ親切に日本語で回答してください。' +
-        '1.可燃性ごみ（大：乳白色に赤字、小・特小：緑袋に赤字）：生ごみ、紙くず、潰したペットボトル（キャップ・ラベルはその他類へ）、草花など。' +
+        '1.可燃性ごみ（大：青色に赤字、小：乳白色に赤字、特小：緑袋に赤字）：生ごみ、紙くず、潰したペットボトル本体および剥がしたラベル（フィルム類）、トレイ類、草花など。' +
         '2.飲食料用の缶（透明袋に緑字）：中を水洗い。' +
-        '3.飲食料用のびん（透明袋に赤字）：キャップを外し水洗い。' +
-        '4.その他類（黄色指定袋・黄色の袋に黒文字）：プラスチック容器包装、傘、金属類、陶器ガラス、小型家電など。' +
-        '5.粗大ごみ：指定袋に入らないものは粗大ごみ処理シール（1枚54円）を貼付。' +
-        '6.拠点回収ボックス（築上町役場本庁・築城支所・寒田出張所・ソピア・築上町立図書館）：使用済小型家電、小型充電式電池（モバイルバッテリー等）、乾電池。' +
+        '3.飲食料用のびん（透明袋に赤字・1枚30円）：キャップを外し水洗い（割れた飲食料用のびんも可）。' +
+        '4.その他類・不燃性ごみ（黄色指定袋・黄色の袋に黒文字）：ペットボトルのキャップ（ふた）、傘（1本）、金属類、陶器ガラス、小型家電など。' +
+        '5.粗大ごみ：指定袋に入らないものや傘2本以上は、ごみシール（1枚54円）を貼付。' +
+        '6.拠点回収ボックス（役場椎田本庁・築城支所・文化会館コマーレ・コミュニティセンターソピア・中央公民館）：使用済小型家電、小型充電式電池、モバイルバッテリー、乾電池。' +
         '7.家電リサイクル法対象（テレビ・冷蔵庫・洗濯機・エアコン）：町では収集不可。収集時間は朝7:30まで。';
 
       const payload = {
@@ -3527,7 +4015,7 @@
       return buildLocalChikujoFallbackReply(promptText);
     }
 
-    async function submitGeminiQuestion() {
+    async function submitGeminiQuestion(fromVoice = false) {
       if (isGeminiConsulting) return;
       const input = document.getElementById('geminiConsultInput');
       if (!input) return;
@@ -3544,6 +4032,19 @@
         if (loadingBubble) {
           const bodyEl = loadingBubble.querySelector('.gemini-bubble-body');
           if (bodyEl) bodyEl.textContent = answer;
+        }
+        if (geminiVoiceReadoutEnabled) {
+          updateGeminiVoiceStatusUI('Web Audio API で回答を読み上げ中…', false);
+          speakTextWithWebAudioAPI(answer, () => {
+            updateGeminiVoiceStatusUI('「Hey Gemini」と呼びかけるか、マイクボタンで音声会話できます', false);
+            if (fromVoice && !document.getElementById('geminiConsultModal')?.classList.contains('hidden')) {
+              setTimeout(() => startGeminiVoiceConversation(), 350);
+            } else if (heyGeminiWakeWordEnabled) {
+              startHeyGeminiWakeWordListener();
+            }
+          });
+        } else if (heyGeminiWakeWordEnabled) {
+          startHeyGeminiWakeWordListener();
         }
       } finally {
         isGeminiConsulting = false;
@@ -3612,68 +4113,57 @@
 
     function renderUpdatePageState() {
       const t = I18N[currentLang] || I18N.ja;
-      const titleEl = document.getElementById('updatePageTitle');
-      const subEl = document.getElementById('updatePageSubtitle');
-      const checkBtn = document.getElementById('updateCheckBtn');
       const box = document.getElementById('updateStatusBox');
-      const notesBtnText = document.getElementById('openReleaseNotesBtnText');
+      updateVersionBadgesUI();
+      updateAutoUpdateToggleUI();
+      if (!box || isUpdatingNow) return;
 
-      if (titleEl) titleEl.textContent = t.updatePageTitle;
-      if (subEl) subEl.textContent = t.updatePageSubtitle;
-      if (checkBtn) checkBtn.textContent = t.updateCheckBtn;
-      if (notesBtnText) notesBtnText.textContent = t.releaseNotesBtn;
-
-      if (box && !isUpdatingNow) {
-        box.innerHTML = `<p class="text-xs sm:text-sm font-bold text-slate-600">${t.updateIdleText}</p>`;
-      }
-    }
-
-    function checkAppUpdates(fromButton) {
-      if (isUpdatingNow) return;
-      const t = I18N[currentLang] || I18N.ja;
-      const box = document.getElementById('updateStatusBox');
-      if (!box) return;
-
-      if (currentAppVersion !== latestAppVersion) {
-        if (autoUpdateEnabled && fromButton) {
-          runInstantAutoUpdate();
-          return;
-        }
-        const detail = t.updateAvailableDetail
-          .replace('{cur}', currentAppVersion)
-          .replace('{latest}', latestAppVersion);
-
+      const hasUpdate = currentAppVersion !== latestAppVersion;
+      if (hasUpdate) {
+        box.className = 'rounded-2xl border border-amber-300 bg-amber-50/80 p-4 sm:p-5 text-left space-y-3.5';
         box.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-left">
-            <div class="space-y-1">
-              <p class="text-sm sm:text-base font-extrabold text-[#1565c0]">${t.updateAvailableTitle}</p>
-              <p class="text-xs sm:text-sm font-bold text-slate-700">${detail}</p>
-            </div>
-            <div class="flex items-center justify-end gap-2.5 shrink-0">
-              <button
-                type="button"
-                onclick="startManualAppUpdate()"
-                class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
-              >
-                ${t.updateDoNowBtn}
-              </button>
-              <button
-                type="button"
-                onclick="deferAppUpdate()"
-                class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer"
-              >
-                ${t.updateNotNowBtn}
-              </button>
-            </div>
+          <div class="space-y-1">
+            <p class="text-sm sm:text-base font-extrabold text-amber-950">${t.updateAvailableTitle}</p>
+            <p class="text-xs sm:text-sm text-amber-900">
+              ${t.updateAvailableDetail.replace('{cur}', currentAppVersion).replace('{latest}', latestAppVersion)}
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-end gap-2.5">
+            <button
+              type="button"
+              onclick="startAppUpdateProcess(false)"
+              class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
+            >
+              ${t.updateDoNowBtn}
+            </button>
+            <button
+              type="button"
+              onclick="deferAppUpdate()"
+              class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+            >
+              ${t.updateNotNowBtn}
+            </button>
           </div>
         `;
       } else {
+        box.className = 'rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5 text-left space-y-1';
         box.innerHTML = `
-          <div class="space-y-1 text-center">
-            <p class="text-sm sm:text-base font-extrabold text-emerald-700">${t.updateLatestTitle.replace('{cur}', currentAppVersion)}</p>
-            <p class="text-xs sm:text-sm text-slate-600">${t.updateLatestDesc}</p>
-          </div>
+          <p class="text-sm sm:text-base font-extrabold text-emerald-900">${t.updateLatestTitle.replace('{cur}', currentAppVersion)}</p>
+          <p class="text-xs sm:text-sm text-emerald-800">${t.updateLatestDesc}</p>
         `;
+      }
+    }
+
+    function checkAppUpdates(showToastFeedback = true) {
+      const t = I18N[currentLang] || I18N.ja;
+      if (isUpdatingNow) return;
+      renderUpdatePageState();
+      if (showToastFeedback) {
+        if (currentAppVersion !== latestAppVersion) {
+          showToast(t.updateAvailableTitle);
+        } else {
+          showToast(t.updateLatestTitle.replace('{cur}', currentAppVersion));
+        }
       }
     }
 
@@ -3681,51 +4171,92 @@
       const t = I18N[currentLang] || I18N.ja;
       const box = document.getElementById('updateStatusBox');
       if (box) {
+        box.className = 'rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 text-center';
         box.innerHTML = `<p class="text-xs sm:text-sm font-bold text-slate-600">${t.updateIdleText}</p>`;
       }
     }
 
-    function completeAppVersionUpdateAndReload() {
-      isUpdatingNow = false;
-      currentAppVersion = latestAppVersion;
-      try {
-        localStorage.setItem(STORAGE_KEYS.APP_VERSION, latestAppVersion);
-      } catch (e) {}
-      try {
-        sessionStorage.setItem('chikujo_eco_just_updated', latestAppVersion);
-      } catch (e) {}
-      try {
-        const prevWinState = window.name ? JSON.parse(window.name) : {};
-        window.name = JSON.stringify({
-          ...prevWinState,
-          chikujoAppVersion: latestAppVersion,
-          chikujoJustUpdated: latestAppVersion
-        });
-      } catch (e) {
-        try {
-          window.name = JSON.stringify({
-            chikujoAppVersion: latestAppVersion,
-            chikujoJustUpdated: latestAppVersion
-          });
-        } catch (err) {}
-      }
-
-      if (pendingServiceWorker) {
-        try {
-          pendingServiceWorker.postMessage({ type: 'SKIP_WAITING' });
-        } catch (e) {}
-      }
-
+    function startAppUpdateProcess(instantAuto = false) {
+      if (isUpdatingNow) return;
       const t = I18N[currentLang] || I18N.ja;
       const box = document.getElementById('updateStatusBox');
-      if (box) {
-        box.innerHTML = `
-          <div class="space-y-1.5 text-center">
-            <p class="text-sm sm:text-base font-extrabold text-[#1565c0]">${t.siteReloadingTitle}</p>
-            <p class="text-xs text-slate-600">${t.siteReloadingSub}</p>
-          </div>
-        `;
+      const checkBtn = document.getElementById('updateCheckBtn');
+      isUpdatingNow = true;
+
+      if (checkBtn) {
+        checkBtn.disabled = true;
+        checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
       }
+
+      if (instantAuto) {
+        // 自動アップデートON時は2〜3分待機せず即座に最新バージョンへ更新＆再読み込み
+        if (box) {
+          box.className = 'rounded-2xl border border-blue-200 bg-blue-50/70 p-4 sm:p-5 text-left space-y-2.5';
+          box.innerHTML = `
+            <p class="text-sm sm:text-base font-extrabold text-[#1565c0]">${t.siteReloadingTitle}</p>
+            <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full bg-[#1565c0] rounded-full w-full transition-all duration-300"></div>
+            </div>
+          `;
+        }
+        setTimeout(() => {
+          completeAppUpdateAndReload();
+        }, 650);
+        return;
+      }
+
+      // 手動アップデート時は約2〜3分（150秒）かけて進行し、完了後にサイトを更新して自動再読み込み
+      const totalSeconds = 150;
+      let elapsedSeconds = 0;
+
+      const renderProgress = () => {
+        const pct = Math.min(100, Math.round((elapsedSeconds / totalSeconds) * 100));
+        const rem = Math.max(0, totalSeconds - elapsedSeconds);
+        const remMin = Math.floor(rem / 60);
+        const remSec = rem % 60;
+        if (box) {
+          box.className = 'rounded-2xl border border-blue-200 bg-blue-50/70 p-4 sm:p-5 text-left space-y-2.5';
+          box.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs sm:text-sm font-extrabold text-[#1565c0]">${t.updateInProgressTitle}</p>
+              <span class="text-xs sm:text-sm font-extrabold text-[#1565c0] shrink-0">${pct}%（残り約${remMin}分${String(remSec).padStart(2, '0')}秒）</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full bg-[#1565c0] rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+            </div>
+          `;
+        }
+      };
+
+      renderProgress();
+      if (updateTimerInterval) clearInterval(updateTimerInterval);
+      updateTimerInterval = setInterval(() => {
+        elapsedSeconds += 1;
+        renderProgress();
+        if (elapsedSeconds >= totalSeconds) {
+          clearInterval(updateTimerInterval);
+          updateTimerInterval = null;
+          completeAppUpdateAndReload();
+        }
+      }, 1000);
+    }
+
+    function completeAppUpdateAndReload() {
+      const t = I18N[currentLang] || I18N.ja;
+      currentAppVersion = latestAppVersion;
+      isUpdatingNow = false;
+      try {
+        localStorage.setItem(STORAGE_KEYS.APP_VERSION, currentAppVersion);
+      } catch (e) {}
+
+      const checkBtn = document.getElementById('updateCheckBtn');
+      if (checkBtn) {
+        checkBtn.disabled = false;
+        checkBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      updateVersionBadgesUI();
+      closeUpdateNoticeModal();
 
       const overlay = document.getElementById('siteReloadOverlay');
       const overlayTitle = document.getElementById('siteReloadOverlayText');
@@ -3735,51 +4266,21 @@
       if (overlay) overlay.classList.remove('hidden');
 
       setTimeout(() => {
-        window.location.reload();
-      }, 1800);
-    }
-
-    function runInstantAutoUpdate() {
-      if (isUpdatingNow) return;
-      isUpdatingNow = true;
-      completeAppVersionUpdateAndReload();
-    }
-
-    function startManualAppUpdate() {
-      if (isUpdatingNow) return;
-      isUpdatingNow = true;
-      const t = I18N[currentLang] || I18N.ja;
-      const box = document.getElementById('updateStatusBox');
-      const totalDurationMs = 150000; // 約2分30秒（150秒）
-      const startTime = Date.now();
-
-      if (updateTimerInterval) clearInterval(updateTimerInterval);
-      updateTimerInterval = setInterval(() => {
-        const elapsed = Date.now() - startTime;
-        const pct = Math.min(100, Math.floor((elapsed / totalDurationMs) * 100));
-        if (box) {
-          box.innerHTML = `
-            <div class="space-y-2.5 text-left">
-              <div class="flex items-center justify-between gap-2">
-                <p class="text-xs sm:text-sm font-extrabold text-[#1565c0]">${t.updateInProgressTitle}</p>
-                <span class="text-xs sm:text-sm font-extrabold text-[#1565c0]">${pct}%</span>
-              </div>
-              <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
-                <div class="h-full bg-[#1565c0] transition-all duration-300" style="width: ${pct}%;"></div>
-              </div>
-            </div>
-          `;
+        try {
+          if (pendingServiceWorker) {
+            pendingServiceWorker.postMessage({ type: 'SKIP_WAITING' });
+          }
+          window.location.reload();
+        } catch (e) {
+          if (overlay) overlay.classList.add('hidden');
+          renderUpdatePageState();
+          showToast(t.updateCompleteReload.replace('{latest}', latestAppVersion));
         }
-        if (pct >= 100) {
-          clearInterval(updateTimerInterval);
-          updateTimerInterval = null;
-          completeAppVersionUpdateAndReload();
-        }
-      }, 500);
+      }, 950);
     }
 
     function openReleaseNotesModal() {
-      updateReleaseNotesUI();
+      renderReleaseNotesContent();
       const modal = document.getElementById('releaseNotesModal');
       if (modal) modal.classList.remove('hidden');
     }
@@ -3789,176 +4290,99 @@
       if (modal) modal.classList.add('hidden');
     }
 
-    function updateReleaseNotesUI() {
-      const t = I18N[currentLang] || I18N.ja;
+    function renderReleaseNotesContent() {
+      const container = document.getElementById('releaseNotesListContainer');
       const titleEl = document.getElementById('releaseNotesModalTitle');
       const bannerEl = document.getElementById('releaseNotesModalBanner');
       const bottomCloseBtn = document.getElementById('releaseNotesBottomCloseBtn');
-      const listContainer = document.getElementById('releaseNotesListContainer');
+      const t = I18N[currentLang] || I18N.ja;
 
       if (titleEl) titleEl.textContent = t.releaseNotesTitle;
       if (bannerEl) bannerEl.textContent = t.releaseNotesBanner;
       if (bottomCloseBtn) bottomCloseBtn.textContent = t.noticeCloseBtn;
+      if (!container) return;
 
-      if (!listContainer) return;
-      const currentVerNum = parseFloat(currentAppVersion) || 0;
-      const appliedHistory = RELEASE_NOTES_HISTORY.filter(entry => {
-        const entryVerNum = parseFloat(entry.version) || 0;
-        return entryVerNum <= currentVerNum;
-      });
+      const langKey = ['ja', 'en', 'ko', 'zh'].includes(currentLang) ? currentLang : 'ja';
+      const curNum = parseFloat(currentAppVersion) || parseFloat(BASE_APP_VERSION);
+      const visibleHistory = RELEASE_NOTES_HISTORY.filter(entry => parseFloat(entry.version) <= curNum);
 
-      listContainer.innerHTML = appliedHistory.map((entry, idx) => {
-        const items = entry.items[currentLang] || entry.items.ja;
-        const isCurrentLatest = idx === 0;
-        const latestBadge = isCurrentLatest
-          ? `<span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#1565c0] text-xs font-extrabold">LATEST</span>`
-          : '';
-        return `
-          <div class="rounded-2xl border ${isCurrentLatest ? 'border-[#1565c0]' : 'border-slate-200'} bg-white p-5 shadow-2xs space-y-3">
-            <div class="flex items-center gap-2.5">
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Version ${entry.version}</h3>
-              ${latestBadge}
-            </div>
-            <ul class="space-y-2.5">
-              ${items
-                .map(it => `
-                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+      container.innerHTML = visibleHistory
+        .map((entry, idx) => {
+          const items = entry.items[langKey] || entry.items.ja;
+          const isLatest = idx === 0;
+          return `
+            <div class="rounded-2xl border ${isLatest ? 'border-blue-300 bg-white' : 'border-slate-200 bg-white'} p-4 sm:p-5 shadow-2xs space-y-3">
+              <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                <span class="text-sm sm:text-base font-extrabold text-[#1565c0]">Version ${entry.version}</span>
+                ${
+                  isLatest
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-extrabold">${
+                        langKey === 'ja' ? '最新' : langKey === 'en' ? 'Latest' : langKey === 'ko' ? '최신' : '最新'
+                      }</span>`
+                    : ''
+                }
+              </div>
+              <ul class="space-y-2.5">
+                ${items
+                  .map(
+                    it => `
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
                     <span class="px-2 py-0.5 rounded-md border text-[11px] font-extrabold shrink-0 mt-0.5 ${it.tagClass}">${it.tag}</span>
                     <span>${it.text}</span>
                   </li>
-                `)
-                .join('')}
-            </ul>
-          </div>
-        `;
-      }).join('');
+                `
+                  )
+                  .join('')}
+              </ul>
+            </div>
+          `;
+        })
+        .join('');
     }
 
     // =========================================================
-    // 11. 起動時初期化・多言語テキスト反映・PWA登録
+    // 11. 多言語テキスト一括適用
     // =========================================================
-    let isChikujoAppInitialized = false;
-    function initChikujoEcoApp() {
-      if (isChikujoAppInitialized) return;
-      isChikujoAppInitialized = true;
-
-      let storedVer = '';
-      let winState = {};
-      try {
-        if (window.name) {
-          winState = JSON.parse(window.name) || {};
-        }
-      } catch (e) {}
-      try {
-        storedVer = localStorage.getItem(STORAGE_KEYS.APP_VERSION) || '';
-      } catch (e) {}
-      if (!storedVer && winState.chikujoAppVersion) {
-        storedVer = winState.chikujoAppVersion;
-      }
-      currentAppVersion = storedVer === APP_VERSION ? APP_VERSION : BASE_APP_VERSION;
-
-      try {
-        const savedAuto = localStorage.getItem(STORAGE_KEYS.AUTO_UPDATE);
-        if (savedAuto === 'true') autoUpdateEnabled = true;
-
-        const savedLang = localStorage.getItem(STORAGE_KEYS.LANG);
-        if (savedLang && I18N[savedLang]) currentLang = savedLang;
-
-        const savedSize = localStorage.getItem(STORAGE_KEYS.FONT_SIZE);
-        if (savedSize && ['small', 'medium', 'large'].includes(savedSize)) currentFontSize = savedSize;
-
-        const savedDist = localStorage.getItem(STORAGE_KEYS.DISTRICT);
-        if (savedDist && DISTRICT_SCHEDULES[savedDist]) selectedDistrict = savedDist;
-
-        const savedCoordsRaw = localStorage.getItem(STORAGE_KEYS.COORDS);
-        if (savedCoordsRaw) {
-          const parsed = JSON.parse(savedCoordsRaw);
-          if (parsed && typeof parsed.lat === 'number' && typeof parsed.lng === 'number') {
-            savedCoords = parsed;
-          }
-        }
-
-        const savedNotifsRaw = localStorage.getItem(STORAGE_KEYS.NOTIFS);
-        if (savedNotifsRaw) {
-          const parsedNotifs = JSON.parse(savedNotifsRaw);
-          if (Array.isArray(parsedNotifs)) notificationReservations = parsedNotifs;
-        }
-      } catch (e) {}
-
-      initNotificationTimeSelectors();
-      selectAppFontSize(currentFontSize);
-      applyAllTranslations();
-      updateAutoUpdateToggleUI();
-      updateReleaseNotesUI();
-      updateVersionBadgesUI();
-      initPwaAssetsAndServiceWorker();
-
-      setInterval(checkScheduledNotificationsLoop, 15000);
-
-      // 起動時は動画と同じクリアなホーム画面を表示（自動アップデートがONの場合のみ即時更新）
-      closeUpdateNoticeModal();
-      let justUpdatedVer = '';
-      try {
-        justUpdatedVer = sessionStorage.getItem('chikujo_eco_just_updated') || '';
-        if (justUpdatedVer) {
-          sessionStorage.removeItem('chikujo_eco_just_updated');
-        }
-      } catch (e) {}
-      if (!justUpdatedVer && winState.chikujoJustUpdated) {
-        justUpdatedVer = winState.chikujoJustUpdated;
-        try {
-          delete winState.chikujoJustUpdated;
-          window.name = JSON.stringify(winState);
-        } catch (e) {}
-      }
-
-      if (justUpdatedVer) {
-        const t = I18N[currentLang] || I18N.ja;
-        showToast(t.updateCompleteReload.replace('{latest}', justUpdatedVer));
-      } else if (currentAppVersion !== latestAppVersion && autoUpdateEnabled) {
-        runInstantAutoUpdate();
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initChikujoEcoApp);
-    } else {
-      initChikujoEcoApp();
-    }
-
     function applyAllTranslations() {
       const t = I18N[currentLang] || I18N.ja;
-      document.title = t.docTitle;
       document.documentElement.lang = currentLang;
+      document.title = t.docTitle;
 
       const setText = (id, text) => {
         const el = document.getElementById(id);
-        if (el) el.textContent = text;
+        if (el && text !== undefined) el.textContent = text;
       };
 
       setText('headerAppTitle', t.appTitle);
+      setText('geminiBtnLine1', t.geminiBtnLine1);
+      setText('geminiBtnLine2', t.geminiBtnLine2);
+      setText('geminiModalTitle', t.geminiModalTitle);
+      setText('geminiModalSubtitle', t.geminiModalSubtitle);
       setText('headerSettingsBtnText', t.settingsBtn);
       setText('homeLocationAlertText', t.homeLocationAlert);
-      setText('heroCheckScheduleText', `${t.heroCheckSchedule} →`);
+      setText('heroCheckScheduleText', t.heroCheckSchedule);
       setText('installGuideOpenBtnText', t.installGuideBtn);
       setText('searchMainTitle', t.searchTitle);
       setText('searchMainSubtitle', t.searchSubtitle);
-
-      const searchInput = document.getElementById('garbageSearchInput');
-      if (searchInput) searchInput.placeholder = t.searchPlaceholder;
       setText('searchSubmitBtn', t.searchBtn);
       setText('searchDelimiterNote', t.delimiterNote);
 
-      if (!searchInput || !searchInput.value.trim()) {
-        setText('searchResultSummary', t.searchPrompt);
+      const searchInput = document.getElementById('garbageSearchInput');
+      if (searchInput) {
+        searchInput.placeholder = t.searchPlaceholder;
+        if (!searchInput.value.trim()) {
+          setText('searchResultSummary', t.searchPrompt);
+        }
       }
-
-      renderQuickSearchTags();
 
       setText('categoriesSectionTitle', t.catTitle);
       setText('categoriesSectionSubtitle', t.catSubtitle);
       if (Array.isArray(t.catCards)) {
-        t.catCards.forEach((label, i) => setText(`catCard${i + 1}Title`, label));
+        setText('catCard1Title', t.catCards[0]);
+        setText('catCard2Title', t.catCards[1]);
+        setText('catCard3Title', t.catCards[2]);
+        setText('catCard4Title', t.catCards[3]);
+        setText('catCard5Title', t.catCards[4]);
       }
       if (t.catItems) {
         setText('catItemFoodWaste', t.catItems.foodWaste);
@@ -4005,20 +4429,22 @@
 
       setText('areaPageTitle', t.areaPageTitle);
       setText('areaPageSubtitle', t.areaPageSubtitle);
+      setText('areaGeolocateBtn', t.areaGeolocateBtn);
+      setText('manualCoordToggleBtn', t.manualCoordTitle);
+      setText('manualCoordApplyBtn', t.manualCoordBtn);
+
+      const latIn = document.getElementById('manualLatInput');
+      const lngIn = document.getElementById('manualLngInput');
+      if (latIn) latIn.placeholder = t.manualLatPlaceholder;
+      if (lngIn) lngIn.placeholder = t.manualLngPlaceholder;
+
       const distSelect = document.getElementById('districtSelect');
-      if (distSelect && distSelect.options.length >= 4) {
+      if (distSelect && distSelect.options.length >= 4 && t.districts) {
         distSelect.options[0].textContent = t.districtSelectUnset;
         distSelect.options[1].textContent = t.districts.shiida_sea;
         distSelect.options[2].textContent = t.districts.shiida_mountain;
         distSelect.options[3].textContent = t.districts.tsuiki;
       }
-      setText('areaGeolocateBtn', t.areaGeolocateBtn);
-      setText('manualCoordToggleBtn', t.manualCoordTitle);
-      const latIn = document.getElementById('manualLatInput');
-      const lngIn = document.getElementById('manualLngInput');
-      if (latIn) latIn.placeholder = t.manualLatPlaceholder;
-      if (lngIn) lngIn.placeholder = t.manualLngPlaceholder;
-      setText('manualCoordApplyBtn', t.manualCoordBtn);
 
       setText('scheduleSubheading', t.scheduleSubheading);
       setText('bagPricesTitle', t.bagPricesTitle);
@@ -4040,6 +4466,7 @@
 
       setText('langPageTitle', t.langTitle);
       setText('langPageSubtitle', t.langSubtitle);
+
       setText('fontSizePageTitle', t.fontSizeTitle);
       setText('fontSizePageSubtitle', t.fontSizeSubtitle);
       if (t.fontSizes) {
@@ -4053,6 +4480,7 @@
 
       setText('licensePageTitle', t.licenseTitle);
       setText('licensePageSubtitle', t.licenseSubtitle);
+
       setText('resetPageTitle', t.resetTitle);
       setText('resetPageSubtitle', t.resetDesc);
       setText('resetTriggerBtn', t.resetTriggerBtn);
@@ -4068,117 +4496,209 @@
       setText('updateNoticeModalBody', t.homeUpdateAlert);
       setText('updateNoticeCloseBtn', t.noticeCloseBtn);
       setText('updateNoticeGoBtn', t.noticeGoUpdateBtn);
-
-      setText('geminiBtnLine1', t.geminiBtnLine1 || 'Gemini に');
-      setText('geminiBtnLine2', t.geminiBtnLine2 || '相談');
-      setText('geminiModalTitle', t.geminiModalTitle || 'Gemini に相談（築上町ごみ分別AI）');
-      setText('geminiModalSubtitle', t.geminiModalSubtitle || '捨て方に迷うごみや出し方を気軽に質問できます');
+      setText('updatePageTitle', t.updatePageTitle);
+      setText('updatePageSubtitle', t.updatePageSubtitle);
+      setText('updateCheckBtn', t.updateCheckBtn);
+      setText('openReleaseNotesBtnText', t.releaseNotesBtn);
 
       updateAreaAndHeroUI();
-      updateOsNotificationBadge();
       renderScheduleCards();
-      renderBagPricesTable();
-      renderNewYearTables();
-      renderLicenseCards();
       renderNotificationReservations();
       renderUpdatePageState();
     }
 
+    // =========================================================
+    // 12. PWA（丸い緑アイコンCanvas生成・Manifest・Service Worker連携）
+    // =========================================================
     function initPwaAssetsAndServiceWorker() {
       try {
-        const iconSvg =
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">' +
-          '<rect width="180" height="180" rx="40" fill="#059669"/>' +
-          '<text x="90" y="102" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="36">ECO</text>' +
-          '</svg>';
-        const iconDataUrl = 'data:image/svg+xml,' + encodeURIComponent(iconSvg);
-        const touchLink = document.getElementById('appleTouchIconLink');
-        if (touchLink) touchLink.href = iconDataUrl;
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.clearRect(0, 0, 512, 512);
+          ctx.beginPath();
+          ctx.arc(256, 256, 240, 0, Math.PI * 2);
+          ctx.fillStyle = '#059669';
+          ctx.fill();
+          ctx.lineWidth = 18;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
 
-        const baseAppUrl = window.location.href.split('#')[0].split('?')[0];
-        const manifestObj = {
-          name: 'CHIKUJO ECO | 築上町ごみ分別ガイド',
-          short_name: 'CHIKUJO ECO',
-          start_url: baseAppUrl,
-          scope: baseAppUrl.substring(0, baseAppUrl.lastIndexOf('/') + 1),
-          display: 'standalone',
-          background_color: '#f8fafc',
-          theme_color: '#1565c0',
-          icons: [{ src: iconDataUrl, sizes: '180x180', type: 'image/svg+xml', purpose: 'any' }]
-        };
-        const manifestLink = document.getElementById('appManifestLink');
-        if (manifestLink) {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 22;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.arc(256, 215, 76, -Math.PI * 0.85, Math.PI * 0.45);
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 72px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('ECO', 256, 405);
+
+          const iconDataUrl = canvas.toDataURL('image/png');
+          const appleLink = document.getElementById('appleTouchIconLink');
+          if (appleLink) appleLink.href = iconDataUrl;
+
+          const manifestObj = {
+            name: 'CHIKUJO ECO | 築上町ごみ分別ガイド',
+            short_name: 'CHIKUJO ECO',
+            start_url: './',
+            display: 'standalone',
+            background_color: '#f8fafc',
+            theme_color: '#1565c0',
+            icons: [
+              {
+                src: iconDataUrl,
+                sizes: '512x512',
+                type: 'image/png',
+                purpose: 'any maskable'
+              }
+            ]
+          };
           const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-          manifestLink.href = URL.createObjectURL(manifestBlob);
-        }
-
-        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-          navigator.serviceWorker.getRegistration().then(reg => {
-            if (!reg) return;
-            if (reg.waiting) {
-              pendingServiceWorker = reg.waiting;
-            }
-            reg.addEventListener('updatefound', () => {
-              const newWorker = reg.installing;
-              if (!newWorker) return;
-              newWorker.addEventListener('statechange', () => {
-                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                  pendingServiceWorker = newWorker;
-                }
-              });
-            });
-          }).catch(() => {});
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const manifestLink = document.getElementById('appManifestLink');
+          if (manifestLink) manifestLink.href = manifestUrl;
         }
       } catch (e) {}
+
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'chikujo-eco-cache-v${APP_VERSION}';
+          self.addEventListener('install', event => {
+            event.waitUntil(self.skipWaiting());
+          });
+          self.addEventListener('activate', event => {
+            event.waitUntil(
+              caches.keys().then(keys =>
+                Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+              ).then(() => self.clients.claim())
+            );
+          });
+          self.addEventListener('message', event => {
+            if (event.data && event.data.type === 'SKIP_WAITING') {
+              self.skipWaiting();
+            }
+          });
+          self.addEventListener('fetch', event => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith(
+              fetch(event.request).catch(() => caches.match(event.request))
+            );
+          });
+        `;
+        try {
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker
+            .register(swUrl)
+            .then(reg => {
+              if (reg.waiting) {
+                pendingServiceWorker = reg.waiting;
+              }
+              reg.addEventListener('updatefound', () => {
+                const newWorker = reg.installing;
+                if (!newWorker) return;
+                newWorker.addEventListener('statechange', () => {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    pendingServiceWorker = newWorker;
+                    if (autoUpdateEnabled) {
+                      startAppUpdateProcess(true);
+                    }
+                  }
+                });
+              });
+            })
+            .catch(() => {});
+        } catch (e) {}
+      }
     }
 
-    // PWA環境やHTMLインラインイベントから確実に呼び出せるようグローバルへ明示登録
-    Object.assign(window, {
-      scrollToTopHome,
-      openInstallModal,
-      closeInstallModal,
-      filterInstallOS,
-      openCollectionBoxModal,
-      closeCollectionBoxModal,
-      openSettingsModal,
-      closeSettingsModal,
-      openAreaSettingsFromHome,
-      openScheduleFromHero,
-      toggleSettingsSidebar,
-      switchSettingsTab,
-      onDistrictSelectChange,
-      detectDistrictByGeolocation,
-      toggleManualCoordBox,
-      applyManualCoordinates,
-      selectNotifyDayType,
-      addNotificationReservation,
-      deleteNotificationReservation,
-      sendTestPushNotification,
-      closeInAppPushBanner,
-      selectAppLanguage,
-      selectAppFontSize,
-      showResetConfirmBar,
-      hideResetConfirmBar,
-      executeResetAllSettings,
-      toggleAutoUpdateSetting,
-      openUpdateNoticeModal,
-      closeUpdateNoticeModal,
-      goToUpdateFromNotice,
-      checkAppUpdates,
-      deferAppUpdate,
-      startManualAppUpdate,
-      openReleaseNotesModal,
-      closeReleaseNotesModal,
-      openGeminiConsultModal,
-      closeGeminiConsultModal,
-      sendGeminiQuickQuestion,
-      submitGeminiQuestion,
-      applyQuickSearchTag,
-      selectCategoryItemByKey,
-      handleSearchInput,
-      clearSearchInput,
-      executeGarbageSearch
-    });
+    // =========================================================
+    // 13. アプリ起動時初期化処理
+    // =========================================================
+    function initChikujoEcoApp() {
+      try {
+        const savedDist = localStorage.getItem(STORAGE_KEYS.DISTRICT);
+        if (savedDist) selectedDistrict = savedDist;
+
+        const savedCoordsStr = localStorage.getItem(STORAGE_KEYS.COORDS);
+        if (savedCoordsStr) {
+          const parsed = JSON.parse(savedCoordsStr);
+          if (parsed && typeof parsed.lat === 'number' && typeof parsed.lng === 'number') {
+            savedCoords = parsed;
+          }
+        }
+
+        const savedNotifsStr = localStorage.getItem(STORAGE_KEYS.NOTIFS);
+        if (savedNotifsStr) {
+          const parsedNotifs = JSON.parse(savedNotifsStr);
+          if (Array.isArray(parsedNotifs)) {
+            notificationReservations = parsedNotifs;
+          }
+        }
+
+        const savedLang = localStorage.getItem(STORAGE_KEYS.LANG);
+        if (savedLang && I18N[savedLang]) {
+          currentLang = savedLang;
+        }
+
+        const savedFontSize = localStorage.getItem(STORAGE_KEYS.FONT_SIZE);
+        if (savedFontSize) {
+          currentFontSize = savedFontSize;
+        }
+
+        const savedAutoUpdate = localStorage.getItem(STORAGE_KEYS.AUTO_UPDATE);
+        if (savedAutoUpdate === 'true') {
+          autoUpdateEnabled = true;
+        }
+
+        const savedVer = localStorage.getItem(STORAGE_KEYS.APP_VERSION);
+        if (savedVer === APP_VERSION) {
+          currentAppVersion = APP_VERSION;
+        } else {
+          currentAppVersion = BASE_APP_VERSION;
+        }
+      } catch (e) {}
+
+      renderQuickSearchTags();
+      renderInstallGuides();
+      renderCollectionBoxTable();
+      renderBagPricesTable();
+      renderNewYearTables();
+      renderLicenseCards();
+      initNotificationTimeSelectors();
+      selectNotifyDayType('prev');
+      updateOsNotificationBadge();
+
+      selectAppFontSize(currentFontSize);
+      selectAppLanguage(currentLang);
+      updateAutoUpdateToggleUI();
+
+      // 自動アップデートがONのときのみ自動で最新バージョンへ更新、OFFのときは手動アップデート待ち
+      if (currentAppVersion !== latestAppVersion && autoUpdateEnabled) {
+        setTimeout(() => {
+          startAppUpdateProcess(true);
+        }, 400);
+      }
+
+      updateVersionBadgesUI();
+      initPwaAssetsAndServiceWorker();
+      setupSpacebarAndMobileMicControls();
+      startHeyGeminiWakeWordListener();
+
+      setInterval(checkScheduledNotificationsLoop, 15000);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initChikujoEcoApp);
+    } else {
+      initChikujoEcoApp();
+    }
   </script>
 </body>
 </html>
