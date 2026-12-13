@@ -78,15 +78,15 @@
   <div id="homeMainWrapper" class="flex-1 flex flex-col">
     <!-- トップヘッダー（濃い青色のナビゲーションバー） -->
     <header class="bg-[#1565c0] text-white sticky top-0 z-30 border-b border-white/15">
-      <div class="w-full px-3 sm:px-5 h-16 flex items-center justify-between gap-3">
+      <div class="w-full px-3 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-3">
         <!-- 左側ブランドロゴ（丸い緑アイコン＋CHIKUJO ECO） -->
         <button
           type="button"
           onclick="scrollToTopHome()"
-          class="flex items-center gap-2.5 shrink-0 text-left cursor-pointer group"
+          class="flex items-center gap-2 sm:gap-2.5 shrink-0 text-left cursor-pointer group"
         >
-          <div class="w-9 h-9 rounded-full bg-emerald-600 border-2 border-white/80 text-white flex flex-col items-center justify-center shadow-xs shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-600 border-2 border-white/80 text-white flex flex-col items-center justify-center shadow-xs shrink-0">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5" />
               <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12" />
               <path d="m14 16-3 3 3 3" />
@@ -96,17 +96,32 @@
             </svg>
             <span class="text-[7px] font-extrabold leading-none tracking-tighter">ECO</span>
           </div>
-          <span id="headerAppTitle" class="text-base sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">CHIKUJO ECO</span>
-          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[11px] font-extrabold text-white whitespace-nowrap">2.9</span>
+          <span id="headerAppTitle" class="text-sm sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">CHIKUJO ECO</span>
+          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">3.0</span>
         </button>
 
-        <!-- 右側ナビゲーション（設定のみ・青色カードボタン） -->
-        <nav class="flex items-center shrink-0">
+        <!-- 右側ナビゲーション（Gemini に相談 丸形カード ＋ 設定ボタン） -->
+        <nav class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <button
+            id="geminiFloatingBtn"
+            type="button"
+            onclick="openGeminiConsultModal()"
+            class="hidden inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-white hover:bg-blue-50 active:scale-[0.98] border border-white/80 shadow-xs text-[#1565c0] font-extrabold text-[11px] sm:text-xs leading-tight transition cursor-pointer whitespace-nowrap"
+          >
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C12.3 7.4 16.6 11.7 22 12C16.6 12.3 12.3 16.6 12 22C11.7 16.6 7.4 12.3 2 12C7.4 11.7 11.7 7.4 12 2Z" />
+            </svg>
+            <span class="flex flex-col sm:flex-row sm:items-center sm:gap-0.5 text-left sm:text-center">
+              <span id="geminiBtnLine1" class="block">Gemini に</span>
+              <span id="geminiBtnLine2" class="block">相談</span>
+            </span>
+          </button>
+
           <button
             id="headerSettingsBtnText"
             type="button"
             onclick="openSettingsModal()"
-            class="px-4 py-2 rounded-xl bg-[#0d47a1] hover:bg-blue-950 border border-blue-300/60 text-xs sm:text-sm font-extrabold text-white shadow-xs transition cursor-pointer whitespace-nowrap"
+            class="px-3.5 sm:px-4 py-2 rounded-xl bg-[#0d47a1] hover:bg-blue-950 border border-blue-300/60 text-xs sm:text-sm font-extrabold text-white shadow-xs transition cursor-pointer whitespace-nowrap"
           >
             設定
           </button>
@@ -391,17 +406,6 @@
       </div>
     </footer>
   </div>
-
-  <!-- 右下フローティング「Gemini に相談」ボタン（Version 3.1 アップデートで有効化） -->
-  <button
-    id="geminiFloatingBtn"
-    type="button"
-    onclick="openGeminiConsultModal()"
-    class="hidden fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 px-4 py-2.5 rounded-2xl bg-white hover:bg-blue-50 active:scale-[0.98] border border-slate-200 shadow-lg text-slate-800 font-extrabold text-xs sm:text-sm leading-tight text-center transition cursor-pointer"
-  >
-    <span id="geminiBtnLine1" class="block">Gemini に</span>
-    <span id="geminiBtnLine2" class="block">相談</span>
-  </button>
 
   <!-- ========================================================= -->
   <!-- モーダル1：アプリのインストールのしかた（完全不透明フル画面） -->
@@ -834,6 +838,21 @@
             </span>
           </div>
 
+          <div>
+            <button
+              id="updateCheckBtn"
+              type="button"
+              onclick="checkAppUpdates(true)"
+              class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
+            >
+              アップデートを確認する
+            </button>
+          </div>
+
+          <div id="updateStatusBox" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 text-center">
+            <p class="text-xs sm:text-sm font-bold text-slate-600">「アップデートを確認する」ボタンを押して、最新バージョンをチェックしてください。</p>
+          </div>
+
           <!-- 自動アップデート ON / OFF 設定カード（初期設定：OFF） -->
           <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 flex items-center justify-between gap-4">
             <div class="space-y-1 min-w-0">
@@ -858,21 +877,6 @@
                 class="inline-block h-6 w-6 transform rounded-full bg-white shadow-sm transition-transform duration-200 translate-x-1"
               ></span>
             </button>
-          </div>
-
-          <div>
-            <button
-              id="updateCheckBtn"
-              type="button"
-              onclick="checkAppUpdates(true)"
-              class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
-            >
-              アップデートを確認する
-            </button>
-          </div>
-
-          <div id="updateStatusBox" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 text-center">
-            <p class="text-xs sm:text-sm font-bold text-slate-600">「アップデートを確認する」ボタンを押して、最新バージョンをチェックしてください。</p>
           </div>
 
           <!-- 新機能を確認するボタン -->
@@ -1807,7 +1811,7 @@
         { category: '可燃性ごみ', days: '毎週 月・木曜日', bag: '可燃性ごみ指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）', badgeCls: 'bg-blue-100 text-blue-800 border-blue-200' },
         { category: '飲食料用の缶', days: '毎週 月曜日', bag: '透明袋（緑字）※中を軽く水洗い', badgeCls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
         { category: '飲食料用のびん', days: '毎週 月曜日', bag: '透明袋（赤字）※キャップを外し水洗い', badgeCls: 'bg-rose-100 text-rose-800 border-rose-200' },
-        { category: 'その他類', days: '毎週 木曜日', bag: '黄色指定袋（透明に黄字）', badgeCls: 'bg-amber-100 text-amber-900 border-amber-200' },
+        { category: 'その他類', days: '毎週 木曜日', bag: '黄色指定袋（黄色の袋に黒文字）', badgeCls: 'bg-amber-100 text-amber-900 border-amber-200' },
         { category: '粗大ごみ', days: '偶数月の第1・第3水曜日 （※行政区ごとに固定）', bag: '粗大ごみ処理シール（1枚54円）を貼付', badgeCls: 'bg-purple-100 text-purple-800 border-purple-200' },
         { category: '資源ごみ （古紙・ダンボール・衣類）', days: '毎週 水曜日 （※晴天時のみ収集）', bag: '種類ごとにひもで十文字に縛って出す（雨天時は次回へ）', badgeCls: 'bg-teal-100 text-teal-900 border-teal-200' }
       ],
@@ -1815,7 +1819,7 @@
         { category: '可燃性ごみ', days: '毎週 火・金曜日', bag: '可燃性ごみ指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）', badgeCls: 'bg-blue-100 text-blue-800 border-blue-200' },
         { category: '飲食料用の缶', days: '毎週 火曜日', bag: '透明袋（緑字）※中を軽く水洗い', badgeCls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
         { category: '飲食料用のびん', days: '毎週 火曜日', bag: '透明袋（赤字）※キャップを外し水洗い', badgeCls: 'bg-rose-100 text-rose-800 border-rose-200' },
-        { category: 'その他類', days: '毎週 金曜日', bag: '黄色指定袋（透明に黄字）', badgeCls: 'bg-amber-100 text-amber-900 border-amber-200' },
+        { category: 'その他類', days: '毎週 金曜日', bag: '黄色指定袋（黄色の袋に黒文字）', badgeCls: 'bg-amber-100 text-amber-900 border-amber-200' },
         { category: '粗大ごみ', days: '偶数月の第1・第2・第4水曜日 （※行政区ごとに固定）', bag: '粗大ごみ処理シール（1枚54円）を貼付', badgeCls: 'bg-purple-100 text-purple-800 border-purple-200' },
         { category: '資源ごみ （古紙・ダンボール・衣類）', days: '毎週 水曜日 （※晴天時のみ収集）', bag: '種類ごとにひもで十文字に縛って出す（雨天時は次回へ）', badgeCls: 'bg-teal-100 text-teal-900 border-teal-200' }
       ],
@@ -1823,7 +1827,7 @@
         { category: '可燃性ごみ', days: '毎週 火・金曜日', bag: '可燃性ごみ指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）', badgeCls: 'bg-blue-100 text-blue-800 border-blue-200' },
         { category: '飲食料用の缶', days: '毎週 木曜日', bag: '透明袋（緑字）※中を軽く水洗い', badgeCls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
         { category: '飲食料用のびん', days: '毎週 木曜日', bag: '透明袋（赤字）※キャップを外し水洗い', badgeCls: 'bg-rose-100 text-rose-800 border-rose-200' },
-        { category: 'その他類', days: '毎週 月曜日', bag: '黄色指定袋（透明に黄字）', badgeCls: 'bg-amber-100 text-amber-900 border-amber-200' },
+        { category: 'その他類', days: '毎週 月曜日', bag: '黄色指定袋（黄色の袋に黒文字）', badgeCls: 'bg-amber-100 text-amber-900 border-amber-200' },
         { category: '粗大ごみ', days: '毎月 第4水曜日 （偶数月：可燃性／奇数月：不燃性）', bag: '粗大ごみ処理シール（1枚54円）を貼付', badgeCls: 'bg-purple-100 text-purple-800 border-purple-200' },
         { category: '資源ごみ （古紙・ダンボール・衣類）', days: '毎週 月曜日 （※晴天時のみ収集）', bag: '種類ごとにひもで十文字に縛って出す（雨天時は次回へ）', badgeCls: 'bg-teal-100 text-teal-900 border-teal-200' }
       ]
@@ -1968,7 +1972,7 @@
         aliases: ['傘', 'かさ', 'umbrella', '우산', '雨伞', '伞'],
         category: 'その他類',
         badgeCls: 'bg-amber-100 text-amber-900 border-amber-300',
-        bag: '黄色指定袋（透明に黄字）※はみ出す場合も指定袋に入れて縛る',
+        bag: '黄色指定袋（黄色の袋に黒文字）※はみ出す場合も指定袋に入れて縛る',
         howTo: '金属の骨と布を分解せず、そのまま「その他類（黄色指定袋）」に入れて出してください。袋から大きくはみ出す場合は粗大ごみ扱いとなります。'
       },
       {
@@ -2031,7 +2035,7 @@
         aliases: ['プラ容器包装', 'プラスチック', 'お菓子の袋', 'レジ袋', 'plastic', 'plastic packaging', '플라스틱', '塑料包装'],
         category: 'その他類',
         badgeCls: 'bg-amber-100 text-amber-900 border-amber-300',
-        bag: '黄色指定袋（透明に黄字）',
+        bag: '黄色指定袋（黄色の袋に黒文字）',
         howTo: 'プラマークのある容器包装は、汚れを軽く拭き取るか水洗いして「その他類（黄色指定袋）」へ入れてください。（※白色発泡トレイは可燃性ごみ指定袋へ）'
       },
       {
@@ -2659,7 +2663,7 @@
         {
           category: 'その他類（不燃性ごみ）',
           size: '大',
-          design: '黄色指定袋（透明に黄字）',
+          design: '黄色指定袋（黄色の袋に黒文字）',
           oldPrice: '1枚 42円 （10枚入 420円）',
           newPrice: '同上',
           items: 'プラスチック類、小型家電、金属類（鍋・やかん・一斗缶など）、陶器・ガラス製品など'
@@ -2667,7 +2671,7 @@
         {
           category: 'その他類（不燃性ごみ）',
           size: '小',
-          design: '黄色指定袋（透明に黄字）',
+          design: '黄色指定袋（黄色の袋に黒文字）',
           oldPrice: '1枚 21円 （10枚入 210円）',
           newPrice: '同上',
           items: '同上'
@@ -3118,20 +3122,60 @@
           license: '© ちくじょうECO部'
         },
         {
+          title: '築上町 公式ごみ分別ルール・収集日程データ',
+          badge: '公的情報出典',
+          badgeCls: 'bg-amber-50 text-amber-800 border-amber-200',
+          provider: '出典元：福岡県築上町（環境課・ごみ収集カレンダー・指定ごみ袋制度）',
+          desc: '椎田地区（JR沿線・海側／山側）および築城地区の収集曜日、指定ごみ袋の区分・料金、粗大ごみ処理シール、小型家電・電池回収ボックス設置施設の参照元データです。',
+          license: '出典：築上町公式ホームページ（https://www.town.chikujo.fukuoka.jp/）'
+        },
+        {
+          title: 'GoogleAIGemini（Gemini API / Gemini 3 Flash）',
+          badge: '生成AI・API連携',
+          badgeCls: 'bg-sky-50 text-sky-700 border-sky-200',
+          provider: '提供元：Google LLC（Google AI / Gemini API）',
+          desc: '「Gemini に相談」機能において、築上町のごみ分別区分や捨て方に関する質問へわかりやすく案内するAIチャット機能に使用しています。',
+          license: '出典：Google AI for Developers（https://ai.google.dev/） / Google APIs 利用規約・生成AI追加利用規約'
+        },
+        {
           title: '地理院タイル（国土地理院 標準地図）',
           badge: '地図データ・タイルAPI',
           badgeCls: 'bg-blue-50 text-[#1565c0] border-blue-200',
           provider: '提供元：国土地理院 (GSI)',
           desc: '地域・住所設定画面における築上町周辺の標準地図タイル表示に使用しています。',
-          license: '国土地理院コンテンツ利用規約に基づく利用'
+          license: '出典：国土地理院コンテンツ利用規約（https://maps.gsi.go.jp/development/ichiran.html）'
         },
         {
           title: 'Leaflet (v1.9.4)',
           badge: '地図描画ライブラリ',
           badgeCls: 'bg-indigo-50 text-indigo-700 border-indigo-200',
           provider: '提供元：Volodymyr Agafonkin & Leaflet Contributors',
-          desc: 'インタラクティブ地図の描画・ズーム操作・現在地ピン表示に使用しています。',
-          license: 'BSD 2-Clause "Simplified" License'
+          desc: '地域・住所設定画面のインタラクティブ地図の描画・ズーム操作・現在地ピン表示に使用しています。',
+          license: 'BSD 2-Clause "Simplified" License（https://leafletjs.com/）'
+        },
+        {
+          title: 'Tailwind CSS (Play CDN)',
+          badge: 'UIフレームワーク',
+          badgeCls: 'bg-cyan-50 text-cyan-800 border-cyan-200',
+          provider: '提供元：Tailwind Labs Inc.',
+          desc: 'アプリ全体のレスポンシブデザイン、カードレイアウト、配色、ボタン、モーダルUIのスタイリングに使用しています。',
+          license: 'MIT License（https://tailwindcss.com/）'
+        },
+        {
+          title: 'Google Fonts（Inter / Noto Sans JP）',
+          badge: 'Webフォント',
+          badgeCls: 'bg-violet-50 text-violet-700 border-violet-200',
+          provider: '提供元：Google LLC',
+          desc: '日本語・英語・韓国語・中国語および英数字の視認性を高める画面表示用フォントとして使用しています。',
+          license: 'SIL Open Font License 1.1（https://fonts.google.com/）'
+        },
+        {
+          title: 'unpkg / cdnjs (Cloudflare CDN)',
+          badge: 'ライブラリ配信CDN',
+          badgeCls: 'bg-orange-50 text-orange-800 border-orange-200',
+          provider: '提供元：unpkg / Cloudflare, Inc.',
+          desc: '地図ライブラリ（Leaflet）のCSS・JavaScriptファイルを高速かつ安定して読み込むためのCDNおよびフォールバック配信に使用しています。',
+          license: '各配信パッケージのオープンソースライセンスに準拠'
         },
         {
           title: 'Google マップ（Maps URLs 外部連携）',
@@ -3139,15 +3183,39 @@
           badgeCls: 'bg-teal-50 text-teal-700 border-teal-200',
           provider: '提供元：Google LLC',
           desc: '回収ボックス設置場所一覧（町内5施設）から各施設の地図・ルートを外部ブラウザやGoogleマップアプリで開くために使用しています。',
-          license: 'Google マップ利用規約'
+          license: 'Google マップ / Google Earth 追加利用規約'
         },
         {
           title: 'Google フォーム（お問い合わせフォーム外部連携）',
           badge: '外部フォーム連携',
           badgeCls: 'bg-purple-50 text-purple-700 border-purple-200',
           provider: '提供元：Google LLC',
-          desc: '初期化・お問い合わせ画面からご意見・分別データ追加要望フォームを開くために使用しています。',
+          desc: '初期化・お問い合わせ画面からご意見・分別データ追加要望・不具合報告フォームを開くために使用しています。',
           license: 'Google 利用規約'
+        },
+        {
+          title: 'Geolocation API（現在地取得機能）',
+          badge: 'Web標準API',
+          badgeCls: 'bg-slate-100 text-slate-700 border-slate-300',
+          provider: '仕様策定：W3C（World Wide Web Consortium）',
+          desc: '「現在地から地区と住所を取得する」機能において、端末の位置情報（緯度・経度）から椎田地区・築城地区を自動判定するために使用しています。',
+          license: 'W3C Geolocation API Specification（ブラウザ標準機能）'
+        },
+        {
+          title: 'Web Notifications API & Web Audio API',
+          badge: '通知・音声Web API',
+          badgeCls: 'bg-slate-100 text-slate-700 border-slate-300',
+          provider: '仕様策定：W3C（World Wide Web Consortium）',
+          desc: 'ごみ出しリマインダーのOSプッシュ通知送信およびアプリ内通知バナー表示時のチャイム音生成に使用しています。',
+          license: 'W3C Web Notifications / Web Audio API Specification'
+        },
+        {
+          title: 'PWA（Web App Manifest / Service Worker / Web Storage）',
+          badge: 'アプリ化・保存技術',
+          badgeCls: 'bg-slate-100 text-slate-700 border-slate-300',
+          provider: '仕様策定：W3C / WHATWG',
+          desc: 'スマートフォンやPCのホーム画面へのアプリ追加（PWAインストール）、バージョン更新管理、および端末内（localStorage）への設定保存に使用しています。',
+          license: 'W3C / WHATWG Web Standards'
         }
       ];
 
@@ -3214,16 +3282,16 @@
         version: '3.1',
         items: {
           ja: [
-            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'ホーム画面右下に「Gemini に相談」ボタンを追加し、築上町のごみ分別区分や捨て方に迷ったときにAIアシスタントへ直接質問・相談できるようになりました。' }
+            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'ヘッダー右上「設定」の左隣に丸形の「Gemini に相談」カードを追加し、築上町のごみ分別区分や捨て方に迷ったときにAIアシスタントへ直接質問・相談できるようになりました。' }
           ],
           en: [
-            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Added the "Ask Gemini" floating button at the bottom right of the home screen so you can consult the AI assistant about Chikujo Town sorting rules anytime.' }
+            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Added a rounded "Ask Gemini" card to the left of Settings in the header so you can consult the AI assistant about Chikujo Town sorting rules anytime.' }
           ],
           ko: [
-            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '홈 화면 오른쪽 아래에 "Gemini에 상담" 버튼을 추가하여 지쿠조마치 쓰레기 분리배출 방법을 AI 어시스턴트에게 바로 질문할 수 있게 되었습니다.' }
+            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '헤더 오른쪽 위 "설정" 왼쪽 옆에 둥근 모양의 "Gemini에 상담" 카드를 추가하여 지쿠조마치 쓰레기 분리배출 방법을 AI 어시스턴트에게 바로 질문할 수 있게 되었습니다.' }
           ],
           zh: [
-            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '在主屏幕右下角新增“咨询 Gemini”按钮，可随时向AI助手咨询筑上町垃圾分类与丢弃规则。' }
+            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '在顶部右上角“设置”按钮左侧新增圆形“咨询 Gemini”卡片，可随时向AI助手咨询筑上町垃圾分类与丢弃规则。' }
           ]
         }
       },
@@ -3411,7 +3479,7 @@
       if (matched) {
         return `【${matched.name}】\n・区分：${matched.category}\n・袋・出し方：${matched.bag}\n・詳細：${matched.howTo}`;
       }
-      return '築上町のごみ収集は朝7:30までに出してください。\n・可燃性ごみ：指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）\n・飲食料用の缶：透明袋（緑字）\n・飲食料用のびん：透明袋（赤字）\n・その他類：黄色指定袋（透明に黄字）\n・粗大ごみ：粗大ごみ処理シール（1枚54円）\n・小型家電や充電池：町内5施設の回収ボックスへ。\n具体的な品目名を入力していただくと詳しくお答えします！';
+      return '築上町のごみ収集は朝7:30までに出してください。\n・可燃性ごみ：指定袋（大：乳白色に赤字 / 小・特小：緑袋に赤字）\n・飲食料用の缶：透明袋（緑字）\n・飲食料用のびん：透明袋（赤字）\n・その他類：黄色指定袋（黄色の袋に黒文字）\n・粗大ごみ：粗大ごみ処理シール（1枚54円）\n・小型家電や充電池：町内5施設の回収ボックスへ。\n具体的な品目名を入力していただくと詳しくお答えします！';
     }
 
     async function callGeminiWithRetry(promptText) {
@@ -3423,7 +3491,7 @@
         '1.可燃性ごみ（大：乳白色に赤字、小・特小：緑袋に赤字）：生ごみ、紙くず、潰したペットボトル（キャップ・ラベルはその他類へ）、草花など。' +
         '2.飲食料用の缶（透明袋に緑字）：中を水洗い。' +
         '3.飲食料用のびん（透明袋に赤字）：キャップを外し水洗い。' +
-        '4.その他類（黄色指定袋・透明に黄字）：プラスチック容器包装、傘、金属類、陶器ガラス、小型家電など。' +
+        '4.その他類（黄色指定袋・黄色の袋に黒文字）：プラスチック容器包装、傘、金属類、陶器ガラス、小型家電など。' +
         '5.粗大ごみ：指定袋に入らないものは粗大ごみ処理シール（1枚54円）を貼付。' +
         '6.拠点回収ボックス（築上町役場本庁・築城支所・寒田出張所・ソピア・築上町立図書館）：使用済小型家電、小型充電式電池（モバイルバッテリー等）、乾電池。' +
         '7.家電リサイクル法対象（テレビ・冷蔵庫・洗濯機・エアコン）：町では収集不可。収集時間は朝7:30まで。';
