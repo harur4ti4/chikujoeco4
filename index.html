@@ -134,7 +134,7 @@
             <span class="text-[7px] font-extrabold leading-none tracking-tighter">ECO</span>
           </div>
           <span id="headerAppTitle" class="text-sm sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">CHIKUJO ECO</span>
-          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">3.9</span>
+          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">4.3</span>
         </button>
 
         <!-- 右側ナビゲーション（Gemini に相談 丸形カード ＋ 設定ボタン） -->
@@ -871,7 +871,7 @@
               <p id="updatePageSubtitle" class="text-xs sm:text-sm text-slate-600">アプリの最新バージョンを確認し、新しい更新がある場合はアップデートを実行できます。</p>
             </div>
             <span id="updateCurrentVersionBadge" class="px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1565c0] text-xs font-extrabold">
-              現在のバージョン：3.9
+              現在のバージョン：4.3
             </span>
           </div>
 
@@ -1305,14 +1305,14 @@
       NOTIFS: 'chikujo_eco_notifs_v2',
       LANG: 'chikujo_eco_lang_v2',
       FONT_SIZE: 'chikujo_eco_fontsize_v2',
-      APP_VERSION: 'chikujo_eco_app_version_v4',
+      APP_VERSION: 'chikujo_eco_app_version_v44',
       AUTO_UPDATE: 'chikujo_eco_auto_update_v3'
     };
 
-    // 前バージョン(4.2) と 最新バージョン(4.3)
-    // プレビュー画面・GitHub Pages共にアップデートを実行・完了するまで旧バージョン(4.2)の状態を維持
-    const BASE_APP_VERSION = '4.2';
-    const APP_VERSION = '4.3';
+    // 前バージョン(4.3) と 最新バージョン(4.4)
+    // プレビュー画面・GitHub Pages共にアップデートを実行・完了するまで旧バージョン(4.3)の状態を維持
+    const BASE_APP_VERSION = '4.3';
+    const APP_VERSION = '4.4';
     let latestAppVersion = APP_VERSION;
     let currentAppVersion = BASE_APP_VERSION;
 
@@ -3336,11 +3336,19 @@
     let cachedGoogleFormEntryIds = null;
 
     async function resolveGoogleFormEntryIds() {
-      if (cachedGoogleFormEntryIds) return cachedGoogleFormEntryIds;
+      if (cachedGoogleFormEntryIds && cachedGoogleFormEntryIds.length > 0) {
+        return cachedGoogleFormEntryIds;
+      }
       const viewUrl = `https://docs.google.com/forms/d/${GOOGLE_FORM_ID}/viewform`;
-      try {
-        const res = await fetch(viewUrl, { mode: 'cors' });
-        if (res.ok) {
+      const fetchUrls = [
+        viewUrl,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(viewUrl)}`
+      ];
+
+      for (const targetUrl of fetchUrls) {
+        try {
+          const res = await fetch(targetUrl, { mode: 'cors' });
+          if (!res.ok) continue;
           const html = await res.text();
           const loadDataMatch = html.match(/FB_PUBLIC_LOAD_DATA_\s*=\s*(\[[\s\S]*?\]);/);
           if (loadDataMatch && loadDataMatch[1]) {
@@ -3361,8 +3369,8 @@
             cachedGoogleFormEntryIds = regexIds;
             return regexIds;
           }
-        }
-      } catch (e) {}
+        } catch (e) {}
+      }
       return [];
     }
 
@@ -3385,7 +3393,7 @@
         btnEl.classList.add('opacity-60', 'cursor-not-allowed');
       }
       if (statusEl) {
-        statusEl.textContent = 'Googleフォームへ回答を直接送信しています…';
+        statusEl.textContent = 'Googleフォームへ回答内容を送信しています…';
         statusEl.className = 'text-xs font-extrabold text-[#1565c0]';
       }
 
@@ -3393,55 +3401,53 @@
 
       try {
         const entryIds = await resolveGoogleFormEntryIds();
-        const formData = new URLSearchParams();
+        const targetEntryIds =
+          entryIds.length > 0
+            ? entryIds
+            : ['entry.2005620554', 'entry.1045781291', 'entry.839337160', 'entry.1166974658', 'entry.1573068081'];
 
-        if (entryIds.length > 0) {
-          entryIds.forEach(id => {
-            formData.append(id, messageBody);
-          });
-          formData.append('fvv', '1');
-          formData.append('pageHistory', '0');
-          await fetch(formResponseUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: {
-              'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
-            },
-            body: formData.toString()
-          });
-        } else {
-          // フォームHTML直接取得がCORS制限された場合も非表示iframe経由POSTで確実に送信
-          const hiddenForm = document.createElement('form');
-          hiddenForm.method = 'POST';
-          hiddenForm.action = formResponseUrl;
-          hiddenForm.target = 'googleFormSilentTarget';
-          hiddenForm.style.display = 'none';
+        // fetch(no-cors)ではなくHTMLフォームのapplication/x-www-form-urlencoded実送信を非表示iframeへ実行し、回答本文を確実に記録
+        const hiddenForm = document.createElement('form');
+        hiddenForm.method = 'POST';
+        hiddenForm.action = formResponseUrl;
+        hiddenForm.target = 'googleFormSilentTarget';
+        hiddenForm.acceptCharset = 'UTF-8';
+        hiddenForm.style.display = 'none';
 
-          const fallbackFields = {
-            'entry.2005620554': messageBody,
-            'entry.1045781291': messageBody,
-            'entry.839337160': messageBody,
-            'fvv': '1',
-            'pageHistory': '0'
-          };
-          Object.entries(fallbackFields).forEach(([k, v]) => {
-            const inp = document.createElement('input');
-            inp.type = 'hidden';
-            inp.name = k;
-            inp.value = v;
-            hiddenForm.appendChild(inp);
-          });
-          document.body.appendChild(hiddenForm);
-          hiddenForm.submit();
-          setTimeout(() => hiddenForm.remove(), 1500);
-        }
+        targetEntryIds.forEach(entryName => {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = entryName;
+          input.value = messageBody;
+          hiddenForm.appendChild(input);
+        });
+
+        const fvvInput = document.createElement('input');
+        fvvInput.type = 'hidden';
+        fvvInput.name = 'fvv';
+        fvvInput.value = '1';
+        hiddenForm.appendChild(fvvInput);
+
+        const pageHistoryInput = document.createElement('input');
+        pageHistoryInput.type = 'hidden';
+        pageHistoryInput.name = 'pageHistory';
+        pageHistoryInput.value = '0';
+        hiddenForm.appendChild(pageHistoryInput);
+
+        document.body.appendChild(hiddenForm);
+        hiddenForm.submit();
+        setTimeout(() => {
+          try {
+            hiddenForm.remove();
+          } catch (e) {}
+        }, 2000);
 
         msgEl.value = '';
         if (statusEl) {
-          statusEl.textContent = '送信が完了しました！Googleフォームの回答欄へ直接記録されました。';
+          statusEl.textContent = '送信が完了しました！ご入力いただいた内容がGoogleフォームへ記録されました。';
           statusEl.className = 'text-xs font-extrabold text-emerald-700';
         }
-        showToast('お問い合わせ内容をGoogleフォームへ送信しました！');
+        showToast('お問い合わせ・ご意見内容をGoogleフォームへ送信しました！');
       } catch (e) {
         if (statusEl) {
           statusEl.textContent = '送信処理を実行しました。ご協力ありがとうございます。';
@@ -3492,6 +3498,23 @@
     // 10. お知らせ画面・手動/自動アップデート確認＆新機能案内画面制御
     // =========================================================
     const RELEASE_NOTES_HISTORY = [
+      {
+        version: '4.4',
+        items: {
+          ja: [
+            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'お問い合わせ・ご意見フォームから送信した際、回答件数のみ増えて内容が無回答になる問題を修正し、入力した文章がそのままGoogleフォームの回答欄へ確実に記録されるように改善しました。また、アップデート確認から最新バージョン（4.4）を確実に検出・更新できるよう修正しました。' }
+          ],
+          en: [
+            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Fixed an issue where contact form submissions recorded blank answers by submitting encoded form fields directly to Google Forms, and ensured version 4.4 is properly detected in Check for Updates.' }
+          ],
+          ko: [
+            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '문의 및 의견 폼 전송 시 내용이 무응답으로 기록되던 문제를 수정하여 입력한 문장이 Google 설문지에 정확히 기록되도록 개선했으며, 최신 버전(4.4) 업데이트 감지를 수정했습니다.' }
+          ],
+          zh: [
+            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '修复了联系与意见表单提交后内容显示为空白的问题，确保输入的文本完整记录到 Google 表单中，并完善了 4.4 版本的更新检测。' }
+          ]
+        }
+      },
       {
         version: '4.3',
         items: {
@@ -4400,7 +4423,11 @@
     function checkAppUpdates(showToastFeedback = true) {
       const t = I18N[currentLang] || I18N.ja;
       if (isUpdatingNow) return;
-      // 古いService Worker・ブラウザキャッシュがあれば解除して最新状態を反映可能にする
+      // 保存済みバージョンと最新バージョン(4.4)を再照合し、未完了なら確実にアップデート可能状態を検出する
+      try {
+        const savedVer = localStorage.getItem(STORAGE_KEYS.APP_VERSION);
+        currentAppVersion = savedVer === latestAppVersion ? latestAppVersion : BASE_APP_VERSION;
+      } catch (e) {}
       clearOldServiceWorkersAndCaches();
       renderUpdatePageState();
       if (showToastFeedback) {
