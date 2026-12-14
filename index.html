@@ -917,7 +917,7 @@
                 <span id="autoUpdateStatusBadge" class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-extrabold">OFF</span>
               </div>
               <p id="autoUpdateDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                ONにすると、新しいバージョンが公開された際に2〜3分待機せず自動で最新バージョンへ更新します。（初期設定：OFF）
+                ONにすると、新バージョン公開時にすぐ自動更新します。（初期設定：OFF）
               </p>
             </div>
             <button
@@ -1194,10 +1194,10 @@
   <!-- ========================================================= -->
   <!-- モーダル6：Gemini に相談（築上町ごみ分別AIチャット＋Hey Gemini音声会話） -->
   <!-- ========================================================= -->
-  <div id="geminiConsultModal" class="hidden fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-    <div class="w-full max-w-2xl h-[82vh] max-h-[680px] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+  <div id="geminiConsultModal" class="hidden fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-hidden">
+    <div id="geminiConsultModalCard" class="w-full max-w-2xl h-[82vh] max-h-[680px] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
       <!-- ヘッダー -->
-      <div class="bg-[#1565c0] text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+      <div id="geminiConsultModalHeader" class="bg-[#1565c0] text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-8 h-8 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1232,70 +1232,89 @@
       </div>
 
       <!-- 音声会話ステータスバー（「Hey Gemini」ウェイクワード＆音声入力状態） -->
-      <div id="geminiVoiceStatusBar" class="px-4 py-2 bg-blue-50 border-b border-blue-200 flex items-center justify-between gap-2 text-xs shrink-0">
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="geminiVoicePulseDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-          <span id="geminiVoiceStatusText" class="font-bold text-[#1565c0] truncate">「Hey Gemini」と呼びかけると自動で起動・音声会話できます</span>
+      <div id="geminiVoiceStatusBar" class="px-4 sm:px-6 py-2.5 bg-blue-50 border-b border-blue-200 flex items-center justify-between gap-2 text-xs shrink-0">
+        <div class="max-w-4xl w-full mx-auto flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="geminiVoicePulseDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+            <span id="geminiVoiceStatusText" class="font-bold text-[#1565c0] truncate">「Hey Gemini」と呼びかけると自動で起動・音声会話できます</span>
+          </div>
+          <button
+            id="geminiWakeWordEnableBtn"
+            type="button"
+            onclick="toggleHeyGeminiWakeWord()"
+            class="px-2.5 py-1 rounded-lg bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-[11px] shrink-0 transition cursor-pointer"
+          >
+            Hey Gemini 待機中
+          </button>
         </div>
-        <button
-          id="geminiWakeWordEnableBtn"
-          type="button"
-          onclick="toggleHeyGeminiWakeWord()"
-          class="px-2.5 py-1 rounded-lg bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-[11px] shrink-0 transition cursor-pointer"
-        >
-          Hey Gemini 待機中
-        </button>
       </div>
 
       <!-- チャット履歴表示エリア -->
-      <div id="geminiChatMessages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 bg-slate-50">
-        <div class="flex items-start gap-2.5">
-          <div class="w-8 h-8 rounded-full bg-[#1565c0] text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
-          <div class="rounded-2xl rounded-tl-xs bg-white border border-slate-200 px-4 py-3 text-xs sm:text-sm text-slate-800 shadow-2xs leading-relaxed">
-            こんにちは！築上町のごみ分別アシスタントです。<br />
-            「これは何ごみ？」「モバイルバッテリーはどこに捨てる？」「粗大ごみシールの値段は？」など、気になることを入力するか、「Hey Gemini」と呼びかけて音声で話しかけてください。
+      <div id="geminiChatMessages" class="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50">
+        <div class="max-w-4xl mx-auto space-y-3.5" id="geminiChatMessagesInner">
+          <div class="flex items-start gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-[#1565c0] text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
+            <div class="rounded-2xl rounded-tl-xs bg-white border border-slate-200 px-4 py-3 text-xs sm:text-sm text-slate-800 shadow-2xs leading-relaxed">
+              こんにちは！築上町のごみ分別アシスタントです。<br />
+              「これは何ごみ？」「モバイルバッテリーはどこに捨てる？」「粗大ごみシールの値段は？」など、気になることを入力するか、「Hey Gemini」と呼びかけて音声で話しかけてください。
+            </div>
           </div>
         </div>
       </div>
 
       <!-- よくある質問クイックチップ -->
-      <div class="px-4 py-2 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto shrink-0">
-        <button type="button" onclick="sendGeminiQuickQuestion('モバイルバッテリーの捨て方は？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">モバイルバッテリーの捨て方は？</button>
-        <button type="button" onclick="sendGeminiQuickQuestion('ペットボトルのキャップとラベルは何ごみ？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">ペットボトルのキャップは？</button>
-        <button type="button" onclick="sendGeminiQuickQuestion('傘は何袋で出せばいいですか？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">傘は何ごみ？</button>
-        <button type="button" onclick="sendGeminiQuickQuestion('粗大ごみシールの値段と貼り方は？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">粗大ごみシールの値段は？</button>
+      <div class="px-4 sm:px-6 py-2.5 bg-white border-t border-slate-100 shrink-0">
+        <div class="max-w-4xl mx-auto flex items-center gap-1.5 overflow-x-auto">
+          <button type="button" onclick="sendGeminiQuickQuestion('モバイルバッテリーの捨て方は？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">モバイルバッテリーの捨て方は？</button>
+          <button type="button" onclick="sendGeminiQuickQuestion('ペットボトルのキャップとラベルは何ごみ？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">ペットボトルのキャップは？</button>
+          <button type="button" onclick="sendGeminiQuickQuestion('傘は何袋で出せばいいですか？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">傘は何ごみ？</button>
+          <button type="button" onclick="sendGeminiQuickQuestion('粗大ごみシールの値段と貼り方は？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">粗大ごみシールの値段は？</button>
+        </div>
       </div>
 
       <!-- 質問入力フォーム -->
-      <div class="p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
-        <button
-          id="geminiMicInputBtn"
-          type="button"
-          onclick="startGeminiVoiceConversation()"
-          aria-label="音声で話す"
-          class="w-10 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-2xs transition cursor-pointer"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
-          </svg>
-        </button>
-        <input
-          id="geminiConsultInput"
-          type="text"
-          placeholder="例：壊れた傘やドライヤーは何ごみですか？"
-          onkeydown="if (event.key === 'Enter') { submitGeminiQuestion(); }"
-          class="flex-1 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]"
-        />
-        <button
-          id="geminiSendBtn"
-          type="button"
-          onclick="submitGeminiQuestion()"
-          class="px-4 sm:px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer shrink-0"
-        >
-          送信
-        </button>
+      <div class="p-3 sm:p-4 bg-white border-t border-slate-200 shrink-0">
+        <div class="max-w-4xl mx-auto flex items-center gap-2">
+          <button
+            id="geminiMicInputBtn"
+            type="button"
+            onclick="startGeminiVoiceConversation()"
+            aria-label="音声で話す"
+            class="w-10 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-2xs transition cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
+            </svg>
+          </button>
+          <input
+            id="geminiConsultInput"
+            type="text"
+            placeholder="例：壊れた傘やドライヤーは何ごみですか？"
+            onkeydown="if (event.key === 'Enter') { submitGeminiQuestion(); }"
+            class="flex-1 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]"
+          />
+          <button
+            id="geminiSendBtn"
+            type="button"
+            onclick="submitGeminiQuestion()"
+            class="px-4 sm:px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer shrink-0"
+          >
+            送信
+          </button>
+        </div>
       </div>
+    </div>
+  </div>
+  <!-- サイト更新・自動再読み込みオーバーレイ -->
+  <div
+    id="siteReloadOverlay"
+    class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 text-center space-y-3.5">
+      <div class="w-11 h-11 mx-auto rounded-full border-4 border-blue-100 border-t-[#1565c0] animate-spin"></div>
+      <p id="siteReloadOverlayText" class="text-base sm:text-lg font-extrabold text-[#1565c0]">サイトを更新しています…</p>
+      <p id="siteReloadOverlaySub" class="text-xs text-slate-600">最新バージョンとアップデート内容を反映するため自動で再読み込みします。</p>
     </div>
   </div>
 
@@ -1319,20 +1338,21 @@
       NOTIFS: 'chikujo_eco_notifs_v2',
       LANG: 'chikujo_eco_lang_v2',
       FONT_SIZE: 'chikujo_eco_fontsize_v2',
-      APP_VERSION: 'chikujo_eco_app_version_v50',
+      APP_VERSION: 'chikujo_eco_app_version_v57',
       AUTO_UPDATE: 'chikujo_eco_auto_update_v3',
       CONTACT_RESPONSE_COUNT: 'chikujo_eco_contact_response_count_v1'
     };
 
-    // 前バージョン(4.9) と 最新バージョン(5.0)
-    // GitHub Pages(index.html)やプレビュー画面でも、アップデートを実行・完了するまでは旧バージョン(4.9)の機能・UIのまま動作する
-    const BASE_APP_VERSION = '4.9';
-    const APP_VERSION = '5.0';
+    // 前バージョン(5.6) と 最新バージョン(5.7)
+    // GitHub Pages(index.html)やプレビュー画面でも、アップデートを実行・完了してサイトを更新するまでは旧バージョン(5.6)の機能・UIのまま動作する
+    const BASE_APP_VERSION = '5.6';
+    const APP_VERSION = '5.7';
     let latestAppVersion = APP_VERSION;
     let currentAppVersion = BASE_APP_VERSION;
     let contactResponseCount = 0;
 
     function isVersionFeatureUnlocked(minVersion) {
+      if (isUpdatingNow) return false;
       const cur = Number(parseFloat(currentAppVersion).toFixed(2)) || Number(parseFloat(BASE_APP_VERSION).toFixed(2));
       const req = Number(parseFloat(minVersion).toFixed(2));
       return cur >= req;
@@ -1493,36 +1513,40 @@
         bag: '回収ボックス投入口（15cm×30cm）に入るもの：回収ボックス ／ 入らないもの：その他類（黄色指定袋）',
         howTo: '投入口に入る小型家電は町内5施設の回収ボックスへ無料で投入できます（電池・バッテリーは取り外してください）。入らないものはその他類（黄色指定袋）へ出してください。',
         showBoxButton: true
-      },
-      {
-        key: 'tv',
-        name: 'テレビ（TV）・冷蔵庫・洗濯機・エアコン（家電4品目）',
-        aliases: ['tv', 'television', 'refrigerator', 'washing machine', 'air conditioner', '냉장고', '电视', 'テレビ'],
-        category: '家電リサイクル法対象品（町では収集不可）',
-        badgeCls: 'bg-rose-50 text-rose-800 border-rose-200',
-        bag: '町のごみ収集では出せません（販売店または指定引取場所へ）',
-        howTo: '家電リサイクル法対象品目のため、築上町では収集できません。購入した販売店、買い替え先の販売店に引き取りを依頼するか、郵便局で家電リサイクル券を購入のうえ指定引取場所へ持ち込んでください。',
-        showBoxButton: false
-      },
-      {
-        key: 'toiletBowl',
-        name: '便器・建築廃材・タイヤ・消火器（適正処理困難物）',
-        aliases: ['toilet', 'tire', '便器'],
-        category: '町では収集できないもの（専門業者へ依頼）',
-        badgeCls: 'bg-rose-50 text-rose-800 border-rose-200',
-        bag: '町のごみ収集では出せません',
-        howTo: '便器（衛生陶器）やリフォーム廃材・タイヤ・バッテリー・消火器などは町では収集できません。購入した販売店または専門の処理業者へ引き取りを依頼してください。',
-        showBoxButton: false
       }
     ];
 
-    const DISTRICT_SCHEDULES = {
+    const DISTRICT_SCHEDULES_LEGACY = {
       shiida_sea: [
         { category: '可燃性ごみ', bag: '可燃性ごみ指定袋（大：青色に赤字／小：乳白色に赤字／特小：緑袋に赤字）', days: '毎週 月曜日・木曜日', badgeCls: 'bg-blue-50 text-[#1565c0] border-blue-200' },
         { category: '飲食料用の缶', bag: '透明袋に緑字（1枚42円）', days: '第2・第4 月曜日', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
         { category: '飲食料用のびん', bag: '透明袋に赤字（1枚30円）', days: '第1・第3 月曜日', badgeCls: 'bg-rose-50 text-red-700 border-rose-200' },
         { category: 'その他類（不燃性ごみ）', bag: '黄色指定袋（黄色の袋に黒文字）', days: '第2・第4 木曜日', badgeCls: 'bg-amber-50 text-amber-800 border-amber-200' },
         { category: '粗大ごみ', bag: '粗大ごみ処理シール（1枚54円）', days: '第1・第3 水曜日（※1月は収集なし）', badgeCls: 'bg-purple-50 text-purple-700 border-purple-200' }
+      ],
+      shiida_mountain: [
+        { category: '可燃性ごみ', bag: '可燃性ごみ指定袋（大：青色に赤字／小：乳白色に赤字／特小：緑袋に赤字）', days: '毎週 火曜日・金曜日', badgeCls: 'bg-blue-50 text-[#1565c0] border-blue-200' },
+        { category: '飲食料用の缶', bag: '透明袋に緑字（1枚42円）', days: '第2・第4 火曜日', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+        { category: '飲食料用のびん', bag: '透明袋に赤字（1枚30円）', days: '第1・第3 火曜日', badgeCls: 'bg-rose-50 text-red-700 border-rose-200' },
+        { category: 'その他類（不燃性ごみ）', bag: '黄色指定袋（黄色の袋に黒文字）', days: '第2・第4 金曜日', badgeCls: 'bg-amber-50 text-amber-800 border-amber-200' },
+        { category: '粗大ごみ', bag: '粗大ごみ処理シール（1枚54円）', days: '第1・第2・第4 水曜日（※1月は収集なし）', badgeCls: 'bg-purple-50 text-purple-700 border-purple-200' }
+      ],
+      tsuiki: [
+        { category: '可燃性ごみ', bag: '可燃性ごみ指定袋（大：青色に赤字／小：乳白色に赤字／特小：緑袋に赤字）', days: '毎週 火曜日・金曜日', badgeCls: 'bg-blue-50 text-[#1565c0] border-blue-200' },
+        { category: '飲食料用の缶', bag: '透明袋に緑字（1枚42円）', days: '第2・第4 木曜日', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+        { category: '飲食料用のびん', bag: '透明袋に赤字（1枚30円）', days: '第1・第3 木曜日', badgeCls: 'bg-rose-50 text-red-700 border-rose-200' },
+        { category: 'その他類（不燃性ごみ）', bag: '黄色指定袋（黄色の袋に黒文字）', days: '第2・第4 月曜日', badgeCls: 'bg-amber-50 text-amber-800 border-amber-200' },
+        { category: '粗大ごみ', bag: '粗大ごみ処理シール（1枚54円）', days: '第4 水曜日（偶数月：可燃性／奇数月：不燃性）', badgeCls: 'bg-purple-50 text-purple-700 border-purple-200' }
+      ]
+    };
+
+    const DISTRICT_SCHEDULES = {
+      shiida_sea: [
+        { category: '可燃性ごみ', bag: '可燃性ごみ指定袋（大：青色に赤字／小：乳白色に赤字／特小：緑袋に赤字）', days: '毎週 月曜日・木曜日', badgeCls: 'bg-blue-50 text-[#1565c0] border-blue-200' },
+        { category: '飲食料用の缶', bag: '透明袋に緑字（1枚42円）', days: '毎週 月曜日', badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+        { category: '飲食料用のびん', bag: '透明袋に赤字（1枚30円）', days: '毎週 月曜日', badgeCls: 'bg-rose-50 text-red-700 border-rose-200' },
+        { category: 'その他類（不燃性ごみ）', bag: '黄色指定袋（黄色の袋に黒文字・1枚42円）', days: '毎週 木曜日', badgeCls: 'bg-amber-50 text-amber-800 border-amber-200' },
+        { category: '粗大ごみ', bag: '粗大ごみ処理シール（1枚54円）', days: '偶数月（2・4・6・8・10・12月）の月1回\n・第1水曜日：東高塚、新開、峯原、浜宮、高杉住宅、八津田地区\n・第3水曜日：椎田中（海側）、椎田西（海側）、椎田東、湊地区、西高塚（海側）', badgeCls: 'bg-purple-50 text-purple-700 border-purple-200' }
       ],
       shiida_mountain: [
         { category: '可燃性ごみ', bag: '可燃性ごみ指定袋（大：青色に赤字／小：乳白色に赤字／特小：緑袋に赤字）', days: '毎週 火曜日・金曜日', badgeCls: 'bg-blue-50 text-[#1565c0] border-blue-200' },
@@ -1771,7 +1795,8 @@
         siteReloadingSub: '最新バージョンとアップデート内容を反映するため自動で再読み込みします。',
         updateCompleteReload: '最新バージョン（{latest}）へのアップデートが完了しました。',
         autoUpdateTitle: '自動アップデート',
-        autoUpdateDesc: 'ONにすると、新しいバージョンが公開された際に2〜3分待機せず自動で最新バージョンへ更新します。（初期設定：OFF）',
+        autoUpdateDesc: 'ONにすると、新バージョン公開時にすぐ自動更新します。（初期設定：OFF）',
+        autoUpdateDescLegacy: 'ONにすると、新しいバージョンが公開された際に2〜3分待機せず自動で最新バージョンへ更新します。（初期設定：OFF）',
         releaseNotesBtn: '新機能を確認する',
         releaseNotesTitle: '新機能や修正内容について',
         releaseNotesBanner: '今回のアップデートで追加された新機能や修正された内容の一覧です。',
@@ -2712,16 +2737,16 @@
             </button>
           </div>
         `;
-
-      const rows = DISTRICT_SCHEDULES[distKey];
+      const activeScheduleMap = isVersionFeatureUnlocked('5.2') ? DISTRICT_SCHEDULES : DISTRICT_SCHEDULES_LEGACY;
+      const rows = activeScheduleMap[distKey];
       const cardsHtml = rows
         .map(r => `
           <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-            <div class="space-y-1">
+            <div class="space-y-1 shrink-0">
               <span class="inline-block px-3 py-0.5 rounded-full border text-xs font-extrabold ${r.badgeCls}">${r.category}</span>
               <p class="text-xs text-slate-600">${r.bag}</p>
             </div>
-            <p class="text-sm sm:text-base font-extrabold text-slate-900 sm:text-right">${r.days}</p>
+            <p class="text-sm sm:text-base font-extrabold text-slate-900 sm:text-right whitespace-pre-line leading-relaxed">${r.days}</p>
           </div>
         `)
         .join('');
@@ -3545,6 +3570,125 @@
     // =========================================================
     const RELEASE_NOTES_HISTORY = [
       {
+        version: '5.7',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '自動アップデート設定の説明文を「ONにすると、新バージョン公開時にすぐ自動更新します。（初期設定：OFF）」へとわかりやすく簡潔に変更しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Simplified the Auto Update description text for better clarity.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '자동 업데이트 설명 문구를 더욱 간결하고 알기 쉽게 변경했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '简化了自动更新说明文字，使其更加清晰易懂。' }
+          ]
+        }
+      },
+      {
+        version: '5.6',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'アップデートの進捗が100%に到達した後、6〜10秒間完了状態を保持してから「サイトを更新しています…」画面へ移行するように調整しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Added a 6-to-10-second pause after reaching 100% update progress before transitioning to the "Updating site…" screen.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '업데이트 진행률이 100%에 도달한 후 6~10초 정도 대기한 뒤 "사이트를 업데이트하고 있습니다…" 화면으로 전환되도록 개선했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '更新进度达到 100% 后，停留 6〜10 秒再进入“正在更新网站…”画面。' }
+          ]
+        }
+      },
+      {
+        version: '5.5',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'アップデート進行中の見出しから「最新バージョンへアップデート中...」と括弧を外し、「システムファイルを展開中…」「アップデート内容を最適化中…」などの進行ステップのみをスッキリ直接表示するように改善しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Removed the redundant "Updating to latest version..." prefix and parentheses so active steps like "Unpacking system files..." display directly.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '업데이트 진행 중 제목에서 "최신 버전으로 업데이트 중..."과 괄호를 제거하고 "시스템 파일 압축 해제 중…" 등의 진행 상태만 깔끔하게 직접 표시하도록 개선했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '去除了更新进度标题中的“正在更新至最新版本...”及括号，直接清晰显示“正在解压系统文件…”等当前处理步骤。' }
+          ]
+        }
+      },
+      {
+        version: '5.4',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'アップデート進行中の「最新バージョンへアップデート中…」の表記に現在の処理内容（「アップデート内容を最適化中…」など）を統合表示し、2〜3分程度の完了時間を維持したまま進捗パーセンテージ（％）がランダムな増分で進むように改善しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Integrated live status text (e.g., optimizing update contents) directly into the "Updating to latest version..." line and randomized progress percentage increments while keeping the 2-3 minute duration.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '"최신 버전으로 업데이트 중..." 표시에 현재 작업 상태("업데이트 내용 최적화 중…" 등)를 함께 표시하고, 2~3분 완료 시간을 유지하면서 진행률(%)이 랜덤 간격으로 오르도록 개선했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '在“正在更新至最新版本…”提示处同步显示当前后台处理状态（如“正在优化更新内容…”），并在保持约2〜3分钟完成时间的前提下使进度百分比（%）以随机增量推进。' }
+          ]
+        }
+      },
+      {
+        version: '5.3',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'アップデート進行中に「最新バージョンへアップデート中...」だけでなく、進捗に合わせて裏側の処理状況（「アップデートデータをダウンロード中…」「コードを書き換え中…」「アップデート内容を反映中…」「アップデートを最適化しています…」など）を詳しく表示するように改善しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Displayed detailed real-time background update steps (downloading update data, rewriting code, applying changes, optimizing update) during the update process.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '업데이트 진행 중 진행률에 맞춰 백그라운드 작업 상태("코드 덮어쓰기 중…", "업데이트 내용 반영 중…", "업데이트 최적화 중…" 등)를 자세히 표시하도록 개선했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '在更新过程中根据进度实时显示后台处理步骤（“正在下载更新数据…”、“正在重写代码…”、“正在应用更新内容…”、“正在优化更新…”等）。' }
+          ]
+        }
+      },
+      {
+        version: '5.2',
+        items: {
+          ja: [
+            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '「収集区分の曜日」表（椎田地区・JR沿線・海側）の収集日程および指定袋表記を公式の正確な内容（缶・びん毎週月曜、その他類毎週木曜、粗大ごみ偶数月の第1・第3水曜の対象地区詳細）へ更新しました。' }
+          ],
+          en: [
+            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Updated the Shiida Sea-side collection days table with accurate weekly schedules for cans, bottles, other waste, and even-month oversized garbage district details.' }
+          ],
+          ko: [
+            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '수거 구분 요일 표(시이다 지구・바다 쪽)의 캔・병・기타류 주간 일정 및 짝수 달 대형 쓰레기 세부 지역 일정을 정확한 내용으로 업데이트했습니다.' }
+          ],
+          zh: [
+            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '更新了收集分类星期表（椎田地区・海侧）的罐类、瓶类、其他类每周收集日及双月大件垃圾详细区域日程。' }
+          ]
+        }
+      },
+      {
+        version: '5.1',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '「Gemini に相談」のフル画面表示および音声読み上げ速度・音質の調整を、アップデート実行・完了後のサイト更新リロードが完了してから正式に反映するよう厳密化しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Enforced strict update gating so full-screen Ask Gemini and voice playback improvements apply only after the update completes and reloads the site.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '"Gemini에 상담" 전체 화면 표시 및 음성 읽기 개선 사항이 업데이트 완료 후 사이트 새로고침이 끝난 뒤에 반영되도록 엄격히 제어했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '严格控制“咨询 Gemini”全屏显示及语音播报优化仅在更新执行完成并刷新网站后正式生效。' }
+          ]
+        }
+      },
+      {
         version: '5.0',
         items: {
           ja: [
@@ -4299,6 +4443,23 @@
 
     function openGeminiConsultModal(autoStartVoice = false) {
       const modal = document.getElementById('geminiConsultModal');
+      const card = document.getElementById('geminiConsultModalCard');
+      const header = document.getElementById('geminiConsultModalHeader');
+      const isV51Unlocked = isVersionFeatureUnlocked('5.1');
+
+      // アップデート(5.1)が完了しサイトが更新されるまでは旧バージョン(5.0)のダイアログ表示を維持し、完了後にフル画面レイアウトへ切り替え
+      if (modal && card && header) {
+        if (isV51Unlocked) {
+          modal.className = 'fixed inset-0 z-[65] bg-slate-50 flex flex-col overflow-hidden';
+          card.className = 'w-full flex-1 flex flex-col bg-slate-50 overflow-hidden';
+          header.className = 'bg-[#1565c0] text-white px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shrink-0 border-b border-white/15';
+        } else {
+          modal.className = 'fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-hidden';
+          card.className = 'w-full max-w-2xl h-[82vh] max-h-[680px] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden';
+          header.className = 'bg-[#1565c0] text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0';
+        }
+      }
+
       if (modal) modal.classList.remove('hidden');
       if (autoStartVoice) {
         setTimeout(() => {
@@ -4565,7 +4726,13 @@
       const t = I18N[currentLang] || I18N.ja;
 
       if (titleEl) titleEl.textContent = t.autoUpdateTitle;
-      if (descEl) descEl.textContent = t.autoUpdateDesc;
+      if (descEl) {
+        if (currentLang === 'ja' && !isVersionFeatureUnlocked('5.7') && t.autoUpdateDescLegacy) {
+          descEl.textContent = t.autoUpdateDescLegacy;
+        } else {
+          descEl.textContent = t.autoUpdateDesc;
+        }
+      }
 
       if (btn) {
         btn.setAttribute('aria-checked', autoUpdateEnabled ? 'true' : 'false');
@@ -4660,7 +4827,7 @@
     function checkAppUpdates(showToastFeedback = true) {
       const t = I18N[currentLang] || I18N.ja;
       if (isUpdatingNow) return;
-      // 保存済みバージョンと最新バージョン(4.6)を再照合し、未完了なら確実にアップデート可能状態を検出する
+      // 保存済みバージョンと最新バージョン(5.1)を再照合し、未完了なら確実にアップデート可能状態を検出する
       try {
         const savedVer = localStorage.getItem(STORAGE_KEYS.APP_VERSION);
         currentAppVersion = savedVer === latestAppVersion ? latestAppVersion : BASE_APP_VERSION;
@@ -4710,18 +4877,49 @@
         }
         setTimeout(() => {
           completeAppUpdateAndReload();
-        }, 650);
+        }, 500);
         return;
       }
 
-      // 手動アップデート時は約2〜3分（150秒）かけて進行し、完了後にサイトを更新して自動再読み込み
-      const totalSeconds = 150;
+      // 手動アップデート時は約2〜3分（150秒程度）かけて進行し、ランダムな増分で％が上がり完了後に自動再読み込み
+      const targetDurationSeconds = 135 + Math.floor(Math.random() * 31); // 135〜165秒（約2分15秒〜2分45秒）
       let elapsedSeconds = 0;
+      let currentPct = 0;
+
+      const getUpdateStepDescription = pct => {
+        if (currentLang === 'en') {
+          if (pct < 20) return 'Downloading update data…';
+          if (pct < 45) return 'Unpacking system files…';
+          if (pct < 70) return 'Rewriting code…';
+          if (pct < 90) return 'Applying update contents…';
+          return 'Optimizing update contents…';
+        }
+        if (currentLang === 'ko') {
+          if (pct < 20) return '업데이트 데이터 다운로드 중…';
+          if (pct < 45) return '시스템 파일 압축 해제 중…';
+          if (pct < 70) return '코드 덮어쓰기 중…';
+          if (pct < 90) return '업데이트 내용 반영 중…';
+          return '업데이트 내용 최적화 중…';
+        }
+        if (currentLang === 'zh') {
+          if (pct < 20) return '正在下载更新数据…';
+          if (pct < 45) return '正在解压系统文件…';
+          if (pct < 70) return '正在重写代码…';
+          if (pct < 90) return '正在应用更新内容…';
+          return '正在优化更新内容…';
+        }
+        if (pct < 20) return 'アップデートデータをダウンロード中…';
+        if (pct < 45) return 'システムファイルを展開中…';
+        if (pct < 70) return 'コードを書き換え中…';
+        if (pct < 90) return 'アップデート内容を反映中…';
+        return 'アップデート内容を最適化中…';
+      };
 
       const renderProgress = () => {
-        const pct = Math.min(100, Math.round((elapsedSeconds / totalSeconds) * 100));
-        const rem = Math.max(0, totalSeconds - elapsedSeconds);
+        const pct = Math.min(100, Math.round(currentPct));
+        const rem = Math.max(0, targetDurationSeconds - elapsedSeconds);
         const remMinCeil = Math.max(1, Math.ceil(rem / 60));
+        const stepDetailText = getUpdateStepDescription(pct);
         const remText =
           currentLang === 'en'
             ? `Less than ${remMinCeil} min remaining`
@@ -4733,8 +4931,8 @@
         if (box) {
           box.className = 'rounded-2xl border border-blue-200 bg-blue-50/70 p-4 sm:p-5 text-left space-y-2.5';
           box.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <p class="text-xs sm:text-sm font-extrabold text-[#1565c0]">${t.updateInProgressTitle}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-xs sm:text-sm font-extrabold text-[#1565c0]">${stepDetailText}</p>
               <span class="text-xs sm:text-sm font-extrabold text-[#1565c0] shrink-0">${pct}%（${remText}）</span>
             </div>
             <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
@@ -4748,30 +4946,36 @@
       if (updateTimerInterval) clearInterval(updateTimerInterval);
       updateTimerInterval = setInterval(() => {
         elapsedSeconds += 1;
-        renderProgress();
-        if (elapsedSeconds >= totalSeconds) {
+        const remainingSeconds = Math.max(1, targetDurationSeconds - elapsedSeconds);
+        const remainingPct = Math.max(0, 99 - currentPct);
+        const expectedStep = remainingPct / remainingSeconds;
+        // ランダムな増分（0〜期待値の2.3倍）で進捗％をリアルに変動させつつ、約2〜3分で100%へ到達させる
+        const randomStep = Math.random() * expectedStep * 2.3;
+        currentPct = Math.min(99, currentPct + randomStep);
+
+        if (elapsedSeconds >= targetDurationSeconds) {
+          currentPct = 100;
+          renderProgress();
           clearInterval(updateTimerInterval);
           updateTimerInterval = null;
-          completeAppUpdateAndReload();
+          // 100%到達後、6〜10秒程度してから「サイトを更新しています…」画面へ移行する
+          const postCompleteDelayMs = 6000 + Math.floor(Math.random() * 4001);
+          setTimeout(() => {
+            completeAppUpdateAndReload();
+          }, postCompleteDelayMs);
+          return;
         }
+        renderProgress();
       }, 1000);
     }
 
     function completeAppUpdateAndReload() {
       const t = I18N[currentLang] || I18N.ja;
-      currentAppVersion = latestAppVersion;
-      isUpdatingNow = false;
+      // サイト更新リロードが実行される直前にのみ最新バージョン(5.1)を確定保存し、更新中は新機能を反映させない
       try {
-        localStorage.setItem(STORAGE_KEYS.APP_VERSION, currentAppVersion);
+        localStorage.setItem(STORAGE_KEYS.APP_VERSION, latestAppVersion);
       } catch (e) {}
 
-      const checkBtn = document.getElementById('updateCheckBtn');
-      if (checkBtn) {
-        checkBtn.disabled = false;
-        checkBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-      }
-
-      updateVersionBadgesUI();
       closeUpdateNoticeModal();
 
       const overlay = document.getElementById('siteReloadOverlay');
@@ -4792,6 +4996,14 @@
             window.location.replace(url.toString());
           });
         } catch (e) {
+          currentAppVersion = latestAppVersion;
+          isUpdatingNow = false;
+          const checkBtn = document.getElementById('updateCheckBtn');
+          if (checkBtn) {
+            checkBtn.disabled = false;
+            checkBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+          }
+          updateVersionBadgesUI();
           if (overlay) overlay.classList.add('hidden');
           renderUpdatePageState();
           showToast(t.updateCompleteReload.replace('{latest}', latestAppVersion));
