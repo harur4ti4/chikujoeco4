@@ -491,34 +491,6 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 専用画面：アプリ全体のお知らせ（アップデート・メンテナンス時のみ画面中央に大きく表示） -->
-  <!-- ========================================================= -->
-  <div id="globalAnnouncementModal" class="hidden fixed inset-0 z-[75] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-    <div class="w-full max-w-2xl bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col">
-      <header class="bg-[#1565c0] text-white px-5 sm:px-7 h-16 flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-          </svg>
-          <h2 id="globalAnnouncementModalTitle" class="text-base sm:text-xl font-extrabold tracking-tight">お知らせ</h2>
-        </div>
-        <button
-          id="globalAnnouncementCloseTopBtn"
-          type="button"
-          onclick="closeGlobalAnnouncementModal()"
-          aria-label="閉じる"
-          class="w-9 h-9 rounded-full border border-white/50 hover:bg-white/15 flex items-center justify-center transition cursor-pointer"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </header>
-      <div id="globalAnnouncementModalBody" class="p-6 sm:p-8 space-y-5"></div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
   <!-- モーダル2：回収ボックス設置場所一覧 -->
   <!-- ========================================================= -->
   <div id="collectionBoxModal" class="hidden fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
@@ -775,9 +747,6 @@
         <button type="button" data-tab="newYear" onclick="switchSettingsTab('newYear')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer">
           <span id="navNewYearLabel">年末年始のごみ収集</span>
         </button>
-        <button type="button" data-tab="announcements" onclick="switchSettingsTab('announcements')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer">
-          <span id="navAnnouncementsLabel">お知らせ</span>
-        </button>
         <button type="button" data-tab="notifications" onclick="switchSettingsTab('notifications')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer">
           <span id="navNotificationsLabel">通知</span>
         </button>
@@ -924,15 +893,6 @@
             <p id="newYearSubtitle" class="text-xs sm:text-sm text-slate-600">地区ごとの年末最終収集日と年始収集開始日の一覧表です。</p>
           </div>
           <div id="newYearSectionsContainer" class="space-y-6"></div>
-        </section>
-
-        <!-- 4.5. お知らせ -->
-        <section id="settingsAnnouncementsPage" class="settings-tab-page hidden bg-white rounded-2xl border border-slate-200 border-l-4 border-l-[#1565c0] p-5 sm:p-7 shadow-xs space-y-5">
-          <div class="space-y-1">
-            <h3 id="announcementsPageTitle" class="text-lg sm:text-xl font-extrabold text-[#1565c0]">お知らせ</h3>
-            <p id="announcementsPageSubtitle" class="text-xs sm:text-sm text-slate-600">アプリのアップデート公開時やメンテナンス実施時など、アプリ全体に関するお知らせがある場合に表示されます。</p>
-          </div>
-          <div id="announcementsListContainer" class="space-y-3.5"></div>
         </section>
 
         <!-- 5. 通知 -->
@@ -1792,143 +1752,6 @@
     // =========================================================
     // 4. モーダル開閉・画面遷移・設定タブ切替・各表レンダリング
     // =========================================================
-    function determineChikujoDistrictByCoords(lat, lng) {
-      // 築城地区（西側・築城駅〜上深野周辺）と椎田地区（JR日豊本線より海側／山側）の判定
-      if (lng < 131.042) {
-        return 'tsuiki';
-      }
-      // 椎田周辺（緯度33.654前後より北東側が海側、南西側が山側）
-      const seaBoundaryLat = 33.651 + (lng - 131.060) * 0.25;
-      return lat >= seaBoundaryLat ? 'shiida_sea' : 'shiida_mountain';
-    }
-
-    function initOrUpdateChikujoMap() {
-      const mapEl = document.getElementById('chikujoMap');
-      if (!mapEl || typeof window.L === 'undefined') return;
-
-      const defaultCenter = [33.6615, 131.0455];
-      const defaultZoom = 13;
-
-      if (!chikujoMapInstance) {
-        chikujoMapInstance = L.map(mapEl, {
-          center: defaultCenter,
-          zoom: defaultZoom,
-          zoomControl: true
-        });
-        L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
-          attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a>',
-          maxZoom: 18
-        }).addTo(chikujoMapInstance);
-      }
-
-      setTimeout(() => {
-        if (chikujoMapInstance) {
-          chikujoMapInstance.invalidateSize();
-        }
-      }, 60);
-
-      if (chikujoMapMarker) {
-        chikujoMapInstance.removeLayer(chikujoMapMarker);
-        chikujoMapMarker = null;
-      }
-
-      // 位置情報や地区が設定されている場合のみピンを表示（未設定の初期状態ではピンを立てない）
-      const districtCenters = {
-        shiida_sea: [33.6562, 131.0618],
-        shiida_mountain: [33.6478, 131.0575],
-        tsuiki: [33.67365, 131.02821]
-      };
-
-      if (selectedCoords && typeof selectedCoords.lat === 'number' && typeof selectedCoords.lng === 'number') {
-        const pos = [selectedCoords.lat, selectedCoords.lng];
-        const label = selectedDistrict && DISTRICT_SCHEDULES[selectedDistrict]
-          ? DISTRICT_SCHEDULES[selectedDistrict].name
-          : '設定された位置';
-        chikujoMapMarker = L.marker(pos).addTo(chikujoMapInstance).bindPopup(escapeHtml(label)).openPopup();
-        chikujoMapInstance.setView(pos, 15);
-      } else if (selectedDistrict && districtCenters[selectedDistrict]) {
-        const pos = districtCenters[selectedDistrict];
-        const label = DISTRICT_SCHEDULES[selectedDistrict].name;
-        chikujoMapMarker = L.marker(pos).addTo(chikujoMapInstance).bindPopup(escapeHtml(label)).openPopup();
-        chikujoMapInstance.setView(pos, 14);
-      } else {
-        chikujoMapInstance.setView(defaultCenter, defaultZoom);
-      }
-    }
-
-    function onDistrictSelectChange() {
-      const selectEl = document.getElementById('districtSelect');
-      if (!selectEl) return;
-      selectedDistrict = selectEl.value || '';
-      selectedCoords = null;
-      try {
-        if (selectedDistrict) {
-          localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict);
-        } else {
-          localStorage.removeItem(STORAGE_KEYS.DISTRICT);
-        }
-        localStorage.removeItem(STORAGE_KEYS.COORDS);
-      } catch (e) {}
-      updateDistrictStatusBanner();
-      initOrUpdateChikujoMap();
-      if (selectedDistrict && DISTRICT_SCHEDULES[selectedDistrict]) {
-        showToast(`${DISTRICT_SCHEDULES[selectedDistrict].name} に設定しました`);
-      }
-    }
-
-    function detectDistrictByGeolocation() {
-      if (!navigator.geolocation) {
-        showToast('この端末・ブラウザでは位置情報取得に対応していません');
-        return;
-      }
-      showToast('現在地を取得しています...');
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
-          selectedCoords = { lat, lng };
-          selectedDistrict = determineChikujoDistrictByCoords(lat, lng);
-          try {
-            localStorage.setItem(STORAGE_KEYS.COORDS, JSON.stringify(selectedCoords));
-            localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict);
-          } catch (e) {}
-          updateDistrictStatusBanner();
-          initOrUpdateChikujoMap();
-          showToast(`現在地から「${DISTRICT_SCHEDULES[selectedDistrict].name}」を自動判定しました`);
-        },
-        () => {
-          showToast('位置情報を取得できませんでした。上のプルダウンまたは緯度・経度手入力をご利用ください');
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
-    }
-
-    function toggleManualCoordBox() {
-      const box = document.getElementById('manualCoordBox');
-      if (box) box.classList.toggle('hidden');
-    }
-
-    function applyManualCoordinates() {
-      const latInput = document.getElementById('manualLatInput');
-      const lngInput = document.getElementById('manualLngInput');
-      if (!latInput || !lngInput) return;
-      const lat = parseFloat(latInput.value);
-      const lng = parseFloat(lngInput.value);
-      if (Number.isNaN(lat) || Number.isNaN(lng)) {
-        showToast('有効な緯度・経度を入力してください');
-        return;
-      }
-      selectedCoords = { lat, lng };
-      selectedDistrict = determineChikujoDistrictByCoords(lat, lng);
-      try {
-        localStorage.setItem(STORAGE_KEYS.COORDS, JSON.stringify(selectedCoords));
-        localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict);
-      } catch (e) {}
-      updateDistrictStatusBanner();
-      initOrUpdateChikujoMap();
-      showToast(`緯度・経度から「${DISTRICT_SCHEDULES[selectedDistrict].name}」に設定しました`);
-    }
-
     function scrollToTopHome() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1978,7 +1801,6 @@
       if (modal) modal.classList.remove('hidden');
       renderBagPricesTable();
       renderNewYearSchedules();
-      renderAnnouncementsList();
       renderScheduleCards();
       renderAutoUpdateToggleUI();
       updateOsNotificationStatusBadge();
@@ -2029,7 +1851,6 @@
         schedule: 'settingsSchedulePage',
         bagPrices: 'settingsBagPricesPage',
         newYear: 'settingsNewYearPage',
-        announcements: 'settingsAnnouncementsPage',
         notifications: 'settingsNotificationsPage',
         language: 'settingsLanguagePage',
         fontSize: 'settingsFontSizePage',
@@ -2064,8 +1885,6 @@
         renderBagPricesTable();
       } else if (tabName === 'newYear') {
         renderNewYearSchedules();
-      } else if (tabName === 'announcements') {
-        renderAnnouncementsList();
       }
     }
 
@@ -2105,94 +1924,106 @@
       const container = document.getElementById('bagPricesTableContainer');
       if (!container) return;
       const rows = [
-        { type: '可燃性ごみ指定袋（大・45L）', color: '青色に赤字', pack: '10枚入り', price: '420円（1枚あたり 42円）' },
-        { type: '可燃性ごみ指定袋（小・30L）', color: '乳白色に赤字', pack: '10枚入り', price: '300円（1枚あたり 30円）' },
-        { type: '可燃性ごみ指定袋（特小・15L）', color: '緑袋に赤字', pack: '10枚入り', price: '180円（1枚あたり 18円）' },
-        { type: '飲食料用の缶指定袋', color: '透明袋に緑字', pack: '10枚入り', price: '420円（1枚あたり 42円）' },
-        { type: '飲食料用のびん指定袋', color: '透明袋に赤字', pack: '10枚入り', price: '300円（1枚あたり 30円）' },
-        { type: 'その他類（不燃性ごみ）指定袋', color: '黄色の袋に黒文字', pack: '10枚入り', price: '420円（1枚あたり 42円）' },
-        { type: '粗大ごみ処理シール', color: '指定処理シール', pack: '1枚単位', price: '54円（1枚 54円）' }
+        { type: '可燃性ごみ', size: '大', color: '青色に赤字', oldPrice: '1枚 31円（10枚入 310円）', newPrice: '同上', target: '生ごみ（水切り）、紙くず、落葉、くつ、おむつ、洗ったペットボトル、草・花・枝葉（長さ50cm太さ3cm未満）' },
+        { type: '可燃性ごみ', size: '小', color: '乳白色に赤字', oldPrice: '1枚 16円（10枚入 160円）', newPrice: '同上', target: '同上' },
+        { type: '可燃性ごみ', size: '特小', color: '緑袋に赤字', oldPrice: '1枚 13円（10枚入 130円）', newPrice: '同上', target: '同上' },
+        { type: 'その他類（不燃性ごみ）', size: '大', color: '黄色指定袋（黄色の袋に黒文字）', oldPrice: '1枚 42円（10枚入 420円）', newPrice: '同上', target: '小型家電、金属類（鍋・やかん・一斗缶など）、陶器類、ガラス製品、ペットボトルのキャップなど' },
+        { type: 'その他類（不燃性ごみ）', size: '小', color: '黄色指定袋（黄色の袋に黒文字）', oldPrice: '1枚 21円（10枚入 210円）', newPrice: '同上', target: '同上' },
+        { type: '飲食料用の缶', size: '共通', color: '透明袋に緑字', oldPrice: '1枚 42円（10枚入 420円）', newPrice: '同上', target: 'ジュース・ビール・缶詰・お菓子缶などの空き缶（中身を水洗い）' },
+        { type: '飲食料用のびん', size: '共通', color: '透明袋に赤字', oldPrice: '1枚 30円（10枚入 300円）', newPrice: '同上', target: 'ジュース・酒類・調味料びんなどの空きびん（キャップを外し水洗い）' },
+        { type: '粗大ごみシール', size: 'シール', color: '粗大ごみ処理シール', oldPrice: '1枚 54円', newPrice: '1枚 54円（変更なし）', target: '指定袋に入らないもの（家具・自転車・寝具・ストーブ・扇風機など1点につき1枚貼付）' }
       ];
       container.innerHTML = `
         <div class="overflow-x-auto rounded-2xl border border-slate-200">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="bg-slate-100 border-b border-slate-200 text-slate-800 font-extrabold">
-                <th class="py-3 px-4">区分・種類</th>
-                <th class="py-3 px-4">袋の色・特徴</th>
-                <th class="py-3 px-4">販売単位</th>
-                <th class="py-3 px-4">値段（税込）</th>
+                <th class="py-3.5 px-4 whitespace-nowrap">ごみの区分</th>
+                <th class="py-3.5 px-4 whitespace-nowrap">サイズ</th>
+                <th class="py-3.5 px-4 whitespace-nowrap">袋のデザイン（色・文字）</th>
+                <th class="py-3.5 px-4 whitespace-nowrap">料金（改定前・旧消費税）</th>
+                <th class="py-3.5 px-4 whitespace-nowrap">改定後の新料金（10%税込）</th>
+                <th class="py-3.5 px-4 min-w-[200px]">主な対象品目・出し方</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 bg-white">
               ${rows.map(r => `
                 <tr>
-                  <td class="py-3 px-4 font-extrabold text-slate-900">${escapeHtml(r.type)}</td>
-                  <td class="py-3 px-4 text-slate-700">${escapeHtml(r.color)}</td>
-                  <td class="py-3 px-4 text-slate-700">${escapeHtml(r.pack)}</td>
-                  <td class="py-3 px-4 font-extrabold text-[#1565c0]">${escapeHtml(r.price)}</td>
+                  <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(r.type)}</td>
+                  <td class="py-4 px-4 text-slate-700 whitespace-nowrap">${escapeHtml(r.size)}</td>
+                  <td class="py-4 px-4 text-slate-700">${escapeHtml(r.color)}</td>
+                  <td class="py-4 px-4 font-extrabold text-[#1565c0] whitespace-nowrap">${escapeHtml(r.oldPrice)}</td>
+                  <td class="py-4 px-4 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(r.newPrice)}</td>
+                  <td class="py-4 px-4 text-slate-600 leading-relaxed">${escapeHtml(r.target)}</td>
                 </tr>
               `).join('')}
             </tbody>
           </table>
         </div>
-        <p class="text-xs text-slate-600 mt-3 leading-relaxed">※町内のスーパー・コンビニ・ドラッグストア等の指定ごみ袋取扱店で購入できます。</p>
       `;
     }
 
     function renderNewYearSchedules() {
       const container = document.getElementById('newYearSectionsContainer');
       if (!container) return;
-      const sections = [
+      const areas = [
         {
-          district: '椎田地区（JR沿線・海側）',
+          title: '椎田地区（JR沿線・海側）',
           rows: [
-            { item: '可燃性ごみ', yearEnd: '12月29日（月）', yearStart: '1月5日（月）' },
-            { item: '飲食料用の缶', yearEnd: '12月29日（月）', yearStart: '1月5日（月）' },
-            { item: '飲食料用のびん', yearEnd: '12月29日（月）', yearStart: '1月5日（月）' },
-            { item: 'その他類（不燃性ごみ）', yearEnd: '12月25日（木）', yearStart: '1月8日（木）' },
-            { item: '粗大ごみ', yearEnd: '12月第1・第3水曜', yearStart: '2月第1・第3水曜（1月は収集なし）' }
+            { item: '可燃性ごみ', end: '12月28日（月）', start: '1月4日（月）', note: '朝7:30までに出してください' },
+            { item: '飲食料用の缶', end: '12月28日（月）', start: '1月4日（月）', note: '中を水洗いして透明袋（緑字）へ' },
+            { item: '飲食料用のびん', end: '12月28日（月）', start: '1月4日（月）', note: 'キャップを外し水洗い・透明袋（赤字）' },
+            { item: 'その他類', end: '12月24日（木）', start: '1月7日（木）', note: '黄色指定袋' },
+            { item: '粗大ごみ', end: '12月第1・第3水曜', start: '2月第1・第3水曜', note: '粗大ごみシールの貼付（1月収集なし）' }
           ]
         },
         {
-          district: '椎田地区（JR沿線・山側）',
+          title: '椎田地区（JR沿線・山側）',
           rows: [
-            { item: '可燃性ごみ', yearEnd: '12月30日（火）', yearStart: '1月6日（火）' },
-            { item: '飲食料用の缶', yearEnd: '12月30日（火）', yearStart: '1月6日（火）' },
-            { item: '飲食料用のびん', yearEnd: '12月30日（火）', yearStart: '1月6日（火）' },
-            { item: 'その他類（不燃性ごみ）', yearEnd: '12月26日（金）', yearStart: '1月9日（金）' },
-            { item: '粗大ごみ', yearEnd: '12月各地区指定水曜', yearStart: '2月各地区指定水曜（1月は収集なし）' }
+            { item: '可燃性ごみ', end: '12月29日（火）', start: '1月5日（火）', note: '朝7:30までに出してください' },
+            { item: '飲食料用の缶', end: '12月22日（火）', start: '1月5日（火）', note: '中を水洗いして透明袋（緑字）へ' },
+            { item: '飲食料用のびん', end: '12月22日（火）', start: '1月5日（火）', note: 'キャップを外し水洗い・透明袋（赤字）' },
+            { item: 'その他類', end: '12月25日（金）', start: '1月8日（金）', note: '黄色指定袋' },
+            { item: '粗大ごみ', end: '12月第1・第2・第4水曜', start: '2月第1・第2・第4水曜', note: '粗大ごみシールの貼付（1月収集なし）' }
           ]
         },
         {
-          district: '築城地区',
+          title: '築城地区',
           rows: [
-            { item: '可燃性ごみ', yearEnd: '12月27日（土）', yearStart: '1月7日（水）' },
-            { item: '飲食料用の缶', yearEnd: '12月24日（水）', yearStart: '1月7日（水）' },
-            { item: '飲食料用のびん', yearEnd: '12月24日（水）', yearStart: '1月7日（水）' },
-            { item: 'その他類（不燃性ごみ）', yearEnd: '12月27日（土）', yearStart: '1月10日（土）' },
-            { item: '粗大ごみ', yearEnd: '12月第4水曜', yearStart: '1月第4水曜' }
+            { item: '可燃性ごみ', end: '12月30日（水）', start: '1月6日（水）', note: '朝7:30までに出してください' },
+            { item: '飲食料用の缶', end: '12月23日（水）', start: '1月6日（水）', note: '中を水洗いして透明袋（緑字）へ' },
+            { item: '飲食料用のびん', end: '12月23日（水）', start: '1月6日（水）', note: 'キャップを外し水洗い・透明袋（赤字）' },
+            { item: 'その他類', end: '12月26日（土）', start: '1月9日（土）', note: '黄色指定袋' },
+            { item: '粗大ごみ', end: '12月第4水曜（可燃性）', start: '1月第4水曜（不燃性）', note: '粗大ごみシールの貼付（1枚54円）' }
           ]
         }
       ];
-      container.innerHTML = sections.map(sec => `
-        <div class="space-y-2">
-          <h4 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(sec.district)}</h4>
+      container.innerHTML = areas.map(area => `
+        <div class="space-y-2.5">
+          <h4 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(area.title)}</h4>
           <div class="overflow-x-auto rounded-2xl border border-slate-200">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm table-fixed">
+              <colgroup>
+                <col class="w-[22%]" />
+                <col class="w-[24%]" />
+                <col class="w-[24%]" />
+                <col class="w-[30%]" />
+              </colgroup>
               <thead>
                 <tr class="bg-slate-100 border-b border-slate-200 text-slate-800 font-extrabold">
-                  <th class="py-2.5 px-4">収集区分</th>
-                  <th class="py-2.5 px-4">年末最終収集日</th>
-                  <th class="py-2.5 px-4">年始収集開始日</th>
+                  <th class="py-3 px-4">品目</th>
+                  <th class="py-3 px-4">年末最終収集日</th>
+                  <th class="py-3 px-4">年始収集開始日</th>
+                  <th class="py-3 px-4">備考</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200 bg-white">
-                ${sec.rows.map(r => `
+                ${area.rows.map(r => `
                   <tr>
-                    <td class="py-2.5 px-4 font-extrabold text-slate-900">${escapeHtml(r.item)}</td>
-                    <td class="py-2.5 px-4 text-slate-700 font-bold">${escapeHtml(r.yearEnd)}</td>
-                    <td class="py-2.5 px-4 text-[#1565c0] font-extrabold">${escapeHtml(r.yearStart)}</td>
+                    <td class="py-3.5 px-4 font-extrabold text-slate-900">${escapeHtml(r.item)}</td>
+                    <td class="py-3.5 px-4 font-extrabold text-rose-600">${escapeHtml(r.end)}</td>
+                    <td class="py-3.5 px-4 font-extrabold text-emerald-700">${escapeHtml(r.start)}</td>
+                    <td class="py-3.5 px-4 text-slate-600">${escapeHtml(r.note)}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -2202,115 +2033,446 @@
       `).join('');
     }
 
-    function renderAnnouncementsList() {
-      const container = document.getElementById('announcementsListContainer');
-      const modal = document.getElementById('globalAnnouncementModal');
-      const modalBody = document.getElementById('globalAnnouncementModalBody');
-      const closeTopBtn = document.getElementById('globalAnnouncementCloseTopBtn');
+    // =========================================================
+    // 5. 地域・住所設定・現在地判定・Leaflet地図
+    // =========================================================
+    function updateDistrictStatusBanner() {
+      const alertBanner = document.getElementById('homeLocationAlertBanner');
+      const statusBanner = document.getElementById('homeDistrictStatusBanner');
+      const headerDistText = document.getElementById('headerDistrictText');
+      const selectEl = document.getElementById('districtSelect');
+      const latLngDisplay = document.getElementById('latLngDisplay');
 
-      // 動的ステータス判定：未適用のアップデートがある時やメンテナンス時のみお知らせを生成
-      const announcements = [];
-      const isMaintenanceMode = false;
+      if (selectEl) selectEl.value = selectedDistrict || '';
 
-      if (isMaintenanceMode) {
-        announcements.push({
-          type: 'maintenance',
-          date: 'メンテナンス中',
-          badge: 'メンテナンス',
-          badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
-          title: '現在メンテナンス中です',
-          body: '現在システムメンテナンスを実施しているため、アプリをご利用いただけません。完了までしばらくお待ちください。'
-        });
-      }
-
-      if (compareVersionStrings(currentAppVersion, latestAppVersion) < 0) {
-        announcements.push({
-          type: 'update',
-          date: `バージョン ${latestAppVersion}`,
-          badge: 'アップデート',
-          badgeClass: 'bg-blue-50 text-[#1565c0] border-blue-200',
-          title: `最新バージョン（${latestAppVersion}）のアップデートがあります`,
-          body: `現在お使いのバージョン（${currentAppVersion}）から最新バージョン（${latestAppVersion}）へ更新できます。「アップデート」を選択して、更新を行ってください。`
-        });
-      }
-
-      if (container) {
-        if (announcements.length === 0) {
-          container.innerHTML = `
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 text-center">
-              <p class="text-xs sm:text-sm font-bold text-slate-600">現在、新しいお知らせはありません。（最新バージョン稼働中）</p>
-            </div>
-          `;
-        } else {
-          container.innerHTML = announcements.map(a => `
-            <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full border text-xs font-extrabold ${a.badgeClass}">${escapeHtml(a.badge)}</span>
-                  <span class="text-xs font-bold text-slate-500">${escapeHtml(a.date)}</span>
-                </div>
-              </div>
-              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(a.title)}</h4>
-              <p class="text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(a.body)}</p>
-              ${a.type === 'update' ? `
-                <div class="pt-1">
-                  <button type="button" onclick="openGlobalAnnouncementModal()" class="px-4 py-2 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs transition cursor-pointer">
-                    お知らせ画面を開く →
-                  </button>
-                </div>
-              ` : ''}
-            </article>
-          `).join('');
+      if (selectedDistrict && DISTRICT_SCHEDULES[selectedDistrict]) {
+        if (alertBanner) alertBanner.classList.add('hidden');
+        if (statusBanner) statusBanner.classList.remove('hidden');
+        if (headerDistText) headerDistText.textContent = DISTRICT_SCHEDULES[selectedDistrict].name;
+        if (latLngDisplay) {
+          latLngDisplay.textContent = selectedCoords
+            ? `${DISTRICT_SCHEDULES[selectedDistrict].name}（緯度: ${selectedCoords.lat.toFixed(5)}, 経度: ${selectedCoords.lng.toFixed(5)}）`
+            : `設定中の地区：${DISTRICT_SCHEDULES[selectedDistrict].name}`;
         }
-      }
-
-      if (modal && modalBody) {
-        if (announcements.length === 0) {
-          modal.classList.add('hidden');
-          modalBody.innerHTML = '';
-        } else {
-          const primary = announcements[0];
-          const isMaintenance = primary.type === 'maintenance';
-          if (closeTopBtn) {
-            closeTopBtn.classList.toggle('hidden', isMaintenance);
-          }
-          modalBody.innerHTML = `
-            <div class="space-y-4">
-              <div class="flex items-center gap-2.5">
-                <span class="px-3 py-1 rounded-full border text-xs sm:text-sm font-extrabold ${primary.badgeClass}">${escapeHtml(primary.badge)}</span>
-                <span class="text-xs sm:text-sm font-bold text-slate-500">${escapeHtml(primary.date)}</span>
-              </div>
-              <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">${escapeHtml(primary.title)}</h3>
-              <p class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(primary.body)}</p>
-              ${primary.type === 'update' ? `
-                <div class="pt-4 flex flex-wrap items-center justify-end gap-3 border-t border-slate-100">
-                  <button type="button" onclick="closeGlobalAnnouncementModal()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer">
-                    後で
-                  </button>
-                  <button type="button" onclick="closeGlobalAnnouncementModal(); completeAppUpdateAndReload();" class="px-6 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer">
-                    アップデート
-                  </button>
-                </div>
-              ` : ''}
-            </div>
-          `;
-          if (!window._globalAnnouncementDismissed) {
-            modal.classList.remove('hidden');
-          }
-        }
+      } else {
+        if (alertBanner) alertBanner.classList.remove('hidden');
+        if (statusBanner) statusBanner.classList.add('hidden');
+        if (latLngDisplay) latLngDisplay.textContent = '位置情報を設定してください';
       }
     }
 
-    function openGlobalAnnouncementModal() {
-      window._globalAnnouncementDismissed = false;
-      renderAnnouncementsList();
-      const modal = document.getElementById('globalAnnouncementModal');
+    function onDistrictSelectChange() {
+      const selectEl = document.getElementById('districtSelect');
+      if (!selectEl) return;
+      selectedDistrict = selectEl.value;
+      try {
+        if (selectedDistrict) {
+          localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict);
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.DISTRICT);
+        }
+      } catch (e) {}
+      updateDistrictStatusBanner();
+      renderScheduleCards();
+      if (selectedDistrict) {
+        showToast(`${DISTRICT_SCHEDULES[selectedDistrict].name} に設定しました`);
+      }
+    }
+
+    function classifyChikujoDistrictFromCoords(lat, lng) {
+      // 経度131.042付近より西側を築城地区、東側（椎田側）はJR線基準で海側/山側を判定
+      if (lng < 131.042) {
+        return 'tsuiki';
+      }
+      return lat >= 33.6515 ? 'shiida_sea' : 'shiida_mountain';
+    }
+
+    function detectDistrictByGeolocation() {
+      if (!navigator.geolocation) {
+        showToast('お使いの端末では位置情報機能が利用できません。手動で地区を選択してください。');
+        return;
+      }
+      showToast('現在地を取得しています...');
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          selectedCoords = { lat, lng };
+          selectedDistrict = classifyChikujoDistrictFromCoords(lat, lng);
+          try {
+            localStorage.setItem(STORAGE_KEYS.COORDS, JSON.stringify(selectedCoords));
+            localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict);
+          } catch (e) {}
+          updateDistrictStatusBanner();
+          renderScheduleCards();
+          initOrUpdateChikujoMap();
+          showToast(`現在地から「${DISTRICT_SCHEDULES[selectedDistrict].name}」に設定しました`);
+        },
+        () => {
+          showToast('位置情報を取得できませんでした。上のプルダウンから地区を選択できます。');
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function toggleManualCoordBox() {
+      const box = document.getElementById('manualCoordBox');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function applyManualCoordinates() {
+      const latVal = parseFloat(document.getElementById('manualLatInput')?.value);
+      const lngVal = parseFloat(document.getElementById('manualLngInput')?.value);
+      if (Number.isNaN(latVal) || Number.isNaN(lngVal)) {
+        showToast('正しい緯度・経度を入力してください');
+        return;
+      }
+      selectedCoords = { lat: latVal, lng: lngVal };
+      selectedDistrict = classifyChikujoDistrictFromCoords(latVal, lngVal);
+      try {
+        localStorage.setItem(STORAGE_KEYS.COORDS, JSON.stringify(selectedCoords));
+        localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict);
+      } catch (e) {}
+      updateDistrictStatusBanner();
+      renderScheduleCards();
+      initOrUpdateChikujoMap();
+      showToast(`${DISTRICT_SCHEDULES[selectedDistrict].name} に設定しました`);
+    }
+
+    function initOrUpdateChikujoMap() {
+      const mapEl = document.getElementById('chikujoMap');
+      if (!mapEl) return;
+      if (typeof window.L === 'undefined') {
+        setTimeout(initOrUpdateChikujoMap, 250);
+        return;
+      }
+
+      // 非表示状態（width/heightが0）の間は待機してから初期化・再描画する
+      if (mapEl.offsetWidth === 0 || mapEl.offsetHeight === 0) {
+        setTimeout(initOrUpdateChikujoMap, 120);
+        return;
+      }
+
+      const defaultCenter = selectedCoords
+        ? [selectedCoords.lat, selectedCoords.lng]
+        : selectedDistrict === 'tsuiki'
+          ? [33.67365, 131.02821]
+          : selectedDistrict === 'shiida_sea' || selectedDistrict === 'shiida_mountain'
+            ? [33.65458, 131.06065]
+            : [33.662, 131.045];
+
+      const defaultZoom = (selectedCoords || selectedDistrict) ? 14 : 12;
+
+      const districtTitle = selectedDistrict && DISTRICT_SCHEDULES[selectedDistrict]
+        ? DISTRICT_SCHEDULES[selectedDistrict].name
+        : '築上町（椎田地区・築城地区）';
+
+      if (!chikujoMapInstance) {
+        chikujoMapInstance = L.map('chikujoMap', {
+          zoomControl: true,
+          attributionControl: true
+        }).setView(defaultCenter, defaultZoom);
+
+        // 日本国内（築上町）の詳細地図（国土地理院・地理院地図タイル）を表示
+        const gsiTileLayer = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
+          maxZoom: 18,
+          attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a>'
+        });
+
+        let fallbackOverlayAdded = false;
+        gsiTileLayer.on('tileerror', function () {
+          // タイル通信が遮断された環境のみ、代替の築上町マップを表示する
+          if (!fallbackOverlayAdded && chikujoMapInstance) {
+            fallbackOverlayAdded = true;
+            if (chikujoMapInstance.hasLayer(gsiTileLayer)) {
+              chikujoMapInstance.removeLayer(gsiTileLayer);
+            }
+            const svgMap = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+              <rect width="1200" height="900" fill="#eef4ea"/>
+              <path d="M0,0 L1200,0 L1200,240 Q850,270 500,220 T0,190 Z" fill="#bae6fd"/>
+              <text x="640" y="110" font-family="sans-serif" font-size="28" font-weight="bold" fill="#0369a1">周防灘（瀬戸内海）</text>
+              <path d="M0,360 Q450,380 820,410 T1200,440" stroke="#94a3b8" stroke-width="14" fill="none"/>
+              <path d="M0,360 Q450,380 820,410 T1200,440" stroke="#ffffff" stroke-width="6" stroke-dasharray="18,14" fill="none"/>
+              <text x="160" y="340" font-family="sans-serif" font-size="22" font-weight="bold" fill="#334155">JR日豊本線（海側・山側境界）</text>
+              <path d="M0,450 Q500,460 1200,510" stroke="#fbbf24" stroke-width="16" fill="none"/>
+              <text x="860" y="495" font-family="sans-serif" font-size="20" font-weight="bold" fill="#92400e">国道10号線</text>
+              <path d="M360,210 L390,900" stroke="#60a5fa" stroke-width="18" fill="none"/>
+              <text x="315" y="640" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1d4ed8">城井川</text>
+              <rect x="260" y="315" width="150" height="44" rx="10" fill="#1565c0"/>
+              <text x="335" y="343" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff">築城駅・支所</text>
+              <rect x="740" y="365" width="185" height="44" rx="10" fill="#1565c0"/>
+              <text x="832" y="393" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff">椎田駅・町役場</text>
+              <text x="220" y="540" font-family="sans-serif" font-size="26" font-weight="bold" fill="#1e293b">築城地区</text>
+              <text x="760" y="295" font-family="sans-serif" font-size="24" font-weight="bold" fill="#0f766e">椎田地区（海側）</text>
+              <text x="760" y="620" font-family="sans-serif" font-size="24" font-weight="bold" fill="#4338ca">椎田地区（山側）</text>
+            </svg>`;
+            const svgUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgMap);
+            L.imageOverlay(svgUrl, [[33.615, 130.995], [33.705, 131.105]], { opacity: 0.95 }).addTo(chikujoMapInstance);
+          }
+        });
+        gsiTileLayer.addTo(chikujoMapInstance);
+
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(() => {
+            if (chikujoMapInstance) chikujoMapInstance.invalidateSize(true);
+          });
+          ro.observe(mapEl);
+        }
+      } else {
+        chikujoMapInstance.setView(defaultCenter, defaultZoom);
+      }
+
+      if (selectedCoords || selectedDistrict) {
+        if (chikujoMapMarker) {
+          chikujoMapMarker.setLatLng(defaultCenter);
+        } else {
+          chikujoMapMarker = L.marker(defaultCenter).addTo(chikujoMapInstance);
+        }
+        chikujoMapMarker.bindPopup(`<b>${escapeHtml(districtTitle)}</b>`).openPopup();
+      } else if (chikujoMapMarker && chikujoMapInstance) {
+        chikujoMapInstance.removeLayer(chikujoMapMarker);
+        chikujoMapMarker = null;
+      }
+
+      // モーダルアニメーション完了後にもタイル位置とサイズを確実に再計算する
+      chikujoMapInstance.invalidateSize(true);
+      setTimeout(() => {
+        if (chikujoMapInstance) chikujoMapInstance.invalidateSize(true);
+      }, 200);
+      setTimeout(() => {
+        if (chikujoMapInstance) chikujoMapInstance.invalidateSize(true);
+      }, 500);
+    }
+
+    // =========================================================
+    // 6. プッシュ通知・ごみ区分自動判定（可燃・缶・びん・その他・粗大ごみ）
+    // =========================================================
+    function getScheduledGarbageTypesForDate(targetDate, districtKey) {
+      const key = districtKey && DISTRICT_SCHEDULES[districtKey] ? districtKey : 'shiida_sea';
+      const sched = DISTRICT_SCHEDULES[key];
+      const dow = targetDate.getDay(); // 0=日, 1=月, 2=火, 3=水, 4=木, 5=金, 6=土
+      const month = targetDate.getMonth() + 1;
+      const dateOfMonth = targetDate.getDate();
+      const nthWednesday = dow === 3 ? Math.ceil(dateOfMonth / 7) : 0;
+
+      const types = [];
+      if (sched.burnableDays.includes(dow)) types.push('可燃性ごみ');
+      if (sched.canDays.includes(dow)) types.push('飲食料用の缶');
+      if (sched.bottleDays.includes(dow)) types.push('飲食料用のびん');
+      if (sched.otherDays.includes(dow)) types.push('その他類（不燃性ごみ）');
+
+      if (dow === 3) {
+        if (key === 'shiida_sea' && month % 2 === 0 && (nthWednesday === 1 || nthWednesday === 3)) {
+          types.push('粗大ごみ（対象地区）');
+        } else if (key === 'shiida_mountain' && month !== 1 && [1, 2, 4].includes(nthWednesday)) {
+          types.push('粗大ごみ（対象地区）');
+        } else if (key === 'tsuiki' && nthWednesday === 4) {
+          types.push(month % 2 === 0 ? '粗大ごみ（可燃性）' : '粗大ごみ（不燃性）');
+        }
+      }
+
+      return types;
+    }
+
+    function buildNotificationContent(dayType) {
+      const activeKey = selectedDistrict && DISTRICT_SCHEDULES[selectedDistrict] ? selectedDistrict : 'shiida_sea';
+      const districtName = DISTRICT_SCHEDULES[activeKey].name;
+      const targetDate = new Date();
+      if (dayType === 'prev') {
+        targetDate.setDate(targetDate.getDate() + 1);
+      }
+      const whenLabel = dayType === 'prev' ? '明日' : '今日';
+      const types = getScheduledGarbageTypesForDate(targetDate, activeKey);
+
+      if (types.length > 0) {
+        const joined = types.join('・');
+        return {
+          title: `【${districtName}】${whenLabel}は「${joined}」の収集日です`,
+          body: `${whenLabel}の朝7:30までにごみステーションへお出しください。（収集対象：${joined}）`
+        };
+      }
+      return {
+        title: `【${districtName}】${whenLabel}のごみ収集案内`,
+        body: `${whenLabel}は通常のステーション収集はありません（拠点回収ボックス等は各施設の開館時間内に利用できます）。`
+      };
+    }
+
+    function selectNotifyDayType(type) {
+      selectedNotifyDayType = type === 'same' ? 'same' : 'prev';
+      const prevBtn = document.getElementById('notifyDayPrevBtn');
+      const sameBtn = document.getElementById('notifyDaySameBtn');
+      if (prevBtn) {
+        prevBtn.className = selectedNotifyDayType === 'prev'
+          ? 'w-full py-3.5 px-4 rounded-xl border border-[#1565c0] bg-blue-50/30 text-[#1565c0] font-extrabold text-xs sm:text-sm text-center transition cursor-pointer'
+          : 'w-full py-3.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
+      }
+      if (sameBtn) {
+        sameBtn.className = selectedNotifyDayType === 'same'
+          ? 'w-full py-3.5 px-4 rounded-xl border border-[#1565c0] bg-blue-50/30 text-[#1565c0] font-extrabold text-xs sm:text-sm text-center transition cursor-pointer'
+          : 'w-full py-3.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
+      }
+    }
+
+    function addNotificationReservation() {
+      const hour = document.getElementById('notifyHourSelect')?.value || '20';
+      const minute = document.getElementById('notifyMinuteSelect')?.value || '00';
+      const timeStr = `${hour}:${minute}`;
+
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().then(() => updateOsNotificationStatusBadge()).catch(() => {});
+      }
+
+      const exists = notificationReservations.some(r => r.dayType === selectedNotifyDayType && r.time === timeStr);
+      if (exists) {
+        showToast('同じ日・同じ時刻の通知がすでに登録されています');
+        return;
+      }
+
+      notificationReservations.push({ dayType: selectedNotifyDayType, time: timeStr });
+      try {
+        localStorage.setItem(STORAGE_KEYS.NOTIFS, JSON.stringify(notificationReservations));
+      } catch (e) {}
+      renderNotificationReservations();
+      showToast(`${selectedNotifyDayType === 'same' ? 'その日の当日' : '前日'} ${timeStr} に通知を予約しました`);
+    }
+
+    function removeNotificationReservation(index) {
+      notificationReservations.splice(index, 1);
+      try {
+        localStorage.setItem(STORAGE_KEYS.NOTIFS, JSON.stringify(notificationReservations));
+      } catch (e) {}
+      renderNotificationReservations();
+      showToast('通知予約を削除しました');
+    }
+
+    function triggerPushBannerAndOsNotification(dayType, timeText) {
+      const content = buildNotificationContent(dayType);
+      const banner = document.getElementById('inAppPushBanner');
+      const titleEl = document.getElementById('inAppPushTitle');
+      const bodyEl = document.getElementById('inAppPushBody');
+      const timeEl = document.getElementById('inAppPushTime');
+
+      if (titleEl) titleEl.textContent = content.title;
+      if (bodyEl) bodyEl.textContent = content.body;
+      if (timeEl) timeEl.textContent = timeText || new Date().toTimeString().slice(0, 5);
+      if (banner) banner.classList.remove('hidden');
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(content.title, { body: content.body });
+        } catch (e) {}
+      }
+    }
+
+    function sendTestPushNotification() {
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().then(() => {
+          updateOsNotificationStatusBadge();
+          triggerPushBannerAndOsNotification(selectedNotifyDayType);
+        }).catch(() => {
+          triggerPushBannerAndOsNotification(selectedNotifyDayType);
+        });
+      } else {
+        triggerPushBannerAndOsNotification(selectedNotifyDayType);
+      }
+    }
+
+    function closeInAppPushBanner() {
+      const banner = document.getElementById('inAppPushBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function startNotificationScheduler() {
+      setInterval(() => {
+        if (!Array.isArray(notificationReservations) || notificationReservations.length === 0) return;
+        const now = new Date();
+        const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const minuteStamp = `${now.toDateString()}_${hhmm}`;
+        if (lastTriggeredNotifMinuteKey === minuteStamp) return;
+
+        const matched = notificationReservations.find(r => r.time === hhmm);
+        if (matched) {
+          lastTriggeredNotifMinuteKey = minuteStamp;
+          triggerPushBannerAndOsNotification(matched.dayType, hhmm);
+        }
+      }, 10000);
+    }
+
+    // =========================================================
+    // 7. 言語・文字サイズ・初期化・Googleフォーム送信・アップデート確認
+    // =========================================================
+    function selectAppLanguage(lang) {
+      currentLang = lang;
+      try {
+        localStorage.setItem(STORAGE_KEYS.LANG, lang);
+      } catch (e) {}
+      document.querySelectorAll('.lang-option-card').forEach(card => {
+        const active = card.getAttribute('data-lang') === lang;
+        card.className = active
+          ? 'lang-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-[#1565c0] bg-blue-50/20 text-left transition cursor-pointer'
+          : 'lang-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left transition cursor-pointer';
+        const title = card.querySelector('.lang-card-title');
+        const check = card.querySelector('.lang-card-check');
+        if (title) title.className = active ? 'lang-card-title text-sm sm:text-base font-extrabold text-[#1565c0]' : 'lang-card-title text-sm sm:text-base font-extrabold text-slate-900';
+        if (check) check.classList.toggle('hidden', !active);
+      });
+      showToast('表示言語を切り替えました');
+    }
+
+    function selectAppFontSize(size) {
+      currentFontSize = size;
+      try {
+        localStorage.setItem(STORAGE_KEYS.FONT_SIZE, size);
+      } catch (e) {}
+      applyAppFontSize(size);
+      document.querySelectorAll('.fontsize-option-card').forEach(card => {
+        const active = card.getAttribute('data-fontsize') === size;
+        card.className = active
+          ? 'fontsize-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-[#1565c0] bg-blue-50/20 text-left transition cursor-pointer'
+          : 'fontsize-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left transition cursor-pointer';
+        const check = card.querySelector('.fontsize-card-check');
+        if (check) check.classList.toggle('hidden', !active);
+      });
+      showToast('文字の大きさを変更しました');
+    }
+
+    function showResetConfirmBar() {
+      const bar = document.getElementById('resetConfirmBar');
+      if (bar) bar.classList.remove('hidden');
+    }
+
+    function hideResetConfirmBar() {
+      const bar = document.getElementById('resetConfirmBar');
+      if (bar) bar.classList.add('hidden');
+    }
+
+    function executeResetAllSettings() {
+      selectedDistrict = '';
+      selectedCoords = null;
+      notificationReservations = [];
+      currentLang = 'ja';
+      currentFontSize = 'medium';
+      try {
+        localStorage.removeItem(STORAGE_KEYS.DISTRICT);
+        localStorage.removeItem(STORAGE_KEYS.COORDS);
+        localStorage.removeItem(STORAGE_KEYS.NOTIFS);
+        localStorage.removeItem(STORAGE_KEYS.LANG);
+        localStorage.removeItem(STORAGE_KEYS.FONT_SIZE);
+      } catch (e) {}
+      hideResetConfirmBar();
+      updateDistrictStatusBanner();
+      renderNotificationReservations();
+      applyAppFontSize('medium');
+      showToast('すべての設定を初期化しました');
+    }
+
+    function openContactFormModal() {
+      const modal = document.getElementById('contactFormModal');
       if (modal) modal.classList.remove('hidden');
     }
 
-    function closeGlobalAnnouncementModal() {
-      window._globalAnnouncementDismissed = true;
-      const modal = document.getElementById('globalAnnouncementModal');
+    function closeContactFormModal() {
+      const modal = document.getElementById('contactFormModal');
       if (modal) modal.classList.add('hidden');
     }
 
@@ -2576,14 +2738,10 @@
     function completeAppUpdateAndReload() {
       startLoadingDotsAnimation();
       const overlay = document.getElementById('siteReloadOverlay');
-      const overlayText = document.getElementById('siteReloadOverlayText');
-      const overlaySub = document.getElementById('siteReloadOverlaySub');
       const progressBar = document.getElementById('siteReloadProgressBar');
       const percentText = document.getElementById('siteReloadPercentText');
       const stageLabel = document.getElementById('siteReloadStageLabel');
 
-      if (overlayText) overlayText.textContent = '現在アップデートを行っています。完了までそのままお待ちください。';
-      if (overlaySub) overlaySub.textContent = '最新バージョンとアップデート内容を反映しています。画面を閉じずにそのままお待ちください。';
       if (progressBar) progressBar.style.width = '0%';
       if (percentText) percentText.textContent = '0%';
       if (stageLabel) stageLabel.textContent = '更新データを取得中...';
@@ -2611,11 +2769,10 @@
           } else if (progress < 100) {
             stageLabel.textContent = '最終確認中...';
           } else {
-            stageLabel.textContent = '準備完了';
+            stageLabel.textContent = '更新完了！再読み込みします';
           }
         }
         if (progress >= 100) {
-          if (overlayText) overlayText.textContent = 'サイトを更新しています。しばらくお待ちください。';
           clearInterval(timer);
           setTimeout(() => {
             window.location.reload();
@@ -2857,35 +3014,6 @@
       };
     }
 
-    function updateDistrictStatusBanner() {
-      const alertBanner = document.getElementById('homeLocationAlertBanner');
-      const statusBanner = document.getElementById('homeDistrictStatusBanner');
-      const districtTextEl = document.getElementById('headerDistrictText');
-      const selectEl = document.getElementById('districtSelect');
-      const latLngEl = document.getElementById('latLngDisplay');
-
-      const hasDistrict = Boolean(selectedDistrict && DISTRICT_SCHEDULES[selectedDistrict]);
-      if (selectEl) {
-        selectEl.value = hasDistrict ? selectedDistrict : '';
-      }
-
-      if (hasDistrict) {
-        const districtName = DISTRICT_SCHEDULES[selectedDistrict].name;
-        if (alertBanner) alertBanner.classList.add('hidden');
-        if (statusBanner) statusBanner.classList.remove('hidden');
-        if (districtTextEl) districtTextEl.textContent = districtName;
-        if (latLngEl) {
-          latLngEl.textContent = selectedCoords
-            ? `${districtName}（緯度: ${selectedCoords.lat.toFixed(5)}, 経度: ${selectedCoords.lng.toFixed(5)}）`
-            : `${districtName}（手動選択）`;
-        }
-      } else {
-        if (alertBanner) alertBanner.classList.remove('hidden');
-        if (statusBanner) statusBanner.classList.add('hidden');
-        if (latLngEl) latLngEl.textContent = '位置情報を設定してください';
-      }
-    }
-
     function initChikujoEcoApp() {
       try {
         const savedDistrict = localStorage.getItem(STORAGE_KEYS.DISTRICT);
@@ -2953,7 +3081,6 @@
       renderNotificationTimeSelects();
       renderNotificationReservations();
       renderAutoUpdateToggleUI();
-      renderAnnouncementsList();
       applyAppLanguage(currentLang);
       applyAppFontSize(currentFontSize);
       updateDistrictStatusBanner();
