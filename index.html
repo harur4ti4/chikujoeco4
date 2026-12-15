@@ -91,8 +91,8 @@
     }
     #chikujoMap {
       width: 100%;
-      height: 420px;
-      min-height: 360px;
+      height: 540px;
+      min-height: 460px;
     }
     /* PWA・オフライン環境やCDN遅延時でもモーダルが透明に覆いかぶさるのを防止 */
     .hidden:not(.md\:block) {
@@ -455,808 +455,29 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- モーダル1：アプリのインストールのしかた -->
+  <!-- モーダル8：アプリ全体のお知らせ専用画面（メンテナンスはフル画面・通常お知らせは標準サイズ） -->
   <!-- ========================================================= -->
-  <div id="installGuideModal" class="hidden fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div class="w-full max-w-3xl max-h-[90vh] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
-      <header class="bg-[#1565c0] text-white px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 shrink-0">
-        <h2 id="installModalTitle" class="text-base sm:text-lg font-extrabold tracking-tight">アプリのインストールのしかた</h2>
-        <button
-          type="button"
-          onclick="closeInstallModal()"
-          aria-label="閉じる"
-          class="w-9 h-9 rounded-full border border-white/50 hover:bg-white/15 flex items-center justify-center transition cursor-pointer"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </header>
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
-        <div class="rounded-2xl border border-blue-200 bg-blue-50/80 p-3.5 text-xs sm:text-sm font-bold text-[#1565c0]">
-          <p id="installModalBanner">スマートフォンやパソコンのホーム画面・デスクトップに丸い「CHIKUJO ECO」アイコンを追加して、アプリのようにすぐ開けます。</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button id="installOsAllBtn" type="button" data-os="all" onclick="filterInstallOS('all')" class="install-os-btn px-4 py-1.5 rounded-full bg-chikujo-600 text-white font-bold text-xs sm:text-sm transition cursor-pointer">すべて表示</button>
-          <button type="button" data-os="iphone" onclick="filterInstallOS('iphone')" class="install-os-btn px-4 py-1.5 rounded-full bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs sm:text-sm transition cursor-pointer">iPhone</button>
-          <button type="button" data-os="android" onclick="filterInstallOS('android')" class="install-os-btn px-4 py-1.5 rounded-full bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs sm:text-sm transition cursor-pointer">Android</button>
-          <button type="button" data-os="windows" onclick="filterInstallOS('windows')" class="install-os-btn px-4 py-1.5 rounded-full bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs sm:text-sm transition cursor-pointer">Windows</button>
-          <button type="button" data-os="mac" onclick="filterInstallOS('mac')" class="install-os-btn px-4 py-1.5 rounded-full bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs sm:text-sm transition cursor-pointer">Mac</button>
-          <button type="button" data-os="ipad" onclick="filterInstallOS('ipad')" class="install-os-btn px-4 py-1.5 rounded-full bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs sm:text-sm transition cursor-pointer">iPad</button>
-          <button type="button" data-os="chromeos" onclick="filterInstallOS('chromeos')" class="install-os-btn px-4 py-1.5 rounded-full bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs sm:text-sm transition cursor-pointer">ChromeOS</button>
-        </div>
-        <div id="installCardsContainer" class="space-y-3"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- モーダル2：回収ボックス設置場所一覧 -->
-  <!-- ========================================================= -->
-  <div id="collectionBoxModal" class="hidden fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div class="w-full max-w-3xl max-h-[90vh] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
-      <header class="bg-teal-700 text-white px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 shrink-0">
-        <h2 class="text-base sm:text-lg font-extrabold tracking-tight">築上町 小型家電・乾電池 回収ボックス設置場所</h2>
-        <button
-          type="button"
-          onclick="closeCollectionBoxModal()"
-          aria-label="閉じる"
-          class="w-9 h-9 rounded-full border border-white/50 hover:bg-white/15 flex items-center justify-center transition cursor-pointer"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </header>
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
-        <p class="text-xs sm:text-sm text-slate-700 font-bold">
-          町内5か所の公共施設に小型家電（投入口 30cm×15cm）・乾電池・充電式電池の回収ボックスを設置しています（開館時間内に無料で投入できます）。
-        </p>
-        <div class="overflow-x-auto rounded-2xl border border-slate-200">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="bg-slate-100 border-b border-slate-200 text-slate-800 font-extrabold">
-                <th class="py-3 px-4">施設名</th>
-                <th class="py-3 px-4">所在地</th>
-                <th class="py-3 px-4">設置場所</th>
-                <th class="py-3 px-4 text-center">地図</th>
-              </tr>
-            </thead>
-            <tbody id="boxTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- サイト更新・自動再読み込みオーバーレイ（フル画面） -->
-  <div
-    id="siteReloadOverlay"
-    class="hidden fixed inset-0 z-[90] bg-slate-50 flex flex-col overflow-hidden"
-  >
-    <header class="bg-[#1565c0] text-white h-16 px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0 border-b border-white/15">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-white/80 text-white flex flex-col items-center justify-center shrink-0">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5" />
-            <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12" />
-            <path d="m14 16-3 3 3 3" />
-            <path d="M8.293 13.596 7.196 9.5 3.1 10.598" />
-            <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843" />
-            <path d="m13.378 9.633 4.096 1.098 1.097-4.096" />
-          </svg>
-          <span class="text-[7px] font-extrabold leading-none tracking-tighter">ECO</span>
-        </div>
-        <span class="text-base sm:text-lg font-extrabold tracking-wide text-white">CHIKUJO ECO システムアップデート</span>
-      </div>
-    </header>
-
-    <div class="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 text-center">
-      <div class="w-full max-w-4xl bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-6">
-        <div class="w-16 h-16 mx-auto rounded-full border-4 border-blue-100 border-t-[#1565c0] animate-spin"></div>
-        <div class="space-y-2">
-          <p id="siteReloadOverlayText" class="text-base sm:text-xl md:text-2xl font-extrabold text-[#1565c0] sm:whitespace-nowrap">現在アップデートを行っています。完了までそのままお待ちください。</p>
-          <p id="siteReloadOverlaySub" class="text-xs sm:text-sm text-slate-600 sm:whitespace-nowrap">最新バージョンとアップデート内容を反映しています。画面を閉じずにそのままお待ちください。</p>
-        </div>
-        <!-- アップデート進捗プログレスバー & パーセント表示 -->
-        <div class="max-w-xl mx-auto space-y-2 pt-2">
-          <div class="w-full h-4 rounded-full bg-slate-200 overflow-hidden">
-            <div id="siteReloadProgressBar" class="h-full bg-[#1565c0] rounded-full transition-all duration-150" style="width: 0%;"></div>
-          </div>
-          <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold">
-            <span id="siteReloadStageLabel" class="text-slate-500">データを準備中...</span>
-            <span id="siteReloadPercentText" class="text-[#1565c0]">0%</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- モーダル6：Gemini に相談（築上町ごみ分別AIチャット＋Hey Gemini音声会話・フル画面） -->
-  <!-- ========================================================= -->
-  <div id="geminiConsultModal" class="hidden fixed inset-0 z-[70] bg-slate-50 flex flex-col overflow-hidden">
-    <div class="w-full flex-1 flex flex-col bg-slate-50 overflow-hidden">
-      <!-- ヘッダー -->
-      <div class="bg-[#1565c0] text-white px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shrink-0 border-b border-white/15">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <h2 id="geminiModalTitle" class="text-sm sm:text-base font-extrabold tracking-tight truncate">Gemini に相談（築上町ごみ分別AI）</h2>
-            <p id="geminiModalSubtitle" class="text-[11px] text-blue-100 truncate">「Hey Gemini」と呼びかけるか、マイクボタンで音声会話できます</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button
-            id="geminiVoiceAutoToggleBtn"
-            type="button"
-            onclick="toggleGeminiVoiceReadout()"
-            class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/35 text-[11px] font-extrabold text-white transition cursor-pointer whitespace-nowrap"
-          >
-            音声読み上げ ON
-          </button>
-          <button
-            type="button"
-            onclick="closeGeminiConsultModal()"
-            aria-label="閉じる"
-            class="w-9 h-9 rounded-full border border-white/50 hover:bg-white/15 flex items-center justify-center transition cursor-pointer"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- 音声会話ステータスバー（「Hey Gemini」ウェイクワード＆音声入力状態） -->
-      <div id="geminiVoiceStatusBar" class="px-4 sm:px-6 py-2.5 bg-blue-50 border-b border-blue-200 flex items-center justify-between gap-2 text-xs shrink-0">
-        <div class="max-w-4xl w-full mx-auto flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span id="geminiVoicePulseDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-            <span id="geminiVoiceStatusText" class="font-bold text-[#1565c0] truncate">「Hey Gemini」と呼びかけると自動で起動・音声会話できます</span>
-          </div>
-          <button
-            id="geminiWakeWordEnableBtn"
-            type="button"
-            onclick="toggleHeyGeminiWakeWord()"
-            class="px-2.5 py-1 rounded-lg bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-[11px] shrink-0 transition cursor-pointer"
-          >
-            Hey Gemini 待機中
-          </button>
-        </div>
-      </div>
-
-      <!-- チャット履歴表示エリア -->
-      <div id="geminiChatMessages" class="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50">
-        <div class="max-w-4xl mx-auto space-y-3.5" id="geminiChatMessagesInner">
-          <div class="flex items-start gap-2.5">
-            <div class="w-8 h-8 rounded-full bg-[#1565c0] text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
-            <div class="rounded-2xl rounded-tl-xs bg-white border border-slate-200 px-4 py-3 text-xs sm:text-sm text-slate-800 shadow-2xs leading-relaxed">
-              こんにちは！築上町のごみ分別アシスタントです。<br />
-              「これは何ごみ？」「モバイルバッテリーはどこに捨てる？」「粗大ごみシールの値段は？」など、気になることを入力するか、「Hey Gemini」と呼びかけて音声で話しかけてください。
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- よくある質問クイックチップ -->
-      <div class="px-4 sm:px-6 py-2.5 bg-white border-t border-slate-100 shrink-0">
-        <div class="max-w-4xl mx-auto flex items-center gap-1.5 overflow-x-auto">
-          <button type="button" onclick="sendGeminiQuickQuestion('モバイルバッテリーの捨て方は？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">モバイルバッテリーの捨て方は？</button>
-          <button type="button" onclick="sendGeminiQuickQuestion('ペットボトルのキャップとラベルは何ごみ？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">ペットボトルのキャップは？</button>
-          <button type="button" onclick="sendGeminiQuickQuestion('傘は何袋で出せばいいですか？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">傘は何ごみ？</button>
-          <button type="button" onclick="sendGeminiQuickQuestion('粗大ごみシールの値段と貼り方は？')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-blue-50 border border-slate-200 text-[11px] font-bold text-slate-700 whitespace-nowrap cursor-pointer">粗大ごみシールの値段は？</button>
-        </div>
-      </div>
-
-      <!-- 質問入力フォーム -->
-      <div class="p-3 sm:p-4 bg-white border-t border-slate-200 shrink-0">
-        <div class="max-w-4xl mx-auto flex items-center gap-2">
-          <button
-            id="geminiMicInputBtn"
-            type="button"
-            onclick="startGeminiVoiceConversation()"
-            aria-label="音声で話す"
-            class="w-10 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-2xs transition cursor-pointer"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
-            </svg>
-          </button>
-          <input
-            id="geminiConsultInput"
-            type="text"
-            placeholder="例：壊れた傘やドライヤーは何ごみですか？"
-            onkeydown="if (event.key === 'Enter') { submitGeminiQuestion(); }"
-            class="flex-1 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]"
-          />
-          <button
-            id="geminiSendBtn"
-            type="button"
-            onclick="submitGeminiQuestion()"
-            class="px-4 sm:px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer shrink-0"
-          >
-            送信
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- モーダル3：設定画面（ハンバーガーメニュー開閉＆各詳細画面） -->
-  <!-- ========================================================= -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-100 flex flex-col overflow-hidden">
-    <!-- 設定ヘッダー -->
-    <header class="bg-[#1565c0] text-white h-16 px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0 shadow-xs z-30">
-      <div class="flex items-center gap-3">
-        <button
-          id="settingsHamburgerBtn"
-          type="button"
-          onclick="toggleSettingsSidebar()"
-          aria-label="設定メニューを開閉"
-          aria-expanded="false"
-          class="w-9 h-9 rounded-lg border border-white/45 bg-white/10 hover:bg-white/20 flex items-center justify-center transition cursor-pointer"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-        <h2 id="settingsModalTitle" class="text-base sm:text-lg font-extrabold tracking-tight">設定</h2>
-      </div>
-      <button
-        type="button"
-        onclick="closeSettingsModal()"
-        aria-label="設定を閉じる"
-        class="w-9 h-9 rounded-full border border-white/50 hover:bg-white/15 flex items-center justify-center transition cursor-pointer"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </header>
-
-    <!-- 設定メインボディ -->
-    <div class="flex-1 flex relative overflow-hidden">
-      <!-- モバイル用背景オーバーレイ -->
-      <div
-        id="settingsSidebarBackdrop"
-        onclick="closeSettingsSidebarMobile()"
-        class="hidden md:hidden fixed inset-0 top-16 bg-slate-900/35 z-10"
-      ></div>
-
-      <!-- サイドバーメニュー（左側独立スクロール対応） -->
-      <aside
-        id="settingsSidebar"
-        class="hidden md:block w-64 sm:w-72 max-w-[82vw] h-full bg-white border-r border-slate-200 p-3.5 overflow-y-auto overscroll-contain shrink-0 z-20 shadow-lg md:shadow-none space-y-1.5"
-      >
-        <button type="button" data-tab="area" onclick="switchSettingsTab('area')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#1565c0] text-white font-extrabold text-xs sm:text-sm text-left shadow-2xs transition cursor-pointer">
-          <span id="navAreaLabel">地域・住所設定</span>
-        </button>
-        <button type="button" data-tab="schedule" onclick="switchSettingsTab('schedule')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer">
-          <span id="navScheduleLabel">収集区分の曜日</span>
-        </button>
-        <button type="button" data-tab="bagPrices" onclick="switchSettingsTab('bagPrices')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer">
-          <span id="navBagPricesLabel">築上町指定ごみ袋の値段</span>
-        </button>
-        <button type="button" data-tab="newYear" onclick="switchSettingsTab('newYear')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer">
-          <span id="navNewYearLabel">年末年始のごみ収集</span>
-        </button>
-        <button type="button" data-tab="notifications" onclick="switchSettingsTab('notifications')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer">
-          <span id="navNotificationsLabel">通知</span>
-        </button>
-        <button type="button" data-tab="language" onclick="switchSettingsTab('language')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer">
-          <span id="navLanguageLabel">言語</span>
-        </button>
-        <button type="button" data-tab="fontSize" onclick="switchSettingsTab('fontSize')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer">
-          <span id="navFontSizeLabel">文字の大きさ</span>
-        </button>
-        <button type="button" data-tab="license" onclick="switchSettingsTab('license')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer">
-          <span id="navLicenseLabel">ライセンス情報</span>
-        </button>
-        <button type="button" data-tab="resetContact" onclick="switchSettingsTab('resetContact')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer">
-          <span id="navResetContactLabel">初期化・お問い合わせ</span>
-        </button>
-        <button type="button" data-tab="update" onclick="switchSettingsTab('update')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer">
-          <span id="navUpdateLabel">アップデート確認</span>
-          <span id="navUpdateDot" class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-        </button>
-      </aside>
-
-      <!-- 右側メインコンテンツエリア（右側独立スクロール対応） -->
-      <div class="flex-1 h-full overflow-y-auto overscroll-contain p-3 sm:p-5">
-        <!-- 1. 地域・住所設定ページ -->
-        <section id="settingsAreaPage" class="settings-tab-page bg-white rounded-2xl border border-slate-200 border-l-4 border-l-[#1565c0] p-4 sm:p-6 shadow-xs space-y-4">
-          <div class="space-y-1">
-            <h3 id="areaPageTitle" class="text-lg sm:text-xl font-extrabold text-[#1565c0] tracking-tight">
-              お住まいの収集区域を選択
-            </h3>
-            <p id="areaPageSubtitle" class="text-xs sm:text-sm text-slate-600">
-              地区を選ぶか、現在地から自動判定できます。
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-center">
-            <div class="relative">
-              <select
-                id="districtSelect"
-                onchange="onDistrictSelectChange()"
-                class="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-xs sm:text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-chikujo-500 focus:border-chikujo-500 transition cursor-pointer"
-              >
-                <option value="">地区を選択してください（未設定）</option>
-                <option value="shiida_sea">椎田地区（JR沿線・海側）</option>
-                <option value="shiida_mountain">椎田地区（JR沿線・山側）</option>
-                <option value="tsuiki">築城地区</option>
-              </select>
-              <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-600">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onclick="detectDistrictByGeolocation()"
-              class="w-full py-3 px-5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-2xs transition cursor-pointer"
-            >
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              <span id="areaGeolocateBtn">現在地から地区と住所を取得する</span>
-            </button>
-          </div>
-
-          <div class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-            <span id="latLngDisplay" class="text-xs sm:text-sm font-bold text-slate-700">
-              位置情報を設定してください
-            </span>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button
-                id="geoTroubleContactBtn"
-                type="button"
-                onclick="openContactFormModal()"
-                class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold transition cursor-pointer"
-              >
-                位置情報が取得ができない方へ
-              </button>
-              <button
-                id="manualCoordToggleBtn"
-                type="button"
-                onclick="toggleManualCoordBox()"
-                class="text-xs font-extrabold text-[#1565c0] hover:underline cursor-pointer"
-              >
-                緯度・経度を手入力 ▾
-              </button>
-            </div>
-          </div>
-
-          <div id="manualCoordBox" class="hidden rounded-xl border border-blue-200 bg-blue-50/50 p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-            <input
-              id="manualLatInput"
-              type="number"
-              step="any"
-              placeholder="緯度（例: 33.65458）"
-              class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-chikujo-500"
-            />
-            <input
-              id="manualLngInput"
-              type="number"
-              step="any"
-              placeholder="経度（例: 131.06065）"
-              class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-chikujo-500"
-            />
-            <button
-              id="manualCoordApplyBtn"
-              type="button"
-              onclick="applyManualCoordinates()"
-              class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer shrink-0"
-            >
-              経度と経緯で取得する
-            </button>
-          </div>
-          <!-- 地区・住所地図表示エリア -->
-          <div class="rounded-xl border border-slate-300 overflow-hidden bg-slate-100 relative" style="height: 420px; min-height: 360px;">
-            <div id="chikujoMap" style="width: 100%; height: 100%; min-height: 360px;"></div>
-          </div>
-        </section>
-
-        <!-- 2. 収集区分の曜日 -->
-        <section id="settingsSchedulePage" class="settings-tab-page hidden bg-white rounded-2xl border border-slate-200 border-l-4 border-l-[#1565c0] p-5 sm:p-7 shadow-xs space-y-4">
-          <div class="space-y-1">
-            <h3 id="scheduleHeading" class="text-lg sm:text-xl font-extrabold text-[#1565c0]">収集区分の曜日</h3>
-            <p id="scheduleSubheading" class="text-xs sm:text-sm text-slate-600">通常期の収集曜日一覧です。収集日の朝7:30までに出してください。</p>
-          </div>
-          <div id="scheduleCardsGrid" class="space-y-3"></div>
-          <p id="scheduleFootnote" class="text-xs text-slate-600 leading-relaxed pt-1"></p>
-        </section>
-
-        <!-- 3. 築上町指定ごみ袋の値段 -->
-        <section id="settingsBagPricesPage" class="settings-tab-page hidden bg-white rounded-2xl border border-slate-200 border-l-4 border-l-[#1565c0] p-5 sm:p-7 shadow-xs space-y-5">
-          <div class="space-y-1">
-            <h3 id="bagPricesTitle" class="text-lg sm:text-xl font-extrabold text-[#1565c0]">築上町指定ごみ袋の値段</h3>
-            <p id="bagPricesSubtitle" class="text-xs sm:text-sm text-slate-600">築上町の指定ごみ袋・粗大ごみ処理シールの料金一覧表です。</p>
-          </div>
-          <div id="bagPricesTableContainer"></div>
-        </section>
-
-        <!-- 4. 年末年始のごみ収集 -->
-        <section id="settingsNewYearPage" class="settings-tab-page hidden bg-white rounded-2xl border border-slate-200 border-l-4 border-l-[#1565c0] p-5 sm:p-7 shadow-xs space-y-5">
-          <div class="space-y-1">
-            <h3 id="newYearTitle" class="text-lg sm:text-xl font-extrabold text-[#1565c0]">年末年始のごみ収集日程（3地区・5品目）</h3>
-            <p id="newYearSubtitle" class="text-xs sm:text-sm text-slate-600">地区ごとの年末最終収集日と年始収集開始日の一覧表です。</p>
-          </div>
-          <div id="newYearSectionsContainer" class="space-y-6"></div>
-        </section>
-
-        <!-- 5. 通知 -->
-        <section id="settingsNotificationsPage" class="settings-tab-page hidden bg-white rounded-2xl border border-[#1565c0] p-5 sm:p-7 shadow-xs space-y-5">
-          <div class="flex flex-wrap items-start justify-between gap-2.5">
-            <div class="space-y-1">
-              <h3 id="notifPageTitle" class="text-lg sm:text-xl font-extrabold text-[#1565c0]">プッシュ通知予約設定（00:00〜23:59）</h3>
-              <p id="notifPageSubtitle" class="text-xs text-slate-600">①「前日」または「その日の当日」を選択し、②通知時刻を設定して追加してください。</p>
-            </div>
-            <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-extrabold text-[#1565c0] shrink-0">
-              <span id="osNotificationStatusBadge">OS通知：確認中</span>
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <p id="notifStep1Label" class="text-xs sm:text-sm font-extrabold text-slate-900">① 通知する日を選択</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
-              <button id="notifyDayPrevBtn" type="button" onclick="selectNotifyDayType('prev')" class="w-full py-3.5 px-4 rounded-xl border border-[#1565c0] bg-blue-50/30 text-[#1565c0] font-extrabold text-xs sm:text-sm text-center transition cursor-pointer">
-                前日
-              </button>
-              <button id="notifyDaySameBtn" type="button" onclick="selectNotifyDayType('same')" class="w-full py-3.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer">
-                その日の当日
-              </button>
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <p id="notifStep2Label" class="text-xs sm:text-sm font-extrabold text-slate-900">② プッシュ通知予約時間設定</p>
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="notifyHourSelect" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-chikujo-500"></select>
-              <span id="notifHourUnit" class="text-xs sm:text-sm font-extrabold text-slate-900">時</span>
-              <select id="notifyMinuteSelect" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-chikujo-500"></select>
-              <span id="notifMinuteUnit" class="text-xs sm:text-sm font-extrabold text-slate-900">分</span>
-              <button id="notifAddBtn" type="button" onclick="addNotificationReservation()" class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer">
-                ＋ 予約追加
-              </button>
-            </div>
-          </div>
-
-          <div id="notificationReservationsContainer"></div>
-
-          <div class="pt-1 space-y-2.5">
-            <button id="notifTestBtn" type="button" onclick="sendTestPushNotification()" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-blue-50/60 border border-[#1565c0] text-[#1565c0] font-extrabold text-xs sm:text-sm text-center transition cursor-pointer">
-              プッシュ通知のテスト通知を送信する
-            </button>
-            <p id="notifFootnote" class="text-xs text-slate-500">
-              ※ブラウザの通知許可を有効にすると、アプリ内バナー・チャイム音とともにOS通知にも届きます。（許可されない場合はアプリ内のみで表示されます）
-            </p>
-          </div>
-        </section>
-
-        <!-- 6. 言語 -->
-        <section id="settingsLanguagePage" class="settings-tab-page hidden bg-white rounded-2xl border border-slate-200 border-l-4 border-l-[#1565c0] p-5 sm:p-7 shadow-xs space-y-4">
-          <div class="space-y-1">
-            <h3 id="langPageTitle" class="text-lg sm:text-xl font-extrabold text-[#1565c0]">表示言語 / Language</h3>
-            <p id="langPageSubtitle" class="text-xs sm:text-sm text-slate-600">対応している言語から選択してください（上から順に並んでいます）。</p>
-          </div>
-          <div class="space-y-3 w-full">
-            <button type="button" data-lang="ja" onclick="selectAppLanguage('ja')" class="lang-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-[#1565c0] bg-blue-50/20 text-left transition cursor-pointer">
-              <div>
-                <p class="lang-card-title text-sm sm:text-base font-extrabold text-[#1565c0]">日本語</p>
-                <p class="text-xs text-slate-500 mt-0.5">Japanese（標準）</p>
-              </div>
-              <svg class="lang-card-check w-5 h-5 text-[#1565c0] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </button>
-            <button type="button" data-lang="en" onclick="selectAppLanguage('en')" class="lang-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left transition cursor-pointer">
-              <div>
-                <p class="lang-card-title text-sm sm:text-base font-extrabold text-slate-900">英語 / English</p>
-                <p class="text-xs text-slate-500 mt-0.5">English</p>
-              </div>
-              <svg class="lang-card-check hidden w-5 h-5 text-[#1565c0] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </button>
-            <button type="button" data-lang="ko" onclick="selectAppLanguage('ko')" class="lang-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left transition cursor-pointer">
-              <div>
-                <p class="lang-card-title text-sm sm:text-base font-extrabold text-slate-900">韓国語 / 한국어</p>
-                <p class="text-xs text-slate-500 mt-0.5">Korean</p>
-              </div>
-              <svg class="lang-card-check hidden w-5 h-5 text-[#1565c0] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </button>
-            <button type="button" data-lang="zh" onclick="selectAppLanguage('zh')" class="lang-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left transition cursor-pointer">
-              <div>
-                <p class="lang-card-title text-sm sm:text-base font-extrabold text-slate-900">中国語 / 中文</p>
-                <p class="text-xs text-slate-500 mt-0.5">Chinese（简体中文）</p>
-              </div>
-              <svg class="lang-card-check hidden w-5 h-5 text-[#1565c0] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </button>
-          </div>
-        </section>
-
-        <!-- 7. 文字の大きさ -->
-        <section id="settingsFontSizePage" class="settings-tab-page hidden bg-white rounded-2xl border border-slate-200 border-l-4 border-l-[#1565c0] p-5 sm:p-7 shadow-xs space-y-4">
-          <div class="space-y-1">
-            <h3 id="fontSizePageTitle" class="text-lg sm:text-xl font-extrabold text-[#1565c0]">文字の大きさ</h3>
-            <p id="fontSizePageSubtitle" class="text-xs sm:text-sm text-slate-600">アプリ全体の文字サイズを「大・中・小」から選択できます。</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 w-full">
-            <button type="button" data-fontsize="small" onclick="selectAppFontSize('small')" class="fontsize-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left transition cursor-pointer">
-              <div>
-                <p id="fontSizeSmallLabel" class="fontsize-card-title text-xs sm:text-sm font-extrabold text-slate-900">小</p>
-                <p id="fontSizeSmallDesc" class="text-xs text-slate-500 mt-0.5">コンパクトに表示</p>
-              </div>
-              <svg class="fontsize-card-check hidden w-5 h-5 text-[#1565c0] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </button>
-            <button type="button" data-fontsize="medium" onclick="selectAppFontSize('medium')" class="fontsize-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-[#1565c0] bg-blue-50/20 text-left transition cursor-pointer">
-              <div>
-                <p id="fontSizeMediumLabel" class="fontsize-card-title text-sm sm:text-base font-extrabold text-[#1565c0]">中</p>
-                <p id="fontSizeMediumDesc" class="text-xs text-slate-500 mt-0.5">標準の文字サイズ</p>
-              </div>
-              <svg class="fontsize-card-check w-5 h-5 text-[#1565c0] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </button>
-            <button type="button" data-fontsize="large" onclick="selectAppFontSize('large')" class="fontsize-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left transition cursor-pointer">
-              <div>
-                <p id="fontSizeLargeLabel" class="fontsize-card-title text-base sm:text-lg font-extrabold text-slate-900">大</p>
-                <p id="fontSizeLargeDesc" class="text-xs text-slate-500 mt-0.5">大きめの文字で見やすく表示</p>
-              </div>
-              <svg class="fontsize-card-check hidden w-5 h-5 text-[#1565c0] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </button>
-          </div>
-        </section>
-
-        <!-- 8. アップデート確認 -->
-        <section id="settingsUpdatePage" class="settings-tab-page hidden bg-white rounded-2xl border border-slate-200 border-l-4 border-l-[#1565c0] p-5 sm:p-7 shadow-xs space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="space-y-1">
-              <h3 id="updatePageTitle" class="text-lg sm:text-xl font-extrabold text-[#1565c0]">アップデート確認</h3>
-              <p id="updatePageSubtitle" class="text-xs sm:text-sm text-slate-600">アプリの最新バージョンを確認し、新しい更新がある場合はアップデートを実行できます。</p>
-            </div>
-            <span id="updateCurrentVersionBadge" class="px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1565c0] text-xs font-extrabold">
-              現在のバージョン：4.9
-            </span>
-          </div>
-
-          <div>
-            <button
-              id="updateCheckBtn"
-              type="button"
-              onclick="checkAppUpdates(true)"
-              class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
-            >
-              アップデートを確認する
-            </button>
-          </div>
-
-          <div id="updateStatusBox" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 text-center">
-            <p class="text-xs sm:text-sm font-bold text-slate-600">「アップデートを確認する」ボタンを押して、最新バージョンをチェックしてください。</p>
-          </div>
-
-          <!-- 自動アップデート ON / OFF 設定カード（初期設定：OFF） -->
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 flex items-center justify-between gap-4">
-            <div class="space-y-1 min-w-0">
-              <div class="flex items-center gap-2">
-                <p id="autoUpdateTitle" class="text-sm sm:text-base font-extrabold text-slate-900">自動アップデート</p>
-                <span id="autoUpdateStatusBadge" class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-extrabold">OFF</span>
-              </div>
-              <p id="autoUpdateDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                ONにすると、新バージョン公開時にすぐ自動更新します。（初期設定：OFF）
-              </p>
-            </div>
-            <button
-              id="autoUpdateToggleBtn"
-              type="button"
-              role="switch"
-              aria-checked="false"
-              onclick="toggleAutoUpdateSetting()"
-              class="relative inline-flex h-8 w-14 shrink-0 items-center rounded-full bg-slate-300 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#1565c0] focus:ring-offset-2 cursor-pointer"
-            >
-              <span
-                id="autoUpdateToggleKnob"
-                class="inline-block h-6 w-6 transform rounded-full bg-white shadow-sm transition-transform duration-200 translate-x-1"
-              ></span>
-            </button>
-          </div>
-
-          <!-- 新機能を確認するボタン -->
-          <div class="pt-1">
-            <button
-              id="openReleaseNotesBtn"
-              type="button"
-              onclick="openReleaseNotesModal()"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-300 text-[#1565c0] font-extrabold text-xs sm:text-sm transition cursor-pointer"
-            >
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              <span id="openReleaseNotesBtnText">新機能を確認する</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- 9. ライセンス情報 -->
-        <section id="settingsLicensePage" class="settings-tab-page hidden bg-white rounded-2xl border border-slate-200 border-l-4 border-l-[#1565c0] p-5 sm:p-7 shadow-xs space-y-4">
-          <div class="space-y-1">
-            <h3 id="licensePageTitle" class="text-lg sm:text-xl font-extrabold text-[#1565c0]">ライセンス情報・使用API・外部連携</h3>
-            <p id="licensePageSubtitle" class="text-xs sm:text-sm text-slate-600">本アプリ（CHIKUJO ECO）の提供元および使用している地図データ・オープンソースライブラリ・Web API・外部サービスの一覧です。</p>
-          </div>
-          <div id="licenseCardsContainer" class="space-y-3"></div>
-        </section>
-
-        <!-- 10. 初期化・お問い合わせ -->
-        <section id="settingsResetContactPage" class="settings-tab-page hidden bg-white rounded-2xl border border-slate-200 border-l-4 border-l-[#1565c0] p-5 sm:p-7 shadow-xs space-y-6">
-          <div class="space-y-2">
-            <h3 id="resetPageTitle" class="text-lg sm:text-xl font-extrabold text-[#1565c0]">設定の初期化</h3>
-            <p id="resetPageSubtitle" class="text-xs sm:text-sm text-slate-600">保存されている地区設定・予約通知・文字サイズ・言語設定を初期状態に戻します。</p>
-            <div class="pt-1">
-              <button
-                id="resetTriggerBtn"
-                type="button"
-                onclick="showResetConfirmBar()"
-                class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
-              >
-                設定を初期化する
-              </button>
-            </div>
-            <div id="resetConfirmBar" class="hidden rounded-xl border border-rose-300 bg-rose-50 p-4 flex flex-wrap items-center justify-between gap-3">
-              <p id="resetConfirmPrompt" class="text-xs sm:text-sm font-extrabold text-rose-900">本当にすべての設定を初期化しますか？</p>
-              <div class="flex items-center gap-2">
-                <button
-                  id="resetConfirmYesBtn"
-                  type="button"
-                  onclick="executeResetAllSettings()"
-                  class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs transition cursor-pointer"
-                >
-                  初期化する
-                </button>
-                <button
-                  id="resetConfirmCancelBtn"
-                  type="button"
-                  onclick="hideResetConfirmBar()"
-                  class="px-4 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs transition cursor-pointer"
-                >
-                  キャンセル
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <hr class="border-slate-200" />
-
-          <div class="space-y-2">
-            <h3 id="contactPageTitle" class="text-lg sm:text-xl font-extrabold text-[#1565c0]">お問い合わせ・ご意見</h3>
-            <p id="contactPageSubtitle" class="text-xs sm:text-sm text-slate-600">分別データの追加要望や不具合のご報告は、以下のボタンから入力画面を開いて送信できます（外部サイトへ移動せずこのアプリからそのまま回答が送信されます）。</p>
-            <div class="pt-1">
-              <button
-                id="openContactFormModalBtn"
-                type="button"
-                onclick="openContactFormModal()"
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
-              >
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                </svg>
-                <span id="openContactFormModalBtnText">お問い合わせ・ご意見</span>
-              </button>
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- モーダル7：お問い合わせ・ご意見入力画面（バージョン連動：4.9ではモーダル、5.0アップデート完了後にフル画面化） -->
-  <!-- ========================================================= -->
-  <div id="contactFormModal" class="hidden fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div id="contactFormModalCard" class="w-full max-w-2xl bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
-      <!-- ヘッダー -->
-      <header id="contactFormModalHeader" class="bg-[#1565c0] text-white px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-          </svg>
-          <h2 id="contactModalTitle" class="text-base sm:text-lg font-extrabold tracking-tight truncate">お問い合わせ・ご意見</h2>
-        </div>
-        <button
-          type="button"
-          onclick="closeContactFormModal()"
-          aria-label="閉じる"
-          class="w-9 h-9 rounded-full border border-white/50 hover:bg-white/15 flex items-center justify-center shrink-0 transition cursor-pointer"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </header>
-
-      <!-- 入力フォーム本体 -->
-      <div id="contactFormModalBody" class="flex-1 flex flex-col justify-between p-5 sm:p-7 space-y-5">
-        <div class="flex-1 flex flex-col space-y-2.5">
-          <label for="contactMessageTextarea" id="contactMessageLabel" class="block text-sm sm:text-base font-extrabold text-slate-900">お問い合わせ・ご意見内容 <span class="text-rose-600">*</span></label>
-          <textarea
-            id="contactMessageTextarea"
-            rows="12"
-            placeholder="例：「〇〇」の分別区分を追加してほしい／画面の表示についてなど"
-            class="w-full flex-1 min-h-[260px] sm:min-h-[340px] rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-3.5 text-sm sm:text-base font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0] resize-y"
-          ></textarea>
-        </div>
-
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-4 border-t border-slate-100 mt-auto">
-          <p id="contactSubmitStatusText" class="text-xs sm:text-sm font-bold text-slate-500 text-left">※送信するとGoogleフォームの回答一覧へ直接記録されます。</p>
-
-          <div class="flex items-center justify-end gap-3 shrink-0 self-end">
-            <button
-              id="contactModalCancelBtn"
-              type="button"
-              onclick="closeContactFormModal()"
-              class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer"
-            >
-              閉じる
-            </button>
-            <button
-              id="contactDirectSubmitBtn"
-              type="button"
-              onclick="submitInAppContactForm()"
-              class="px-7 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
-            >
-              送信する
-            </button>
-          </div>
-        </div>
-
-        <!-- Googleフォーム直接POST用（非表示iframe） -->
-        <iframe name="googleFormSilentTarget" id="googleFormSilentTarget" class="hidden" title="Google Form Submit Target"></iframe>
-        <form
-          id="googleFormHiddenSubmitter"
-          action="https://docs.google.com/forms/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ/formResponse"
-          method="POST"
-          target="googleFormSilentTarget"
-          class="hidden"
-        >
-          <input type="hidden" name="entry.821759365" id="googleFormEntryInput" value="" />
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- モーダル5：新機能や修正内容について（専用画面） -->
-  <!-- ========================================================= -->
-  <div id="releaseNotesModal" class="hidden fixed inset-0 z-[60] bg-slate-50 flex flex-col overflow-y-auto">
-    <header class="bg-[#1565c0] text-white sticky top-0 z-30 border-b border-white/15 shrink-0">
-      <div class="w-full px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+  <div id="globalAnnouncementModal" class="hidden fixed inset-0 z-[85] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div id="globalAnnouncementCard" class="w-full max-w-2xl bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col">
+      <header id="globalAnnouncementHeader" class="bg-[#1565c0] text-white px-5 sm:px-7 h-16 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-2.5">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-          <h2 id="releaseNotesModalTitle" class="text-base sm:text-lg font-extrabold tracking-tight">新機能や修正内容について</h2>
+          <div id="globalAnnouncementLogoIcon" class="hidden w-8 h-8 rounded-full bg-emerald-600 border-2 border-white/80 text-white flex-col items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5" />
+              <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12" />
+              <path d="m14 16-3 3 3 3" />
+              <path d="M8.293 13.596 7.196 9.5 3.1 10.598" />
+              <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843" />
+              <path d="m13.378 9.633 4.096 1.098 1.097-4.096" />
+            </svg>
+            <span class="text-[7px] font-extrabold leading-none tracking-tighter">ECO</span>
+          </div>
+          <h2 id="globalAnnouncementHeaderTitle" class="text-base sm:text-xl font-extrabold tracking-tight">アプリからのお知らせ</h2>
         </div>
         <button
+          id="globalAnnouncementCloseIconBtn"
           type="button"
-          onclick="closeReleaseNotesModal()"
+          onclick="closeGlobalAnnouncementModal()"
           aria-label="閉じる"
           class="w-9 h-9 rounded-full border border-white/50 hover:bg-white/15 flex items-center justify-center transition cursor-pointer"
         >
@@ -1264,27 +485,8 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
-      </div>
-    </header>
-
-    <div class="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 space-y-5">
-      <div class="rounded-2xl border border-blue-200 bg-blue-50/80 p-4 text-xs sm:text-sm font-bold text-[#1565c0]">
-        <p id="releaseNotesModalBanner">今回のアップデートで追加された新機能や修正された内容の一覧です。</p>
-      </div>
-
-      <!-- バージョン別 新機能・修正内容カード一覧 -->
-      <div id="releaseNotesListContainer" class="space-y-4"></div>
-
-      <div class="pt-2 pb-6 flex justify-end">
-        <button
-          id="releaseNotesBottomCloseBtn"
-          type="button"
-          onclick="closeReleaseNotesModal()"
-          class="px-6 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
-        >
-          閉じる
-        </button>
-      </div>
+      </header>
+      <div id="globalAnnouncementBody" class="p-6 sm:p-8 space-y-5 text-slate-800"></div>
     </div>
   </div>
 
@@ -1379,1100 +581,236 @@
     let heyGeminiListening = false;
     let geminiSpeechRecognition = null;
     let lastTriggeredNotifMinuteKey = '';
-
-    // =========================================================
-    // 1. 築上町 3地区収集スケジュールデータ
-    // =========================================================
-    const DISTRICT_SCHEDULES = {
-      shiida_sea: {
-        name: '椎田地区（JR沿線・海側）',
-        burnableDays: [1, 4], // 月・木
-        canDays: [1],         // 月
-        bottleDays: [1],      // 月
-        otherDays: [4],       // 木
-        items: [
-          { category: '可燃性ごみ', badgeClass: 'bg-blue-50 text-[#1565c0] border-blue-200', bag: '可燃性ごみ指定袋（大：青色に赤字／小：乳白色に赤字／特小：緑袋に赤字）', schedule: '毎週 月曜日・木曜日' },
-          { category: '飲食料用の缶', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200', bag: '透明袋に緑字（1枚42円）', schedule: '毎週 月曜日' },
-          { category: '飲食料用のびん', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200', bag: '透明袋に赤字（1枚30円）', schedule: '毎週 月曜日' },
-          { category: 'その他類（不燃性ごみ）', badgeClass: 'bg-amber-50 text-amber-800 border-amber-200', bag: '黄色指定袋（黄色の袋に黒文字・1枚42円）', schedule: '毎週 木曜日' },
-          { category: '粗大ごみ', badgeClass: 'bg-purple-50 text-purple-700 border-purple-200', bag: '粗大ごみ処理シール（1枚54円）', schedule: '偶数月（2・4・6・8・10・12月）の月1回\n・第1水曜日：東高塚、新開、峯原、浜宮、高杉住宅、八津田地区\n・第3水曜日：椎田中（海側）、椎田西（海側）、椎田東、湊地区、西高塚（海側）' }
-        ],
-        footnote: '※祝日も原則として通常通り収集されますが、年末年始は特別日程となります。朝7:30までにごみステーションへ出してください。'
+    const APP_ANNOUNCEMENTS_CONFIG = {
+      maintenance: {
+        active: true, // メンテナンス時は true に変更するとアプリ全体をメンテナンス画面でブロック表示します
+        badge: 'システムメンテナンス中',
+        title: '現在システムメンテナンス中です',
+        message: 'サーバーおよび分別データベースのメンテナンス作業を行っているため、現在アプリをご利用いただけません。作業完了までしばらくお待ちください。',
+        scheduleText: 'メンテナンス予定時間：作業完了次第再開いたします'
       },
-      shiida_mountain: {
-        name: '椎田地区（JR沿線・山側）',
-        burnableDays: [2, 5], // 火・金
-        canDays: [2],         // 火
-        bottleDays: [2],      // 火
-        otherDays: [5],       // 金
-        items: [
-          { category: '可燃性ごみ', badgeClass: 'bg-blue-50 text-[#1565c0] border-blue-200', bag: '可燃性ごみ指定袋（大：青色に赤字／小：乳白色に赤字／特小：緑袋に赤字）', schedule: '毎週 火曜日・金曜日' },
-          { category: '飲食料用の缶', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200', bag: '透明袋に緑字（1枚42円）', schedule: '毎週 火曜日' },
-          { category: '飲食料用のびん', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200', bag: '透明袋に赤字（1枚30円）', schedule: '毎週 火曜日' },
-          { category: 'その他類（不燃性ごみ）', badgeClass: 'bg-amber-50 text-amber-800 border-amber-200', bag: '黄色指定袋（黄色の袋に黒文字・1枚42円）', schedule: '毎週 金曜日' },
-          { category: '粗大ごみ', badgeClass: 'bg-purple-50 text-purple-700 border-purple-200', bag: '粗大ごみ処理シール（1枚54円）', schedule: '1月を除く毎月1回（地域ごとに第1・第2・第4水曜日）' }
-        ],
-        footnote: '※祝日も原則として通常通り収集されますが、年末年始は特別日程となります。朝7:30までにごみステーションへ出してください。'
-      },
-      tsuiki: {
-        name: '築城地区',
-        burnableDays: [3, 6], // 水・土
-        canDays: [3],         // 水
-        bottleDays: [3],      // 水
-        otherDays: [6],       // 土
-        items: [
-          { category: '可燃性ごみ', badgeClass: 'bg-blue-50 text-[#1565c0] border-blue-200', bag: '可燃性ごみ指定袋（大：青色に赤字／小：乳白色に赤字／特小：緑袋に赤字）', schedule: '毎週 水曜日・土曜日' },
-          { category: '飲食料用の缶', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200', bag: '透明袋に緑字（1枚42円）', schedule: '毎週 水曜日' },
-          { category: '飲食料用のびん', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200', bag: '透明袋に赤字（1枚30円）', schedule: '毎週 水曜日' },
-          { category: 'その他類（不燃性ごみ）', badgeClass: 'bg-amber-50 text-amber-800 border-amber-200', bag: '黄色指定袋（黄色の袋に黒文字・1枚42円）', schedule: '毎週 土曜日' },
-          { category: '粗大ごみ', badgeClass: 'bg-purple-50 text-purple-700 border-purple-200', bag: '粗大ごみ処理シール（1枚54円）', schedule: '毎月第4水曜日（偶数月：可燃性粗大ごみ／奇数月：不燃性粗大ごみ）' }
-        ],
-        footnote: '※祝日も原則として通常通り収集されますが、年末年始は特別日程となります。朝7:30までにごみステーションへ出してください。'
+      emergencyNotice: {
+        active: false, // 障害・緊急停止・重要案内がある場合に true に設定します
+        blocking: false, // true にすると閉じるボタンを非表示にして画面中央で操作を制限します
+        badge: '重要なお知らせ',
+        title: '',
+        message: ''
       }
     };
+    let globalAnnouncementDismissed = false;
 
     // =========================================================
-    // 2. 分別品目データベース（原則検索ワード単位で独立登録・多言語対応）
+// ... existing code ... -->
     // =========================================================
-    const GARBAGE_ITEMS_DB = [
-      {
-        key: 'petBottle',
-        name: 'ペットボトル（本体・ラベル・キャップ）',
-        category: '可燃性ごみ（本体）／ その他類（キャップ・ラベル）',
-        badgeColor: 'bg-blue-50 text-[#1565c0] border-blue-200',
-        bag: '可燃性ごみ指定袋（本体）※キャップ・ラベルは外して黄色指定袋へ',
-        howTo: 'キャップとラベルを外し、中を軽く水洗いしてつぶしてから出してください。',
-        keywords: ['ペットボトル', 'pet', 'bottle', 'plastic bottle', '페트병', '塑料瓶']
-      },
-      {
-        key: 'foodWaste',
-        name: '生ごみ（野菜くず・食べ残し・茶がら）',
-        category: '可燃性ごみ',
-        badgeColor: 'bg-blue-50 text-[#1565c0] border-blue-200',
-        bag: '可燃性ごみ指定袋（大・小・特小）',
-        howTo: '水切りネットや新聞紙などで十分に水気を切ってから指定袋に入れてください。',
-        keywords: ['生ごみ', '野菜くず', '食べ残し', '茶がら', 'food waste', 'kitchen garbage', '음식물 쓰레기', '厨余垃圾']
-      },
-      {
-        key: 'paperWaste',
-        name: '紙くず・ティッシュ・紙パック・汚れた紙',
-        category: '可燃性ごみ',
-        badgeColor: 'bg-blue-50 text-[#1565c0] border-blue-200',
-        bag: '可燃性ごみ指定袋（大・小・特小）',
-        howTo: '資源回収できない汚れた紙やティッシュ等は可燃性ごみへ。新聞・段ボールは地域の資源回収へ出せます。',
-        keywords: ['紙くず', 'ティッシュ', '紙パック', 'paper', 'tissue', '종이', '废纸']
-      },
-      {
-        key: 'can',
-        name: '飲食料用の缶（ジュース缶・ビール缶・缶詰・お菓子缶）',
-        category: '飲食料用の缶',
-        badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-        bag: '飲食料用の缶指定袋（透明袋に緑字・1枚42円）',
-        howTo: '中を軽く水洗いし、つぶさずにそのまま透明袋（緑字）へ入れて出してください。',
-        keywords: ['空き缶', '飲料缶', '缶詰', 'ジュース缶', 'ビール缶', 'can', 'aluminum can', 'steel can', '캔', '易拉罐']
-      },
-      {
-        key: 'bottle',
-        name: '飲食料用のびん（飲料びん・調味料びん・ジャムびん）',
-        category: '飲食料用のびん',
-        badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
-        bag: '飲食料用のびん指定袋（透明袋に赤字・1枚30円）',
-        howTo: 'キャップを外し、中を軽く水洗いして透明袋（赤字）へ入れてください。割れたびんはその他類へ。',
-        keywords: ['空きびん', '空きビン', '飲料びん', 'ジャムびん', '調味料びん', 'glass bottle', 'jar', '병', '玻璃瓶']
-      },
-      {
-        key: 'umbrella',
-        name: '傘（ビニール傘・折りたたみ傘）',
-        category: 'その他類（不燃性ごみ）※2本以上束ねる場合は粗大ごみ',
-        badgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
-        bag: 'その他類指定袋（黄色指定袋・1枚42円）',
-        howTo: '指定袋に1本入る場合は黄色指定袋へ。袋からはみ出す場合や複数本束ねる場合は粗大ごみ処理シール（1枚54円）を貼って出してください。',
-        keywords: ['傘', 'ビニール傘', '折りたたみ傘', 'umbrella', '우산', '雨伞']
-      },
-      {
-        key: 'plasticWrap',
-        name: 'プラスチック製容器包装・食品トレイ・レジ袋',
-        category: '可燃性ごみ',
-        badgeColor: 'bg-blue-50 text-[#1565c0] border-blue-200',
-        bag: '可燃性ごみ指定袋（大・小・特小）',
-        howTo: '汚れを軽く落として可燃性ごみ指定袋に入れて出してください。',
-        keywords: ['プラ容器包装', 'プラスチック', '食品トレイ', 'レジ袋', 'plastic', 'tray', '비닐', '塑料包装']
-      },
-      {
-        key: 'chair',
-        name: '椅子（ダイニングチェア・事務椅子・座椅子）',
-        category: '粗大ごみ',
-        badgeColor: 'bg-purple-50 text-purple-700 border-purple-200',
-        bag: '粗大ごみ処理シール（1枚54円）',
-        howTo: '町内販売店で粗大ごみ処理シール（1枚54円）を購入し、見やすい場所に貼って地区の粗大ごみ収集日に出してください。',
-        keywords: ['椅子', 'いす', 'イス', 'チェア', '座椅子', 'chair', '의자', '椅子']
-      },
-      {
-        key: 'desk',
-        name: '机（学習机・事務机・テーブル）',
-        category: '粗大ごみ',
-        badgeColor: 'bg-purple-50 text-purple-700 border-purple-200',
-        bag: '粗大ごみ処理シール（1枚54円）',
-        howTo: '粗大ごみ処理シール（1枚54円）を見やすい場所に貼り、地区の粗大ごみ収集日の朝7:30までに出してください。',
-        keywords: ['机', 'つくえ', 'テーブル', '学習机', '事務机', 'desk', 'table', '책상', '桌子']
-      },
-      {
-        key: 'mobileBattery',
-        name: 'モバイルバッテリー・小型充電式電池（リチウムイオン電池）',
-        category: '拠点回収（回収ボックス）※ごみステーション不可',
-        badgeColor: 'bg-teal-50 text-teal-800 border-teal-200',
-        bag: '指定袋不要（絶縁して回収ボックスへ）',
-        howTo: '火災原因になるため絶対に可燃・不燃袋に入れないでください。端子部分をビニールテープ等で絶縁し、町役場本庁・築城支所等の回収ボックスへ入れてください。',
-        showBoxButton: true,
-        keywords: ['モバイルバッテリー', '充電池', 'リチウムイオン電池', 'バッテリー', 'mobile battery', 'lithium', 'charger', '보조배터리', '充电宝']
-      },
-      {
-        key: 'dryBattery',
-        name: '乾電池（アルカリ・マンガン乾電池・ボタン電池）',
-        category: '拠点回収（回収ボックス）',
-        badgeColor: 'bg-teal-50 text-teal-800 border-teal-200',
-        bag: '指定袋不要（回収ボックスへ）',
-        howTo: '町役場本庁・築城支所・ソピア・コマーレ・やすらぎに設置の回収ボックスへ入れてください。ボタン電池は電極にテープを貼ってください。',
-        showBoxButton: true,
-        keywords: ['乾電池', '電池', 'ボタン電池', 'battery', 'dry cell', '건전지', '干电池']
-      },
-      {
-        key: 'alexa',
-        name: 'Alexa（スマートスピーカー・Echo端末）',
-        category: '拠点回収（小型家電回収ボックス）または その他類',
-        badgeColor: 'bg-teal-50 text-teal-800 border-teal-200',
-        bag: '投入口（30cm×15cm）に入れば回収ボックス／入らなければ黄色指定袋',
-        howTo: '個人情報を初期化（リセット）したうえで、町内5施設の小型家電回収ボックスへ投入してください。電源ケーブルも一緒に投入できます。',
-        showBoxButton: true,
-        keywords: ['alexa', 'アレクサ', 'スマートスピーカー', 'echo']
-      },
-      {
-        key: 'smartphone',
-        name: 'スマートフォン・携帯電話・タブレット端末',
-        category: '拠点回収（小型家電回収ボックス）',
-        badgeColor: 'bg-teal-50 text-teal-800 border-teal-200',
-        bag: '指定袋不要（回収ボックスへ）',
-        howTo: '必ずデータを初期化（リセット）し、SIMカード・SDカードを抜いてから小型家電回収ボックスへ投入してください。',
-        showBoxButton: true,
-        keywords: ['スマホ', 'スマートフォン', '携帯電話', 'iphone', 'android', 'タブレット', 'smartphone', '스마트폰', '手机']
-      },
-      {
-        key: 'gameConsole',
-        name: 'ゲーム機（携帯ゲーム機・据置型ゲーム機・コントローラー）',
-        category: '拠点回収（小型家電回収ボックス）または その他類',
-        badgeColor: 'bg-teal-50 text-teal-800 border-teal-200',
-        bag: '投入口（30cm×15cm）に入れば回収ボックス／大きいものは黄色指定袋',
-        howTo: 'データ初期化・ソフト取り出しのうえ、小型家電回収ボックスまたは黄色指定袋（その他類）でお出しください。',
-        showBoxButton: true,
-        keywords: ['ゲーム機', 'スイッチ', 'プレステ', 'コントローラー', 'game console', '게임기', '游戏机']
-      },
-      {
-        key: 'cables',
-        name: 'コード類（充電ケーブル・電源コード・イヤホン・延長コード）',
-        category: '拠点回収（小型家電回収ボックス）または その他類',
-        badgeColor: 'bg-teal-50 text-teal-800 border-teal-200',
-        bag: '回収ボックス または 黄色指定袋（その他類）',
-        howTo: '束ねて町内5施設の小型家電回収ボックスへ投入するか、黄色指定袋（その他類）に入れて出してください。',
-        showBoxButton: true,
-        keywords: ['コード類', 'コード', 'ケーブル', '充電ケーブル', 'イヤホン', '延長コード', 'cable', 'cord']
-      },
-      {
-        key: 'hairDryer',
-        name: 'ヘアドライヤー（ドライヤー）',
-        category: '拠点回収（小型家電回収ボックス）または その他類',
-        badgeColor: 'bg-teal-50 text-teal-800 border-teal-200',
-        bag: '投入口に入れば回収ボックス／入らなければ黄色指定袋（1枚42円）',
-        howTo: '町内5施設の小型家電回収ボックス（投入口30cm×15cm）へ投入するか、黄色指定袋に入れて出してください。',
-        showBoxButton: true,
-        keywords: ['ヘアドライヤー', 'ドライヤー', 'dryer', 'hair dryer', '헤어드라이어', '드라이기', '吹风机']
-      },
-      {
-        key: 'tv',
-        name: 'テレビ（液晶・有機EL・プラズマ・ブラウン管）',
-        category: '家電リサイクル法対象品目（町では収集しません）',
-        badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
-        bag: '町の指定袋・粗大ごみシールでは出せません',
-        howTo: '購入した販売店・買い替え先の販売店へ引き取りを依頼するか、郵便局で家電リサイクル券を購入して指定引取場所へ持ち込んでください。',
-        keywords: ['テレビ', 'tv', 'television', '液晶テレビ', '텔레비전', '电视']
-      },
-      {
-        key: 'refrigerator',
-        name: '冷蔵庫・冷凍庫',
-        category: '家電リサイクル法対象品目（町では収集しません）',
-        badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
-        bag: '町の指定袋・粗大ごみシールでは出せません',
-        howTo: '購入した販売店・買い替え先の販売店へ引き取りを依頼するか、郵便局で家電リサイクル券を購入して指定引取場所へ持ち込んでください。',
-        keywords: ['冷蔵庫', '冷凍庫', 'refrigerator', 'fridge', '냉장고', '冰箱']
-      },
-      {
-        key: 'washingMachine',
-        name: '洗濯機・衣類乾燥機',
-        category: '家電リサイクル法対象品目（町では収集しません）',
-        badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
-        bag: '町の指定袋・粗大ごみシールでは出せません',
-        howTo: '購入した販売店・買い替え先の販売店へ引き取りを依頼するか、郵便局で家電リサイクル券を購入して指定引取場所へ持ち込んでください。',
-        keywords: ['洗濯機', '衣類乾燥機', 'washing machine', '세탁기', '洗衣机']
-      },
-      {
-        key: 'airConditioner',
-        name: 'エアコン（室外機含む）',
-        category: '家電リサイクル法対象品目（町では収集しません）',
-        badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
-        bag: '町の指定袋・粗大ごみシールでは出せません',
-        howTo: '購入した販売店・買い替え先の販売店へ取り外し・引き取りを依頼するか、郵便局で家電リサイクル券を購入して指定引取場所へ持ち込んでください。',
-        keywords: ['エアコン', 'クーラー', '室外機', 'air conditioner', '에어컨', '空调']
-      },
-      {
-        key: 'toiletBowl',
-        name: '便器・建築廃材・タイヤ・バッテリー・消火器等',
-        category: '町では収集できないもの（処理困難物）',
-        badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
-        bag: 'ごみステーションには出せません',
-        howTo: 'リフォーム業者・購入販売店または専門の処理業者へ引き取り・処分を依頼してください。',
-        keywords: ['便器', 'トイレ', 'タイヤ', '消火器', 'toilet']
-      }
-    ];
-
+    // 7.5. アプリ全体のお知らせ（アップデート公開・メンテナンス・重要案内専用画面）
     // =========================================================
-    // 3. 検索機能（2つ以上の連続ワード・記号区切り両対応＋ピンポイント判定）
-    // =========================================================
-    function normalizeSearchToken(str) {
-      return String(str || '').toLowerCase().replace(/\s+/g, '').trim();
-    }
-
-    function findMatchingGarbageItems(rawInput) {
-      const cleaned = String(rawInput || '').trim();
-      if (!cleaned) return [];
-
-      // 読点・カンマ・スラッシュ・空白で分割しつつ、分割後の各塊の中でも複数品目が連続しているか探索
-      const chunks = cleaned.split(/[\s、,・／/]+/).filter(Boolean);
-      const matchedMap = new Map();
-
-      chunks.forEach(chunk => {
-        const normChunk = normalizeSearchToken(chunk);
-        if (!normChunk) return;
-
-        // 1. 完全一致またはキーワード一致
-        GARBAGE_ITEMS_DB.forEach(item => {
-          const allTerms = [item.name.split('（')[0], ...(item.keywords || [])].map(normalizeSearchToken).filter(Boolean);
-          // 入力塊にキーワードが含まれる、または短いキーワードが入力塊を含む（2文字以上）
-          const hit = allTerms.some(term => {
-            if (term === normChunk) return true;
-            if (term.length >= 2 && normChunk.includes(term)) return true;
-            if (normChunk.length >= 2 && term.includes(normChunk)) return true;
-            return false;
-          });
-          if (hit && !matchedMap.has(item.key)) {
-            matchedMap.set(item.key, item);
-          }
+    function getActiveAppAnnouncements() {
+      const list = [];
+      if (APP_ANNOUNCEMENTS_CONFIG.maintenance && APP_ANNOUNCEMENTS_CONFIG.maintenance.active) {
+        list.push({
+          type: 'maintenance',
+          blocking: true,
+          badge: APP_ANNOUNCEMENTS_CONFIG.maintenance.badge || 'メンテナンス中',
+          badgeClass: 'bg-rose-100 text-rose-800 border-rose-300',
+          title: APP_ANNOUNCEMENTS_CONFIG.maintenance.title,
+          body: APP_ANNOUNCEMENTS_CONFIG.maintenance.message,
+          subText: APP_ANNOUNCEMENTS_CONFIG.maintenance.scheduleText || ''
         });
-      });
-
-      return Array.from(matchedMap.values());
-    }
-
-    function handleSearchInput() {
-      const input = document.getElementById('garbageSearchInput');
-      const clearBtn = document.getElementById('clearSearchBtn');
-      if (input && clearBtn) {
-        clearBtn.style.display = input.value.trim().length > 0 ? 'flex' : 'none';
       }
-    }
-
-    function clearSearchInput() {
-      const input = document.getElementById('garbageSearchInput');
-      const clearBtn = document.getElementById('clearSearchBtn');
-      const summary = document.getElementById('searchResultSummary');
-      const container = document.getElementById('searchResultsContainer');
-      if (input) input.value = '';
-      if (clearBtn) clearBtn.style.display = 'none';
-      if (summary) summary.textContent = 'キーワードを入力して検索してください';
-      if (container) container.innerHTML = '';
-    }
-
-    function executeGarbageSearch() {
-      const input = document.getElementById('garbageSearchInput');
-      const summary = document.getElementById('searchResultSummary');
-      const container = document.getElementById('searchResultsContainer');
-      if (!input || !summary || !container) return;
-
-      handleSearchInput();
-      const query = input.value.trim();
-      if (!query) {
-        summary.textContent = 'キーワードを入力して検索してください';
-        container.innerHTML = '';
-        return;
+      if (APP_ANNOUNCEMENTS_CONFIG.emergencyNotice && APP_ANNOUNCEMENTS_CONFIG.emergencyNotice.active && APP_ANNOUNCEMENTS_CONFIG.emergencyNotice.title) {
+        list.push({
+          type: 'emergency',
+          blocking: Boolean(APP_ANNOUNCEMENTS_CONFIG.emergencyNotice.blocking),
+          badge: APP_ANNOUNCEMENTS_CONFIG.emergencyNotice.badge || '重要なお知らせ',
+          badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
+          title: APP_ANNOUNCEMENTS_CONFIG.emergencyNotice.title,
+          body: APP_ANNOUNCEMENTS_CONFIG.emergencyNotice.message,
+          subText: ''
+        });
       }
+      if (compareVersionStrings(currentAppVersion, latestAppVersion) < 0) {
+        list.push({
+          type: 'update',
+          blocking: false,
+          badge: `新バージョン ${latestAppVersion} 公開`,
+          badgeClass: 'bg-blue-100 text-[#1565c0] border-blue-300',
+          title: `最新バージョン（${latestAppVersion}）のアップデートが公開されています`,
+          body: '新しいアップデートが利用可能です。「今すぐアップデート」を押すと更新を開始します。',
+          subText: ''
+        });
+      }
+      return list;
+    }
 
-      const results = findMatchingGarbageItems(query);
-      if (results.length === 0) {
-        summary.textContent = `「${query}」に一致する品目が見つかりませんでした（右上の「Gemini に相談」でも質問できます）`;
+    function renderSettingsAnnouncements() {
+      const container = document.getElementById('settingsAnnouncementsContainer');
+      const dot = document.getElementById('navAnnouncementsDot');
+      const activeItems = getActiveAppAnnouncements();
+      if (dot) dot.classList.toggle('hidden', activeItems.length === 0);
+      if (!container) return;
+
+      if (activeItems.length === 0) {
         container.innerHTML = `
-          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <p class="text-xs sm:text-sm text-slate-700 font-bold">「${escapeHtml(query)}」の分別方法がわからない場合は、AIアシスタントにそのまま質問できます。</p>
-            <button type="button" onclick="openGeminiConsultModalWithQuery('${escapeHtml(query).replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs shrink-0 cursor-pointer">
-              Gemini に相談する →
-            </button>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-6 text-center space-y-1.5">
+            <p class="text-sm sm:text-base font-extrabold text-slate-700">現在、新しいお知らせやメンテナンス情報はありません。</p>
+            <p class="text-xs text-slate-500">新しいアップデート公開やシステムメンテナンスがある場合はこちらに表示されます。</p>
           </div>
         `;
         return;
       }
 
-      summary.textContent = `「${query}」の検索結果：${results.length}件`;
-      container.innerHTML = results.map(item => `
-        <article class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 space-y-2.5 shadow-2xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(item.name)}</h3>
-            <span class="px-3 py-1 rounded-full border text-xs font-extrabold ${item.badgeColor}">${escapeHtml(item.category)}</span>
+      container.innerHTML = activeItems.map(item => `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full border text-xs font-extrabold ${item.badgeClass}">${escapeHtml(item.badge)}</span>
           </div>
-          <p class="text-xs sm:text-sm font-bold text-[#1565c0]">指定袋・出し方区分：${escapeHtml(item.bag)}</p>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(item.howTo)}</p>
-          ${item.showBoxButton ? `
+          <h4 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(item.title)}</h4>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(item.body)}</p>
+          ${item.subText ? `<p class="text-xs font-bold text-slate-500">${escapeHtml(item.subText)}</p>` : ''}
+          ${item.type === 'update' ? `
             <div class="pt-1">
-              <button type="button" onclick="openCollectionBoxModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs transition cursor-pointer">
-                回収ボックス設置場所一覧を見る →
+              <button type="button" onclick="completeAppUpdateAndReload()" class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer">
+                今すぐアップデート
               </button>
             </div>
           ` : ''}
-        </article>
-      `).join('');
-    }
-
-    function selectCategoryItemByKey(key) {
-      const found = GARBAGE_ITEMS_DB.find(i => i.key === key);
-      const input = document.getElementById('garbageSearchInput');
-      if (found && input) {
-        input.value = found.keywords[0] || found.name.split('（')[0];
-        executeGarbageSearch();
-        const searchSec = document.getElementById('homeSearchSection');
-        if (searchSec) searchSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    // =========================================================
-    // 4. モーダル開閉・画面遷移・設定タブ切替・各表レンダリング
-    // =========================================================
-    function scrollToTopHome() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openAreaSettingsFromHome() {
-      openSettingsModal('area');
-    }
-
-    function openScheduleFromHero() {
-      openSettingsModal('schedule');
-    }
-
-    function openInstallModal() {
-      renderInstallGuideCards('all');
-      const modal = document.getElementById('installGuideModal');
-      if (modal) modal.classList.remove('hidden');
-    }
-
-    function closeInstallModal() {
-      const modal = document.getElementById('installGuideModal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function filterInstallOS(os) {
-      document.querySelectorAll('.install-os-btn').forEach(btn => {
-        const active = btn.getAttribute('data-os') === os;
-        btn.className = active
-          ? 'install-os-btn px-4 py-1.5 rounded-full bg-chikujo-600 text-white font-bold text-xs sm:text-sm transition cursor-pointer'
-          : 'install-os-btn px-4 py-1.5 rounded-full bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs sm:text-sm transition cursor-pointer';
-      });
-      renderInstallGuideCards(os);
-    }
-
-    function openCollectionBoxModal() {
-      renderCollectionBoxTable();
-      const modal = document.getElementById('collectionBoxModal');
-      if (modal) modal.classList.remove('hidden');
-    }
-
-    function closeCollectionBoxModal() {
-      const modal = document.getElementById('collectionBoxModal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function openSettingsModal(initialTab = 'area') {
-      const modal = document.getElementById('settingsModal');
-      if (modal) modal.classList.remove('hidden');
-      renderBagPricesTable();
-      renderNewYearSchedules();
-      renderScheduleCards();
-      renderAutoUpdateToggleUI();
-      updateOsNotificationStatusBadge();
-      switchSettingsTab(initialTab);
-    }
-
-    function closeSettingsModal() {
-      const modal = document.getElementById('settingsModal');
-      if (modal) modal.classList.add('hidden');
-      closeSettingsSidebarMobile();
-    }
-
-    function toggleSettingsSidebar() {
-      const sidebar = document.getElementById('settingsSidebar');
-      const backdrop = document.getElementById('settingsSidebarBackdrop');
-      const btn = document.getElementById('settingsHamburgerBtn');
-      if (!sidebar) return;
-
-      const isHidden = sidebar.classList.contains('hidden');
-      if (isHidden) {
-        sidebar.classList.remove('hidden');
-        sidebar.classList.add('fixed', 'top-16', 'left-0', 'bottom-0', 'md:static');
-        if (backdrop) backdrop.classList.remove('hidden');
-        if (btn) btn.setAttribute('aria-expanded', 'true');
-      } else {
-        sidebar.classList.add('hidden');
-        sidebar.classList.remove('fixed', 'top-16', 'left-0', 'bottom-0');
-        if (backdrop) backdrop.classList.add('hidden');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      }
-    }
-
-    function closeSettingsSidebarMobile() {
-      const sidebar = document.getElementById('settingsSidebar');
-      const backdrop = document.getElementById('settingsSidebarBackdrop');
-      const btn = document.getElementById('settingsHamburgerBtn');
-      if (sidebar) {
-        sidebar.classList.add('hidden');
-        sidebar.classList.remove('fixed', 'top-16', 'left-0', 'bottom-0');
-      }
-      if (backdrop) backdrop.classList.add('hidden');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
-    }
-
-    function switchSettingsTab(tabName) {
-      const tabToPageId = {
-        area: 'settingsAreaPage',
-        schedule: 'settingsSchedulePage',
-        bagPrices: 'settingsBagPricesPage',
-        newYear: 'settingsNewYearPage',
-        notifications: 'settingsNotificationsPage',
-        language: 'settingsLanguagePage',
-        fontSize: 'settingsFontSizePage',
-        license: 'settingsLicensePage',
-        resetContact: 'settingsResetContactPage',
-        update: 'settingsUpdatePage'
-      };
-
-      document.querySelectorAll('.settings-tab-page').forEach(sec => sec.classList.add('hidden'));
-      const targetId = tabToPageId[tabName] || 'settingsAreaPage';
-      const targetSec = document.getElementById(targetId);
-      if (targetSec) targetSec.classList.remove('hidden');
-
-      document.querySelectorAll('.settings-nav-item').forEach(btn => {
-        const isCurrent = btn.getAttribute('data-tab') === tabName;
-        btn.className = isCurrent
-          ? 'settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#1565c0] text-white font-extrabold text-xs sm:text-sm text-left shadow-2xs transition cursor-pointer'
-          : 'settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer';
-      });
-
-      if (window.innerWidth < 768) {
-        closeSettingsSidebarMobile();
-      }
-
-      if (tabName === 'area') {
-        setTimeout(() => {
-          initOrUpdateChikujoMap();
-        }, 80);
-      } else if (tabName === 'schedule') {
-        renderScheduleCards();
-      } else if (tabName === 'bagPrices') {
-        renderBagPricesTable();
-      } else if (tabName === 'newYear') {
-        renderNewYearSchedules();
-      }
-    }
-
-    function renderScheduleCards() {
-      const activeKey = selectedDistrict && DISTRICT_SCHEDULES[selectedDistrict] ? selectedDistrict : 'shiida_sea';
-      const data = DISTRICT_SCHEDULES[activeKey];
-      const heading = document.getElementById('scheduleHeading');
-      const grid = document.getElementById('scheduleCardsGrid');
-      const footnote = document.getElementById('scheduleFootnote');
-      if (heading) heading.textContent = `収集区分の曜日（${data.name}）`;
-      if (footnote) footnote.textContent = data.footnote;
-      if (!grid) return;
-
-      const noticeBanner = !selectedDistrict ? `
-        <div class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-          <p class="text-xs font-extrabold text-amber-950">※位置情報・地域設定が未設定のため、仮で「椎田地区（JR沿線・海側）」の収集曜日を表示しています。</p>
-          <button type="button" onclick="switchSettingsTab('area')" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs cursor-pointer">
-            現在地・地区を設定する
-          </button>
-        </div>
-      ` : '';
-
-      grid.innerHTML = noticeBanner + data.items.map(item => `
-        <div class="rounded-2xl border border-slate-200 bg-white px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="space-y-1.5">
-            <span class="inline-block px-3 py-0.5 rounded-full border text-xs font-extrabold ${item.badgeClass}">${escapeHtml(item.category)}</span>
-            <p class="text-xs sm:text-sm font-bold text-slate-800">${escapeHtml(item.bag)}</p>
-          </div>
-          <div class="sm:text-right text-xs sm:text-sm font-extrabold text-slate-900 whitespace-pre-line leading-relaxed">
-            ${escapeHtml(item.schedule)}
-          </div>
         </div>
       `).join('');
     }
 
-    function renderBagPricesTable() {
-      const container = document.getElementById('bagPricesTableContainer');
-      if (!container) return;
-      const rows = [
-        { type: '可燃性ごみ', size: '大', color: '青色に赤字', oldPrice: '1枚 31円（10枚入 310円）', newPrice: '同上', target: '生ごみ（水切り）、紙くず、落葉、くつ、おむつ、洗ったペットボトル、草・花・枝葉（長さ50cm太さ3cm未満）' },
-        { type: '可燃性ごみ', size: '小', color: '乳白色に赤字', oldPrice: '1枚 16円（10枚入 160円）', newPrice: '同上', target: '同上' },
-        { type: '可燃性ごみ', size: '特小', color: '緑袋に赤字', oldPrice: '1枚 13円（10枚入 130円）', newPrice: '同上', target: '同上' },
-        { type: 'その他類（不燃性ごみ）', size: '大', color: '黄色指定袋（黄色の袋に黒文字）', oldPrice: '1枚 42円（10枚入 420円）', newPrice: '同上', target: '小型家電、金属類（鍋・やかん・一斗缶など）、陶器類、ガラス製品、ペットボトルのキャップなど' },
-        { type: 'その他類（不燃性ごみ）', size: '小', color: '黄色指定袋（黄色の袋に黒文字）', oldPrice: '1枚 21円（10枚入 210円）', newPrice: '同上', target: '同上' },
-        { type: '飲食料用の缶', size: '共通', color: '透明袋に緑字', oldPrice: '1枚 42円（10枚入 420円）', newPrice: '同上', target: 'ジュース・ビール・缶詰・お菓子缶などの空き缶（中身を水洗い）' },
-        { type: '飲食料用のびん', size: '共通', color: '透明袋に赤字', oldPrice: '1枚 30円（10枚入 300円）', newPrice: '同上', target: 'ジュース・酒類・調味料びんなどの空きびん（キャップを外し水洗い）' },
-        { type: '粗大ごみシール', size: 'シール', color: '粗大ごみ処理シール', oldPrice: '1枚 54円', newPrice: '1枚 54円（変更なし）', target: '指定袋に入らないもの（家具・自転車・寝具・ストーブ・扇風機など1点につき1枚貼付）' }
-      ];
-      container.innerHTML = `
-        <div class="overflow-x-auto rounded-2xl border border-slate-200">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="bg-slate-100 border-b border-slate-200 text-slate-800 font-extrabold">
-                <th class="py-3.5 px-4 whitespace-nowrap">ごみの区分</th>
-                <th class="py-3.5 px-4 whitespace-nowrap">サイズ</th>
-                <th class="py-3.5 px-4 whitespace-nowrap">袋のデザイン（色・文字）</th>
-                <th class="py-3.5 px-4 whitespace-nowrap">料金（改定前・旧消費税）</th>
-                <th class="py-3.5 px-4 whitespace-nowrap">改定後の新料金（10%税込）</th>
-                <th class="py-3.5 px-4 min-w-[200px]">主な対象品目・出し方</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200 bg-white">
-              ${rows.map(r => `
-                <tr>
-                  <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(r.type)}</td>
-                  <td class="py-4 px-4 text-slate-700 whitespace-nowrap">${escapeHtml(r.size)}</td>
-                  <td class="py-4 px-4 text-slate-700">${escapeHtml(r.color)}</td>
-                  <td class="py-4 px-4 font-extrabold text-[#1565c0] whitespace-nowrap">${escapeHtml(r.oldPrice)}</td>
-                  <td class="py-4 px-4 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(r.newPrice)}</td>
-                  <td class="py-4 px-4 text-slate-600 leading-relaxed">${escapeHtml(r.target)}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
+    function checkAndShowGlobalAnnouncementModal() {
+      const modal = document.getElementById('globalAnnouncementModal');
+      const card = document.getElementById('globalAnnouncementCard');
+      const logoIcon = document.getElementById('globalAnnouncementLogoIcon');
+      const headerTitle = document.getElementById('globalAnnouncementHeaderTitle');
+      const bodyEl = document.getElementById('globalAnnouncementBody');
+      const closeIconBtn = document.getElementById('globalAnnouncementCloseIconBtn');
+      const dot = document.getElementById('navAnnouncementsDot');
+      const activeItems = getActiveAppAnnouncements();
 
-    function renderNewYearSchedules() {
-      const container = document.getElementById('newYearSectionsContainer');
-      if (!container) return;
-      const areas = [
-        {
-          title: '椎田地区（JR沿線・海側）',
-          rows: [
-            { item: '可燃性ごみ', end: '12月28日（月）', start: '1月4日（月）', note: '朝7:30までに出してください' },
-            { item: '飲食料用の缶', end: '12月28日（月）', start: '1月4日（月）', note: '中を水洗いして透明袋（緑字）へ' },
-            { item: '飲食料用のびん', end: '12月28日（月）', start: '1月4日（月）', note: 'キャップを外し水洗い・透明袋（赤字）' },
-            { item: 'その他類', end: '12月24日（木）', start: '1月7日（木）', note: '黄色指定袋' },
-            { item: '粗大ごみ', end: '12月第1・第3水曜', start: '2月第1・第3水曜', note: '粗大ごみシールの貼付（1月収集なし）' }
-          ]
-        },
-        {
-          title: '椎田地区（JR沿線・山側）',
-          rows: [
-            { item: '可燃性ごみ', end: '12月29日（火）', start: '1月5日（火）', note: '朝7:30までに出してください' },
-            { item: '飲食料用の缶', end: '12月22日（火）', start: '1月5日（火）', note: '中を水洗いして透明袋（緑字）へ' },
-            { item: '飲食料用のびん', end: '12月22日（火）', start: '1月5日（火）', note: 'キャップを外し水洗い・透明袋（赤字）' },
-            { item: 'その他類', end: '12月25日（金）', start: '1月8日（金）', note: '黄色指定袋' },
-            { item: '粗大ごみ', end: '12月第1・第2・第4水曜', start: '2月第1・第2・第4水曜', note: '粗大ごみシールの貼付（1月収集なし）' }
-          ]
-        },
-        {
-          title: '築城地区',
-          rows: [
-            { item: '可燃性ごみ', end: '12月30日（水）', start: '1月6日（水）', note: '朝7:30までに出してください' },
-            { item: '飲食料用の缶', end: '12月23日（水）', start: '1月6日（水）', note: '中を水洗いして透明袋（緑字）へ' },
-            { item: '飲食料用のびん', end: '12月23日（水）', start: '1月6日（水）', note: 'キャップを外し水洗い・透明袋（赤字）' },
-            { item: 'その他類', end: '12月26日（土）', start: '1月9日（土）', note: '黄色指定袋' },
-            { item: '粗大ごみ', end: '12月第4水曜（可燃性）', start: '1月第4水曜（不燃性）', note: '粗大ごみシールの貼付（1枚54円）' }
-          ]
+      if (dot) dot.classList.toggle('hidden', activeItems.length === 0);
+      if (!modal || !bodyEl) return;
+
+      if (activeItems.length === 0) {
+        modal.classList.add('hidden');
+        return;
+      }
+
+      const primary = activeItems[0];
+      if (!primary.blocking && globalAnnouncementDismissed) {
+        return;
+      }
+
+      const isFullScreenMaintenance = primary.type === 'maintenance';
+      if (isFullScreenMaintenance) {
+        modal.className = 'fixed inset-0 z-[85] bg-slate-50 flex flex-col overflow-y-auto';
+        if (card) {
+          card.className = 'w-full flex-1 flex flex-col bg-slate-50 overflow-hidden';
         }
-      ];
-      container.innerHTML = areas.map(area => `
-        <div class="space-y-2.5">
-          <h4 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(area.title)}</h4>
-          <div class="overflow-x-auto rounded-2xl border border-slate-200">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm table-fixed">
-              <colgroup>
-                <col class="w-[22%]" />
-                <col class="w-[24%]" />
-                <col class="w-[24%]" />
-                <col class="w-[30%]" />
-              </colgroup>
-              <thead>
-                <tr class="bg-slate-100 border-b border-slate-200 text-slate-800 font-extrabold">
-                  <th class="py-3 px-4">品目</th>
-                  <th class="py-3 px-4">年末最終収集日</th>
-                  <th class="py-3 px-4">年始収集開始日</th>
-                  <th class="py-3 px-4">備考</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200 bg-white">
-                ${area.rows.map(r => `
-                  <tr>
-                    <td class="py-3.5 px-4 font-extrabold text-slate-900">${escapeHtml(r.item)}</td>
-                    <td class="py-3.5 px-4 font-extrabold text-rose-600">${escapeHtml(r.end)}</td>
-                    <td class="py-3.5 px-4 font-extrabold text-emerald-700">${escapeHtml(r.start)}</td>
-                    <td class="py-3.5 px-4 text-slate-600">${escapeHtml(r.note)}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
+        if (logoIcon) {
+          logoIcon.classList.remove('hidden');
+          logoIcon.classList.add('flex');
+        }
+        bodyEl.className = 'flex-1 flex flex-col items-center justify-center p-5 sm:p-10 text-slate-800';
+      } else {
+        modal.className = 'fixed inset-0 z-[85] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto';
+        if (card) {
+          card.className = 'w-full max-w-2xl bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col';
+        }
+        if (logoIcon) {
+          logoIcon.classList.add('hidden');
+          logoIcon.classList.remove('flex');
+        }
+        bodyEl.className = 'p-6 sm:p-8 space-y-5 text-slate-800';
+      }
+
+      if (headerTitle) {
+        headerTitle.textContent = isFullScreenMaintenance ? 'CHIKUJO ECO システムメンテナンスのお知らせ' : 'アプリからのお知らせ';
+      }
+      if (closeIconBtn) {
+        closeIconBtn.classList.toggle('hidden', Boolean(primary.blocking));
+      }
+
+      if (isFullScreenMaintenance) {
+        bodyEl.innerHTML = `
+          <div class="w-full max-w-3xl bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-6 text-center">
+            <div class="w-16 h-16 mx-auto rounded-full bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-8.18 14.17A1.99 1.99 0 003.82 21h16.36a1.99 1.99 0 001.71-2.97L13.71 3.86a1.99 1.99 0 00-3.42 0z" />
+              </svg>
+            </div>
+            <div class="space-y-3">
+              <span class="inline-block px-4 py-1 rounded-full border text-xs sm:text-sm font-extrabold ${primary.badgeClass}">
+                ${escapeHtml(primary.badge)}
+              </span>
+              <h3 class="text-xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+                ${escapeHtml(primary.title)}
+              </h3>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl mx-auto">
+                ${escapeHtml(primary.body)}
+              </p>
+            </div>
+            ${primary.subText ? `
+              <div class="rounded-2xl bg-slate-100 border border-slate-200 px-5 py-3.5 text-xs sm:text-sm font-bold text-slate-700 max-w-xl mx-auto">
+                ${escapeHtml(primary.subText)}
+              </div>
+            ` : ''}
+            <div class="pt-2 flex justify-center">
+              <button type="button" onclick="window.location.reload()" class="px-7 py-3.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer">
+                最新の状態を再確認する
+              </button>
+            </div>
           </div>
-        </div>
-      `).join('');
-    }
-
-    // =========================================================
-    // 5. 地域・住所設定・現在地判定・Leaflet地図
-    // =========================================================
-    function updateDistrictStatusBanner() {
-      const alertBanner = document.getElementById('homeLocationAlertBanner');
-      const statusBanner = document.getElementById('homeDistrictStatusBanner');
-      const headerDistText = document.getElementById('headerDistrictText');
-      const selectEl = document.getElementById('districtSelect');
-      const latLngDisplay = document.getElementById('latLngDisplay');
-
-      if (selectEl) selectEl.value = selectedDistrict || '';
-
-      if (selectedDistrict && DISTRICT_SCHEDULES[selectedDistrict]) {
-        if (alertBanner) alertBanner.classList.add('hidden');
-        if (statusBanner) statusBanner.classList.remove('hidden');
-        if (headerDistText) headerDistText.textContent = DISTRICT_SCHEDULES[selectedDistrict].name;
-        if (latLngDisplay) {
-          latLngDisplay.textContent = selectedCoords
-            ? `${DISTRICT_SCHEDULES[selectedDistrict].name}（緯度: ${selectedCoords.lat.toFixed(5)}, 経度: ${selectedCoords.lng.toFixed(5)}）`
-            : `設定中の地区：${DISTRICT_SCHEDULES[selectedDistrict].name}`;
-        }
+        `;
       } else {
-        if (alertBanner) alertBanner.classList.remove('hidden');
-        if (statusBanner) statusBanner.classList.add('hidden');
-        if (latLngDisplay) latLngDisplay.textContent = '位置情報を設定してください';
-      }
-    }
-
-    function onDistrictSelectChange() {
-      const selectEl = document.getElementById('districtSelect');
-      if (!selectEl) return;
-      selectedDistrict = selectEl.value;
-      try {
-        if (selectedDistrict) {
-          localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict);
-        } else {
-          localStorage.removeItem(STORAGE_KEYS.DISTRICT);
-        }
-      } catch (e) {}
-      updateDistrictStatusBanner();
-      renderScheduleCards();
-      if (selectedDistrict) {
-        showToast(`${DISTRICT_SCHEDULES[selectedDistrict].name} に設定しました`);
-      }
-    }
-
-    function classifyChikujoDistrictFromCoords(lat, lng) {
-      // 経度131.042付近より西側を築城地区、東側（椎田側）はJR線基準で海側/山側を判定
-      if (lng < 131.042) {
-        return 'tsuiki';
-      }
-      return lat >= 33.6515 ? 'shiida_sea' : 'shiida_mountain';
-    }
-
-    function detectDistrictByGeolocation() {
-      if (!navigator.geolocation) {
-        showToast('お使いの端末では位置情報機能が利用できません。手動で地区を選択してください。');
-        return;
-      }
-      showToast('現在地を取得しています...');
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
-          selectedCoords = { lat, lng };
-          selectedDistrict = classifyChikujoDistrictFromCoords(lat, lng);
-          try {
-            localStorage.setItem(STORAGE_KEYS.COORDS, JSON.stringify(selectedCoords));
-            localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict);
-          } catch (e) {}
-          updateDistrictStatusBanner();
-          renderScheduleCards();
-          initOrUpdateChikujoMap();
-          showToast(`現在地から「${DISTRICT_SCHEDULES[selectedDistrict].name}」に設定しました`);
-        },
-        () => {
-          showToast('位置情報を取得できませんでした。上のプルダウンから地区を選択できます。');
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
-    }
-
-    function toggleManualCoordBox() {
-      const box = document.getElementById('manualCoordBox');
-      if (box) box.classList.toggle('hidden');
-    }
-
-    function applyManualCoordinates() {
-      const latVal = parseFloat(document.getElementById('manualLatInput')?.value);
-      const lngVal = parseFloat(document.getElementById('manualLngInput')?.value);
-      if (Number.isNaN(latVal) || Number.isNaN(lngVal)) {
-        showToast('正しい緯度・経度を入力してください');
-        return;
-      }
-      selectedCoords = { lat: latVal, lng: lngVal };
-      selectedDistrict = classifyChikujoDistrictFromCoords(latVal, lngVal);
-      try {
-        localStorage.setItem(STORAGE_KEYS.COORDS, JSON.stringify(selectedCoords));
-        localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict);
-      } catch (e) {}
-      updateDistrictStatusBanner();
-      renderScheduleCards();
-      initOrUpdateChikujoMap();
-      showToast(`${DISTRICT_SCHEDULES[selectedDistrict].name} に設定しました`);
-    }
-
-    function initOrUpdateChikujoMap() {
-      const mapEl = document.getElementById('chikujoMap');
-      if (!mapEl) return;
-      if (typeof window.L === 'undefined') {
-        setTimeout(initOrUpdateChikujoMap, 250);
-        return;
+        bodyEl.innerHTML = `
+          <div class="space-y-3">
+            <span class="inline-block px-3.5 py-1 rounded-full border text-xs sm:text-sm font-extrabold ${primary.badgeClass}">
+              ${escapeHtml(primary.badge)}
+            </span>
+            <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+              ${escapeHtml(primary.title)}
+            </h3>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              ${escapeHtml(primary.body)}
+            </p>
+            ${primary.subText ? `
+              <div class="rounded-xl bg-slate-100 border border-slate-200 px-4 py-3 text-xs sm:text-sm font-bold text-slate-700">
+                ${escapeHtml(primary.subText)}
+              </div>
+            ` : ''}
+          </div>
+          ${primary.blocking ? `
+            <div class="pt-2 flex justify-end">
+              <button type="button" onclick="window.location.reload()" class="px-6 py-3 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer">
+                最新の状態を再確認する
+              </button>
+            </div>
+          ` : primary.type === 'update' ? `
+            <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
+              <button type="button" onclick="closeGlobalAnnouncementModal()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer">
+                後で
+              </button>
+              <button type="button" onclick="closeGlobalAnnouncementModal(); completeAppUpdateAndReload();" class="px-6 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer">
+                今すぐアップデート
+              </button>
+            </div>
+          ` : `
+            <div class="pt-2 flex justify-end">
+              <button type="button" onclick="closeGlobalAnnouncementModal()" class="px-6 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer">
+                確認しました
+              </button>
+            </div>
+          `}
+        `;
       }
 
-      // 非表示状態（width/heightが0）の間は待機してから初期化・再描画する
-      if (mapEl.offsetWidth === 0 || mapEl.offsetHeight === 0) {
-        setTimeout(initOrUpdateChikujoMap, 120);
-        return;
-      }
-
-      const defaultCenter = selectedCoords
-        ? [selectedCoords.lat, selectedCoords.lng]
-        : selectedDistrict === 'tsuiki'
-          ? [33.67365, 131.02821]
-          : selectedDistrict === 'shiida_sea' || selectedDistrict === 'shiida_mountain'
-            ? [33.65458, 131.06065]
-            : [33.662, 131.045];
-
-      const defaultZoom = (selectedCoords || selectedDistrict) ? 14 : 12;
-
-      const districtTitle = selectedDistrict && DISTRICT_SCHEDULES[selectedDistrict]
-        ? DISTRICT_SCHEDULES[selectedDistrict].name
-        : '築上町（椎田地区・築城地区）';
-
-      if (!chikujoMapInstance) {
-        chikujoMapInstance = L.map('chikujoMap', {
-          zoomControl: true,
-          attributionControl: true
-        }).setView(defaultCenter, defaultZoom);
-
-        // 日本国内（築上町）の詳細地図（国土地理院・地理院地図タイル）を表示
-        const gsiTileLayer = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
-          maxZoom: 18,
-          attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a>'
-        });
-
-        let fallbackOverlayAdded = false;
-        gsiTileLayer.on('tileerror', function () {
-          // タイル通信が遮断された環境のみ、代替の築上町マップを表示する
-          if (!fallbackOverlayAdded && chikujoMapInstance) {
-            fallbackOverlayAdded = true;
-            if (chikujoMapInstance.hasLayer(gsiTileLayer)) {
-              chikujoMapInstance.removeLayer(gsiTileLayer);
-            }
-            const svgMap = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
-              <rect width="1200" height="900" fill="#eef4ea"/>
-              <path d="M0,0 L1200,0 L1200,240 Q850,270 500,220 T0,190 Z" fill="#bae6fd"/>
-              <text x="640" y="110" font-family="sans-serif" font-size="28" font-weight="bold" fill="#0369a1">周防灘（瀬戸内海）</text>
-              <path d="M0,360 Q450,380 820,410 T1200,440" stroke="#94a3b8" stroke-width="14" fill="none"/>
-              <path d="M0,360 Q450,380 820,410 T1200,440" stroke="#ffffff" stroke-width="6" stroke-dasharray="18,14" fill="none"/>
-              <text x="160" y="340" font-family="sans-serif" font-size="22" font-weight="bold" fill="#334155">JR日豊本線（海側・山側境界）</text>
-              <path d="M0,450 Q500,460 1200,510" stroke="#fbbf24" stroke-width="16" fill="none"/>
-              <text x="860" y="495" font-family="sans-serif" font-size="20" font-weight="bold" fill="#92400e">国道10号線</text>
-              <path d="M360,210 L390,900" stroke="#60a5fa" stroke-width="18" fill="none"/>
-              <text x="315" y="640" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1d4ed8">城井川</text>
-              <rect x="260" y="315" width="150" height="44" rx="10" fill="#1565c0"/>
-              <text x="335" y="343" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff">築城駅・支所</text>
-              <rect x="740" y="365" width="185" height="44" rx="10" fill="#1565c0"/>
-              <text x="832" y="393" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff">椎田駅・町役場</text>
-              <text x="220" y="540" font-family="sans-serif" font-size="26" font-weight="bold" fill="#1e293b">築城地区</text>
-              <text x="760" y="295" font-family="sans-serif" font-size="24" font-weight="bold" fill="#0f766e">椎田地区（海側）</text>
-              <text x="760" y="620" font-family="sans-serif" font-size="24" font-weight="bold" fill="#4338ca">椎田地区（山側）</text>
-            </svg>`;
-            const svgUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgMap);
-            L.imageOverlay(svgUrl, [[33.615, 130.995], [33.705, 131.105]], { opacity: 0.95 }).addTo(chikujoMapInstance);
-          }
-        });
-        gsiTileLayer.addTo(chikujoMapInstance);
-
-        if (typeof ResizeObserver !== 'undefined') {
-          const ro = new ResizeObserver(() => {
-            if (chikujoMapInstance) chikujoMapInstance.invalidateSize(true);
-          });
-          ro.observe(mapEl);
-        }
-      } else {
-        chikujoMapInstance.setView(defaultCenter, defaultZoom);
-      }
-
-      if (selectedCoords || selectedDistrict) {
-        if (chikujoMapMarker) {
-          chikujoMapMarker.setLatLng(defaultCenter);
-        } else {
-          chikujoMapMarker = L.marker(defaultCenter).addTo(chikujoMapInstance);
-        }
-        chikujoMapMarker.bindPopup(`<b>${escapeHtml(districtTitle)}</b>`).openPopup();
-      } else if (chikujoMapMarker && chikujoMapInstance) {
-        chikujoMapInstance.removeLayer(chikujoMapMarker);
-        chikujoMapMarker = null;
-      }
-
-      // モーダルアニメーション完了後にもタイル位置とサイズを確実に再計算する
-      chikujoMapInstance.invalidateSize(true);
-      setTimeout(() => {
-        if (chikujoMapInstance) chikujoMapInstance.invalidateSize(true);
-      }, 200);
-      setTimeout(() => {
-        if (chikujoMapInstance) chikujoMapInstance.invalidateSize(true);
-      }, 500);
+      modal.classList.remove('hidden');
     }
 
-    // =========================================================
-    // 6. プッシュ通知・ごみ区分自動判定（可燃・缶・びん・その他・粗大ごみ）
-    // =========================================================
-    function getScheduledGarbageTypesForDate(targetDate, districtKey) {
-      const key = districtKey && DISTRICT_SCHEDULES[districtKey] ? districtKey : 'shiida_sea';
-      const sched = DISTRICT_SCHEDULES[key];
-      const dow = targetDate.getDay(); // 0=日, 1=月, 2=火, 3=水, 4=木, 5=金, 6=土
-      const month = targetDate.getMonth() + 1;
-      const dateOfMonth = targetDate.getDate();
-      const nthWednesday = dow === 3 ? Math.ceil(dateOfMonth / 7) : 0;
-
-      const types = [];
-      if (sched.burnableDays.includes(dow)) types.push('可燃性ごみ');
-      if (sched.canDays.includes(dow)) types.push('飲食料用の缶');
-      if (sched.bottleDays.includes(dow)) types.push('飲食料用のびん');
-      if (sched.otherDays.includes(dow)) types.push('その他類（不燃性ごみ）');
-
-      if (dow === 3) {
-        if (key === 'shiida_sea' && month % 2 === 0 && (nthWednesday === 1 || nthWednesday === 3)) {
-          types.push('粗大ごみ（対象地区）');
-        } else if (key === 'shiida_mountain' && month !== 1 && [1, 2, 4].includes(nthWednesday)) {
-          types.push('粗大ごみ（対象地区）');
-        } else if (key === 'tsuiki' && nthWednesday === 4) {
-          types.push(month % 2 === 0 ? '粗大ごみ（可燃性）' : '粗大ごみ（不燃性）');
-        }
-      }
-
-      return types;
-    }
-
-    function buildNotificationContent(dayType) {
-      const activeKey = selectedDistrict && DISTRICT_SCHEDULES[selectedDistrict] ? selectedDistrict : 'shiida_sea';
-      const districtName = DISTRICT_SCHEDULES[activeKey].name;
-      const targetDate = new Date();
-      if (dayType === 'prev') {
-        targetDate.setDate(targetDate.getDate() + 1);
-      }
-      const whenLabel = dayType === 'prev' ? '明日' : '今日';
-      const types = getScheduledGarbageTypesForDate(targetDate, activeKey);
-
-      if (types.length > 0) {
-        const joined = types.join('・');
-        return {
-          title: `【${districtName}】${whenLabel}は「${joined}」の収集日です`,
-          body: `${whenLabel}の朝7:30までにごみステーションへお出しください。（収集対象：${joined}）`
-        };
-      }
-      return {
-        title: `【${districtName}】${whenLabel}のごみ収集案内`,
-        body: `${whenLabel}は通常のステーション収集はありません（拠点回収ボックス等は各施設の開館時間内に利用できます）。`
-      };
-    }
-
-    function selectNotifyDayType(type) {
-      selectedNotifyDayType = type === 'same' ? 'same' : 'prev';
-      const prevBtn = document.getElementById('notifyDayPrevBtn');
-      const sameBtn = document.getElementById('notifyDaySameBtn');
-      if (prevBtn) {
-        prevBtn.className = selectedNotifyDayType === 'prev'
-          ? 'w-full py-3.5 px-4 rounded-xl border border-[#1565c0] bg-blue-50/30 text-[#1565c0] font-extrabold text-xs sm:text-sm text-center transition cursor-pointer'
-          : 'w-full py-3.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
-      }
-      if (sameBtn) {
-        sameBtn.className = selectedNotifyDayType === 'same'
-          ? 'w-full py-3.5 px-4 rounded-xl border border-[#1565c0] bg-blue-50/30 text-[#1565c0] font-extrabold text-xs sm:text-sm text-center transition cursor-pointer'
-          : 'w-full py-3.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
-      }
-    }
-
-    function addNotificationReservation() {
-      const hour = document.getElementById('notifyHourSelect')?.value || '20';
-      const minute = document.getElementById('notifyMinuteSelect')?.value || '00';
-      const timeStr = `${hour}:${minute}`;
-
-      if ('Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission().then(() => updateOsNotificationStatusBadge()).catch(() => {});
-      }
-
-      const exists = notificationReservations.some(r => r.dayType === selectedNotifyDayType && r.time === timeStr);
-      if (exists) {
-        showToast('同じ日・同じ時刻の通知がすでに登録されています');
-        return;
-      }
-
-      notificationReservations.push({ dayType: selectedNotifyDayType, time: timeStr });
-      try {
-        localStorage.setItem(STORAGE_KEYS.NOTIFS, JSON.stringify(notificationReservations));
-      } catch (e) {}
-      renderNotificationReservations();
-      showToast(`${selectedNotifyDayType === 'same' ? 'その日の当日' : '前日'} ${timeStr} に通知を予約しました`);
-    }
-
-    function removeNotificationReservation(index) {
-      notificationReservations.splice(index, 1);
-      try {
-        localStorage.setItem(STORAGE_KEYS.NOTIFS, JSON.stringify(notificationReservations));
-      } catch (e) {}
-      renderNotificationReservations();
-      showToast('通知予約を削除しました');
-    }
-
-    function triggerPushBannerAndOsNotification(dayType, timeText) {
-      const content = buildNotificationContent(dayType);
-      const banner = document.getElementById('inAppPushBanner');
-      const titleEl = document.getElementById('inAppPushTitle');
-      const bodyEl = document.getElementById('inAppPushBody');
-      const timeEl = document.getElementById('inAppPushTime');
-
-      if (titleEl) titleEl.textContent = content.title;
-      if (bodyEl) bodyEl.textContent = content.body;
-      if (timeEl) timeEl.textContent = timeText || new Date().toTimeString().slice(0, 5);
-      if (banner) banner.classList.remove('hidden');
-
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification(content.title, { body: content.body });
-        } catch (e) {}
-      }
-    }
-
-    function sendTestPushNotification() {
-      if ('Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission().then(() => {
-          updateOsNotificationStatusBadge();
-          triggerPushBannerAndOsNotification(selectedNotifyDayType);
-        }).catch(() => {
-          triggerPushBannerAndOsNotification(selectedNotifyDayType);
-        });
-      } else {
-        triggerPushBannerAndOsNotification(selectedNotifyDayType);
-      }
-    }
-
-    function closeInAppPushBanner() {
-      const banner = document.getElementById('inAppPushBanner');
-      if (banner) banner.classList.add('hidden');
-    }
-
-    function startNotificationScheduler() {
-      setInterval(() => {
-        if (!Array.isArray(notificationReservations) || notificationReservations.length === 0) return;
-        const now = new Date();
-        const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-        const minuteStamp = `${now.toDateString()}_${hhmm}`;
-        if (lastTriggeredNotifMinuteKey === minuteStamp) return;
-
-        const matched = notificationReservations.find(r => r.time === hhmm);
-        if (matched) {
-          lastTriggeredNotifMinuteKey = minuteStamp;
-          triggerPushBannerAndOsNotification(matched.dayType, hhmm);
-        }
-      }, 10000);
-    }
-
-    // =========================================================
-    // 7. 言語・文字サイズ・初期化・Googleフォーム送信・アップデート確認
-    // =========================================================
-    function selectAppLanguage(lang) {
-      currentLang = lang;
-      try {
-        localStorage.setItem(STORAGE_KEYS.LANG, lang);
-      } catch (e) {}
-      document.querySelectorAll('.lang-option-card').forEach(card => {
-        const active = card.getAttribute('data-lang') === lang;
-        card.className = active
-          ? 'lang-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-[#1565c0] bg-blue-50/20 text-left transition cursor-pointer'
-          : 'lang-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left transition cursor-pointer';
-        const title = card.querySelector('.lang-card-title');
-        const check = card.querySelector('.lang-card-check');
-        if (title) title.className = active ? 'lang-card-title text-sm sm:text-base font-extrabold text-[#1565c0]' : 'lang-card-title text-sm sm:text-base font-extrabold text-slate-900';
-        if (check) check.classList.toggle('hidden', !active);
-      });
-      showToast('表示言語を切り替えました');
-    }
-
-    function selectAppFontSize(size) {
-      currentFontSize = size;
-      try {
-        localStorage.setItem(STORAGE_KEYS.FONT_SIZE, size);
-      } catch (e) {}
-      applyAppFontSize(size);
-      document.querySelectorAll('.fontsize-option-card').forEach(card => {
-        const active = card.getAttribute('data-fontsize') === size;
-        card.className = active
-          ? 'fontsize-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-[#1565c0] bg-blue-50/20 text-left transition cursor-pointer'
-          : 'fontsize-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left transition cursor-pointer';
-        const check = card.querySelector('.fontsize-card-check');
-        if (check) check.classList.toggle('hidden', !active);
-      });
-      showToast('文字の大きさを変更しました');
-    }
-
-    function showResetConfirmBar() {
-      const bar = document.getElementById('resetConfirmBar');
-      if (bar) bar.classList.remove('hidden');
-    }
-
-    function hideResetConfirmBar() {
-      const bar = document.getElementById('resetConfirmBar');
-      if (bar) bar.classList.add('hidden');
-    }
-
-    function executeResetAllSettings() {
-      selectedDistrict = '';
-      selectedCoords = null;
-      notificationReservations = [];
-      currentLang = 'ja';
-      currentFontSize = 'medium';
-      try {
-        localStorage.removeItem(STORAGE_KEYS.DISTRICT);
-        localStorage.removeItem(STORAGE_KEYS.COORDS);
-        localStorage.removeItem(STORAGE_KEYS.NOTIFS);
-        localStorage.removeItem(STORAGE_KEYS.LANG);
-        localStorage.removeItem(STORAGE_KEYS.FONT_SIZE);
-      } catch (e) {}
-      hideResetConfirmBar();
-      updateDistrictStatusBanner();
-      renderNotificationReservations();
-      applyAppFontSize('medium');
-      showToast('すべての設定を初期化しました');
-    }
-
-    function openContactFormModal() {
-      const modal = document.getElementById('contactFormModal');
-      if (modal) modal.classList.remove('hidden');
-    }
-
-    function closeContactFormModal() {
-      const modal = document.getElementById('contactFormModal');
+    function closeGlobalAnnouncementModal() {
+      globalAnnouncementDismissed = true;
+      const modal = document.getElementById('globalAnnouncementModal');
       if (modal) modal.classList.add('hidden');
     }
 
@@ -2892,7 +1230,7 @@
         const items = [
           { title: 'CHIKUJO ECO（築上町ごみ分別ガイド）', desc: '築上町（椎田地区・築城地区）の公開分別ルール・収集日程をもとに作成した非公式Webアプリケーションです。' },
           { title: 'Gemini に相談（築上町ごみ分別AIアシスタント機能）', desc: '築上町のごみ分別ルール・回収ボックス・粗大ごみ処理手順のデータをもとに、対話形式および音声入力（Web Speech API）で分別案内を行うアプリ内アシスタント機能です。' },
-          { title: 'OpenStreetMap & Leaflet', desc: '地図表示および地区境界・施設位置表示に OpenStreetMap データおよび Leaflet（BSD-2-Clause License）を使用しています。' },
+          { title: '国土地理院 地理院タイル & Leaflet', desc: '地図表示には国土交通省 国土地理院の地理院タイル（標準地図）および Leaflet（BSD-2-Clause License）を使用しています。' },
           { title: 'Tailwind CSS / Google Fonts (Inter & Noto Sans JP)', desc: 'UIデザインおよびフォント表示に Tailwind CSS（MIT License）および Google Fonts（OFL）を使用しています。' }
         ];
         container.innerHTML = items.map(it => (
@@ -2948,11 +1286,976 @@
     }
 
     if (typeof window.applyAppLanguage !== 'function') {
-      window.applyAppLanguage = function () {};
+      window.applyAppLanguage = function (lang) {
+        currentLang = lang || 'ja';
+        try { localStorage.setItem(STORAGE_KEYS.LANG, currentLang); } catch (e) {}
+        document.querySelectorAll('.lang-option-card').forEach(card => {
+          const isMatch = card.getAttribute('data-lang') === currentLang;
+          card.classList.toggle('border-[#1565c0]', isMatch);
+          card.classList.toggle('bg-blue-50/20', isMatch);
+          card.classList.toggle('border-slate-300', !isMatch);
+          card.classList.toggle('bg-white', !isMatch);
+          const title = card.querySelector('.lang-card-title');
+          if (title) {
+            title.classList.toggle('text-[#1565c0]', isMatch);
+            title.classList.toggle('text-slate-900', !isMatch);
+          }
+          const check = card.querySelector('.lang-card-check');
+          if (check) check.classList.toggle('hidden', !isMatch);
+        });
+      };
+    }
+    if (typeof window.selectAppLanguage !== 'function') {
+      window.selectAppLanguage = function (lang) {
+        applyAppLanguage(lang);
+        showToast('言語設定を更新しました');
+      };
     }
     if (typeof window.applyAppFontSize !== 'function') {
       window.applyAppFontSize = function (size) {
-        document.documentElement.style.fontSize = size === 'small' ? '14px' : size === 'large' ? '18px' : '16px';
+        const root = document.documentElement;
+        if (!root) return;
+        const sizeMap = {
+          small: '14px',
+          medium: '16px',
+          large: '18px'
+        };
+        root.style.fontSize = sizeMap[size] || '16px';
+        document.querySelectorAll('.fontsize-option-card').forEach(card => {
+          const isMatch = card.getAttribute('data-fontsize') === (size || 'medium');
+          card.classList.toggle('border-[#1565c0]', isMatch);
+          card.classList.toggle('bg-blue-50/20', isMatch);
+          card.classList.toggle('border-slate-300', !isMatch);
+          card.classList.toggle('bg-white', !isMatch);
+          const check = card.querySelector('.fontsize-card-check');
+          if (check) check.classList.toggle('hidden', !isMatch);
+        });
+      };
+    }
+    if (typeof window.selectAppFontSize !== 'function') {
+      window.selectAppFontSize = function (size) {
+        currentFontSize = size || 'medium';
+        try { localStorage.setItem(STORAGE_KEYS.FONT_SIZE, currentFontSize); } catch (e) {}
+        applyAppFontSize(currentFontSize);
+      };
+    }
+    if (typeof window.updateDistrictStatusBanner !== 'function') {
+      window.updateDistrictStatusBanner = function () {
+        const alertBanner = document.getElementById('homeLocationAlertBanner');
+        const statusBanner = document.getElementById('homeDistrictStatusBanner');
+        const districtText = document.getElementById('headerDistrictText');
+        const districtSelect = document.getElementById('districtSelect');
+        const latLngDisplay = document.getElementById('latLngDisplay');
+        const names = {
+          shiida_sea: '椎田地区（JR沿線・海側）',
+          shiida_mountain: '椎田地区（JR沿線・山側）',
+          tsuiki: '築城地区'
+        };
+        if (districtSelect) districtSelect.value = selectedDistrict || '';
+        if (selectedDistrict && names[selectedDistrict]) {
+          if (alertBanner) alertBanner.classList.add('hidden');
+          if (statusBanner) statusBanner.classList.remove('hidden');
+          if (districtText) districtText.textContent = names[selectedDistrict];
+        } else {
+          if (alertBanner) alertBanner.classList.remove('hidden');
+          if (statusBanner) statusBanner.classList.add('hidden');
+        }
+        if (latLngDisplay) {
+          if (selectedCoords && typeof selectedCoords.lat === 'number' && typeof selectedCoords.lng === 'number') {
+            latLngDisplay.textContent = `設定中の位置：緯度 ${selectedCoords.lat.toFixed(5)} / 経度 ${selectedCoords.lng.toFixed(5)}`;
+          } else if (selectedDistrict && names[selectedDistrict]) {
+            latLngDisplay.textContent = `設定地区：${names[selectedDistrict]}`;
+          } else {
+            latLngDisplay.textContent = '位置情報を設定してください';
+          }
+        }
+      };
+    }
+    if (typeof window.initOrUpdateChikujoMap !== 'function') {
+      window.initOrUpdateChikujoMap = function () {
+        const mapEl = document.getElementById('chikujoMap');
+        if (!mapEl) return;
+        const hasUserCoords = Boolean(selectedCoords && typeof selectedCoords.lat === 'number' && typeof selectedCoords.lng === 'number');
+        const center = hasUserCoords
+          ? [selectedCoords.lat, selectedCoords.lng]
+          : (selectedDistrict === 'tsuiki'
+              ? [33.67365, 131.02821]
+              : selectedDistrict === 'shiida_mountain'
+                ? [33.64350, 131.05580]
+                : [33.65458, 131.06065]);
+        const districtLabel = selectedDistrict === 'tsuiki'
+          ? '築城地区'
+          : selectedDistrict === 'shiida_mountain'
+            ? '椎田地区（JR沿線・山側）'
+            : selectedDistrict === 'shiida_sea'
+              ? '椎田地区（JR沿線・海側）'
+              : '築上町役場周辺';
+
+        if (typeof window.L === 'undefined') return;
+
+        if (!chikujoMapInstance) {
+          chikujoMapInstance = L.map('chikujoMap', {
+            center: center,
+            zoom: hasUserCoords ? 16 : 13
+          });
+          L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a>',
+            maxZoom: 18
+          }).addTo(chikujoMapInstance);
+        } else {
+          chikujoMapInstance.setView(center, hasUserCoords ? 16 : 13);
+        }
+
+        if (chikujoMapMarker) {
+          chikujoMapInstance.removeLayer(chikujoMapMarker);
+          chikujoMapMarker = null;
+        }
+
+        if (hasUserCoords) {
+          chikujoMapMarker = L.marker(center).addTo(chikujoMapInstance);
+          chikujoMapMarker.bindPopup(`<b>${districtLabel}</b><br>緯度: ${selectedCoords.lat.toFixed(5)} / 経度: ${selectedCoords.lng.toFixed(5)}`).openPopup();
+        }
+
+        setTimeout(() => {
+          if (chikujoMapInstance) chikujoMapInstance.invalidateSize();
+        }, 120);
+      };
+    }
+
+    // 収集区分の曜日・指定ごみ袋の値段・年末年始収集日程データ（位置情報・設定地区に応じた1地区のみ表示）
+    const DISTRICT_SCHEDULES = {
+      shiida_sea: {
+        title: '椎田地区（JR沿線・海側）',
+        rows: [
+          { category: '可燃性ごみ', days: '月曜日・木曜日' },
+          { category: '不燃性（その他類）', days: '木曜日' },
+          { category: '飲食料用のびん', days: '月曜日' },
+          { category: '飲食料用のかん', days: '月曜日' },
+          { category: '資源ごみ（古紙・衣類・段ボール）', days: '木曜日' },
+          { category: '粗大ごみ', days: '偶数月の指定水曜日（第1または第3水曜）' },
+          { category: '有害ごみ（乾電池・水銀体温計）', days: '随時' }
+        ]
+      },
+      shiida_mountain: {
+        title: '椎田地区（JR沿線・山側）',
+        rows: [
+          { category: '可燃性ごみ', days: '火曜日・金曜日' },
+          { category: '不燃性（その他類）', days: '金曜日' },
+          { category: '飲食料用のびん', days: '火曜日' },
+          { category: '飲食料用のかん', days: '火曜日' },
+          { category: '資源ごみ（古紙・衣類・段ボール）', days: '金曜日' },
+          { category: '粗大ごみ', days: '偶数月の指定水曜日（第1・第2・第4水曜）' },
+          { category: '有害ごみ（乾電池・水銀体温計）', days: '随時' }
+        ]
+      },
+      tsuiki: {
+        title: '築城地区',
+        rows: [
+          { category: '可燃性ごみ', days: '火曜日・金曜日' },
+          { category: '不燃性（その他類）', days: '月曜日' },
+          { category: '飲食料用のびん', days: '第1・第2・第3水曜日' },
+          { category: '飲食料用のかん', days: '木曜日' },
+          { category: '資源ごみ（古紙・衣類・段ボール）', days: '月曜日' },
+          { category: '粗大ごみ', days: '第4水曜日（可燃：偶数月／不燃：奇数月）' },
+          { category: '有害ごみ（乾電池・水銀体温計）', days: '随時' }
+        ]
+      }
+    };
+
+    function renderScheduleCards() {
+      const grid = document.getElementById('scheduleCardsGrid');
+      const footnote = document.getElementById('scheduleFootnote');
+      if (!grid) return;
+
+      const activeSchedule = selectedDistrict && DISTRICT_SCHEDULES[selectedDistrict]
+        ? DISTRICT_SCHEDULES[selectedDistrict]
+        : null;
+
+      if (!activeSchedule) {
+        grid.innerHTML = `
+          <div class="rounded-2xl border border-amber-300 bg-amber-50/80 p-5 sm:p-6 space-y-3">
+            <p class="text-sm sm:text-base font-extrabold text-amber-950">地域・位置情報が未設定のため、収集区分の曜日を表示できません。</p>
+            <p class="text-xs sm:text-sm text-amber-900">「地域・住所設定」から現在地を取得するか、お住まいの地区（海側・山側・築城地区）を選択してください。</p>
+            <div>
+              <button type="button" onclick="switchSettingsTab('area')" class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer">
+                地域・住所設定を開く
+              </button>
+            </div>
+          </div>
+        `;
+        if (footnote) footnote.classList.add('hidden');
+        return;
+      }
+
+      if (footnote) footnote.classList.remove('hidden');
+      grid.innerHTML = `
+        <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
+          <div class="bg-slate-100 border-b border-slate-200 px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(activeSchedule.title)}</h4>
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#1565c0] text-xs font-extrabold">設定中の地区</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-blue-50/70 border-b border-slate-200 text-slate-800 font-extrabold">
+                  <th class="py-4 px-4 sm:px-5 w-1/2">ごみの区分</th>
+                  <th class="py-4 px-4 sm:px-5 w-1/2">収集曜日</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                ${activeSchedule.rows.map(row => `
+                  <tr>
+                    <td class="py-4 px-4 sm:px-5 font-extrabold text-slate-900">${escapeHtml(row.category)}</td>
+                    <td class="py-4 px-4 sm:px-5 font-bold text-[#1565c0]">${escapeHtml(row.days)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBagPricesTable() {
+      const container = document.getElementById('bagPricesTableContainer');
+      if (!container) return;
+
+      const bagPriceRows = [
+        { category: '可燃性ごみ（燃えるごみ）', size: '大（約45L）', unitPrice: '31円', setPrice: '310円', design: '青袋／乳白色' },
+        { category: '可燃性ごみ（燃えるごみ）', size: '中（約30L）', unitPrice: '16円', setPrice: '160円', design: '青袋／乳白色' },
+        { category: '可燃性ごみ（燃えるごみ）', size: '特小（約15L）', unitPrice: '13円', setPrice: '130円', design: '緑袋に赤字（または乳白色）' },
+        { category: '不燃性（その他類）', size: '1サイズのみ', unitPrice: '42円', setPrice: '420円', design: '透明に黄字／黄色に黒字' },
+        { category: '飲食料用のかん', size: '1サイズのみ', unitPrice: '42円', setPrice: '420円', design: '透明に緑字' },
+        { category: '飲食料用のびん', size: '1サイズのみ', unitPrice: '30円', setPrice: '300円', design: '透明に赤字' },
+        { category: '粗大ごみシール', size: 'シール（1枚）', unitPrice: '54円', setPrice: '1枚単位で購入可', design: '町指定シール' }
+      ];
+
+      container.innerHTML = `
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-2xs">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-blue-50/80 border-b border-slate-200 text-slate-800 font-extrabold">
+                <th class="py-4 px-4 sm:px-5">ごみの区分</th>
+                <th class="py-4 px-4 sm:px-5">サイズ（容量の目安）</th>
+                <th class="py-4 px-4 sm:px-5 text-right whitespace-nowrap">1枚あたりの料金</th>
+                <th class="py-4 px-4 sm:px-5 text-right whitespace-nowrap">1セット（10枚入り）</th>
+                <th class="py-4 px-4 sm:px-5">袋の色・デザイン</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              ${bagPriceRows.map(row => `
+                <tr>
+                  <td class="py-4 px-4 sm:px-5 font-extrabold text-slate-900">${escapeHtml(row.category)}</td>
+                  <td class="py-4 px-4 sm:px-5 text-slate-700 font-medium">${escapeHtml(row.size)}</td>
+                  <td class="py-4 px-4 sm:px-5 text-right font-extrabold text-[#1565c0] whitespace-nowrap">${escapeHtml(row.unitPrice)}</td>
+                  <td class="py-4 px-4 sm:px-5 text-right font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(row.setPrice)}</td>
+                  <td class="py-4 px-4 sm:px-5 text-slate-700 font-medium">${escapeHtml(row.design)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderNewYearSchedules() {
+      const container = document.getElementById('newYearSectionsContainer');
+      if (!container) return;
+
+      const NEW_YEAR_SCHEDULES = {
+        shiida_sea: {
+          title: '椎田地区（JR沿線・海側）',
+          rows: [
+            { category: '可燃性ごみ', lastDate: '12月28日（月）', firstDate: '1月4日（月）' },
+            { category: 'ビン（飲食料用）', lastDate: '12月28日（月）', firstDate: '1月4日（月）' },
+            { category: 'かん（飲食料用）', lastDate: '12月28日（月）', firstDate: '1月4日（月）' },
+            { category: 'その他類（不燃性）', lastDate: '12月24日（木）', firstDate: '1月7日（木）' },
+            { category: '資源ごみ', lastDate: '12月24日（木）', firstDate: '1月7日（木）' }
+          ]
+        },
+        shiida_mountain: {
+          title: '椎田地区（JR沿線・山側）',
+          rows: [
+            { category: '可燃性ごみ', lastDate: '12月29日（火）', firstDate: '1月5日（火）' },
+            { category: 'ビン（飲食料用）', lastDate: '12月29日（火）', firstDate: '1月5日（火）' },
+            { category: 'かん（飲食料用）', lastDate: '12月29日（火）', firstDate: '1月5日（火）' },
+            { category: 'その他類（不燃性）', lastDate: '12月25日（金）', firstDate: '1月8日（金）' },
+            { category: '資源ごみ', lastDate: '12月25日（金）', firstDate: '1月8日（金）' }
+          ]
+        },
+        tsuiki: {
+          title: '築城地区',
+          rows: [
+            { category: '可燃性ごみ', lastDate: '12月29日（火）', firstDate: '1月5日（火）' },
+            { category: 'ビン（飲食料用）', lastDate: '12月16日（水）', firstDate: '1月6日（水）' },
+            { category: 'かん（飲食料用）', lastDate: '12月24日（木）', firstDate: '1月7日（木）' },
+            { category: 'その他類（不燃性）', lastDate: '12月28日（月）', firstDate: '1月4日（月）' },
+            { category: '資源ごみ', lastDate: '12月28日（月）', firstDate: '1月4日（月）' }
+          ]
+        }
+      };
+
+      const activeSchedule = selectedDistrict && NEW_YEAR_SCHEDULES[selectedDistrict]
+        ? NEW_YEAR_SCHEDULES[selectedDistrict]
+        : null;
+
+      if (!activeSchedule) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-amber-300 bg-amber-50/80 p-5 sm:p-6 space-y-3">
+            <p class="text-sm sm:text-base font-extrabold text-amber-950">地域・位置情報が未設定のため、年末年始のごみ収集日程を表示できません。</p>
+            <p class="text-xs sm:text-sm text-amber-900">「地域・住所設定」から現在地を取得するか、お住まいの地区（海側・山側・築城地区）を選択してください。</p>
+            <div>
+              <button type="button" onclick="switchSettingsTab('area')" class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer">
+                地域・住所設定を開く
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
+          <div class="bg-slate-100 border-b border-slate-200 px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(activeSchedule.title)}</h4>
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#1565c0] text-xs font-extrabold">設定中の地区</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-blue-50/70 border-b border-slate-200 text-slate-800 font-extrabold">
+                  <th class="py-4 px-4 sm:px-5">ごみの区分</th>
+                  <th class="py-4 px-4 sm:px-5 whitespace-nowrap">年内最終収集日</th>
+                  <th class="py-4 px-4 sm:px-5 whitespace-nowrap">年始最初収集日</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                ${activeSchedule.rows.map(row => `
+                  <tr>
+                    <td class="py-4 px-4 sm:px-5 font-extrabold text-slate-900">${escapeHtml(row.category)}</td>
+                    <td class="py-4 px-4 sm:px-5 font-bold text-rose-700 whitespace-nowrap">${escapeHtml(row.lastDate)}</td>
+                    <td class="py-4 px-4 sm:px-5 font-bold text-[#1565c0] whitespace-nowrap">${escapeHtml(row.firstDate)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBagPricesTable() {
+      const container = document.getElementById('bagPricesTableContainer');
+      if (!container) return;
+
+      const bagPriceRows = [
+        { category: '可燃性ごみ（燃えるごみ）', size: '大（約45L）', unitPrice: '31円', setPrice: '310円', design: '青袋／乳白色' },
+        { category: '可燃性ごみ（燃えるごみ）', size: '中（約30L）', unitPrice: '16円', setPrice: '160円', design: '青袋／乳白色' },
+        { category: '可燃性ごみ（燃えるごみ）', size: '特小（約15L）', unitPrice: '13円', setPrice: '130円', design: '緑袋に赤字（または乳白色）' },
+        { category: '不燃性（その他類）', size: '1サイズのみ', unitPrice: '42円', setPrice: '420円', design: '透明に黄字／黄色に黒字' },
+        { category: '飲食料用のかん', size: '1サイズのみ', unitPrice: '42円', setPrice: '420円', design: '透明に緑字' },
+        { category: '飲食料用のびん', size: '1サイズのみ', unitPrice: '30円', setPrice: '300円', design: '透明に赤字' },
+        { category: '粗大ごみシール', size: 'シール（1枚）', unitPrice: '54円', setPrice: '1枚単位で購入可', design: '町指定シール' }
+      ];
+
+      container.innerHTML = `
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-2xs">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-blue-50/80 border-b border-slate-200 text-slate-800 font-extrabold">
+                <th class="py-3 px-4 sm:px-5">ごみの区分</th>
+                <th class="py-3 px-4 sm:px-5">サイズ（容量の目安）</th>
+                <th class="py-3 px-4 sm:px-5 text-right whitespace-nowrap">1枚あたりの料金</th>
+                <th class="py-3 px-4 sm:px-5 text-right whitespace-nowrap">1セット（10枚入り）</th>
+                <th class="py-3 px-4 sm:px-5">袋の色・デザイン</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              ${bagPriceRows.map(row => `
+                <tr>
+                  <td class="py-3 px-4 sm:px-5 font-extrabold text-slate-900">${escapeHtml(row.category)}</td>
+                  <td class="py-3 px-4 sm:px-5 text-slate-700 font-medium">${escapeHtml(row.size)}</td>
+                  <td class="py-3 px-4 sm:px-5 text-right font-extrabold text-[#1565c0] whitespace-nowrap">${escapeHtml(row.unitPrice)}</td>
+                  <td class="py-3 px-4 sm:px-5 text-right font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(row.setPrice)}</td>
+                  <td class="py-3 px-4 sm:px-5 text-slate-700 font-medium">${escapeHtml(row.design)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderNewYearSchedules() {
+      const container = document.getElementById('newYearSectionsContainer');
+      if (!container) return;
+
+      const NEW_YEAR_SCHEDULES = {
+        shiida_sea: {
+          title: '椎田地区（JR沿線・海側）',
+          rows: [
+            { category: '可燃性ごみ', lastDate: '12月28日（月）', firstDate: '1月4日（月）' },
+            { category: 'ビン（飲食料用）', lastDate: '12月28日（月）', firstDate: '1月4日（月）' },
+            { category: 'かん（飲食料用）', lastDate: '12月28日（月）', firstDate: '1月4日（月）' },
+            { category: 'その他類（不燃性）', lastDate: '12月24日（木）', firstDate: '1月7日（木）' },
+            { category: '資源ごみ', lastDate: '12月24日（木）', firstDate: '1月7日（木）' }
+          ]
+        },
+        shiida_mountain: {
+          title: '椎田地区（JR沿線・山側）',
+          rows: [
+            { category: '可燃性ごみ', lastDate: '12月29日（火）', firstDate: '1月5日（火）' },
+            { category: 'ビン（飲食料用）', lastDate: '12月29日（火）', firstDate: '1月5日（火）' },
+            { category: 'かん（飲食料用）', lastDate: '12月29日（火）', firstDate: '1月5日（火）' },
+            { category: 'その他類（不燃性）', lastDate: '12月25日（金）', firstDate: '1月8日（金）' },
+            { category: '資源ごみ', lastDate: '12月25日（金）', firstDate: '1月8日（金）' }
+          ]
+        },
+        tsuiki: {
+          title: '築城地区',
+          rows: [
+            { category: '可燃性ごみ', lastDate: '12月29日（火）', firstDate: '1月5日（火）' },
+            { category: 'ビン（飲食料用）', lastDate: '12月16日（水）', firstDate: '1月6日（水）' },
+            { category: 'かん（飲食料用）', lastDate: '12月24日（木）', firstDate: '1月7日（木）' },
+            { category: 'その他類（不燃性）', lastDate: '12月28日（月）', firstDate: '1月4日（月）' },
+            { category: '資源ごみ', lastDate: '12月28日（月）', firstDate: '1月4日（月）' }
+          ]
+        }
+      };
+
+      const activeSchedule = selectedDistrict && NEW_YEAR_SCHEDULES[selectedDistrict]
+        ? NEW_YEAR_SCHEDULES[selectedDistrict]
+        : null;
+
+      if (!activeSchedule) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-amber-300 bg-amber-50/80 p-5 sm:p-6 space-y-3">
+            <p class="text-sm sm:text-base font-extrabold text-amber-950">地域・位置情報が未設定のため、年末年始のごみ収集日程を表示できません。</p>
+            <p class="text-xs sm:text-sm text-amber-900">「地域・住所設定」から現在地を取得するか、お住まいの地区（海側・山側・築城地区）を選択してください。</p>
+            <div>
+              <button type="button" onclick="switchSettingsTab('area')" class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer">
+                地域・住所設定を開く
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
+          <div class="bg-slate-100 border-b border-slate-200 px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(activeSchedule.title)}</h4>
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#1565c0] text-xs font-extrabold">設定中の地区</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-blue-50/70 border-b border-slate-200 text-slate-800 font-extrabold">
+                  <th class="py-3 px-4 sm:px-5">ごみの区分</th>
+                  <th class="py-3 px-4 sm:px-5 whitespace-nowrap">年内最終収集日</th>
+                  <th class="py-3 px-4 sm:px-5 whitespace-nowrap">年始最初収集日</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                ${activeSchedule.rows.map(row => `
+                  <tr>
+                    <td class="py-3 px-4 sm:px-5 font-extrabold text-slate-900">${escapeHtml(row.category)}</td>
+                    <td class="py-3 px-4 sm:px-5 font-bold text-rose-700 whitespace-nowrap">${escapeHtml(row.lastDate)}</td>
+                    <td class="py-3 px-4 sm:px-5 font-bold text-[#1565c0] whitespace-nowrap">${escapeHtml(row.firstDate)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+    if (typeof window.onDistrictSelectChange !== 'function') {
+      window.onDistrictSelectChange = function () {
+        const sel = document.getElementById('districtSelect');
+        if (!sel) return;
+        selectedDistrict = sel.value;
+        try { localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict); } catch (e) {}
+        updateDistrictStatusBanner();
+        renderScheduleCards();
+        renderNewYearSchedules();
+        showToast('収集区域を更新しました');
+      };
+    }
+    if (typeof window.detectDistrictByGeolocation !== 'function') {
+      window.detectDistrictByGeolocation = function () {
+        if (!navigator.geolocation) {
+          showToast('位置情報を取得できませんでした。時間を置いて再度お試しください。');
+          return;
+        }
+        showToast('現在地を取得しています...');
+        navigator.geolocation.getCurrentPosition(pos => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          selectedCoords = { lat, lng };
+          selectedDistrict = lng < 131.045 ? 'tsuiki' : (lat > 33.651 ? 'shiida_sea' : 'shiida_mountain');
+          try {
+            localStorage.setItem(STORAGE_KEYS.COORDS, JSON.stringify(selectedCoords));
+            localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict);
+          } catch (e) {}
+          updateDistrictStatusBanner();
+          renderScheduleCards();
+          renderNewYearSchedules();
+          initOrUpdateChikujoMap();
+          showToast('現在地から地区を設定しました');
+        }, () => {
+          showToast('位置情報を取得できませんでした。時間を置いて再度お試しください。');
+        });
+      };
+    }
+    if (typeof window.toggleManualCoordBox !== 'function') {
+      window.toggleManualCoordBox = function () {
+        const box = document.getElementById('manualCoordBox');
+        if (box) box.classList.toggle('hidden');
+      };
+    }
+    if (typeof window.applyManualCoordinates !== 'function') {
+      window.applyManualCoordinates = function () {
+        const lat = parseFloat(document.getElementById('manualLatInput')?.value);
+        const lng = parseFloat(document.getElementById('manualLngInput')?.value);
+        if (Number.isNaN(lat) || Number.isNaN(lng)) {
+          showToast('有効な緯度・経度を入力してください');
+          return;
+        }
+        selectedCoords = { lat, lng };
+        selectedDistrict = lng < 131.045 ? 'tsuiki' : (lat > 33.651 ? 'shiida_sea' : 'shiida_mountain');
+        try {
+          localStorage.setItem(STORAGE_KEYS.COORDS, JSON.stringify(selectedCoords));
+          localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict);
+        } catch (e) {}
+        updateDistrictStatusBanner();
+        renderScheduleCards();
+        renderNewYearSchedules();
+        initOrUpdateChikujoMap();
+        showToast('緯度・経度から地区を設定しました');
+      };
+    }
+    if (typeof window.scrollToTopHome !== 'function') {
+      window.scrollToTopHome = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    }
+    if (typeof window.openInstallModal !== 'function') {
+      window.openInstallModal = function () { document.getElementById('installGuideModal')?.classList.remove('hidden'); };
+    }
+    if (typeof window.closeInstallModal !== 'function') {
+      window.closeInstallModal = function () { document.getElementById('installGuideModal')?.classList.add('hidden'); };
+    }
+    if (typeof window.filterInstallOS !== 'function') {
+      window.filterInstallOS = function (os) { renderInstallGuideCards(os); };
+    }
+    if (typeof window.openCollectionBoxModal !== 'function') {
+      window.openCollectionBoxModal = function () { document.getElementById('collectionBoxModal')?.classList.remove('hidden'); };
+    }
+    if (typeof window.closeCollectionBoxModal !== 'function') {
+      window.closeCollectionBoxModal = function () { document.getElementById('collectionBoxModal')?.classList.add('hidden'); };
+    }
+    if (typeof window.openSettingsModal !== 'function') {
+      window.openSettingsModal = function (tab = 'area') {
+        document.getElementById('settingsModal')?.classList.remove('hidden');
+        switchSettingsTab(tab);
+      };
+    }
+    if (typeof window.closeSettingsModal !== 'function') {
+      window.closeSettingsModal = function () { document.getElementById('settingsModal')?.classList.add('hidden'); };
+    }
+    if (typeof window.openAreaSettingsFromHome !== 'function') {
+      window.openAreaSettingsFromHome = function () { openSettingsModal('area'); };
+    }
+    if (typeof window.openScheduleFromHero !== 'function') {
+      window.openScheduleFromHero = function () { openSettingsModal('schedule'); };
+    }
+    if (typeof window.toggleSettingsSidebar !== 'function') {
+      window.toggleSettingsSidebar = function () {
+        const sb = document.getElementById('settingsSidebar');
+        const bd = document.getElementById('settingsSidebarBackdrop');
+        if (sb) sb.classList.toggle('hidden');
+        if (bd) bd.classList.toggle('hidden');
+      };
+    }
+    if (typeof window.closeSettingsSidebarMobile !== 'function') {
+      window.closeSettingsSidebarMobile = function () {
+        document.getElementById('settingsSidebar')?.classList.add('hidden');
+        document.getElementById('settingsSidebarBackdrop')?.classList.add('hidden');
+      };
+    }
+    if (typeof window.switchSettingsTab !== 'function') {
+      window.switchSettingsTab = function (tab) {
+        const map = {
+          area: 'settingsAreaPage',
+          schedule: 'settingsSchedulePage',
+          bagPrices: 'settingsBagPricesPage',
+          newYear: 'settingsNewYearPage',
+          announcements: 'settingsAnnouncementsPage',
+          notifications: 'settingsNotificationsPage',
+          language: 'settingsLanguagePage',
+          fontSize: 'settingsFontSizePage',
+          license: 'settingsLicensePage',
+          resetContact: 'settingsResetContactPage',
+          update: 'settingsUpdatePage'
+        };
+        document.querySelectorAll('.settings-tab-page').forEach(p => p.classList.add('hidden'));
+        const target = document.getElementById(map[tab] || 'settingsAreaPage');
+        if (target) target.classList.remove('hidden');
+        document.querySelectorAll('.settings-nav-item').forEach(btn => {
+          const active = btn.getAttribute('data-tab') === tab;
+          btn.classList.toggle('bg-[#1565c0]', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('text-slate-700', !active);
+        });
+        if (tab === 'area') initOrUpdateChikujoMap();
+        if (tab === 'schedule') renderScheduleCards();
+        if (tab === 'bagPrices') renderBagPricesTable();
+        if (tab === 'newYear') renderNewYearSchedules();
+        if (tab === 'announcements') renderSettingsAnnouncements();
+        closeSettingsSidebarMobile();
+      };
+    }
+    if (typeof window.findMatchingGarbageItems !== 'function') {
+      window.findMatchingGarbageItems = function (q) {
+        const db = [
+          { name: 'ペットボトル', category: '可燃性ごみ（本体） / その他類（キャップ・ラベル）', bag: '可燃性ごみ指定袋', howTo: 'キャップとラベルを外して中を軽く水洗いし、つぶして出す。' },
+          { name: '乾電池・モバイルバッテリー', category: '拠点回収（回収ボックス）', bag: '指定袋不要', howTo: '電極にセロハンテープ等を貼り、町内5か所の回収ボックスへ投入。' },
+          { name: '傘', category: 'その他類', bag: '黄色指定袋（1枚42円）', howTo: '袋からはみ出しても可。複数本ある場合は束ねて出す。' },
+          { name: '椅子・机', category: '粗大ごみ', bag: '粗大ごみ処理シール（1枚54円）', howTo: '見やすい場所にシールを貼り、地区の粗大ごみ収集日の朝7:30までに出す。' },
+          { name: 'テレビ・エアコン・冷蔵庫・洗濯機', category: '家電リサイクル法対象品目', bag: '町では収集不可', howTo: '購入した販売店または買替え先の店舗、郵便局の家電リサイクル券で引き取り依頼。' },
+          { name: 'スマホ・Alexa・小型家電', category: '拠点回収（小型家電回収ボックス）またはその他類', bag: '黄色指定袋（回収ボックスは無料）', howTo: '個人情報を消去し、回収ボックス（30cm×15cm以内）または黄色指定袋へ。' }
+        ];
+        const query = String(q || '').toLowerCase();
+        return db.filter(item => item.name.toLowerCase().includes(query) || query.split(/[\s、,／/]+/).some(tok => tok && item.name.toLowerCase().includes(tok)));
+      };
+    }
+    if (typeof window.handleSearchInput !== 'function') {
+      window.handleSearchInput = function () {
+        const inp = document.getElementById('garbageSearchInput');
+        const btn = document.getElementById('clearSearchBtn');
+        if (btn && inp) btn.style.display = inp.value ? 'flex' : 'none';
+      };
+    }
+    if (typeof window.clearSearchInput !== 'function') {
+      window.clearSearchInput = function () {
+        const inp = document.getElementById('garbageSearchInput');
+        if (inp) inp.value = '';
+        handleSearchInput();
+        const res = document.getElementById('searchResultsContainer');
+        if (res) res.innerHTML = '';
+        const sum = document.getElementById('searchResultSummary');
+        if (sum) sum.textContent = 'キーワードを入力して検索してください';
+      };
+    }
+    if (typeof window.executeGarbageSearch !== 'function') {
+      window.executeGarbageSearch = function () {
+        handleSearchInput();
+        const q = document.getElementById('garbageSearchInput')?.value.trim() || '';
+        const sum = document.getElementById('searchResultSummary');
+        const res = document.getElementById('searchResultsContainer');
+        if (!q || !res || !sum) return;
+        const hits = findMatchingGarbageItems(q);
+        sum.textContent = `「${q}」の検索結果：${hits.length}件`;
+        res.innerHTML = hits.length === 0
+          ? '<p class="text-xs sm:text-sm text-slate-600">該当する品目が見つかりませんでした。「Gemini に相談」でも質問できます。</p>'
+          : hits.map(h => `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1.5"><p class="text-base font-extrabold text-[#1565c0]">${escapeHtml(h.name)}</p><p class="text-xs sm:text-sm font-bold text-slate-800">区分：${escapeHtml(h.category)}</p><p class="text-xs text-slate-600">指定袋：${escapeHtml(h.bag)} / ${escapeHtml(h.howTo)}</p></div>`).join('');
+      };
+    }
+    if (typeof window.selectCategoryItemByKey !== 'function') {
+      window.selectCategoryItemByKey = function (key) {
+        const map = { foodWaste: '生ごみ', paperWaste: '紙くず', can: '飲料缶', bottle: '飲料びん', umbrella: '傘', plasticWrap: 'プラ容器包装', chair: '椅子', desk: '机' };
+        const inp = document.getElementById('garbageSearchInput');
+        if (inp) { inp.value = map[key] || key; executeGarbageSearch(); }
+      };
+    }
+
+    // デフォルトの予約通知（前日 20:00・その日の当日 06:30）を保証する
+    function ensureDefaultNotificationReservations() {
+      if (!Array.isArray(notificationReservations) || notificationReservations.length === 0) {
+        notificationReservations = [
+          { dayType: 'prev', time: '20:00' },
+          { dayType: 'same', time: '06:30' }
+        ];
+        try {
+          localStorage.setItem(STORAGE_KEYS.NOTIFS, JSON.stringify(notificationReservations));
+        } catch (e) {}
+      }
+    }
+
+    // 指定地区・曜日の収集区分一覧を取得
+    function getGarbageCategoriesForDay(districtKey, dayOfWeek) {
+      const schedules = {
+        shiida_sea: {
+          1: ['可燃性ごみ', '飲食料用のびん', '飲食料用のかん'],
+          3: ['粗大ごみ（偶数月の第1・第3水曜のみ）'],
+          4: ['可燃性ごみ', '不燃性（その他類）', '資源ごみ（古紙・衣類・段ボール）']
+        },
+        shiida_mountain: {
+          2: ['可燃性ごみ', '飲食料用のびん', '飲食料用のかん'],
+          3: ['粗大ごみ（偶数月の第1・第2・第4水曜のみ）'],
+          5: ['可燃性ごみ', '不燃性（その他類）', '資源ごみ（古紙・衣類・段ボール）']
+        },
+        tsuiki: {
+          1: ['不燃性（その他類）', '資源ごみ（古紙・衣類・段ボール）'],
+          2: ['可燃性ごみ'],
+          3: ['飲食料用のびん（第1・第2・第3水曜）', '粗大ごみ（第4水曜）'],
+          4: ['飲食料用のかん'],
+          5: ['可燃性ごみ']
+        }
+      };
+      const key = districtKey && schedules[districtKey] ? districtKey : 'shiida_sea';
+      return schedules[key][dayOfWeek] || [];
+    }
+
+    // チャイム音再生（Web Audio API）
+    function playNotificationChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [659.25, 523.25].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.25);
+          gain.gain.setValueAtTime(0.08, now + idx * 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.25 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.25);
+          osc.stop(now + idx * 0.25 + 0.45);
+        });
+      } catch (e) {}
+    }
+
+    // OS側とアプリ側の両方にプッシュ通知を送信する
+    function triggerBothOsAndInAppNotification(title, body, timeStr) {
+      playNotificationChime();
+
+      // 1. アプリ内プッシュ通知バナー表示
+      const banner = document.getElementById('inAppPushBanner');
+      const titleEl = document.getElementById('inAppPushTitle');
+      const bodyEl = document.getElementById('inAppPushBody');
+      const timeEl = document.getElementById('inAppPushTime');
+      if (banner && titleEl && bodyEl) {
+        titleEl.textContent = title;
+        bodyEl.textContent = body;
+        if (timeEl) {
+          const now = new Date();
+          timeEl.textContent = timeStr || `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        }
+        banner.classList.remove('hidden');
+        clearTimeout(window._inAppPushAutoHideTimer);
+        window._inAppPushAutoHideTimer = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 9000);
+      }
+
+      // 2. OS側（ブラウザ／PWA Notification API）通知送信
+      if ('Notification' in window) {
+        const dispatchOsNotif = () => {
+          try {
+            if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+              navigator.serviceWorker.ready.then(reg => {
+                if (reg && typeof reg.showNotification === 'function') {
+                  reg.showNotification(title, {
+                    body: body,
+                    tag: 'chikujo-eco-garbage-reminder',
+                    renotify: true
+                  });
+                } else {
+                  new Notification(title, { body: body });
+                }
+              }).catch(() => {
+                new Notification(title, { body: body });
+              });
+            } else {
+              new Notification(title, { body: body });
+            }
+          } catch (e) {}
+        };
+
+        if (Notification.permission === 'granted') {
+          dispatchOsNotif();
+        } else if (Notification.permission !== 'denied') {
+          Notification.requestPermission().then(perm => {
+            updateOsNotificationStatusBadge();
+            if (perm === 'granted') {
+              dispatchOsNotif();
+            }
+          }).catch(() => {});
+        }
+      }
+    }
+
+    // 予約時刻の監視スケジューラー
+    function startNotificationScheduler() {
+      if (window._chikujoNotifInterval) clearInterval(window._chikujoNotifInterval);
+      const checkReminders = () => {
+        if (!Array.isArray(notificationReservations) || notificationReservations.length === 0) return;
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const currentTime = `${hh}:${mm}`;
+        const minuteKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}_${currentTime}`;
+        if (lastTriggeredNotifMinuteKey === minuteKey) return;
+
+        const districtNames = {
+          shiida_sea: '椎田地区（JR沿線・海側）',
+          shiida_mountain: '椎田地区（JR沿線・山側）',
+          tsuiki: '築城地区'
+        };
+        const districtLabel = districtNames[selectedDistrict] || '椎田地区（JR沿線・海側）';
+
+        notificationReservations.forEach(item => {
+          if (item.time !== currentTime) return;
+          const targetDate = new Date(now);
+          if (item.dayType === 'prev') {
+            targetDate.setDate(targetDate.getDate() + 1);
+          }
+          const categories = getGarbageCategoriesForDay(selectedDistrict, targetDate.getDay());
+          if (categories.length === 0) return;
+
+          lastTriggeredNotifMinuteKey = minuteKey;
+          const whenText = item.dayType === 'prev' ? '明日' : '本日';
+          const title = `【CHIKUJO ECO】${whenText}のごみ収集のお知らせ`;
+          const body = `${districtLabel}：${whenText}は「${categories.join('・')}」の収集日です。朝7:30までに出してください。`;
+          triggerBothOsAndInAppNotification(title, body, currentTime);
+        });
+      };
+
+      checkReminders();
+      window._chikujoNotifInterval = setInterval(checkReminders, 15000);
+    }
+
+    if (typeof window.selectNotifyDayType !== 'function') {
+    window.selectNotifyDayType = function (t) {
+      selectedNotifyDayType = t === 'same' ? 'same' : 'prev';
+      const prevBtn = document.getElementById('notifyDayPrevBtn');
+      const sameBtn = document.getElementById('notifyDaySameBtn');
+      const hourSel = document.getElementById('notifyHourSelect');
+      const minSel = document.getElementById('notifyMinuteSelect');
+
+      const isPrev = selectedNotifyDayType === 'prev';
+      if (prevBtn) {
+        prevBtn.className = isPrev
+          ? 'w-full py-3.5 px-4 rounded-xl border border-[#1565c0] bg-blue-50/30 text-[#1565c0] font-extrabold text-xs sm:text-sm text-center transition cursor-pointer'
+          : 'w-full py-3.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
+      }
+      if (sameBtn) {
+        sameBtn.className = !isPrev
+          ? 'w-full py-3.5 px-4 rounded-xl border border-[#1565c0] bg-blue-50/30 text-[#1565c0] font-extrabold text-xs sm:text-sm text-center transition cursor-pointer'
+          : 'w-full py-3.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
+      }
+
+      // 前日は 20:00、その日の当日は 06:30 をデフォルト時刻としてセット
+      if (hourSel && minSel) {
+        if (isPrev) {
+          hourSel.value = '20';
+          minSel.value = '00';
+        } else {
+          hourSel.value = '06';
+          minSel.value = '30';
+        }
+      }
+    };
+  }
+  if (typeof window.addNotificationReservation !== 'function') {
+    window.addNotificationReservation = function () {
+      const h = document.getElementById('notifyHourSelect')?.value || (selectedNotifyDayType === 'same' ? '06' : '20');
+      const m = document.getElementById('notifyMinuteSelect')?.value || (selectedNotifyDayType === 'same' ? '30' : '00');
+      const timeStr = `${h}:${m}`;
+
+      // 同じ日区分・時刻の重複を防止
+      const exists = notificationReservations.some(r => r.dayType === selectedNotifyDayType && r.time === timeStr);
+      if (exists) {
+        showToast('同じ日時の通知予約はすでに追加されています');
+        return;
+      }
+
+      notificationReservations.push({ dayType: selectedNotifyDayType, time: timeStr });
+      try { localStorage.setItem(STORAGE_KEYS.NOTIFS, JSON.stringify(notificationReservations)); } catch (e) {}
+      renderNotificationReservations();
+
+      // OS側の通知許可も同時にリクエスト
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().then(() => {
+          updateOsNotificationStatusBadge();
+        }).catch(() => {});
+      }
+      showToast(`通知予約を追加しました（${selectedNotifyDayType === 'same' ? 'その日の当日' : '前日'} ${timeStr}）`);
+    };
+  }
+  if (typeof window.removeNotificationReservation !== 'function') {
+    window.removeNotificationReservation = function (idx) {
+      notificationReservations.splice(idx, 1);
+      try { localStorage.setItem(STORAGE_KEYS.NOTIFS, JSON.stringify(notificationReservations)); } catch (e) {}
+      renderNotificationReservations();
+      showToast('通知予約を削除しました');
+    };
+  }
+  if (typeof window.sendTestPushNotification !== 'function') {
+    window.sendTestPushNotification = function () {
+      const districtNames = {
+        shiida_sea: '椎田地区（JR沿線・海側）',
+        shiida_mountain: '椎田地区（JR沿線・山側）',
+        tsuiki: '築城地区'
+      };
+      const districtLabel = districtNames[selectedDistrict] || '椎田地区（JR沿線・海側）';
+      const now = new Date();
+      const todayCats = getGarbageCategoriesForDay(selectedDistrict, now.getDay());
+      const tomorrow = new Date(now);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const tomorrowCats = getGarbageCategoriesForDay(selectedDistrict, tomorrow.getDay());
+
+      const targetCats = todayCats.length > 0 ? todayCats : (tomorrowCats.length > 0 ? tomorrowCats : ['可燃性ごみ']);
+      const whenLabel = todayCats.length > 0 ? '本日' : '次回';
+      const title = '【CHIKUJO ECO】テストプッシュ通知';
+      const body = `${districtLabel}：${whenLabel}は「${targetCats.join('・')}」の収集日です。OS通知・アプリ内通知のどちらも正常に動作しています。`;
+
+      triggerBothOsAndInAppNotification(title, body);
+      showToast('OS側とアプリ側の両方にテスト通知を送信しました');
+    };
+  }
+    if (typeof window.addNotificationReservation !== 'function') {
+      window.addNotificationReservation = function () {
+        const h = document.getElementById('notifyHourSelect')?.value || '20';
+        const m = document.getElementById('notifyMinuteSelect')?.value || '00';
+        notificationReservations.push({ dayType: selectedNotifyDayType, time: `${h}:${m}` });
+        try { localStorage.setItem(STORAGE_KEYS.NOTIFS, JSON.stringify(notificationReservations)); } catch (e) {}
+        renderNotificationReservations();
+        showToast('通知予約を追加しました');
+      };
+    }
+    if (typeof window.removeNotificationReservation !== 'function') {
+      window.removeNotificationReservation = function (idx) {
+        notificationReservations.splice(idx, 1);
+        try { localStorage.setItem(STORAGE_KEYS.NOTIFS, JSON.stringify(notificationReservations)); } catch (e) {}
+        renderNotificationReservations();
+      };
+    }
+    if (typeof window.sendTestPushNotification !== 'function') {
+      window.sendTestPushNotification = function () { showToast('テスト通知を送信しました'); };
+    }
+    if (typeof window.closeInAppPushBanner !== 'function') {
+      window.closeInAppPushBanner = function () { document.getElementById('inAppPushBanner')?.classList.add('hidden'); };
+    }
+    if (typeof window.showResetConfirmBar !== 'function') {
+      window.showResetConfirmBar = function () { document.getElementById('resetConfirmBar')?.classList.remove('hidden'); };
+    }
+    if (typeof window.hideResetConfirmBar !== 'function') {
+      window.hideResetConfirmBar = function () { document.getElementById('resetConfirmBar')?.classList.add('hidden'); };
+    }
+    if (typeof window.executeResetAllSettings !== 'function') {
+      window.executeResetAllSettings = function () {
+        Object.values(STORAGE_KEYS).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+        window.location.reload();
+      };
+    }
+    if (typeof window.openContactFormModal !== 'function') {
+      window.openContactFormModal = function () {
+        window.open('https://docs.google.com/forms/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ/viewform', '_blank', 'noopener,noreferrer');
       };
     }
     if (typeof window.updateVersionBadgesUI !== 'function') {
@@ -3030,13 +2333,13 @@
         }
 
         const savedNotifsRaw = localStorage.getItem(STORAGE_KEYS.NOTIFS);
-        if (savedNotifsRaw) {
-          const parsedNotifs = JSON.parse(savedNotifsRaw);
-          if (Array.isArray(parsedNotifs)) {
-            notificationReservations = parsedNotifs;
-          }
+      if (savedNotifsRaw) {
+        const parsedNotifs = JSON.parse(savedNotifsRaw);
+        if (Array.isArray(parsedNotifs) && parsedNotifs.length > 0) {
+          notificationReservations = parsedNotifs;
         }
-
+      }
+      ensureDefaultNotificationReservations();
         const savedLang = localStorage.getItem(STORAGE_KEYS.LANG);
         if (savedLang && (typeof UI_TRANSLATIONS === 'undefined' || UI_TRANSLATIONS[savedLang])) {
           currentLang = savedLang;
@@ -3078,14 +2381,19 @@
       renderInstallGuideCards('all');
       renderCollectionBoxTable();
       renderLicenseCards();
-      renderNotificationTimeSelects();
-      renderNotificationReservations();
-      renderAutoUpdateToggleUI();
+    renderNotificationTimeSelects();
+    selectNotifyDayType('prev');
+    renderNotificationReservations();
+    renderAutoUpdateToggleUI();
       applyAppLanguage(currentLang);
       applyAppFontSize(currentFontSize);
       updateDistrictStatusBanner();
+      renderScheduleCards();
+      renderBagPricesTable();
+      renderNewYearSchedules();
       updateVersionBadgesUI();
       updateOsNotificationStatusBadge();
+      renderSettingsAnnouncements();
 
       // URLパラメータ（?view=... / ?q=...）の反映
       try {
@@ -3113,6 +2421,8 @@
         setTimeout(() => {
           completeAppUpdateAndReload();
         }, 800);
+      } else {
+        checkAndShowGlobalAnnouncementModal();
       }
 
       // PWAアセット・Service Worker初期化 & リマインダー監視開始
