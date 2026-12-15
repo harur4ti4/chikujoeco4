@@ -13,15 +13,15 @@
   <meta http-equiv="Expires" content="0" />
   <title>CHIKUJO ECO | 築上町ごみ分別ガイド</title>
   <script>
-    // 旧バージョン（3.5等）のService Workerキャッシュが残っている場合に即座に解除して最新HTMLへ切り替える
+    // 自動アップデートが明示的にONのときのみ旧キャッシュを自動解除し、OFFのときは手動アップデート待ちにする
     (function () {
       try {
+        var isAutoUpdateOn = localStorage.getItem('chikujo_eco_auto_update_v3') === 'true';
+        if (!isAutoUpdateOn) return;
         var swCleanedKey = 'chikujo_eco_sw_force_cleaned_v43';
-        var hadSwOrCache = false;
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.getRegistrations().then(function (regs) {
             if (regs && regs.length > 0) {
-              hadSwOrCache = true;
               Promise.all(regs.map(function (r) { return r.unregister(); })).then(function () {
                 if (!sessionStorage.getItem(swCleanedKey)) {
                   sessionStorage.setItem(swCleanedKey, '1');
@@ -151,7 +151,7 @@
         <!-- 右側ナビゲーション（Gemini に相談 丸形カード ＋ 設定ボタン） -->
         <nav class="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <button
-            id="geminiFloatingBtn"
+            id="headerGeminiBtn"
             type="button"
             onclick="openGeminiConsultModal()"
             class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-white hover:bg-blue-50 active:scale-[0.98] border border-white/80 shadow-xs text-[#1565c0] font-extrabold text-[11px] sm:text-xs leading-tight transition cursor-pointer whitespace-nowrap"
@@ -163,8 +163,7 @@
               <span id="geminiBtnLine1" class="block">Gemini に</span>
               <span id="geminiBtnLine2" class="block">相談</span>
             </span>
-        <!-- 右側ナビゲーション（設定ボタン） -->
-        <nav class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          </button>
           <button
             id="headerSettingsBtnText"
             type="button"
@@ -454,19 +453,6 @@
       </div>
     </footer>
   </div>
-
-  <!-- ========================================================= -->
-  <!-- 右下フローティングボタン：Gemini に相談 -->
-  <!-- ========================================================= -->
-  <button
-    id="geminiFloatingBtn"
-    type="button"
-    onclick="openGeminiConsultModal()"
-    class="fixed bottom-4 right-4 z-[60] px-4 py-2.5 rounded-2xl bg-slate-200/95 hover:bg-slate-300 active:scale-[0.98] border border-slate-300 shadow-lg text-slate-800 font-extrabold text-xs leading-tight text-center transition cursor-pointer backdrop-blur-xs"
-  >
-    <span id="geminiBtnLine1" class="block">Gemini に</span>
-    <span id="geminiBtnLine2" class="block">相談</span>
-  </button>
 
   <!-- ========================================================= -->
   <!-- モーダル1：アプリのインストールのしかた -->
@@ -1630,12 +1616,52 @@
       },
       {
         key: 'smallAppliance',
-        name: '使用済小型家電（スマホ・ゲーム機・Alexa・コード類）',
-        aliases: ['alexa', 'smartphone', '소형가전', '小家电', '小型家電'],
+        name: '使用済小型家電（デジタルカメラ・携帯音楽プレーヤー等）',
+        aliases: ['소형가전', '小家电', '小型家電', 'デジカメ', 'デジタルカメラ'],
         category: '拠点回収ボックス / その他類',
         badgeCls: 'bg-teal-50 text-teal-800 border-teal-200',
         bag: '回収ボックス投入口（15cm×30cm）に入るもの：回収ボックス ／ 入らないもの：その他類（黄色指定袋）',
         howTo: '投入口に入る小型家電は町内5施設の回収ボックスへ無料で投入できます（電池・バッテリーは取り外してください）。入らないものはその他類（黄色指定袋）へ出してください。',
+        showBoxButton: true
+      },
+      {
+        key: 'alexaDevice',
+        name: 'Alexa（スマートスピーカー・Echo端末）',
+        aliases: ['alexa', 'echo', 'amazon echo', 'スマートスピーカー', 'アレクサ'],
+        category: '拠点回収ボックス / その他類',
+        badgeCls: 'bg-teal-50 text-teal-800 border-teal-200',
+        bag: '回収ボックス投入口（15cm×30cm）に入るもの：小型家電回収ボックス ／ 入らない大型機種：その他類（黄色指定袋）',
+        howTo: '個人情報を初期化（リセット）したうえで、町内5施設の緑色の小型家電回収ボックスへ無料で投入できます。投入口（15cm×30cm）に入らない場合はその他類（黄色指定袋）へ出してください。',
+        showBoxButton: true
+      },
+      {
+        key: 'smartphone',
+        name: 'スマートフォン・携帯電話（スマホ・タブレット）',
+        aliases: ['smartphone', 'phone', 'iphone', 'android', 'スマホ', 'スマートフォン', '携帯電話', 'タブレット'],
+        category: '拠点回収（小型家電回収ボックス）',
+        badgeCls: 'bg-teal-50 text-teal-800 border-teal-200',
+        bag: '指定袋に入れない（町内5施設の緑色の小型家電回収ボックスへ投入）',
+        howTo: '必ずデータを初期化（消去）したうえで、町内5施設の緑色の小型家電回収ボックスへ投入してください（一度投入したものは取り出せません）。',
+        showBoxButton: true
+      },
+      {
+        key: 'gameConsole',
+        name: 'ゲーム機（携帯ゲーム機・据置型ゲーム機・コントローラー）',
+        aliases: ['game', 'switch', 'playstation', 'ps4', 'ps5', 'ゲーム機', 'ゲーム', 'コントローラー'],
+        category: '拠点回収ボックス / その他類',
+        badgeCls: 'bg-teal-50 text-teal-800 border-teal-200',
+        bag: '投入口（15cm×30cm）に入るもの：小型家電回収ボックス ／ 入らないもの：その他類（黄色指定袋）',
+        howTo: '取り外せる電池・バッテリーは外し、町内5施設の緑色の小型家電回収ボックスへ投入してください。投入口に入らないサイズの本体はその他類（黄色指定袋）へ出してください。',
+        showBoxButton: true
+      },
+      {
+        key: 'cables',
+        name: 'コード類・ケーブル・ACアダプター・充電器',
+        aliases: ['cable', 'cord', 'adapter', 'コード類', 'コード', 'ケーブル', '充電ケーブル', 'acアダプター'],
+        category: '拠点回収ボックス / その他類',
+        badgeCls: 'bg-teal-50 text-teal-800 border-teal-200',
+        bag: '町内5施設の緑色の小型家電回収ボックス ／ またはその他類（黄色指定袋）',
+        howTo: '電源コード・USBケーブル・ACアダプター等のコード類は、町内5施設の小型家電回収ボックスへ投入するか、その他類（黄色指定袋）へ入れて出してください。',
         showBoxButton: true
       },
       {
@@ -1656,6 +1682,46 @@
         badgeCls: 'bg-rose-50 text-red-700 border-rose-200',
         bag: '指定袋に入れない（購入店へ引き取り依頼、または指定引取場所へ自己搬入）',
         howTo: '家電リサイクル法対象品目のため、築上町では収集しません。買い替え先の販売店、または購入した販売店に引き取りを依頼するか、郵便局で家電リサイクル券を購入のうえ指定引取場所へ自己搬入してください。',
+        showBoxButton: false
+      },
+      {
+        key: 'refrigerator',
+        name: '冷蔵庫・冷凍庫',
+        aliases: ['refrigerator', 'fridge', 'freezer', '냉장고', '冰箱', '冷蔵庫', '冷凍庫'],
+        category: '家電リサイクル法対象品目（町では収集しません）',
+        badgeCls: 'bg-rose-50 text-red-700 border-rose-200',
+        bag: '指定袋に入れない（購入店へ引き取り依頼、または指定引取場所へ自己搬入）',
+        howTo: '家電リサイクル法対象品目のため、築上町では収集しません。買い替え先の販売店または購入した販売店へ引き取りを依頼するか、郵便局で家電リサイクル券を購入のうえ指定引取場所へ自己搬入してください。',
+        showBoxButton: false
+      },
+      {
+        key: 'washingMachine',
+        name: '洗濯機・衣類乾燥機',
+        aliases: ['washing machine', 'washer', '세탁기', '洗衣机', '洗濯機', '衣類乾燥機'],
+        category: '家電リサイクル法対象品目（町では収集しません）',
+        badgeCls: 'bg-rose-50 text-red-700 border-rose-200',
+        bag: '指定袋に入れない（購入店へ引き取り依頼、または指定引取場所へ自己搬入）',
+        howTo: '家電リサイクル法対象品目のため、築上町では収集しません。買い替え先の販売店または購入した販売店へ引き取りを依頼するか、郵便局で家電リサイクル券を購入のうえ指定引取場所へ自己搬入してください。',
+        showBoxButton: false
+      },
+      {
+        key: 'airConditioner',
+        name: 'エアコン（室外機含む）',
+        aliases: ['air conditioner', 'ac', '에어컨', '空调', 'エアコン'],
+        category: '家電リサイクル法対象品目（町では収集しません）',
+        badgeCls: 'bg-rose-50 text-red-700 border-rose-200',
+        bag: '指定袋に入れない（購入店へ引き取り依頼、または指定引取場所へ自己搬入）',
+        howTo: '家電リサイクル法対象品目のため、築上町では収集しません。取り外し工事を含め販売店へ引き取りを依頼するか、郵便局で家電リサイクル券を購入のうえ指定引取場所へ自己搬入してください。',
+        showBoxButton: false
+      },
+      {
+        key: 'toiletBowl',
+        name: '便器・温水洗浄便座（ウォシュレット）',
+        aliases: ['toilet', 'washlet', '변기', '马桶', '便器', '温水洗浄便座', 'ウォシュレット'],
+        category: '粗大ごみ / 専門業者依頼（陶器製便器等）',
+        badgeCls: 'bg-purple-50 text-purple-700 border-purple-200',
+        bag: '温水洗浄便座（プラスチック製）：粗大ごみシール（1枚54円） ／ リフォームに伴う陶器製便器：工事業者へ依頼',
+        howTo: '家庭用で取り外した温水洗浄便座（プラスチック製）は粗大ごみシール（1枚54円）を貼って粗大ごみ収集日に出せます。リフォーム等で発生した陶器製便器は町では収集できないため施工業者へ処分をご依頼ください。',
         showBoxButton: false
       }
     ];
@@ -2639,19 +2705,39 @@
         return;
       }
 
+      const normalizedRaw = raw.toLowerCase();
       const keywords = raw
-        .split(/[\s、,，/／]+/)
+        .split(/[\s、,，/／・･&＆+＋]+/)
         .map(k => k.trim().toLowerCase())
         .filter(Boolean);
+
+      // 区切り文字なし連結入力（例：「ペットボトル傘机」）でも各品目の名称・別名が含まれていれば抽出できるよう辞書照合用の候補語を生成
+      const compactRaw = normalizedRaw.replace(/[\s、,，/／・･&＆+＋]+/g, '');
 
       const matched = GARBAGE_ITEMS.filter(item => {
         if (item.minVersion && !isVersionFeatureUnlocked(item.minVersion)) {
           return false;
         }
-        const primaryTargets = [item.name, ...(item.aliases || [])]
-          .join(' ')
-          .toLowerCase();
-        return keywords.some(kw => primaryTargets.includes(kw));
+        const itemTerms = [
+          item.name.split('（')[0],
+          item.name,
+          ...(item.aliases || [])
+        ]
+          .map(s => String(s || '').trim().toLowerCase())
+          .filter(Boolean);
+
+        // 1. 区切り文字で分割された各キーワードとの部分一致
+        const matchesBySplit = keywords.some(kw =>
+          itemTerms.some(term => term.includes(kw))
+        );
+        if (matchesBySplit) return true;
+
+        // 2. 空白や句読点なしで連続入力された文字列の中に、品目名・別名（2文字以上、または「傘」「机」「缶」「びん」「瓶」等の1文字品目）が含まれるか判定
+        return itemTerms.some(term => {
+          const cleanTerm = term.replace(/\s+/g, '');
+          if (!cleanTerm) return false;
+          return compactRaw.includes(cleanTerm);
+        });
       });
 
       renderSearchResultsList(matched);
@@ -3249,27 +3335,31 @@
           detail: '「現在地から地区と住所を取得する」機能において、端末のGPS・Wi-Fi等から緯度・経度を取得し、築上町内の3収集区域を自動判定するために使用しています（位置情報は端末内のみで利用され外部送信されません）。'
         },
         {
-          title: '7. Web Speech API（SpeechRecognition / SpeechSynthesis）',
+          title: '7. Gemini に相談（築上町ごみ分別AIアシスタント機能）',
+          detail: 'ヘッダーの「Gemini に相談」ボタンから利用できる対話型ごみ分別ガイド機能です。築上町の分別ルールデータをもとに、質問内容に応じた分別区分・指定袋・出し方を自動案内します（なお、Google LLC 提供の公式 Google Gemini サービスとは独立した本アプリ独自の分別案内機能です）。'
+        },
+        {
+          title: '8. Web Speech API（SpeechRecognition / SpeechSynthesis）',
           detail: '「Gemini に相談」画面における音声認識による質問入力（SpeechRecognition）および回答の音声読み上げ機能（SpeechSynthesis）に使用しています。'
         },
         {
-          title: '8. Notifications API（ブラウザ・OSプッシュ通知 Web API）',
+          title: '9. Notifications API（ブラウザ・OSプッシュ通知 Web API）',
           detail: 'ごみの出し忘れ防止リマインダー機能において、設定時刻の通知バナーおよびOSデスクトップ・モバイル通知の送信に使用しています。'
         },
         {
-          title: '9. Web Storage API（localStorage / sessionStorage）',
+          title: '10. Web Storage API（localStorage / sessionStorage）',
           detail: '選択した収集地区・緯度経度・通知予約時刻・表示言語・文字サイズ・自動アップデート設定およびバージョン状態を端末ブラウザ内に保存するために使用しています。'
         },
         {
-          title: '10. Web App Manifest / Canvas API / Service Worker API（PWA対応）',
+          title: '11. Web App Manifest / Canvas API / Service Worker API（PWA対応）',
           detail: 'ホーム画面・デスクトップへのインストール対応（PWA）およびアプリアイコンの動的生成・キャッシュ制御に使用しています。'
         },
         {
-          title: '11. Tailwind CSS（UIスタイリングフレームワーク / MIT License）',
+          title: '12. Tailwind CSS（UIスタイリングフレームワーク / MIT License）',
           detail: '画面レイアウト・レスポンシブデザイン・文字サイズ切替のスタイリング構築に使用しています。'
         },
         {
-          title: '12. Google Fonts（Inter / Noto Sans JP / SIL Open Font License 1.1）',
+          title: '13. Google Fonts（Inter / Noto Sans JP / SIL Open Font License 1.1）',
           detail: '日本語・英語・韓国語・中国語の多言語表示および高い視認性を確保するWebフォントとして Google Fonts を使用しています。'
         }
       ];
@@ -3438,11 +3528,109 @@
       }
       const now = new Date();
       const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      triggerInAppAndOsNotification(
-        '明日は「可燃性ごみ」の収集日です',
-        '朝7:30までに可燃性ごみ指定袋へ入れてごみステーションへお出しください。',
-        timeStr
-      );
+      const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const cats = getCollectionCategoriesForDate(tomorrow, selectedDistrict || 'shiida_sea');
+      const distName = getDistrictDisplayName(selectedDistrict || 'shiida_sea');
+      if (cats.length > 0) {
+        triggerInAppAndOsNotification(
+          `明日は「${cats.join('・')}」の収集日です`,
+          `【${distName}】明日の収集区分は「${cats.join('・')}」です。朝7:30までにごみステーションへお出しください。`,
+          timeStr
+        );
+      } else {
+        triggerInAppAndOsNotification(
+          '明日は「可燃性ごみ」の収集日です（テスト通知）',
+          `【${distName}】朝7:30までに指定袋へ入れてごみステーションへお出しください。`,
+          timeStr
+        );
+      }
+    }
+
+    function getDistrictDisplayName(districtKey) {
+      const t = I18N[currentLang] || I18N.ja;
+      return (t.districts && t.districts[districtKey]) || '椎田地区（JR沿線・海側）';
+    }
+
+    function getNthWeekdayOfMonth(dateObj) {
+      return Math.floor((dateObj.getDate() - 1) / 7) + 1;
+    }
+
+    function getCollectionCategoriesForDate(targetDate, districtKey) {
+      const dist = districtKey || 'shiida_sea';
+      const month = targetDate.getMonth() + 1; // 1-12
+      const dayOfWeek = targetDate.getDay(); // 0:日, 1:月, 2:火, 3:水, 4:木, 5:金, 6:土
+      const nthWeek = getNthWeekdayOfMonth(targetDate);
+      const categories = [];
+
+      if (dist === 'shiida_sea') {
+        // 可燃性ごみ：毎週月・木
+        if (dayOfWeek === 1 || dayOfWeek === 4) {
+          categories.push('可燃性ごみ');
+        }
+        // 飲食料用の缶・びん：毎週月曜（旧版は第2・第4/第1・第3）
+        if (dayOfWeek === 1) {
+          if (isVersionFeatureUnlocked('5.2')) {
+            categories.push('飲食料用の缶', '飲食料用のびん');
+          } else {
+            if (nthWeek === 2 || nthWeek === 4) categories.push('飲食料用の缶');
+            if (nthWeek === 1 || nthWeek === 3) categories.push('飲食料用のびん');
+          }
+        }
+        // その他類：毎週木曜（旧版は第2・第4木曜）
+        if (dayOfWeek === 4) {
+          if (isVersionFeatureUnlocked('5.2') || nthWeek === 2 || nthWeek === 4) {
+            categories.push('その他類（不燃性ごみ）');
+          }
+        }
+        // 粗大ごみ：偶数月の第1・第3水曜日
+        if (dayOfWeek === 3 && month % 2 === 0 && (nthWeek === 1 || nthWeek === 3)) {
+          categories.push('粗大ごみ');
+        }
+      } else if (dist === 'shiida_mountain') {
+        // 可燃性ごみ：毎週火・金
+        if (dayOfWeek === 2 || dayOfWeek === 5) {
+          categories.push('可燃性ごみ');
+        }
+        // 飲食料用の缶：第2・第4火曜日
+        if (dayOfWeek === 2 && (nthWeek === 2 || nthWeek === 4)) {
+          categories.push('飲食料用の缶');
+        }
+        // 飲食料用のびん：第1・第3火曜日
+        if (dayOfWeek === 2 && (nthWeek === 1 || nthWeek === 3)) {
+          categories.push('飲食料用のびん');
+        }
+        // その他類：第2・第4金曜日
+        if (dayOfWeek === 5 && (nthWeek === 2 || nthWeek === 4)) {
+          categories.push('その他類（不燃性ごみ）');
+        }
+        // 粗大ごみ：1月を除く第1・第2・第4水曜日
+        if (dayOfWeek === 3 && month !== 1 && (nthWeek === 1 || nthWeek === 2 || nthWeek === 4)) {
+          categories.push('粗大ごみ');
+        }
+      } else if (dist === 'tsuiki') {
+        // 可燃性ごみ：毎週火・金
+        if (dayOfWeek === 2 || dayOfWeek === 5) {
+          categories.push('可燃性ごみ');
+        }
+        // 飲食料用の缶：第2・第4木曜日
+        if (dayOfWeek === 4 && (nthWeek === 2 || nthWeek === 4)) {
+          categories.push('飲食料用の缶');
+        }
+        // 飲食料用のびん：第1・第3木曜日
+        if (dayOfWeek === 4 && (nthWeek === 1 || nthWeek === 3)) {
+          categories.push('飲食料用のびん');
+        }
+        // その他類：第2・第4月曜日
+        if (dayOfWeek === 1 && (nthWeek === 2 || nthWeek === 4)) {
+          categories.push('その他類（不燃性ごみ）');
+        }
+        // 粗大ごみ：第4水曜日（偶数月：可燃性／奇数月：不燃性）
+        if (dayOfWeek === 3 && nthWeek === 4) {
+          categories.push(month % 2 === 0 ? '粗大ごみ（可燃性）' : '粗大ごみ（不燃性）');
+        }
+      }
+
+      return categories;
     }
 
     function checkScheduledNotificationsLoop() {
@@ -3451,17 +3639,35 @@
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
       const dateKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}-${hh}:${mm}`;
+      const activeDistrict = selectedDistrict || 'shiida_sea';
+      const distName = getDistrictDisplayName(activeDistrict);
 
       notificationReservations.forEach(r => {
         if (r.hour === hh && r.minute === mm) {
           const logKey = `${r.id}_${dateKey}`;
           if (!triggeredNotifLogs[logKey]) {
             triggeredNotifLogs[logKey] = true;
-            triggerInAppAndOsNotification(
-              'CHIKUJO ECO ごみ出しリマインダー',
-              '設定した通知時刻になりました。収集区分と指定袋を確認してお出しください。',
-              `${hh}:${mm}`
-            );
+            const isSameDay = r.dayType === 'same';
+            const targetDate = isSameDay
+              ? new Date(now.getFullYear(), now.getMonth(), now.getDate())
+              : new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+            const categories = getCollectionCategoriesForDate(targetDate, activeDistrict);
+            const dayPrefix = isSameDay ? '今日' : '明日';
+
+            if (categories.length > 0) {
+              const catText = categories.join('・');
+              triggerInAppAndOsNotification(
+                `${dayPrefix}は「${catText}」の収集日です`,
+                `【${distName}】${dayPrefix}は「${catText}」の日です。朝7:30までに指定袋・シールでお出しください。`,
+                `${hh}:${mm}`
+              );
+            } else {
+              triggerInAppAndOsNotification(
+                `${dayPrefix}は通常ごみの収集はありません`,
+                `【${distName}】${dayPrefix}の収集予定はありません（資源回収や拠点回収ボックスは利用可能です）。`,
+                `${hh}:${mm}`
+              );
+            }
           }
         }
       });
@@ -4209,8 +4415,10 @@
     }
 
     function initPwaAssetsAndServiceWorker() {
-      // GitHub Pages等で旧バージョンのBlob Service Workerキャッシュが残らないよう古いSW・キャッシュを自動クリーンアップ
-      clearOldServiceWorkersAndCaches();
+      // 自動アップデートがONのときのみ古いSW・キャッシュを自動クリーンアップし、OFFのときは手動アップデート時に実行する
+      if (autoUpdateEnabled) {
+        clearOldServiceWorkersAndCaches();
+      }
 
       try {
         const canvas = document.createElement('canvas');
