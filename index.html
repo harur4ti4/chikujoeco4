@@ -1200,6 +1200,15 @@
 
         <!-- Googleフォーム直接POST用（非表示iframe） -->
         <iframe name="googleFormSilentTarget" id="googleFormSilentTarget" class="hidden" title="Google Form Submit Target"></iframe>
+        <form
+          id="googleFormHiddenSubmitter"
+          action="https://docs.google.com/forms/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ/formResponse"
+          method="POST"
+          target="googleFormSilentTarget"
+          class="hidden"
+        >
+          <input type="hidden" name="entry.821759365" id="googleFormEntryInput" value="" />
+        </form>
       </div>
     </div>
   </div>
@@ -2436,6 +2445,7 @@
     function openSettingsModal() {
       const modal = document.getElementById('settingsModal');
       if (modal) modal.classList.remove('hidden');
+      document.querySelectorAll('#geminiFloatingBtn').forEach(btn => btn.classList.add('hidden'));
       initChikujoLeafletMap();
       setTimeout(() => {
         if (chikujoMap) {
@@ -2449,6 +2459,7 @@
     function closeSettingsModal() {
       const modal = document.getElementById('settingsModal');
       if (modal) modal.classList.add('hidden');
+      document.querySelectorAll('#geminiFloatingBtn').forEach(btn => btn.classList.remove('hidden'));
       closeSettingsSidebarMobile();
     }
 
@@ -3557,16 +3568,44 @@
         }
         return;
       }
+
+      const formActionUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ/formResponse';
+      const entryKey = 'entry.821759365';
+
+      // 1. 非表示フォーム＆iframe経由でGoogleフォームへ直接POST送信
+      try {
+        const hiddenForm = document.getElementById('googleFormHiddenSubmitter');
+        const hiddenInput = document.getElementById('googleFormEntryInput');
+        if (hiddenForm && hiddenInput) {
+          hiddenInput.value = val;
+          hiddenForm.submit();
+        }
+      } catch (e) {}
+
+      // 2. サンドボックス環境等でも確実に到達するよう fetch (no-cors) でも送信
+      try {
+        const formData = new URLSearchParams();
+        formData.append(entryKey, val);
+        fetch(formActionUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+          },
+          body: formData.toString()
+        }).catch(() => {});
+      } catch (e) {}
+
       contactResponseCount += 1;
       try {
         localStorage.setItem(STORAGE_KEYS.CONTACT_RESPONSE_COUNT, String(contactResponseCount));
       } catch (e) {}
       textarea.value = '';
       if (statusText) {
-        statusText.textContent = '送信が完了しました。貴重なご意見ありがとうございます！';
+        statusText.textContent = 'Googleフォームへ送信が完了しました。貴重なご意見ありがとうございます！';
         statusText.className = 'text-xs sm:text-sm font-bold text-emerald-700';
       }
-      showToast('お問い合わせを送信しました');
+      showToast('Googleフォームへ送信しました');
     }
 
     // =========================================================
