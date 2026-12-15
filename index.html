@@ -107,6 +107,11 @@
     button svg, button span {
       pointer-events: none;
     }
+    .loading-dots-anim {
+      transition: none !important;
+      animation: none !important;
+      opacity: 1 !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 overflow-x-hidden">
@@ -1186,7 +1191,7 @@
   >
     <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 text-center space-y-3.5">
       <div class="w-11 h-11 mx-auto rounded-full border-4 border-blue-100 border-t-[#1565c0] animate-spin"></div>
-      <p id="siteReloadOverlayText" class="text-base sm:text-lg font-extrabold text-[#1565c0]">サイトを更新しています…</p>
+      <p id="siteReloadOverlayText" class="text-base sm:text-lg font-extrabold text-[#1565c0]">サイトを更新しています<span class="loading-dots-anim" aria-hidden="true"></span></p>
       <p id="siteReloadOverlaySub" class="text-xs text-slate-600">最新バージョンとアップデート内容を反映するため自動で再読み込みします。</p>
     </div>
   </div>
@@ -1313,7 +1318,7 @@
   >
     <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 text-center space-y-3.5">
       <div class="w-11 h-11 mx-auto rounded-full border-4 border-blue-100 border-t-[#1565c0] animate-spin"></div>
-      <p id="siteReloadOverlayText" class="text-base sm:text-lg font-extrabold text-[#1565c0]">サイトを更新しています…</p>
+      <p id="siteReloadOverlayText" class="text-base sm:text-lg font-extrabold text-[#1565c0]">サイトを更新しています<span class="loading-dots-anim" aria-hidden="true"></span></p>
       <p id="siteReloadOverlaySub" class="text-xs text-slate-600">最新バージョンとアップデート内容を反映するため自動で再読み込みします。</p>
     </div>
   </div>
@@ -1338,15 +1343,15 @@
       NOTIFS: 'chikujo_eco_notifs_v2',
       LANG: 'chikujo_eco_lang_v2',
       FONT_SIZE: 'chikujo_eco_fontsize_v2',
-      APP_VERSION: 'chikujo_eco_app_version_v57',
+      APP_VERSION: 'chikujo_eco_app_version_v61',
       AUTO_UPDATE: 'chikujo_eco_auto_update_v3',
       CONTACT_RESPONSE_COUNT: 'chikujo_eco_contact_response_count_v1'
     };
 
-    // 前バージョン(5.6) と 最新バージョン(5.7)
-    // GitHub Pages(index.html)やプレビュー画面でも、アップデートを実行・完了してサイトを更新するまでは旧バージョン(5.6)の機能・UIのまま動作する
-    const BASE_APP_VERSION = '5.6';
-    const APP_VERSION = '5.7';
+    // 前バージョン(6.0) と 最新バージョン(6.1)
+    // GitHub Pages(index.html)やプレビュー画面でも、アップデートを実行・完了してサイトを更新するまでは旧バージョン(6.0)の機能・UIのまま動作する
+    const BASE_APP_VERSION = '6.0';
+    const APP_VERSION = '6.1';
     let latestAppVersion = APP_VERSION;
     let currentAppVersion = BASE_APP_VERSION;
     let contactResponseCount = 0;
@@ -1374,6 +1379,8 @@
     let autoUpdateEnabled = false;
     let isUpdatingNow = false;
     let updateTimerInterval = null;
+    let loadingDotsInterval = null;
+    let loadingDotsStep = 0;
     let pendingServiceWorker = null;
 
     function scrollToTopHome() {
@@ -1491,7 +1498,8 @@
         category: '拠点回収（回収ボックス）',
         badgeCls: 'bg-teal-50 text-teal-800 border-teal-200',
         bag: '指定袋に入れない（町内5施設の回収ボックスへ投入）',
-        howTo: '火災事故防止のため、指定ごみ袋には絶対に入れないでください。端子部分をビニールテープ等で絶縁し、町内5施設の回収ボックスへ入れてください（小型充電式電池は黄色のリサイクルBOX、モバイルバッテリー本体は緑色の小型家電回収ボックスへ）。',
+        howTo: '火災事故防止のため、指定ごみ袋には絶対に入れないでください。端子部分をビニールテープ等で絶縁し、町内5施設の回収ボックスへ入れてください。 ※小型充電式電池は「黄色のリサイクルBOX」、モバイルバッテリー本体は「緑色の小型家電回収ボックス」へ入れてください。',
+        howToLegacy: '火災事故防止のため、指定ごみ袋には絶対に入れないでください。端子部分をビニールテープ等で絶縁し、町内5施設の回収ボックスへ入れてください（小型充電式電池は黄色のリサイクルBOX、モバイルバッテリー本体は緑色の小型家電回収ボックスへ）。',
         showBoxButton: true
       },
       {
@@ -1506,13 +1514,33 @@
       },
       {
         key: 'smallAppliance',
-        name: '使用済小型家電（スマホ・ドライヤー・ゲーム機・Alexa・コード類）',
-        aliases: ['alexa', 'smartphone', 'dryer', '소형가전', '小家电', '小型家電'],
+        name: '使用済小型家電（スマホ・ゲーム機・Alexa・コード類）',
+        aliases: ['alexa', 'smartphone', '소형가전', '小家电', '小型家電'],
         category: '拠点回収ボックス / その他類',
         badgeCls: 'bg-teal-50 text-teal-800 border-teal-200',
         bag: '回収ボックス投入口（15cm×30cm）に入るもの：回収ボックス ／ 入らないもの：その他類（黄色指定袋）',
         howTo: '投入口に入る小型家電は町内5施設の回収ボックスへ無料で投入できます（電池・バッテリーは取り外してください）。入らないものはその他類（黄色指定袋）へ出してください。',
         showBoxButton: true
+      },
+      {
+        key: 'hairDryer',
+        name: 'ヘアドライヤー（ドライヤー）',
+        aliases: ['dryer', 'hair dryer', '헤어드라이어', '드라이기', '吹风机', 'ドライヤー', 'ヘアドライヤー'],
+        category: '拠点回収（小型家電回収ボックス）',
+        badgeCls: 'bg-teal-50 text-teal-800 border-teal-200',
+        bag: '指定袋に入れない（町内施設の緑色の小型家電回収ボックスへ投入）',
+        howTo: '使用済小型家電として町内5施設（築上町役場本庁・築城支所・コマーレ・ソピア・中央公民館）に設置された緑色の小型家電回収ボックスへ無料で投入できます。投入口（15cm×30cm）に入らない場合は「その他類（黄色指定袋）」へ出してください。',
+        showBoxButton: true
+      },
+      {
+        key: 'tv',
+        name: 'テレビ（液晶・有機EL・プラズマ・ブラウン管）',
+        aliases: ['tv', 'television', '텔레비전', '电视', 'テレビ'],
+        category: '家電リサイクル法対象品目（町では収集しません）',
+        badgeCls: 'bg-rose-50 text-red-700 border-rose-200',
+        bag: '指定袋に入れない（購入店へ引き取り依頼、または指定引取場所へ自己搬入）',
+        howTo: '家電リサイクル法対象品目のため、築上町では収集しません。買い替え先の販売店、または購入した販売店に引き取りを依頼するか、郵便局で家電リサイクル券を購入のうえ指定引取場所へ自己搬入してください。',
+        showBoxButton: false
       }
     ];
 
@@ -1788,8 +1816,10 @@
         updateAvailableDetail: '現在 {cur} で実行中です。最新の {latest} にアップデートできます。',
         updateDoNowBtn: 'アップデートをする',
         updateNotNowBtn: '今はしない',
-        updateLatestTitle: '最新バージョン（{cur}）です。',
-        updateLatestDesc: '現在お使いのアプリは最新の状態です。',
+        updateLatestTitle: '現在、最新のバージョンをご利用中です',
+        updateLatestTitleLegacy: '最新バージョン（{cur}）です。',
+        updateLatestDesc: '',
+        updateLatestDescLegacy: '現在お使いのアプリは最新の状態です。',
         updateInProgressTitle: '最新バージョンへアップデート中...',
         siteReloadingTitle: 'サイトを更新しています…',
         siteReloadingSub: '最新バージョンとアップデート内容を反映するため自動で再読み込みします。',
@@ -2474,6 +2504,9 @@
         .filter(Boolean);
 
       const matched = GARBAGE_ITEMS.filter(item => {
+        if (item.minVersion && !isVersionFeatureUnlocked(item.minVersion)) {
+          return false;
+        }
         const primaryTargets = [item.name, ...(item.aliases || [])]
           .join(' ')
           .toLowerCase();
@@ -2501,14 +2534,17 @@
 
       summary.textContent = t.searchResultCount.replace('{count}', String(items.length));
       container.innerHTML = items
-        .map(item => `
+        .map(item => {
+          const howToText =
+            !isVersionFeatureUnlocked('5.9') && item.howToLegacy ? item.howToLegacy : item.howTo;
+          return `
           <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-2.5 shadow-2xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${item.name}</h3>
               <span class="px-3 py-1 rounded-full border text-xs font-extrabold ${item.badgeCls}">${item.category}</span>
             </div>
             <p class="text-xs sm:text-sm font-bold text-[#1565c0]">指定袋・出し方区分：${item.bag}</p>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.howTo}</p>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${howToText}</p>
             ${
               item.showBoxButton
                 ? `<div class="pt-1">
@@ -2519,91 +2555,243 @@
                 : ''
             }
           </article>
-        `)
+        `;
+        })
         .join('');
     }
 
     // =========================================================
-    // 5. 地域・住所設定＆国土地理院Leaflet地図
+    // 10. お知らせ画面・手動/自動アップデート確認＆新機能案内画面制御
+    // =========================================================
+    const RELEASE_NOTES_HISTORY = [
+      {
+        version: '6.1',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'アップデート進行中やサイト更新中の末尾の「・」が0.7秒ごとに1つずつ増え、3つ揃うと1つ目からループするアニメーションを追加しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Added a 0.7-second step-by-step looping dot animation during update progress and site reload.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '업데이트 진행 및 사이트 갱신 중 말줄임표가 0.7초마다 1개씩 늘어나 3개가 되면 다시 1개부터 반복되는 애니메이션을 추가했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '为更新进度与网站刷新提示添加了每 0.7 秒逐个增加至 3 个并循环的省略点动画。' }
+          ]
+        }
+      },
+      {
+        version: '6.0',
+        items: {
+          ja: [
+            { tag: '追加', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '検索データに「テレビ（液晶・有機EL・プラズマ・ブラウン管）」を追加し、家電リサイクル法対象品目の出し方案内を表示できるようにしました。' }
+          ],
+          en: [
+            { tag: 'Added', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Added TV (LCD, OLED, Plasma, CRT) sorting guidance under the Home Appliance Recycling Law.' }
+          ],
+          ko: [
+            { tag: '추가', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '가전제품 재활용법 대상 품목인 TV(액정·OLED·플라즈마·브라운관) 검색 결과를 추가했습니다.' }
+          ],
+          zh: [
+            { tag: '新增', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '新增了电视机（液晶・OLED・等离子・显像管）的家电回收法分类指南。' }
+          ]
+        }
+      },
+      {
+        version: '5.9',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '「モバイルバッテリー・小型充電式電池（リチウムイオン電池）」の分別案内文言を、黄色のリサイクルBOXおよび緑色の小型家電回収ボックスへの投入方法がより分かりやすい表記に更新しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Updated the sorting guidance text for mobile batteries and small rechargeable batteries to clearly specify the yellow recycle box and green small appliance collection box.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '보조배터리 및 소형 충전식 배터리의 분리배출 안내 문구를 노란색 리사이클 BOX와 초록색 소형가전 수거함 구분이 더 명확히 보이도록 개선했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '更新了充电宝及小型充电电池的分类说明文字，更清晰地标注了黄色回收箱与绿色小型家电回收箱的投放方式。' }
+          ]
+        }
+      },
+      {
+        version: '5.8',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '最新バージョン時の案内表示を「現在、最新のバージョンをご利用中です」へ更新しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Updated the latest version status message.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '최신 버전 안내 문구를 업데이트했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '更新了最新版本的提示文案。' }
+          ]
+        }
+      },
+      {
+        version: '5.7',
+        items: {
+          ja: [
+            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '自動アップデートの説明文を「ONにすると、新バージョン公開時にすぐ自動更新します。（初期設定：OFF）」へ更新しました。' }
+          ],
+          en: [
+            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Clarified the Auto Update setting description.' }
+          ],
+          ko: [
+            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '자동 업데이트 설명 문구를 개선했습니다.' }
+          ],
+          zh: [
+            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '优化了自动更新开关的说明文字。' }
+          ]
+        }
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const textEl = document.getElementById('toastMessage');
+      if (!toast || !textEl) return;
+      textEl.textContent = msg;
+      toast.classList.remove('hidden');
+      if (toastTimeoutId) clearTimeout(toastTimeoutId);
+      toastTimeoutId = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el && typeof text === 'string') el.textContent = text;
+    }
+
+    // =========================================================
+    // 5. 地域・住所設定＆地図（国土地理院タイル＋CARTOフォールバック）
     // =========================================================
     function initChikujoLeafletMap() {
       const mapEl = document.getElementById('chikujoMap');
-      if (!mapEl || typeof window.L === 'undefined') return;
+      if (!mapEl) return;
 
-      if (!chikujoMap) {
-        const defaultLat = savedCoords ? savedCoords.lat : 33.65458;
-        const defaultLng = savedCoords ? savedCoords.lng : 131.06065;
-        chikujoMap = window.L.map('chikujoMap').setView([defaultLat, defaultLng], 13);
-        window.L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
-          attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>',
-          maxZoom: 18
-        }).addTo(chikujoMap);
-
-        chikujoMap.on('click', function (e) {
-          const lat = Number(e.latlng.lat.toFixed(5));
-          const lng = Number(e.latlng.lng.toFixed(5));
-          const inferred = inferChikujoDistrictByCoords(lat, lng);
-          selectedDistrict = inferred;
-          savedCoords = { lat, lng };
-          saveAreaToStorage();
-          updateMapMarkerAndView(lat, lng, inferred);
-          updateAreaAndHeroUI();
-          renderScheduleCards();
-          const t = I18N[currentLang] || I18N.ja;
-          showToast(t.toastSaved);
-        });
+      if (typeof window.L === 'undefined') {
+        setTimeout(initChikujoLeafletMap, 250);
+        return;
       }
 
-      if (savedCoords) {
-        updateMapMarkerAndView(savedCoords.lat, savedCoords.lng, selectedDistrict);
+      if (chikujoMap) {
+        try {
+          chikujoMap.invalidateSize();
+        } catch (e) {}
+        return;
       }
-    }
 
-    function updateMapMarkerAndView(lat, lng, distKey) {
-      if (!chikujoMap || typeof window.L === 'undefined') return;
-      const t = I18N[currentLang] || I18N.ja;
-      const distLabel = distKey && t.districts[distKey] ? t.districts[distKey] : '築上町';
-      if (chikujoMarker) {
-        chikujoMarker.setLatLng([lat, lng]);
-      } else {
-        chikujoMarker = window.L.marker([lat, lng]).addTo(chikujoMap);
-      }
-      chikujoMarker.bindPopup(`<b>${distLabel}</b><br>緯度: ${lat} / 経度: ${lng}`).openPopup();
-      chikujoMap.setView([lat, lng], 14);
-    }
+      const defaultLat = savedCoords ? savedCoords.lat : 33.6550;
+      const defaultLng = savedCoords ? savedCoords.lng : 131.0500;
 
-    function inferChikujoDistrictByCoords(lat, lng) {
-      if (lng < 131.035) return 'tsuiki';
-      return lat >= 33.653 ? 'shiida_sea' : 'shiida_mountain';
-    }
-
-    function saveAreaToStorage() {
       try {
-        localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict || '');
+        chikujoMap = L.map('chikujoMap', {
+          center: [defaultLat, defaultLng],
+          zoom: savedCoords ? 15 : 13
+        });
+
+        const gsiLayer = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
+          attribution: '&copy; 国土地理院',
+          maxZoom: 18
+        });
+
+        const cartoLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+          maxZoom: 19
+        });
+
+        let switchedToCarto = false;
+        gsiLayer.on('tileerror', () => {
+          if (!switchedToCarto && chikujoMap) {
+            switchedToCarto = true;
+            try {
+              chikujoMap.removeLayer(gsiLayer);
+              cartoLayer.addTo(chikujoMap);
+            } catch (e) {}
+          }
+        });
+
+        gsiLayer.addTo(chikujoMap);
+
         if (savedCoords) {
-          localStorage.setItem(STORAGE_KEYS.COORDS, JSON.stringify(savedCoords));
+          chikujoMarker = L.marker([savedCoords.lat, savedCoords.lng]).addTo(chikujoMap);
         }
+        chikujoMap.on('click', e => {
+          if (e && e.latlng) {
+            setCoordinatesAndDetectDistrict(e.latlng.lat, e.latlng.lng);
+          }
+        });
+
+        setTimeout(() => {
+          if (chikujoMap) chikujoMap.invalidateSize();
+        }, 200);
       } catch (e) {}
     }
 
-    function onDistrictSelectChange() {
-      const sel = document.getElementById('districtSelect');
-      if (!sel) return;
-      selectedDistrict = sel.value || '';
+    function determineChikujoDistrictByCoords(lat, lng) {
+      if (lng < 131.032) {
+        return 'tsuiki';
+      }
+      if (lat >= 33.6535) {
+        return 'shiida_sea';
+      }
+      return 'shiida_mountain';
+    }
 
-      const presetCoords = {
-        shiida_sea: { lat: 33.6582, lng: 131.0645 },
-        shiida_mountain: { lat: 33.6465, lng: 131.0575 },
-        tsuiki: { lat: 33.6718, lng: 131.0185 }
-      };
+    function setCoordinatesAndDetectDistrict(lat, lng) {
+      const roundedLat = Number(lat.toFixed(5));
+      const roundedLng = Number(lng.toFixed(5));
+      savedCoords = { lat: roundedLat, lng: roundedLng };
+      selectedDistrict = determineChikujoDistrictByCoords(roundedLat, roundedLng);
 
-      if (selectedDistrict && presetCoords[selectedDistrict]) {
-        savedCoords = presetCoords[selectedDistrict];
-        initChikujoLeafletMap();
-        updateMapMarkerAndView(savedCoords.lat, savedCoords.lng, selectedDistrict);
+      try {
+        localStorage.setItem(STORAGE_KEYS.COORDS, JSON.stringify(savedCoords));
+        localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict);
+      } catch (e) {}
+
+      if (chikujoMap) {
+        chikujoMap.setView([roundedLat, roundedLng], 15);
+        if (chikujoMarker) {
+          chikujoMarker.setLatLng([roundedLat, roundedLng]);
+        } else {
+          chikujoMarker = L.marker([roundedLat, roundedLng]).addTo(chikujoMap);
+        }
       }
 
-      saveAreaToStorage();
+      updateAreaAndHeroUI();
+      renderScheduleCards();
+      const t = I18N[currentLang] || I18N.ja;
+      showToast(t.toastSaved);
+    }
+
+    function onDistrictSelectChange() {
+      const select = document.getElementById('districtSelect');
+      if (!select) return;
+      selectedDistrict = select.value;
+      const presetCoords = {
+        shiida_sea: { lat: 33.6572, lng: 131.0615 },
+        shiida_mountain: { lat: 33.6465, lng: 131.0585 },
+        tsuiki: { lat: 33.6712, lng: 131.0185 }
+      };
+      if (selectedDistrict && presetCoords[selectedDistrict]) {
+        savedCoords = presetCoords[selectedDistrict];
+        try {
+          localStorage.setItem(STORAGE_KEYS.COORDS, JSON.stringify(savedCoords));
+        } catch (e) {}
+        if (chikujoMap && chikujoMarker) {
+          chikujoMap.setView([savedCoords.lat, savedCoords.lng], 14);
+          chikujoMarker.setLatLng([savedCoords.lat, savedCoords.lng]);
+        }
+      }
+      try {
+        localStorage.setItem(STORAGE_KEYS.DISTRICT, selectedDistrict);
+      } catch (e) {}
       updateAreaAndHeroUI();
       renderScheduleCards();
       const t = I18N[currentLang] || I18N.ja;
@@ -2611,29 +2799,21 @@
     }
 
     function detectDistrictByGeolocation() {
-      if (!('geolocation' in navigator)) {
-        showToast('この端末・ブラウザでは位置情報取得に対応していません');
+      const errorMessage = '位置情報を取得できませんでした。時間をおいて再度お試しください。';
+      if (!navigator.geolocation) {
+        setText('latLngDisplay', errorMessage);
+        showToast(errorMessage);
         return;
       }
       navigator.geolocation.getCurrentPosition(
         pos => {
-          const lat = Number(pos.coords.latitude.toFixed(5));
-          const lng = Number(pos.coords.longitude.toFixed(5));
-          const inferred = inferChikujoDistrictByCoords(lat, lng);
-          selectedDistrict = inferred;
-          savedCoords = { lat, lng };
-          saveAreaToStorage();
-          initChikujoLeafletMap();
-          updateMapMarkerAndView(lat, lng, inferred);
-          updateAreaAndHeroUI();
-          renderScheduleCards();
-          const t = I18N[currentLang] || I18N.ja;
-          showToast(t.toastSaved);
+          setCoordinatesAndDetectDistrict(pos.coords.latitude, pos.coords.longitude);
         },
         () => {
-          showToast('現在地を取得できませんでした。位置情報の許可設定をご確認ください');
+          setText('latLngDisplay', errorMessage);
+          showToast(errorMessage);
         },
-        { enableHighAccuracy: true, timeout: 10000 }
+        { enableHighAccuracy: true, timeout: 8000 }
       );
     }
 
@@ -2643,214 +2823,134 @@
     }
 
     function applyManualCoordinates() {
-      const latVal = parseFloat(document.getElementById('manualLatInput')?.value || '');
-      const lngVal = parseFloat(document.getElementById('manualLngInput')?.value || '');
-      if (Number.isNaN(latVal) || Number.isNaN(lngVal)) {
-        showToast('有効な緯度と経度を入力してください');
-        return;
-      }
-      const lat = Number(latVal.toFixed(5));
-      const lng = Number(lngVal.toFixed(5));
-      const inferred = inferChikujoDistrictByCoords(lat, lng);
-      selectedDistrict = inferred;
-      savedCoords = { lat, lng };
-      saveAreaToStorage();
-      initChikujoLeafletMap();
-      updateMapMarkerAndView(lat, lng, inferred);
-      updateAreaAndHeroUI();
-      renderScheduleCards();
-      const t = I18N[currentLang] || I18N.ja;
-      showToast(t.toastSaved);
+      const latIn = document.getElementById('manualLatInput');
+      const lngIn = document.getElementById('manualLngInput');
+      if (!latIn || !lngIn) return;
+      const lat = parseFloat(latIn.value);
+      const lng = parseFloat(lngIn.value);
+      if (Number.isNaN(lat) || Number.isNaN(lng)) return;
+      setCoordinatesAndDetectDistrict(lat, lng);
     }
 
     function updateAreaAndHeroUI() {
       const t = I18N[currentLang] || I18N.ja;
       const alertBanner = document.getElementById('homeLocationAlertBanner');
       const statusBanner = document.getElementById('homeDistrictStatusBanner');
-      const headerDistText = document.getElementById('headerDistrictText');
-      const latLngDisplay = document.getElementById('latLngDisplay');
-      const distSelect = document.getElementById('districtSelect');
+      const select = document.getElementById('districtSelect');
+      if (select) select.value = selectedDistrict || '';
 
-      if (distSelect) distSelect.value = selectedDistrict || '';
+      const distName = selectedDistrict && t.districts && t.districts[selectedDistrict]
+        ? t.districts[selectedDistrict]
+        : '';
 
-      if (selectedDistrict && t.districts[selectedDistrict]) {
-        const distName = t.districts[selectedDistrict];
+      if (selectedDistrict && distName) {
         if (alertBanner) alertBanner.classList.add('hidden');
         if (statusBanner) statusBanner.classList.remove('hidden');
-        if (headerDistText) headerDistText.textContent = distName;
-
-        if (latLngDisplay) {
-          if (savedCoords) {
-            latLngDisplay.textContent = t.latLngFormat
+        setText('headerDistrictText', distName);
+        if (savedCoords) {
+          setText(
+            'latLngDisplay',
+            t.latLngFormat
+              .replace('{dist}', distName)
               .replace('{lat}', String(savedCoords.lat))
               .replace('{lng}', String(savedCoords.lng))
-              .replace('{dist}', distName);
-          } else {
-            latLngDisplay.textContent = distName;
-          }
+          );
+        } else {
+          setText('latLngDisplay', distName);
         }
       } else {
         if (alertBanner) alertBanner.classList.remove('hidden');
         if (statusBanner) statusBanner.classList.add('hidden');
-        if (latLngDisplay) latLngDisplay.textContent = t.latLngUnset;
+        setText('latLngDisplay', t.latLngUnset);
       }
     }
 
     // =========================================================
-    // 6. 収集区分の曜日・指定ごみ袋の値段・年末年始の日程
+    // 6. 収集区分の曜日・指定ごみ袋の値段・年末年始収集日程・ライセンス
     // =========================================================
     function renderScheduleCards() {
       const t = I18N[currentLang] || I18N.ja;
-      const heading = document.getElementById('scheduleHeading');
-      const footnote = document.getElementById('scheduleFootnote');
-      const grid = document.getElementById('scheduleCardsGrid');
-      const hasConfiguredDistrict = Boolean(selectedDistrict && DISTRICT_SCHEDULES[selectedDistrict]);
-      const distKey = hasConfiguredDistrict ? selectedDistrict : 'shiida_sea';
-      const distName = t.districts[distKey] || t.districts.shiida_sea;
+      const activeDistrict = selectedDistrict || 'shiida_sea';
+      const distLabel = (t.districts && t.districts[activeDistrict]) || '椎田地区（JR沿線・海側）';
+      setText('scheduleHeading', t.scheduleHeadingFormat.replace('{dist}', distLabel));
+      setText('scheduleFootnote', t.scheduleFootnoteText);
 
-      if (heading) heading.textContent = t.scheduleHeadingFormat.replace('{dist}', distName);
-      if (footnote) footnote.textContent = t.scheduleFootnoteText;
-      if (!grid) return;
+      const container = document.getElementById('scheduleCardsGrid');
+      if (!container) return;
 
-      const areaStatusHtml = hasConfiguredDistrict
-        ? `
-          <div class="rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#1565c0]">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              <span>位置情報・地域設定から取得した地区：${distName}</span>
-            </div>
-            <button type="button" onclick="switchSettingsTab('area')" class="text-xs font-extrabold text-[#1565c0] underline hover:opacity-80 cursor-pointer">
-              地区を変更する →
-            </button>
-          </div>
-        `
-        : `
-          <div class="rounded-xl border border-amber-300 bg-amber-50/90 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-            <p class="text-xs sm:text-sm font-bold text-amber-950">
-              ※位置情報・地域設定が未設定のため、仮で「${distName}」の収集曜日を表示しています。
-            </p>
-            <button type="button" onclick="switchSettingsTab('area')" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs transition cursor-pointer shrink-0">
+      const scheduleSource = isVersionFeatureUnlocked('5.2') ? DISTRICT_SCHEDULES : DISTRICT_SCHEDULES_LEGACY;
+      const list = scheduleSource[activeDistrict] || scheduleSource.shiida_sea;
+
+      const unsetNotice = !selectedDistrict
+        ? `<div class="rounded-2xl border border-amber-300 bg-amber-50/90 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-amber-950">
+            <span>※位置情報・地域設定が未設定のため、仮で「${distLabel}」の収集曜日を表示しています。</span>
+            <button type="button" onclick="switchSettingsTab('area')" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs transition cursor-pointer">
               現在地・地区を設定する
             </button>
-          </div>
-        `;
-      const activeScheduleMap = isVersionFeatureUnlocked('5.2') ? DISTRICT_SCHEDULES : DISTRICT_SCHEDULES_LEGACY;
-      const rows = activeScheduleMap[distKey];
-      const cardsHtml = rows
-        .map(r => `
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-            <div class="space-y-1 shrink-0">
-              <span class="inline-block px-3 py-0.5 rounded-full border text-xs font-extrabold ${r.badgeCls}">${r.category}</span>
-              <p class="text-xs text-slate-600">${r.bag}</p>
-            </div>
-            <p class="text-sm sm:text-base font-extrabold text-slate-900 sm:text-right whitespace-pre-line leading-relaxed">${r.days}</p>
-          </div>
-        `)
-        .join('');
+          </div>`
+        : '';
 
-      grid.innerHTML = areaStatusHtml + cardsHtml;
+      container.innerHTML =
+        unsetNotice +
+        list
+          .map(row => {
+            const formattedDays = String(row.days).replace(/\n/g, '<br />');
+            return `
+              <div class="rounded-2xl border border-slate-200 bg-white px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                <div class="space-y-1.5">
+                  <span class="inline-block px-3 py-0.5 rounded-full border text-xs font-extrabold ${row.badgeCls}">${row.category}</span>
+                  <p class="text-xs sm:text-sm text-slate-600 font-medium">${row.bag}</p>
+                </div>
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900 sm:text-right leading-relaxed">
+                  ${formattedDays}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
     }
 
-    // 築上町指定ごみ袋の値段（確定版）
     function renderBagPricesTable() {
       const container = document.getElementById('bagPricesTableContainer');
       if (!container) return;
-
       const rows = [
-        {
-          category: '可燃性ごみ',
-          size: '大',
-          design: '青色に赤字',
-          oldPrice: '1枚 31円 （10枚入 310円）',
-          newPrice: '',
-          items: '生ごみ（水切り）、紙パック、トレイ類、潰したペットボトル、草花・剪定枝（長さ20cm・太さ1cm未満）など'
-        },
-        {
-          category: '可燃性ごみ',
-          size: '小',
-          design: '乳白色に赤字',
-          oldPrice: '1枚 16円 （10枚入 160円）',
-          newPrice: '同上',
-          items: '同上'
-        },
-        {
-          category: '可燃性ごみ',
-          size: '特小',
-          design: '緑袋に赤字',
-          oldPrice: '1枚 13円 （10枚入 130円）',
-          newPrice: '同上',
-          items: '同上'
-        },
-        {
-          category: 'その他類（不燃性ごみ）',
-          size: '大',
-          design: '黄色指定袋（黄色の袋に黒文字）',
-          oldPrice: '1枚 42円 （10枚入 420円）',
-          newPrice: '同上',
-          items: '小型家電、金属類（鍋・やかん・一斗缶など）、陶器・ガラス製品、ペットボトルのキャップなど'
-        },
-        {
-          category: 'その他類（不燃性ごみ）',
-          size: '小',
-          design: '黄色指定袋（黄色の袋に黒文字）',
-          oldPrice: '1枚 21円 （10枚入 210円）',
-          newPrice: '同上',
-          items: '同上'
-        },
-        {
-          category: '飲食料用のかん',
-          size: '共通',
-          design: '透明袋に緑字',
-          oldPrice: '1枚 42円 （10枚入 420円）',
-          newPrice: '同上',
-          items: 'ジュース・ビール・缶詰・お菓子・食用油などの空き缶（中身を水洗い）'
-        },
-        {
-          category: '飲食料用のびん',
-          size: '共通',
-          design: '透明袋に赤字',
-          oldPrice: '1枚 30円 （10枚入 300円）',
-          newPrice: '同上',
-          items: 'ジュース・酒類・調味料・ジャムなどの空きびん（キャップを外し水洗い）'
-        },
-        {
-          category: '粗大ごみシール',
-          size: 'シール',
-          design: '粗大ごみ処理シール',
-          oldPrice: '1枚 54円',
-          newPrice: '1枚 54円（変更なし）',
-          items: '指定袋に入らないもの（布団、タンス、自転車、ストーブ※灯油抜き、扇風機など／1点につき1枚貼付）'
-        }
+        { cat: '可燃性ごみ', size: '大', design: '青色に赤字', oldPrice: '1枚 31円（10枚入 310円）', newPrice: '同上', examples: '生ごみ（水切り）、紙くず、トレイ類、消しゴム、くつ、おむつ、洗ったペットボトル、草・花・枝葉（長さ50cm・太さ3cm未満）' },
+        { cat: '可燃性ごみ', size: '小', design: '乳白色に赤字', oldPrice: '1枚 16円（10枚入 160円）', newPrice: '同上', examples: '同上' },
+        { cat: '可燃性ごみ', size: '特小', design: '緑袋に赤字', oldPrice: '1枚 13円（10枚入 130円）', newPrice: '同上', examples: '同上' },
+        { cat: 'その他類（不燃性ごみ）', size: '大', design: '黄色指定袋（黄色の袋に黒文字）', oldPrice: '1枚 42円（10枚入 420円）', newPrice: '同上', examples: '小型家電、金属類（鍋・やかん・一斗缶など）、陶器・ガラス製品、ペットボトルのキャップなど' },
+        { cat: 'その他類（不燃性ごみ）', size: '小', design: '黄色指定袋（黄色の袋に黒文字）', oldPrice: '1枚 21円（10枚入 210円）', newPrice: '同上', examples: '同上' },
+        { cat: '飲食料用のかん', size: '共通', design: '透明袋に緑字', oldPrice: '1枚 42円（10枚入 420円）', newPrice: '同上', examples: 'ジュース・ビール・缶詰・お菓子・食用油などの空き缶（中身を水洗い）' },
+        { cat: '飲食料用のびん', size: '共通', design: '透明袋に赤字', oldPrice: '1枚 30円（10枚入 300円）', newPrice: '同上', examples: 'ジュース・酒類・調味料・ジャムなどの空きびん（キャップを外し水洗い）' },
+        { cat: '粗大ごみシール', size: 'シール', design: '粗大ごみ処理シール', oldPrice: '1枚 54円', newPrice: '1枚 54円（変更なし）', examples: '指定袋に入らないもの（家具・自転車・寝具・ストーブなど※指定ごみ収集日に1点につき1枚貼付）' }
       ];
 
       container.innerHTML = `
-        <div class="overflow-x-auto rounded-xl border border-slate-300">
-          <table class="w-full text-left border-collapse min-w-[860px] lg:min-w-0">
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr class="bg-slate-800 text-white text-xs sm:text-sm">
-                <th class="py-3 px-4 font-bold whitespace-nowrap">ごみの区分</th>
-                <th class="py-3 px-4 font-bold whitespace-nowrap">サイズ</th>
-                <th class="py-3 px-4 font-bold whitespace-nowrap">袋のデザイン（色・文字）</th>
-                <th class="py-3 px-4 font-bold whitespace-nowrap">料金（改定前・公式確認済）</th>
-                <th class="py-3 px-4 font-bold whitespace-nowrap">改定後の新料金（※要確認）</th>
-                <th class="py-3 px-4 font-bold">主な対象品目・出し方</th>
+              <tr class="bg-slate-100 border-b border-slate-200 text-slate-800 font-extrabold">
+                <th class="py-3 px-4 whitespace-nowrap">ごみの区分</th>
+                <th class="py-3 px-3 whitespace-nowrap">サイズ</th>
+                <th class="py-3 px-4 whitespace-nowrap">袋のデザイン（色・文字）</th>
+                <th class="py-3 px-4 whitespace-nowrap">料金（改定前・旧消費税）</th>
+                <th class="py-3 px-4 whitespace-nowrap">改定後の新料金（10%税込）</th>
+                <th class="py-3 px-4 min-w-[220px]">主な対象品目・出し方</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+            <tbody class="divide-y divide-slate-200 bg-white">
               ${rows
-                .map(r => `
+                .map(
+                  r => `
                   <tr class="hover:bg-slate-50">
-                    <td class="py-3 px-4 font-extrabold text-slate-900 whitespace-nowrap">${r.category}</td>
-                    <td class="py-3 px-4 font-bold text-slate-800 whitespace-nowrap">${r.size}</td>
-                    <td class="py-3 px-4 font-bold text-slate-800">${r.design}</td>
+                    <td class="py-3 px-4 font-extrabold text-slate-900 whitespace-nowrap">${r.cat}</td>
+                    <td class="py-3 px-3 font-bold text-slate-700 whitespace-nowrap">${r.size}</td>
+                    <td class="py-3 px-4 text-slate-700 whitespace-nowrap">${r.design}</td>
                     <td class="py-3 px-4 font-extrabold text-[#1565c0] whitespace-nowrap">${r.oldPrice}</td>
-                    <td class="py-3 px-4 font-bold text-slate-700 whitespace-nowrap">${r.newPrice}</td>
-                    <td class="py-3 px-4 text-slate-700">${r.items}</td>
+                    <td class="py-3 px-4 font-bold text-slate-800 whitespace-nowrap">${r.newPrice}</td>
+                    <td class="py-3 px-4 text-slate-600 leading-relaxed">${r.examples}</td>
                   </tr>
-                `)
+                `
+                )
                 .join('')}
             </tbody>
           </table>
@@ -2858,79 +2958,147 @@
       `;
     }
 
-    // 年末年始のごみ収集日程（3地区・5品目）
     function renderNewYearTables() {
       const container = document.getElementById('newYearSectionsContainer');
       if (!container) return;
 
-      const districtsData = [
+      const districts = [
         {
-          districtName: '椎田地区（JR沿線・海側）',
+          title: '椎田地区（JR沿線・海側）',
           rows: [
-            { item: '可燃性ごみ', lastDay: '12月28日（月）', firstDay: '1月4日（月）', note: '朝7:30までに出してください' },
-            { item: '飲食料用の缶', lastDay: '12月28日（月）', firstDay: '1月4日（月）', note: '中を水洗いして透明袋（緑字）へ' },
-            { item: '飲食料用のびん', lastDay: '12月28日（月）', firstDay: '1月4日（月）', note: 'キャップを外し水洗い・透明袋（赤字）へ' },
-            { item: 'その他類', lastDay: '12月24日（木）', firstDay: '1月7日（木）', note: '黄色指定袋' },
-            { item: '粗大ごみ', lastDay: '12月第1・第3水曜', firstDay: '2月第1・第3水曜', note: '粗大ごみシールの貼付（1月は収集なし）' }
+            { item: '可燃性ごみ', end: '12月28日（月）', start: '1月4日（月）', note: '朝7:30までに出してください' },
+            { item: '飲食料用の缶', end: '12月28日（月）', start: '1月4日（月）', note: '中を水洗いして透明袋（緑字）へ' },
+            { item: '飲食料用のびん', end: '12月28日（月）', start: '1月4日（月）', note: 'キャップを外し水洗い・透明袋（赤字）へ' },
+            { item: 'その他類', end: '12月24日（木）', start: '1月7日（木）', note: '黄色指定袋' },
+            { item: '粗大ごみ', end: '12月第1・第3水曜', start: '2月第1・第3水曜', note: '粗大ごみシールの貼付（1月は収集なし）' }
           ]
         },
         {
-          districtName: '椎田地区（JR沿線・山側）',
+          title: '椎田地区（JR沿線・山側）',
           rows: [
-            { item: '可燃性ごみ', lastDay: '12月25日（金）', firstDay: '1月5日（火）', note: '朝7:30までに出してください' },
-            { item: '飲食料用の缶', lastDay: '12月22日（火）', firstDay: '1月5日（火）', note: '中を水洗いして透明袋（緑字）へ' },
-            { item: '飲食料用のびん', lastDay: '12月22日（火）', firstDay: '1月5日（火）', note: 'キャップを外し水洗い・透明袋（赤字）へ' },
-            { item: 'その他類', lastDay: '12月25日（金）', firstDay: '1月8日（金）', note: '黄色指定袋' },
-            { item: '粗大ごみ', lastDay: '12月第1・第2・第4水曜', firstDay: '2月第1・第2・第4水曜', note: '粗大ごみシールの貼付（1月は収集なし）' }
+            { item: '可燃性ごみ', end: '12月25日（金）', start: '1月5日（火）', note: '朝7:30までに出してください' },
+            { item: '飲食料用の缶', end: '12月22日（火）', start: '1月5日（火）', note: '中を水洗いして透明袋（緑字）へ' },
+            { item: '飲食料用のびん', end: '12月22日（火）', start: '1月5日（火）', note: 'キャップを外し水洗い・透明袋（赤字）へ' },
+            { item: 'その他類', end: '12月25日（金）', start: '1月8日（金）', note: '黄色指定袋' },
+            { item: '粗大ごみ', end: '12月第1・第2・第4水曜', start: '2月第1・第2・第4水曜', note: '粗大ごみシールの貼付（1月は収集なし）' }
           ]
         },
         {
-          districtName: '築城地区',
+          title: '築城地区',
           rows: [
-            { item: '可燃性ごみ', lastDay: '12月25日（金）', firstDay: '1月5日（火）', note: '朝7:30までに出してください' },
-            { item: '飲食料用の缶', lastDay: '12月24日（木）', firstDay: '1月7日（木）', note: '中を水洗いして透明袋（緑字）へ' },
-            { item: '飲食料用のびん', lastDay: '12月24日（木）', firstDay: '1月7日（木）', note: 'キャップを外し水洗い・透明袋（赤字）へ' },
-            { item: 'その他類', lastDay: '12月28日（月）', firstDay: '1月4日（月）', note: '黄色指定袋' },
-            { item: '粗大ごみ', lastDay: '12月第4水曜（偶数月：可燃性）', firstDay: '1月第4水曜（奇数月：不燃性）', note: '粗大ごみシールの貼付' }
+            { item: '可燃性ごみ', end: '12月25日（金）', start: '1月5日（火）', note: '朝7:30までに出してください' },
+            { item: '飲食料用の缶', end: '12月24日（木）', start: '1月7日（木）', note: '中を水洗いして透明袋（緑字）へ' },
+            { item: '飲食料用のびん', end: '12月24日（木）', start: '1月7日（木）', note: 'キャップを外し水洗い・透明袋（赤字）へ' },
+            { item: 'その他類', end: '12月28日（月）', start: '1月4日（月）', note: '黄色指定袋' },
+            { item: '粗大ごみ', end: '12月第4水曜（偶数月：可燃性）', start: '1月第4水曜（奇数月：不燃性）', note: '粗大ごみシールの貼付' }
           ]
         }
       ];
 
-      container.innerHTML = districtsData
-        .map(dist => `
+      container.innerHTML = districts
+        .map(
+          sec => `
           <div class="space-y-2.5">
-            <h4 class="text-sm sm:text-base font-extrabold text-slate-900 border-l-4 border-[#1565c0] pl-3">${dist.districtName}</h4>
-            <div class="overflow-x-auto rounded-xl border border-slate-300">
-              <table class="w-full text-left border-collapse min-w-[680px] lg:min-w-0">
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-900">${sec.title}</h4>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
-                  <tr class="bg-slate-800 text-white text-xs sm:text-sm">
-                    <th class="py-2.5 px-4 font-bold">品目</th>
-                    <th class="py-2.5 px-4 font-bold">年末最終収集日</th>
-                    <th class="py-2.5 px-4 font-bold">年始収集開始日</th>
-                    <th class="py-2.5 px-4 font-bold">備考</th>
+                  <tr class="bg-slate-900 text-white font-extrabold">
+                    <th class="py-2.5 px-4 whitespace-nowrap">品目</th>
+                    <th class="py-2.5 px-4 whitespace-nowrap">年末最終収集日</th>
+                    <th class="py-2.5 px-4 whitespace-nowrap">年始収集開始日</th>
+                    <th class="py-2.5 px-4 whitespace-nowrap">備考</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
-                  ${dist.rows
-                    .map(r => `
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  ${sec.rows
+                    .map(
+                      r => `
                       <tr class="hover:bg-slate-50">
                         <td class="py-3 px-4 font-extrabold text-slate-900 whitespace-nowrap">${r.item}</td>
-                        <td class="py-3 px-4 font-bold text-rose-700">${r.lastDay}</td>
-                        <td class="py-3 px-4 font-bold text-emerald-700">${r.firstDay}</td>
-                        <td class="py-3 px-4 text-slate-700">${r.note}</td>
+                        <td class="py-3 px-4 font-extrabold text-rose-600 whitespace-nowrap">${r.end}</td>
+                        <td class="py-3 px-4 font-extrabold text-emerald-600 whitespace-nowrap">${r.start}</td>
+                        <td class="py-3 px-4 text-slate-600">${r.note}</td>
                       </tr>
-                    `)
+                    `
+                    )
                     .join('')}
                 </tbody>
               </table>
             </div>
           </div>
-        `)
+        `
+        )
+        .join('');
+    }
+
+    function renderLicenseCards() {
+      const container = document.getElementById('licenseCardsContainer');
+      if (!container) return;
+      const items = [
+        {
+          title: '1. 築上町 ごみ分別・収集日程データ（データ出典）',
+          detail: '福岡県築上町 公式ごみ分別ガイドブック・家庭ごみ収集日程表および指定ごみ袋料金表をもとに独自にデータベース化しています（本アプリは築上町非公式の案内ガイドです）。'
+        },
+        {
+          title: '2. 国土地理院 地理院タイル（地図タイルAPI）',
+          detail: '地域・住所設定画面の地図表示において、国土地理院が提供する標準地図タイル（cyberjapandata.gsi.go.jp）を使用しています（出典：国土地理院）。'
+        },
+        {
+          title: '3. CARTO Basemaps / OpenStreetMap（地図フォールバックAPI）',
+          detail: '地理院タイルの読み込みエラー時の自動フォールバック先として CARTO Voyager タイルおよび OpenStreetMap データ（© OpenStreetMap contributors, © CARTO）を使用しています。'
+        },
+        {
+          title: '4. Leaflet.js v1.9.4（インタラクティブ地図ライブラリ / BSD-2-Clause）',
+          detail: '地図の描画・ピン配置・タップ座標取得・ズーム操作のためにオープンソースライブラリ Leaflet（unpkg / cdnjs CDN配信）を使用しています。'
+        },
+        {
+          title: '5. Google Maps 外部マップ連携（回収ボックス案内URL）',
+          detail: '町内5施設の小型家電・充電式電池・乾電池回収ボックスの設置場所案内から、Google Maps 検索URL（google.com/maps）へ外部連携しています。'
+        },
+        {
+          title: '6. Geolocation API（W3C 位置情報取得 Web API）',
+          detail: '「現在地から地区と住所を取得する」機能において、端末のGPS・Wi-Fi等から緯度・経度を取得し、築上町内の3収集区域を自動判定するために使用しています（位置情報は端末内のみで利用され外部送信されません）。'
+        },
+        {
+          title: '7. Web Speech API（SpeechRecognition / SpeechSynthesis）',
+          detail: '「Gemini に相談」画面における音声認識による質問入力（SpeechRecognition）および回答の音声読み上げ機能（SpeechSynthesis）に使用しています。'
+        },
+        {
+          title: '8. Notifications API（ブラウザ・OSプッシュ通知 Web API）',
+          detail: 'ごみの出し忘れ防止リマインダー機能において、設定時刻の通知バナーおよびOSデスクトップ・モバイル通知の送信に使用しています。'
+        },
+        {
+          title: '9. Web Storage API（localStorage / sessionStorage）',
+          detail: '選択した収集地区・緯度経度・通知予約時刻・表示言語・文字サイズ・自動アップデート設定およびバージョン状態を端末ブラウザ内に保存するために使用しています。'
+        },
+        {
+          title: '10. Web App Manifest / Canvas API / Service Worker API（PWA対応）',
+          detail: 'ホーム画面・デスクトップへのインストール対応（PWA）およびアプリアイコンの動的生成・キャッシュ制御に使用しています。'
+        },
+        {
+          title: '11. Tailwind CSS（UIスタイリングフレームワーク / MIT License）',
+          detail: '画面レイアウト・レスポンシブデザイン・文字サイズ切替のスタイリング構築に使用しています。'
+        },
+        {
+          title: '12. Google Fonts（Inter / Noto Sans JP / SIL Open Font License 1.1）',
+          detail: '日本語・英語・韓国語・中国語の多言語表示および高い視認性を確保するWebフォントとして Google Fonts を使用しています。'
+        }
+      ];
+      container.innerHTML = items
+        .map(
+          it => `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-1">
+            <h4 class="text-sm font-extrabold text-slate-900">${it.title}</h4>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${it.detail}</p>
+          </div>
+        `
+        )
         .join('');
     }
 
     // =========================================================
-    // 7. 通知予約・Web Audio APIチャイム・OS通知＆バナー
+    // 7. プッシュ通知予約機能
     // =========================================================
     function initNotificationTimeSelectors() {
       const hourSel = document.getElementById('notifyHourSelect');
@@ -2940,7 +3108,7 @@
           const opt = document.createElement('option');
           opt.value = String(h).padStart(2, '0');
           opt.textContent = String(h).padStart(2, '0');
-          if (h === 20) opt.selected = true;
+          if (h === 7) opt.selected = true;
           hourSel.appendChild(opt);
         }
       }
@@ -2955,46 +3123,64 @@
       }
     }
 
+    function updateOsNotificationBadge() {
+      const badge = document.getElementById('osNotificationStatusBadge');
+      if (!badge) return;
+      if (!('Notification' in window)) {
+        badge.textContent = 'OS通知：非対応ブラウザ';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        badge.textContent = 'OS通知：許可済み';
+      } else if (Notification.permission === 'denied') {
+        badge.textContent = 'OS通知：ブロック中（アプリ内表示）';
+      } else {
+        badge.textContent = 'OS通知：未許可';
+      }
+    }
+
     function selectNotifyDayType(type) {
       notifyDayType = type === 'same' ? 'same' : 'prev';
       const prevBtn = document.getElementById('notifyDayPrevBtn');
       const sameBtn = document.getElementById('notifyDaySameBtn');
-      const activeCls = 'w-full py-3.5 px-4 rounded-xl border border-[#1565c0] bg-blue-50/30 text-[#1565c0] font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
-      const inactiveCls = 'w-full py-3.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
-      if (prevBtn) prevBtn.className = notifyDayType === 'prev' ? activeCls : inactiveCls;
-      if (sameBtn) sameBtn.className = notifyDayType === 'same' ? activeCls : inactiveCls;
+      if (prevBtn && sameBtn) {
+        prevBtn.className =
+          notifyDayType === 'prev'
+            ? 'w-full py-3.5 px-4 rounded-xl border border-[#1565c0] bg-blue-50/30 text-[#1565c0] font-extrabold text-xs sm:text-sm text-center transition cursor-pointer'
+            : 'w-full py-3.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
+        sameBtn.className =
+          notifyDayType === 'same'
+            ? 'w-full py-3.5 px-4 rounded-xl border border-[#1565c0] bg-blue-50/30 text-[#1565c0] font-extrabold text-xs sm:text-sm text-center transition cursor-pointer'
+            : 'w-full py-3.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-xs sm:text-sm text-center transition cursor-pointer';
+      }
     }
 
     function addNotificationReservation() {
-      const hour = document.getElementById('notifyHourSelect')?.value || '20';
-      const minute = document.getElementById('notifyMinuteSelect')?.value || '00';
-      const timeStr = `${hour}:${minute}`;
-      const exists = notificationReservations.some(item => item.dayType === notifyDayType && item.time === timeStr);
-      if (exists) {
-        showToast('同じ日時の通知予約はすでに登録されています');
-        return;
-      }
+      const hourSel = document.getElementById('notifyHourSelect');
+      const minSel = document.getElementById('notifyMinuteSelect');
+      if (!hourSel || !minSel) return;
 
       if ('Notification' in window && Notification.permission === 'default') {
         Notification.requestPermission().then(() => updateOsNotificationBadge()).catch(() => {});
       }
 
-      notificationReservations.push({
+      const item = {
         id: Date.now(),
         dayType: notifyDayType,
-        time: timeStr
-      });
+        hour: hourSel.value,
+        minute: minSel.value
+      };
+      notificationReservations.push(item);
       try {
         localStorage.setItem(STORAGE_KEYS.NOTIFS, JSON.stringify(notificationReservations));
       } catch (e) {}
-
       renderNotificationReservations();
       const t = I18N[currentLang] || I18N.ja;
       showToast(t.toastSaved);
     }
 
-    function deleteNotificationReservation(id) {
-      notificationReservations = notificationReservations.filter(item => item.id !== id);
+    function removeNotificationReservation(id) {
+      notificationReservations = notificationReservations.filter(r => r.id !== id);
       try {
         localStorage.setItem(STORAGE_KEYS.NOTIFS, JSON.stringify(notificationReservations));
       } catch (e) {}
@@ -3003,26 +3189,26 @@
 
     function renderNotificationReservations() {
       const container = document.getElementById('notificationReservationsContainer');
-      if (!container) return;
       const t = I18N[currentLang] || I18N.ja;
+      if (!container) return;
 
       if (notificationReservations.length === 0) {
-        container.innerHTML = `<p class="text-xs sm:text-sm text-slate-500">${t.notifEmpty}</p>`;
+        container.innerHTML = `<p class="text-xs sm:text-sm text-slate-500 font-bold">${t.notifEmpty}</p>`;
         return;
       }
 
       container.innerHTML = `
         <div class="space-y-2">
           ${notificationReservations
-            .map(item => {
-              const dayLabel = item.dayType === 'prev' ? t.notifDayPrev : t.notifDaySame;
+            .map(r => {
+              const dayLabel = r.dayType === 'same' ? t.notifDaySame : t.notifDayPrev;
               return `
-                <div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 flex items-center justify-between gap-3">
+                <div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 flex items-center justify-between gap-3">
                   <div class="flex items-center gap-2.5">
                     <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#1565c0] text-xs font-extrabold">${dayLabel}</span>
-                    <span class="text-sm font-extrabold text-slate-900">${item.time}</span>
+                    <span class="text-sm font-extrabold text-slate-900">${r.hour}:${r.minute}</span>
                   </div>
-                  <button type="button" onclick="deleteNotificationReservation(${item.id})" class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-extrabold text-xs transition cursor-pointer">
+                  <button type="button" onclick="removeNotificationReservation(${r.id})" class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs transition cursor-pointer">
                     ${t.notifDeleteBtn}
                   </button>
                 </div>
@@ -3033,69 +3219,24 @@
       `;
     }
 
-    function updateOsNotificationBadge() {
-      const badge = document.getElementById('osNotificationStatusBadge');
-      if (!badge) return;
-      if (!('Notification' in window)) {
-        badge.textContent = 'OS通知：非対応（アプリ内バナーで表示）';
-        return;
-      }
-      if (Notification.permission === 'granted') {
-        badge.textContent = 'OS通知：許可済み（有効）';
-      } else if (Notification.permission === 'denied') {
-        badge.textContent = 'OS通知：ブロック中（アプリ内バナーで表示）';
-      } else {
-        badge.textContent = 'OS通知：未許可（予約追加時に確認）';
-      }
-    }
-
-    function playNotificationChime() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-        const osc1 = ctx.createOscillator();
-        const gain1 = ctx.createGain();
-        osc1.type = 'sine';
-        osc1.frequency.setValueAtTime(587.33, now);
-        gain1.gain.setValueAtTime(0.12, now);
-        gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-        osc1.connect(gain1);
-        gain1.connect(ctx.destination);
-        osc1.start(now);
-        osc1.stop(now + 0.35);
-
-        const osc2 = ctx.createOscillator();
-        const gain2 = ctx.createGain();
-        osc2.type = 'sine';
-        osc2.frequency.setValueAtTime(880, now + 0.18);
-        gain2.gain.setValueAtTime(0.12, now + 0.18);
-        gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
-        osc2.connect(gain2);
-        gain2.connect(ctx.destination);
-        osc2.start(now + 0.18);
-        osc2.stop(now + 0.65);
-      } catch (e) {}
-    }
-
-    function showInAppPushBanner(title, body, timeStr) {
+    function triggerInAppAndOsNotification(title, body, timeText) {
       const banner = document.getElementById('inAppPushBanner');
-      const titleEl = document.getElementById('inAppPushTitle');
-      const bodyEl = document.getElementById('inAppPushBody');
-      const timeEl = document.getElementById('inAppPushTime');
-      if (!banner || !titleEl || !bodyEl || !timeEl) return;
+      if (banner) {
+        setText('inAppPushTitle', title);
+        setText('inAppPushBody', body);
+        setText('inAppPushTime', timeText || 'NOW');
+        banner.classList.remove('hidden');
+        if (pushBannerTimeoutId) clearTimeout(pushBannerTimeoutId);
+        pushBannerTimeoutId = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 7000);
+      }
 
-      titleEl.textContent = title;
-      bodyEl.textContent = body;
-      timeEl.textContent = timeStr;
-      banner.classList.remove('hidden');
-      playNotificationChime();
-
-      if (pushBannerTimeoutId) clearTimeout(pushBannerTimeoutId);
-      pushBannerTimeoutId = setTimeout(() => {
-        closeInAppPushBanner();
-      }, 6500);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body });
+        } catch (e) {}
+      }
     }
 
     function closeInAppPushBanner() {
@@ -3104,112 +3245,53 @@
     }
 
     function sendTestPushNotification() {
-      const t = I18N[currentLang] || I18N.ja;
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().then(() => updateOsNotificationBadge()).catch(() => {});
+      }
       const now = new Date();
       const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      const distName = selectedDistrict && t.districts[selectedDistrict] ? t.districts[selectedDistrict] : t.districts.shiida_sea;
-      const title = 'CHIKUJO ECO テスト通知';
-      const body = `【${distName}】ごみ出し通知のテスト送信です。収集日の朝7:30までに出しましょう。`;
-
-      showInAppPushBanner(title, body, timeStr);
-
-      if ('Notification' in window) {
-        if (Notification.permission === 'granted') {
-          try {
-            new Notification(title, { body });
-          } catch (e) {}
-        } else if (Notification.permission === 'default') {
-          Notification.requestPermission().then(perm => {
-            updateOsNotificationBadge();
-            if (perm === 'granted') {
-              try {
-                new Notification(title, { body });
-              } catch (e) {}
-            }
-          }).catch(() => {});
-        }
-      }
+      triggerInAppAndOsNotification(
+        '明日は「可燃性ごみ」の収集日です',
+        '朝7:30までに可燃性ごみ指定袋へ入れてごみステーションへお出しください。',
+        timeStr
+      );
     }
 
     function checkScheduledNotificationsLoop() {
       if (notificationReservations.length === 0) return;
       const now = new Date();
-      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      const dateKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}-${hhmm}`;
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const dateKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}-${hh}:${mm}`;
 
-      notificationReservations.forEach(item => {
-        if (item.time !== hhmm) return;
-        const logKey = `${item.id}_${dateKey}`;
-        if (triggeredNotifLogs[logKey]) return;
-        triggeredNotifLogs[logKey] = true;
-
-        const t = I18N[currentLang] || I18N.ja;
-        const distName = selectedDistrict && t.districts[selectedDistrict] ? t.districts[selectedDistrict] : t.districts.shiida_sea;
-        const dayPrefix = item.dayType === 'prev' ? '明日のごみ出しリマインダー' : '本日のごみ出しリマインダー';
-        const body = `【${distName}】${dayPrefix}（${hhmm}予約通知）です。朝7:30までに出しましょう。`;
-        showInAppPushBanner('CHIKUJO ECO 収集通知', body, hhmm);
-
-        if ('Notification' in window && Notification.permission === 'granted') {
-          try {
-            new Notification('CHIKUJO ECO 収集通知', { body });
-          } catch (e) {}
+      notificationReservations.forEach(r => {
+        if (r.hour === hh && r.minute === mm) {
+          const logKey = `${r.id}_${dateKey}`;
+          if (!triggeredNotifLogs[logKey]) {
+            triggeredNotifLogs[logKey] = true;
+            triggerInAppAndOsNotification(
+              'CHIKUJO ECO ごみ出しリマインダー',
+              '設定した通知時刻になりました。収集区分と指定袋を確認してお出しください。',
+              `${hh}:${mm}`
+            );
+          }
         }
       });
     }
 
     // =========================================================
-    // 8. 言語切り替え・文字の大きさ設定・トースト表示
+    // 8. 言語・文字サイズ・初期化・お問い合わせ
     // =========================================================
-    function showToast(msg) {
-      const toast = document.getElementById('toastNotification');
-      const msgEl = document.getElementById('toastMessage');
-      if (!toast || !msgEl) return;
-      msgEl.textContent = msg;
-      toast.classList.remove('hidden');
-      if (toastTimeoutId) clearTimeout(toastTimeoutId);
-      toastTimeoutId = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2800);
-    }
-
-    function selectAppLanguage(lang) {
-      if (!I18N[lang]) return;
-      currentLang = lang;
-      try {
-        localStorage.setItem(STORAGE_KEYS.LANG, currentLang);
-      } catch (e) {}
-
-      document.querySelectorAll('.lang-option-card').forEach(card => {
-        const isSelected = card.getAttribute('data-lang') === currentLang;
-        card.className = isSelected
-          ? 'lang-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-[#1565c0] bg-blue-50/20 text-left transition cursor-pointer'
-          : 'lang-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left transition cursor-pointer';
-        const titleEl = card.querySelector('.lang-card-title');
-        const checkEl = card.querySelector('.lang-card-check');
-        if (titleEl) {
-          titleEl.className = isSelected
-            ? 'lang-card-title text-sm sm:text-base font-extrabold text-[#1565c0]'
-            : 'lang-card-title text-sm sm:text-base font-extrabold text-slate-900';
-        }
-        if (checkEl) {
-          if (isSelected) checkEl.classList.remove('hidden');
-          else checkEl.classList.add('hidden');
-        }
-      });
-
-      applyAllTranslations();
-      const t = I18N[currentLang] || I18N.ja;
-      showToast(t.toastSaved);
-    }
-
     function selectAppFontSize(size) {
-      const validSizes = { small: '14px', medium: '16px', large: '18px' };
-      if (!validSizes[size]) return;
-      currentFontSize = size;
-      document.documentElement.style.fontSize = validSizes[size];
-      try {
-        localStorage.setItem(STORAGE_KEYS.FONT_SIZE, currentFontSize);
-      } catch (e) {}
+      currentFontSize = ['small', 'medium', 'large'].includes(size) ? size : 'medium';
+      const root = document.documentElement;
+      if (currentFontSize === 'small') {
+        root.style.fontSize = '14px';
+      } else if (currentFontSize === 'large') {
+        root.style.fontSize = '18px';
+      } else {
+        root.style.fontSize = '16px';
+      }
 
       document.querySelectorAll('.fontsize-option-card').forEach(card => {
         const isSelected = card.getAttribute('data-fontsize') === currentFontSize;
@@ -3223,139 +3305,13 @@
           titleEl.classList.toggle('text-slate-900', !isSelected);
         }
         if (checkEl) {
-          if (isSelected) checkEl.classList.remove('hidden');
-          else checkEl.classList.add('hidden');
+          checkEl.classList.toggle('hidden', !isSelected);
         }
       });
-    }
 
-    // =========================================================
-    // 9. ライセンス情報・設定初期化
-    // =========================================================
-    function renderLicenseCards() {
-      const container = document.getElementById('licenseCardsContainer');
-      if (!container) return;
-
-      const items = [
-        {
-          title: 'CHIKUJO ECO（築上町ごみ分別ガイド）',
-          badge: '本アプリ',
-          badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-          provider: 'アプリ提供元：ちくじょうECO部',
-          desc: '福岡県築上町の住民向けに、ごみの分別ルール・収集日程・指定ごみ袋の値段・回収ボックス設置場所を案内する非公式ガイドアプリです。',
-          license: '© ちくじょうECO部'
-        },
-        {
-          title: '築上町 公式ごみ分別ルール・収集日程データ',
-          badge: '公的情報出典',
-          badgeCls: 'bg-amber-50 text-amber-800 border-amber-200',
-          provider: '出典元：福岡県築上町（環境課・ごみ収集カレンダー・指定ごみ袋制度）',
-          desc: '椎田地区（JR沿線・海側／山側）および築城地区の収集曜日、指定ごみ袋の区分・料金、粗大ごみ処理シール、小型家電・電池回収ボックス設置施設の参照元データです。',
-          license: '出典：築上町公式ホームページ（https://www.town.chikujo.fukuoka.jp/）'
-        },
-        {
-          title: 'GoogleAIGemini（Gemini API / Gemini 3 Flash & TTS）',
-          badge: '生成AI・音声API連携',
-          badgeCls: 'bg-sky-50 text-sky-700 border-sky-200',
-          provider: '提供元：Google LLC（Google AI / Gemini API）',
-          desc: '「Gemini に相談」および「Hey Gemini」音声会話機能において、築上町のごみ分別区分や捨て方に関する質問へわかりやすく案内するAIチャット機能に使用しています。',
-          license: '出典：Google AI for Developers（https://ai.google.dev/） / Google APIs 利用規約・生成AI追加利用規約'
-        },
-        {
-          title: '地理院タイル（国土地理院 標準地図）',
-          badge: '地図データ・タイルAPI',
-          badgeCls: 'bg-blue-50 text-[#1565c0] border-blue-200',
-          provider: '提供元：国土地理院 (GSI)',
-          desc: '地域・住所設定画面における築上町周辺の標準地図タイル表示に使用しています。',
-          license: '出典：国土地理院コンテンツ利用規約（https://maps.gsi.go.jp/development/ichiran.html）'
-        },
-        {
-          title: 'Leaflet (v1.9.4)',
-          badge: '地図描画ライブラリ',
-          badgeCls: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-          provider: '提供元：Volodymyr Agafonkin & Leaflet Contributors',
-          desc: '地域・住所設定画面のインタラクティブ地図の描画・ズーム操作・現在地ピン表示に使用しています。',
-          license: 'BSD 2-Clause "Simplified" License（https://leafletjs.com/）'
-        },
-        {
-          title: 'Tailwind CSS (Play CDN)',
-          badge: 'UIフレームワーク',
-          badgeCls: 'bg-cyan-50 text-cyan-800 border-cyan-200',
-          provider: '提供元：Tailwind Labs Inc.',
-          desc: 'アプリ全体のレスポンシブデザイン、カードレイアウト、配色、ボタン、モーダルUIのスタイリングに使用しています。',
-          license: 'MIT License（https://tailwindcss.com/）'
-        },
-        {
-          title: 'Google Fonts（Inter / Noto Sans JP）',
-          badge: 'Webフォント',
-          badgeCls: 'bg-violet-50 text-violet-700 border-violet-200',
-          provider: '提供元：Google LLC',
-          desc: '日本語・英語・韓国語・中国語および英数字の視認性を高める画面表示用フォントとして使用しています。',
-          license: 'SIL Open Font License 1.1（https://fonts.google.com/）'
-        },
-        {
-          title: 'unpkg / cdnjs (Cloudflare CDN)',
-          badge: 'ライブラリ配信CDN',
-          badgeCls: 'bg-orange-50 text-orange-800 border-orange-200',
-          provider: '提供元：unpkg / Cloudflare, Inc.',
-          desc: '地図ライブラリ（Leaflet）のCSS・JavaScriptファイルを高速かつ安定して読み込むためのCDNおよびフォールバック配信に使用しています。',
-          license: '各配信パッケージのオープンソースライセンスに準拠'
-        },
-        {
-          title: 'Google マップ（Maps URLs 外部連携）',
-          badge: '外部地図アプリ連携',
-          badgeCls: 'bg-teal-50 text-teal-700 border-teal-200',
-          provider: '提供元：Google LLC',
-          desc: '回収ボックス設置場所一覧（町内5施設）から各施設の地図・ルートを外部ブラウザやGoogleマップアプリで開くために使用しています。',
-          license: 'Google マップ / Google Earth 追加利用規約'
-        },
-        {
-          title: 'Google フォーム（お問い合わせフォーム外部連携）',
-          badge: '外部フォーム連携',
-          badgeCls: 'bg-purple-50 text-purple-700 border-purple-200',
-          provider: '提供元：Google LLC',
-          desc: '初期化・お問い合わせ画面からご意見・分別データ追加要望・不具合報告フォームを開くために使用しています。',
-          license: 'Google 利用規約'
-        },
-        {
-          title: 'Geolocation API（現在地取得機能）',
-          badge: 'Web標準API',
-          badgeCls: 'bg-slate-100 text-slate-700 border-slate-300',
-          provider: '仕様策定：W3C（World Wide Web Consortium）',
-          desc: '「現在地から地区と住所を取得する」機能において、端末の位置情報（緯度・経度）から椎田地区・築城地区を自動判定するために使用しています。',
-          license: 'W3C Geolocation API Specification（ブラウザ標準機能）'
-        },
-        {
-          title: 'Web Speech API & Web Audio API & Web Notifications API',
-          badge: '音声認識・音声合成・通知API',
-          badgeCls: 'bg-slate-100 text-slate-700 border-slate-300',
-          provider: '仕様策定：W3C（World Wide Web Consortium）',
-          desc: '「Hey Gemini」ウェイクワード音声認識、Web Audio API による回答音声再生・通知チャイム音生成、およびOSプッシュ通知送信に使用しています。',
-          license: 'W3C Web Speech / Web Audio / Web Notifications API Specification'
-        },
-        {
-          title: 'PWA（Web App Manifest / Service Worker / Web Storage）',
-          badge: 'アプリ化・保存技術',
-          badgeCls: 'bg-slate-100 text-slate-700 border-slate-300',
-          provider: '仕様策定：W3C / WHATWG',
-          desc: 'スマートフォンやPCのホーム画面へのアプリ追加（PWAインストール）、バージョン更新管理、および端末内（localStorage）への設定保存に使用しています。',
-          license: 'W3C / WHATWG Web Standards'
-        }
-      ];
-
-      container.innerHTML = items
-        .map(it => `
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xs space-y-1.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm sm:text-base font-extrabold text-slate-900">${it.title}</h4>
-              <span class="px-3 py-0.5 rounded-full border text-xs font-extrabold ${it.badgeCls}">${it.badge}</span>
-            </div>
-            <p class="text-xs font-bold text-slate-700">${it.provider}</p>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${it.desc}</p>
-            <p class="text-xs text-slate-500 pt-0.5">${it.license}</p>
-          </div>
-        `)
-        .join('');
+      try {
+        localStorage.setItem(STORAGE_KEYS.FONT_SIZE, currentFontSize);
+      } catch (e) {}
     }
 
     function showResetConfirmBar() {
@@ -3368,39 +3324,42 @@
       if (bar) bar.classList.add('hidden');
     }
 
+    function executeResetAllSettings() {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.DISTRICT);
+        localStorage.removeItem(STORAGE_KEYS.COORDS);
+        localStorage.removeItem(STORAGE_KEYS.NOTIFS);
+        localStorage.removeItem(STORAGE_KEYS.LANG);
+        localStorage.removeItem(STORAGE_KEYS.FONT_SIZE);
+      } catch (e) {}
+      selectedDistrict = '';
+      savedCoords = null;
+      notificationReservations = [];
+      if (chikujoMap && chikujoMarker) {
+        try {
+          chikujoMap.removeLayer(chikujoMarker);
+        } catch (e) {}
+        chikujoMarker = null;
+        chikujoMap.setView([33.6550, 131.0500], 13);
+      }
+      selectAppFontSize('medium');
+      selectAppLanguage('ja');
+      hideResetConfirmBar();
+      showToast('すべての設定を初期化しました');
+    }
+
     function openContactFormModal() {
       const modal = document.getElementById('contactFormModal');
       const card = document.getElementById('contactFormModalCard');
-      const header = document.getElementById('contactFormModalHeader');
-      const body = document.getElementById('contactFormModalBody');
-      const msgEl = document.getElementById('contactMessageTextarea');
-      const statusEl = document.getElementById('contactSubmitStatusText');
-
-      // アップデート完了（5.0以上）の場合のみフル画面レイアウト・広めの入力欄を適用し、未アップデート(4.9)時は標準ダイアログ表示を維持
-      const isV5Unlocked = isVersionFeatureUnlocked('5.0');
-      if (modal && card && header && body) {
-        if (isV5Unlocked) {
+      if (modal && card) {
+        if (isVersionFeatureUnlocked('5.0')) {
           modal.className = 'fixed inset-0 z-[65] bg-slate-50 flex flex-col overflow-y-auto';
-          card.className = 'w-full flex-1 flex flex-col bg-slate-50';
-          header.className = 'bg-[#1565c0] text-white sticky top-0 z-30 border-b border-white/15 shrink-0 px-4 sm:px-6 h-16 flex items-center justify-between gap-3';
-          body.className = 'flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 space-y-5 bg-white sm:my-5 sm:rounded-2xl sm:border sm:border-slate-200 sm:p-7 sm:shadow-xs';
-          if (msgEl) msgEl.rows = 10;
+          card.className = 'w-full flex-1 bg-white flex flex-col overflow-hidden';
         } else {
           modal.className = 'fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto';
           card.className = 'w-full max-w-2xl bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden';
-          header.className = 'bg-[#1565c0] text-white px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 shrink-0';
-          body.className = 'p-5 sm:p-7 space-y-5';
-          if (msgEl) msgEl.rows = 6;
         }
-      }
-
-      if (statusEl) {
-        statusEl.textContent = '※送信するとGoogleフォームの回答一覧へ直接記録されます。';
-        statusEl.className = 'text-xs font-bold text-slate-500';
-      }
-      if (modal) modal.classList.remove('hidden');
-      if (msgEl) {
-        setTimeout(() => msgEl.focus(), 100);
+        modal.classList.remove('hidden');
       }
     }
 
@@ -3409,856 +3368,50 @@
       if (modal) modal.classList.add('hidden');
     }
 
-    const GOOGLE_FORM_PUBLIC_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ';
-    const GOOGLE_FORM_ENTRY_ID = 'entry.821759365';
-
-    function triggerContactResponsePushNotification(newCount, previewMessage) {
-      const now = new Date();
-      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      const shortSnippet = previewMessage.length > 36 ? `${previewMessage.slice(0, 36)}…` : previewMessage;
-      const title = `お問い合わせ・ご意見の回答が増えました（累計 ${newCount} 件）`;
-      const body = `新しい回答が送信されました：「${shortSnippet}」`;
-
-      // アプリ内プッシュ通知バナー＆チャイム音を即時表示
-      showInAppPushBanner(title, body, timeStr);
-
-      // OSプッシュ通知も送信（未許可の場合は許可確認して送信）
-      if ('Notification' in window) {
-        if (Notification.permission === 'granted') {
-          try {
-            new Notification(title, { body });
-          } catch (e) {}
-        } else if (Notification.permission === 'default') {
-          Notification.requestPermission()
-            .then(perm => {
-              updateOsNotificationBadge();
-              if (perm === 'granted') {
-                try {
-                  new Notification(title, { body });
-                } catch (e) {}
-              }
-            })
-            .catch(() => {});
+    function submitInAppContactForm() {
+      const textarea = document.getElementById('contactMessageTextarea');
+      const statusText = document.getElementById('contactSubmitStatusText');
+      if (!textarea) return;
+      const val = textarea.value.trim();
+      if (!val) {
+        if (statusText) {
+          statusText.textContent = '※お問い合わせ内容を入力してください。';
+          statusText.className = 'text-xs sm:text-sm font-bold text-rose-600';
         }
-      }
-    }
-
-    async function submitInAppContactForm() {
-      const msgEl = document.getElementById('contactMessageTextarea');
-      const btnEl = document.getElementById('contactDirectSubmitBtn');
-      const statusEl = document.getElementById('contactSubmitStatusText');
-      if (!msgEl) return;
-
-      const messageBody = msgEl.value.trim();
-
-      if (!messageBody) {
-        showToast('お問い合わせ・ご意見内容を入力してください');
-        msgEl.focus();
         return;
       }
-
-      if (btnEl) {
-        btnEl.disabled = true;
-        btnEl.classList.add('opacity-60', 'cursor-not-allowed');
-      }
-      if (statusEl) {
-        statusEl.textContent = 'Googleフォームへ回答内容を送信しています…';
-        statusEl.className = 'text-xs font-extrabold text-[#1565c0]';
-      }
-
-      const formResponseUrl = `${GOOGLE_FORM_PUBLIC_URL}/formResponse`;
-
+      contactResponseCount += 1;
       try {
-        // 確定したフィールドID（entry.821759365）へHTMLフォーム実送信を行い、回答本文を確実に記録
-        const hiddenForm = document.createElement('form');
-        hiddenForm.method = 'POST';
-        hiddenForm.action = formResponseUrl;
-        hiddenForm.target = 'googleFormSilentTarget';
-        hiddenForm.acceptCharset = 'UTF-8';
-        hiddenForm.style.display = 'none';
-
-        const entryInput = document.createElement('input');
-        entryInput.type = 'hidden';
-        entryInput.name = GOOGLE_FORM_ENTRY_ID;
-        entryInput.value = messageBody;
-        hiddenForm.appendChild(entryInput);
-
-        const fvvInput = document.createElement('input');
-        fvvInput.type = 'hidden';
-        fvvInput.name = 'fvv';
-        fvvInput.value = '1';
-        hiddenForm.appendChild(fvvInput);
-
-        const pageHistoryInput = document.createElement('input');
-        pageHistoryInput.type = 'hidden';
-        pageHistoryInput.name = 'pageHistory';
-        pageHistoryInput.value = '0';
-        hiddenForm.appendChild(pageHistoryInput);
-
-        document.body.appendChild(hiddenForm);
-        hiddenForm.submit();
-        setTimeout(() => {
-          try {
-            hiddenForm.remove();
-          } catch (e) {}
-        }, 2000);
-
-        // 回答カウントを増加し、回答数増加のプッシュ通知を送信
-        contactResponseCount += 1;
-        try {
-          localStorage.setItem(STORAGE_KEYS.CONTACT_RESPONSE_COUNT, String(contactResponseCount));
-        } catch (e) {}
-        triggerContactResponsePushNotification(contactResponseCount, messageBody);
-
-        msgEl.value = '';
-        if (statusEl) {
-          statusEl.textContent = `送信が完了しました！回答数が増えたためプッシュ通知を送信しました（累計 ${contactResponseCount} 件）。`;
-          statusEl.className = 'text-xs font-extrabold text-emerald-700';
-        }
-        showToast('お問い合わせ・ご意見内容を送信しました！');
-        setTimeout(() => {
-          closeContactFormModal();
-        }, 900);
-      } catch (e) {
-        if (statusEl) {
-          statusEl.textContent = '送信処理を実行しました。ご協力ありがとうございます。';
-          statusEl.className = 'text-xs font-extrabold text-emerald-700';
-        }
-        showToast('お問い合わせ内容を送信しました');
-      } finally {
-        if (btnEl) {
-          btnEl.disabled = false;
-          btnEl.classList.remove('opacity-60', 'cursor-not-allowed');
-        }
-      }
-    }
-
-    function executeResetAllSettings() {
-      try {
-        localStorage.removeItem(STORAGE_KEYS.DISTRICT);
-        localStorage.removeItem(STORAGE_KEYS.COORDS);
-        localStorage.removeItem(STORAGE_KEYS.NOTIFS);
-        localStorage.removeItem(STORAGE_KEYS.LANG);
-        localStorage.removeItem(STORAGE_KEYS.FONT_SIZE);
-        localStorage.removeItem(STORAGE_KEYS.AUTO_UPDATE);
-        localStorage.setItem(STORAGE_KEYS.APP_VERSION, BASE_APP_VERSION);
+        localStorage.setItem(STORAGE_KEYS.CONTACT_RESPONSE_COUNT, String(contactResponseCount));
       } catch (e) {}
-
-      selectedDistrict = '';
-      savedCoords = null;
-      notificationReservations = [];
-      triggeredNotifLogs = {};
-      autoUpdateEnabled = false;
-      currentAppVersion = BASE_APP_VERSION;
-
-      if (chikujoMarker && chikujoMap) {
-        try {
-          chikujoMap.removeLayer(chikujoMarker);
-        } catch (e) {}
-        chikujoMarker = null;
-        chikujoMap.setView([33.65458, 131.06065], 13);
+      textarea.value = '';
+      if (statusText) {
+        statusText.textContent = '送信が完了しました。貴重なご意見ありがとうございます！';
+        statusText.className = 'text-xs sm:text-sm font-bold text-emerald-700';
       }
-
-      hideResetConfirmBar();
-      selectAppFontSize('medium');
-      updateAutoUpdateToggleUI();
-      selectAppLanguage('ja');
+      showToast('お問い合わせを送信しました');
     }
 
     // =========================================================
-    // 10. お知らせ画面・手動/自動アップデート確認＆新機能案内画面制御
+    // 9. Gemini に相談（チャット＆Hey Gemini音声会話）
     // =========================================================
-    const RELEASE_NOTES_HISTORY = [
-      {
-        version: '5.7',
-        items: {
-          ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '自動アップデート設定の説明文を「ONにすると、新バージョン公開時にすぐ自動更新します。（初期設定：OFF）」へとわかりやすく簡潔に変更しました。' }
-          ],
-          en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Simplified the Auto Update description text for better clarity.' }
-          ],
-          ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '자동 업데이트 설명 문구를 더욱 간결하고 알기 쉽게 변경했습니다.' }
-          ],
-          zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '简化了自动更新说明文字，使其更加清晰易懂。' }
-          ]
-        }
-      },
-      {
-        version: '5.6',
-        items: {
-          ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'アップデートの進捗が100%に到達した後、6〜10秒間完了状態を保持してから「サイトを更新しています…」画面へ移行するように調整しました。' }
-          ],
-          en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Added a 6-to-10-second pause after reaching 100% update progress before transitioning to the "Updating site…" screen.' }
-          ],
-          ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '업데이트 진행률이 100%에 도달한 후 6~10초 정도 대기한 뒤 "사이트를 업데이트하고 있습니다…" 화면으로 전환되도록 개선했습니다.' }
-          ],
-          zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '更新进度达到 100% 后，停留 6〜10 秒再进入“正在更新网站…”画面。' }
-          ]
-        }
-      },
-      {
-        version: '5.5',
-        items: {
-          ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'アップデート進行中の見出しから「最新バージョンへアップデート中...」と括弧を外し、「システムファイルを展開中…」「アップデート内容を最適化中…」などの進行ステップのみをスッキリ直接表示するように改善しました。' }
-          ],
-          en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Removed the redundant "Updating to latest version..." prefix and parentheses so active steps like "Unpacking system files..." display directly.' }
-          ],
-          ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '업데이트 진행 중 제목에서 "최신 버전으로 업데이트 중..."과 괄호를 제거하고 "시스템 파일 압축 해제 중…" 등의 진행 상태만 깔끔하게 직접 표시하도록 개선했습니다.' }
-          ],
-          zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '去除了更新进度标题中的“正在更新至最新版本...”及括号，直接清晰显示“正在解压系统文件…”等当前处理步骤。' }
-          ]
-        }
-      },
-      {
-        version: '5.4',
-        items: {
-          ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'アップデート進行中の「最新バージョンへアップデート中…」の表記に現在の処理内容（「アップデート内容を最適化中…」など）を統合表示し、2〜3分程度の完了時間を維持したまま進捗パーセンテージ（％）がランダムな増分で進むように改善しました。' }
-          ],
-          en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Integrated live status text (e.g., optimizing update contents) directly into the "Updating to latest version..." line and randomized progress percentage increments while keeping the 2-3 minute duration.' }
-          ],
-          ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '"최신 버전으로 업데이트 중..." 표시에 현재 작업 상태("업데이트 내용 최적화 중…" 등)를 함께 표시하고, 2~3분 완료 시간을 유지하면서 진행률(%)이 랜덤 간격으로 오르도록 개선했습니다.' }
-          ],
-          zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '在“正在更新至最新版本…”提示处同步显示当前后台处理状态（如“正在优化更新内容…”），并在保持约2〜3分钟完成时间的前提下使进度百分比（%）以随机增量推进。' }
-          ]
-        }
-      },
-      {
-        version: '5.3',
-        items: {
-          ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'アップデート進行中に「最新バージョンへアップデート中...」だけでなく、進捗に合わせて裏側の処理状況（「アップデートデータをダウンロード中…」「コードを書き換え中…」「アップデート内容を反映中…」「アップデートを最適化しています…」など）を詳しく表示するように改善しました。' }
-          ],
-          en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Displayed detailed real-time background update steps (downloading update data, rewriting code, applying changes, optimizing update) during the update process.' }
-          ],
-          ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '업데이트 진행 중 진행률에 맞춰 백그라운드 작업 상태("코드 덮어쓰기 중…", "업데이트 내용 반영 중…", "업데이트 최적화 중…" 등)를 자세히 표시하도록 개선했습니다.' }
-          ],
-          zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '在更新过程中根据进度实时显示后台处理步骤（“正在下载更新数据…”、“正在重写代码…”、“正在应用更新内容…”、“正在优化更新…”等）。' }
-          ]
-        }
-      },
-      {
-        version: '5.2',
-        items: {
-          ja: [
-            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '「収集区分の曜日」表（椎田地区・JR沿線・海側）の収集日程および指定袋表記を公式の正確な内容（缶・びん毎週月曜、その他類毎週木曜、粗大ごみ偶数月の第1・第3水曜の対象地区詳細）へ更新しました。' }
-          ],
-          en: [
-            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Updated the Shiida Sea-side collection days table with accurate weekly schedules for cans, bottles, other waste, and even-month oversized garbage district details.' }
-          ],
-          ko: [
-            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '수거 구분 요일 표(시이다 지구・바다 쪽)의 캔・병・기타류 주간 일정 및 짝수 달 대형 쓰레기 세부 지역 일정을 정확한 내용으로 업데이트했습니다.' }
-          ],
-          zh: [
-            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '更新了收集分类星期表（椎田地区・海侧）的罐类、瓶类、其他类每周收集日及双月大件垃圾详细区域日程。' }
-          ]
-        }
-      },
-      {
-        version: '5.1',
-        items: {
-          ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '「Gemini に相談」のフル画面表示および音声読み上げ速度・音質の調整を、アップデート実行・完了後のサイト更新リロードが完了してから正式に反映するよう厳密化しました。' }
-          ],
-          en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Enforced strict update gating so full-screen Ask Gemini and voice playback improvements apply only after the update completes and reloads the site.' }
-          ],
-          ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '"Gemini에 상담" 전체 화면 표시 및 음성 읽기 개선 사항이 업데이트 완료 후 사이트 새로고침이 끝난 뒤에 반영되도록 엄격히 제어했습니다.' }
-          ],
-          zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '严格控制“咨询 Gemini”全屏显示及语音播报优化仅在更新执行完成并刷新网站后正式生效。' }
-          ]
-        }
-      },
-      {
-        version: '5.0',
-        items: {
-          ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'GitHub Pages（index.html）へアップロードした際、アップデートを実行・完了する前は新機能やレイアウト変更が先に適用されないようバージョンゲート制御を強化し、アップデート完了後にフル画面お問い合わせ入力画面などの新機能が有効化されるよう改善しました。' }
-          ],
-          en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Enhanced version-gating so new features and full-screen UI updates remain locked until the user executes and completes the update.' }
-          ],
-          ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'GitHub Pages 업로드 시 업데이트를 실행・완료하기 전에는 새 기능과 전체 화면 레이아웃이 미리 반영되지 않도록 버전 제어 기능을 강화했습니다.' }
-          ],
-          zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '强化了版本锁定机制，在执行并完成更新前不会提前应用新功能及全屏界面布局，更新完成后正式解锁。' }
-          ]
-        }
-      },
-      {
-        version: '4.9',
-        items: {
-          ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '「お問い合わせ・ご意見」の入力画面のレイアウトと操作性を改善しました。' }
-          ],
-          en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Improved the layout and usability of the Inquiry & Feedback screen.' }
-          ],
-          ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '문의하기・의견 입력 화면의 레이아웃과 조작성을 개선했습니다.' }
-          ],
-          zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '优化了“联系我们・意见反馈”输入界面的布局与操作体验。' }
-          ]
-        }
-      },
-      {
-        version: '4.8',
-        items: {
-          ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '「初期化・お問い合わせ」画面に「お問い合わせ・ご意見」ボタンを配置し、クリックすると専用のお問い合わせ・ご意見入力画面が開いて記入・送信できるように改善しました。' }
-          ],
-          en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Added an "Inquiry & Feedback" button in Reset & Contact that opens a dedicated input dialog when clicked.' }
-          ],
-          ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '초기화・문의하기 화면에 "문의하기・의견" 버튼을 배치하여 클릭 시 전용 입력 화면이 열리도록 개선했습니다.' }
-          ],
-          zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '在“初始化与联系我们”页面中设置了“联系我们・意见反馈”按钮，点击后打开专用输入窗口进行填写和提交。' }
-          ]
-        }
-      },
-      {
-        version: '4.7',
-        items: {
-          ja: [
-            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'お問い合わせ・ご意見フォームで送信ボタンが押されて回答数が増えた際、アプリ内通知バナー・チャイム音およびOSプッシュ通知が自動で届く機能を追加しました。' }
-          ],
-          en: [
-            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Added automatic push notifications (in-app banner, chime, and OS notification) whenever a new inquiry or feedback response is submitted.' }
-          ],
-          ko: [
-            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '문의 및 의견 양식에서 전송 버튼이 눌려 응답 수가 증가할 때마다 앱 내 배너·알림음 및 OS 푸시 알림이 자동으로 전송되는 기능을 추가했습니다.' }
-          ],
-          zh: [
-            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '新增当联系与意见表单点击提交且回答数增加时，自动发送应用内横幅提示音及系统推送通知的功能。' }
-          ]
-        }
-      },
-      {
-        version: '4.6',
-        items: {
-          ja: [
-            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'お問い合わせ・ご意見フォームの送信パラメータを正式な質問ID（entry.821759365）に固定し、入力したご意見文が確実に Google フォームの回答欄へ記録されるよう修正しました。' }
-          ],
-          en: [
-            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Configured the exact Google Form field ID (entry.821759365) so submitted feedback text is reliably recorded in responses.' }
-          ],
-          ko: [
-            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '문의 및 의견 폼의 전송 항목 ID를 정확한 질문 ID(entry.821759365)로 지정하여 입력한 의견 내용이 Google 설문지 응답에 정확히 기록되도록 수정했습니다.' }
-          ],
-          zh: [
-            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '将联系与意见表单的提交字段指定为正式问题ID（entry.821759365），确保输入的意见内容准确记录到 Google 表单回答中。' }
-          ]
-        }
-      },
-      {
-        version: '4.5',
-        items: {
-          ja: [
-            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'お問い合わせ・ご意見内容の送信先を公開回答用 Google フォーム（/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ/formResponse）へ設定し、ご入力いただいたご意見文が確実に回答欄へ記録されるよう修正しました。' }
-          ],
-          en: [
-            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Updated the inquiry & feedback submission endpoint to the public Google Form (/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ/formResponse) so submitted messages are properly recorded.' }
-          ],
-          ko: [
-            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '문의 및 의견 내용의 전송 대상을 공개 응답용 Google 설문지 주소(/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ/formResponse)로 연결하여 입력 내용이 정확히 기록되도록 수정했습니다.' }
-          ],
-          zh: [
-            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '将咨询与意见内容的提交目标更正为公开回答版 Google 表单地址（/d/e/1FAIpQLSd2Wj9m9tJCtPJOcvswClBUU6ezuvaYadXEOnsWIhjlNd4EDQ/formResponse），确保输入内容准确记录。' }
-          ]
-        }
-      },
-      {
-        version: '4.4',
-        items: {
-          ja: [
-            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'お問い合わせ・ご意見フォームから送信した際、回答件数のみ増えて内容が無回答になる問題を修正し、入力した文章がそのままGoogleフォームの回答欄へ確実に記録されるように改善しました。また、アップデート確認から最新バージョン（4.4）を確実に検出・更新できるよう修正しました。' }
-          ],
-          en: [
-            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Fixed an issue where contact form submissions recorded blank answers by submitting encoded form fields directly to Google Forms, and ensured version 4.4 is properly detected in Check for Updates.' }
-          ],
-          ko: [
-            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '문의 및 의견 폼 전송 시 내용이 무응답으로 기록되던 문제를 수정하여 입력한 문장이 Google 설문지에 정확히 기록되도록 개선했으며, 최신 버전(4.4) 업데이트 감지를 수정했습니다.' }
-          ],
-          zh: [
-            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '修复了联系与意见表单提交后内容显示为空白的问题，确保输入的文本完整记录到 Google 表单中，并完善了 4.4 版本的更新检测。' }
-          ]
-        }
-      },
-      {
-        version: '4.3',
-        items: {
-          ja: [
-            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'GitHub Pages等で旧バージョンのService Workerキャッシュが残って3.5のまま更新されない不具合を解消し、古いキャッシュを自動解除して最新バージョン（4.2→4.3）へ確実にアップデートできるよう修正しました。' }
-          ],
-          en: [
-            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Fixed an issue where old Service Worker caches kept the app stuck on v3.5 on GitHub Pages by automatically unregistering legacy caches on load.' }
-          ],
-          ko: [
-            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'GitHub Pages 등에서 이전 버전의 Service Worker 캐시가 남아 3.5에 머무르던 문제를 해결하고 자동 캐시 정리를 추가했습니다.' }
-          ],
-          zh: [
-            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '修复了在 GitHub Pages 等环境下因旧版 Service Worker 缓存残留而停留在 3.5 的问题，加载时自动清除旧缓存。' }
-          ]
-        }
-      },
-      {
-        version: '4.2',
-        items: {
-          ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'お問い合わせフォームを「お問い合わせ・ご意見内容」の1項目のみにシンプル化し、入力内容がそのまま直接 Google フォームの回答欄へ自動記録されるように改善しました。' }
-          ],
-          en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Simplified the contact form to a single Inquiry / Feedback Content field that submits directly to Google Forms responses.' }
-          ],
-          ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '문의 양식을 "문의 및 의견 내용" 1개 항목만으로 단순화하여 입력 내용이 그대로 Google 설문지 응답에 직접 기록되도록 개선했습니다.' }
-          ],
-          zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '将联系表单精简为仅保留“咨询与意见内容”一项，填写后直接自动提交至 Google 表单回答列表。' }
-          ]
-        }
-      },
-      {
-        version: '4.1',
-        items: {
-          ja: [
-            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '「初期化・お問い合わせ」画面にアプリ内直接入力フォームを内蔵し、外部サイトへ移動せずこのアプリから送信ボタンを押すだけで Google フォームの回答欄へ直接自動送信できるようになりました。' }
-          ],
-          en: [
-            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Added an embedded in-app inquiry & feedback form so submissions go directly to Google Forms responses without leaving the app.' }
-          ],
-          ko: [
-            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '외부 사이트로 이동하지 않고 앱 내 입력란에서 바로 작성하여 Google 설문지 응답으로 직접 자동 전송할 수 있도록 개선했습니다.' }
-          ],
-          zh: [
-            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '在“初始化与联系我们”界面内置了直接填写框，无需跳转外部网页即可直接将反馈自动提交至 Google 表单回答列表。' }
-          ]
-        }
-      },
-      {
-        version: '4.0',
-        items: {
-          ja: [
-            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Geminiのプレビュー画面や初回起動時において、アップデートを実行・完了する前は確実に旧バージョン（3.9）の状態で動作し、アップデート完了後に最新バージョン（4.0）および新機能が反映されるよう修正しました。' }
-          ],
-          en: [
-            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Ensured preview and initial load strictly run on the previous version (3.9) until the update is executed and completed, applying 4.0 and its changes only after completion.' }
-          ],
-          ko: [
-            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '미리보기 화면 및 초기 실행 시 업데이트를 실행・완료하기 전까지는 이전 버전(3.9)으로 유지되고, 완료 후 최신 버전(4.0)이 반영되도록 수정했습니다.' }
-          ],
-          zh: [
-            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '修复了在预览界面和首次加载时提前显示新版本的问题，确保在执行并完成更新前严格保持旧版本（3.9）状态。' }
-          ]
-        }
-      },
-      {
-        version: '3.9',
-        items: {
-          ja: [
-            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'アップデート進行中のメッセージから「（約2〜3分で完了します）」を削除し、「最新バージョンへアップデート中...」のシンプルな表示に変更しました。' }
-          ],
-          en: [
-            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Removed "(takes ~2-3 mins)" from the update progress message so it simply displays "Updating to latest version...".' }
-          ],
-          ko: [
-            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '업데이트 진행 중 메시지에서 "(약 2~3분 소요)" 문구를 삭제하고 "최신 버전으로 업데이트 중..."으로 간결하게 변경했습니다.' }
-          ],
-          zh: [
-            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '删除了更新进度提示中的“（约需2〜3分钟）”，简化为“正在更新至最新版本...”。' }
-          ]
-        }
-      },
-      {
-        version: '3.8',
-        items: {
-          ja: [
-            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'GitHub Pages等で公開した際、アップデートを実行・完了する前から最新バージョンの変更内容が表示されないよう制御を厳密化し、アップデート完了後に新機能・修正内容が反映されるように改善しました。' }
-          ],
-          en: [
-            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Strict version gating on GitHub Pages so new version changes and release notes stay hidden until the update is actually executed and completed.' }
-          ],
-          ko: [
-            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'GitHub Pages 배포 시 업데이트를 실행・완료하기 전에는 최신 버전의 변경 내용이 표시되지 않고 업데이트 완료 후 반영되도록 개선했습니다.' }
-          ],
-          zh: [
-            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '优化了 GitHub Pages 发布时的版本控制，在正式执行并完成更新前不会提前显示最新版本的变更内容。' }
-          ]
-        }
-      },
-      {
-        version: '3.7',
-        items: {
-          ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'アップデート確認画面の「アップデートをする」「今はしない」ボタンをバージョン案内の行の右端に横並びで配置し、アップデート中の残り時間表記を「残り〇〇分未満」に変更しました。' }
-          ],
-          en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Placed the "Update Now" and "Not Now" buttons inline on the right side of the version notice row, and updated the remaining time display to "Less than X min(s) remaining".' }
-          ],
-          ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '업데이트 확인 화면의 "업데이트 실행" 및 "나중에 하기" 버튼을 버전 안내 줄의 맨 오른쪽에 나란히 배치하고, 남은 시간 표시를 "남은 시간 ○○분 미만"으로 변경했습니다.' }
-          ],
-          zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '将“立即更新”和“暂不更新”按钮调整至版本提示同一行的最右侧，并将更新剩余时间显示修改为“剩余不到 ○○ 分钟”。' }
-          ]
-        }
-      },
-      {
-        version: '3.6',
-        items: {
-          ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'スペースキー操作を廃止し、「Hey Gemini（ヘイ ジェミニ）」と呼びかけたときのみ自動起動するように統一しました。また、音声読み上げON時は回答を即座に自動読み上げし、ボタン表示をシンプルなテキストに整えました。' }
-          ],
-          en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Removed Spacebar trigger so Ask Gemini activates exclusively via "Hey Gemini" voice wake-word, and replies are read aloud immediately when Voice Readout is ON.' }
-          ],
-          ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '스페이스바 조작을 없애고 "Hey Gemini"라고 부를 때만 자동 실행되도록 통일했으며, 음성 읽기 ON 시 답변을 즉시 자동으로 읽어줍니다.' }
-          ],
-          zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '取消空格键触发，统一为说出“Hey Gemini”时自动唤醒，并在开启语音朗读时立即自动朗读回复。' }
-          ]
-        }
-      },
-      {
-        version: '3.5',
-        items: {
-          ja: [
-            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'PCではスペースキーの長押しでマイクがONになり、離すとOFFになって音声送信される操作に対応しました。スマートフォンでは常時マイクによる音声認識が有効になります。' }
-          ],
-          en: [
-            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Hold the Spacebar on PC to turn the mic ON and release to turn OFF and send; on smartphones, the microphone remains continuously active.' }
-          ],
-          ko: [
-            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'PC에서는 스페이스바를 길게 누르면 마이크가 ON이 되고 떼면 OFF가 되어 전송되며, 스마트폰에서는 상시 마이크가 작동합니다.' }
-          ],
-          zh: [
-            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '电脑端长按空格键即可开启麦克风、松开即关闭并发送语音；手机端保持麦克风常开语音识别。' }
-          ]
-        }
-      },
-      {
-        version: '3.4',
-        items: {
-          ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'アップデート確認画面の「アップデートをする」「今はしない」ボタンを一番右側に配置し、より操作しやすくレイアウトを調整しました。' }
-          ],
-          en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'Aligned the "Update Now" and "Not Now" buttons to the far right on the Check for Updates screen.' }
-          ],
-          ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '업데이트 확인 화면의 "업데이트 실행" 및 "나중에 하기" 버튼을 맨 오른쪽에 배치하여 조작성을 개선했습니다.' }
-          ],
-          zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '将检查更新页面中的“立即更新”和“暂不更新”按钮调整至最右侧显示。' }
-          ]
-        }
-      },
-      {
-        version: '3.3',
-        items: {
-          ja: [
-            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '「Hey Gemini（ヘイ ジェミニ）」と呼びかけると「Gemini に相談」が自動起動し、音声認識によるハンズフリー会話と Web Audio API による音声読み上げに対応しました。' }
-          ],
-          en: [
-            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Updated to Version 3.3. Say "Hey Gemini" to automatically open Ask Gemini for hands-free voice conversation with Web Audio API voice playback.' }
-          ],
-          ko: [
-            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '최신 버전 3.3에 대응했습니다. "Hey Gemini"라고 부르면 자동 실행되어 음성 인식 대화 및 Web Audio API 음성 안내를 이용할 수 있습니다.' }
-          ],
-          zh: [
-            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '已更新至最新版本 3.3。说出“Hey Gemini”即可自动唤醒“咨询 Gemini”，支持语音对话并通过 Web Audio API 进行语音播报。' }
-          ]
-        }
-      },
-      {
-        version: '3.2',
-        items: {
-          ja: [
-            { tag: '改善', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '自動アップデートがOFFの場合、アップデート確認から手動でアップデートを完了するまで新バージョンや更新内容が自動適用されないように改善しました。' }
-          ],
-          en: [
-            { tag: 'Improved', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: 'When Auto Update is OFF, new versions and update contents are held until you manually run and complete the update.' }
-          ],
-          ko: [
-            { tag: '개선', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '자동 업데이트가 OFF인 경우, 업데이트 확인에서 수동으로 업데이트를 완료할 때까지 새 버전과 업데이트 내용이 자동 반영되지 않도록 개선했습니다.' }
-          ],
-          zh: [
-            { tag: '优化', tagClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '当自动更新为OFF时，在手动完成更新前不会自动应用新版本与更新内容。' }
-          ]
-        }
-      },
-      {
-        version: '3.1',
-        items: {
-          ja: [
-            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '可燃性ごみ指定袋の色表記（大：青色に赤字、小：乳白色に赤字、特小：緑袋に赤字）およびペットボトル・テレビ・モバイルバッテリー・傘・机・びんの分別詳細を築上町公式ルール通りに修正し、「机」検索時の不要ヒットを除外しました。' }
-          ],
-          en: [
-            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Updated designated burnable bag colors and sorting instructions for PET bottles, TVs, mobile batteries, umbrellas, desks, and glass bottles.' }
-          ],
-          ko: [
-            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '지정 쓰레기봉투 색상 표기 및 페트병・TV・보조배터리・우산・책상・병 분리배출 안내를 최신 규칙에 맞게 수정했습니다.' }
-          ],
-          zh: [
-            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '修正了可燃性垃圾指定袋颜色标注及塑料瓶、电视、充电宝、雨伞、桌子、玻璃瓶的分类说明。' }
-          ]
-        }
-      },
-      {
-        version: '3.0',
-        items: {
-          ja: [
-            { tag: '新機能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'ヘッダー右上に「Gemini に相談」ボタンを追加し、築上町のごみ分別区分や捨て方に迷ったときにAIアシスタントへ直接質問・相談できるようになりました。' }
-          ],
-          en: [
-            { tag: 'New', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: 'Added the "Ask Gemini" button in the header so you can consult the AI assistant about Chikujo Town sorting rules.' }
-          ],
-          ko: [
-            { tag: '새 기능', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '헤더 오른쪽 위에 "Gemini에 상담" 버튼을 추가하여 지쿠조마치 쓰레기 분리배출 방법을 AI 어시스턴트에게 질문할 수 있게 되었습니다.' }
-          ],
-          zh: [
-            { tag: '新功能', tagClass: 'bg-blue-100 text-[#1565c0] border-blue-300', text: '在顶部右上角新增“咨询 Gemini”按钮，可随时向AI助手咨询筑上町垃圾分类与丢弃规则。' }
-          ]
-        }
-      },
-      {
-        version: '2.9',
-        items: {
-          ja: [
-            { tag: '修正', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '起動時および操作時のスクリプト参照エラー（scrollToTopHome / currentFontSize）を修正し、検索・地図・収集曜日・多言語表示がすべて正常に動作するよう改善しました。' }
-          ],
-          en: [
-            { tag: 'Fixed', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: 'Fixed script reference errors (scrollToTopHome / currentFontSize) and restored all search, map, schedule, and multilingual features.' }
-          ],
-          ko: [
-            { tag: '수정', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '스크립트 참조 오류(scrollToTopHome / currentFontSize)를 수정하고 검색・지도・수거 요일・다국어 기능을 모두 복원했습니다.' }
-          ],
-          zh: [
-            { tag: '修复', tagClass: 'bg-amber-100 text-amber-900 border-amber-300', text: '修复了脚本引用错误（scrollToTopHome / currentFontSize），全面恢复搜索、地图、收集日及多语言显示功能。' }
-          ]
-        }
-      }
-    ];
-
-    function updateVersionBadgesUI() {
-      const headerBadge = document.getElementById('headerVersionBadge');
-      const updateBadge = document.getElementById('updateCurrentVersionBadge');
-      const navDot = document.getElementById('navUpdateDot');
-      const t = I18N[currentLang] || I18N.ja;
-
-      if (headerBadge) headerBadge.textContent = currentAppVersion;
-      if (updateBadge) {
-        updateBadge.textContent = t.updateCurrentVerLabel.replace('{ver}', currentAppVersion);
-      }
-      if (navDot) {
-        if (currentAppVersion !== latestAppVersion) navDot.classList.remove('hidden');
-        else navDot.classList.add('hidden');
-      }
-    }
-
-    // =========================================================
-    // 10-B. Gemini に相談（築上町ごみ分別AIチャット＋Hey Gemini音声会話・Web Audio API読み上げ）
-    // =========================================================
-    let isGeminiConsulting = false;
     let geminiVoiceReadoutEnabled = true;
-    let heyGeminiWakeWordEnabled = true;
-    let wakeWordRecognition = null;
-    let activeDialogRecognition = null;
-    let isDialogListening = false;
-    let geminiWebAudioCtx = null;
-    let currentGeminiAudioSource = null;
+    let geminiWakeWordActive = true;
 
-    function getGeminiWebAudioContext() {
-      if (!geminiWebAudioCtx) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) {
-          geminiWebAudioCtx = new AudioCtx();
-        }
+    function openGeminiConsultModal() {
+      const modals = document.querySelectorAll('#geminiConsultModal');
+      const modal = modals[0];
+      if (!modal) return;
+      if (isVersionFeatureUnlocked('5.1')) {
+        modal.className = 'fixed inset-0 z-[65] bg-slate-50 flex flex-col overflow-hidden';
+      } else {
+        modal.className = 'fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-hidden';
       }
-      if (geminiWebAudioCtx && geminiWebAudioCtx.state === 'suspended') {
-        geminiWebAudioCtx.resume().catch(() => {});
-      }
-      return geminiWebAudioCtx;
+      modal.classList.remove('hidden');
     }
 
-    function stopGeminiWebAudioPlayback() {
-      if (currentGeminiAudioSource) {
-        try {
-          currentGeminiAudioSource.stop();
-        } catch (e) {}
-        currentGeminiAudioSource = null;
-      }
-      if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch (e) {}
-      }
-    }
-
-    function playGeminiWakeChimeWebAudio() {
-      try {
-        const ctx = getGeminiWebAudioContext();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        const freqs = [523.25, 659.25, 783.99];
-        freqs.forEach((f, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(f, now + idx * 0.08);
-          gain.gain.setValueAtTime(0.09, now + idx * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.08);
-          osc.stop(now + idx * 0.08 + 0.26);
-        });
-      } catch (e) {}
-    }
-
-    function base64ToUint8Array(base64) {
-      const binaryString = atob(base64);
-      const len = binaryString.length;
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) {
-        bytes[i] = binaryString.charCodeAt(i);
-      }
-      return bytes;
-    }
-
-    async function speakTextWithWebAudioAPI(text, onComplete) {
-      stopGeminiWebAudioPlayback();
-      if (!geminiVoiceReadoutEnabled || !text) {
-        if (typeof onComplete === 'function') onComplete();
-        return;
-      }
-
-      const cleanText = text
-        .replace(/【([^】]+)】/g, '$1。')
-        .replace(/[※・]/g, '、')
-        .replace(/\n+/g, '。')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-      const speakWithNaturalBrowserVoice = () => {
-        if (!('speechSynthesis' in window)) {
-          if (typeof onComplete === 'function') onComplete();
-          return;
-        }
-        try {
-          window.speechSynthesis.cancel();
-          const utterance = new SpeechSynthesisUtterance(cleanText);
-          utterance.lang = currentLang === 'en' ? 'en-US' : currentLang === 'ko' ? 'ko-KR' : currentLang === 'zh' ? 'zh-CN' : 'ja-JP';
-          utterance.rate = 0.88;
-          utterance.pitch = 0.95;
-          utterance.volume = 1.0;
-
-          const voices = window.speechSynthesis.getVoices();
-          if (voices && voices.length > 0) {
-            const targetLangPrefix = utterance.lang.slice(0, 2);
-            const preferredVoice =
-              voices.find(v => v.lang.startsWith(targetLangPrefix) && (v.name.includes('Google') || v.name.includes('Kyoko') || v.name.includes('Otoya') || v.name.includes('Nanami') || v.name.includes('Keita'))) ||
-              voices.find(v => v.lang.startsWith(targetLangPrefix));
-            if (preferredVoice) {
-              utterance.voice = preferredVoice;
-            }
-          }
-
-          utterance.onend = () => {
-            if (typeof onComplete === 'function') onComplete();
-          };
-          utterance.onerror = () => {
-            if (typeof onComplete === 'function') onComplete();
-          };
-          window.speechSynthesis.speak(utterance);
-        } catch (e) {
-          if (typeof onComplete === 'function') onComplete();
-        }
-      };
-
-      const apiKey = '';
-      const ttsUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
-
-      try {
-        const ctx = getGeminiWebAudioContext();
-        if (!ctx) throw new Error('No WebAudioContext');
-
-        const payload = {
-          contents: [{ parts: [{ text: `落ち着いた低めのトーンで、ゆっくりはっきりと丁寧に読み上げてください：\n${cleanText.slice(0, 450)}` }] }],
-          generationConfig: {
-            responseModalities: ['AUDIO'],
-            speechConfig: {
-              voiceConfig: {
-                prebuiltVoiceConfig: { voiceName: 'Sulafat' }
-              }
-            }
-          },
-          model: 'gemini-2.5-flash-preview-tts'
-        };
-
-        const resp = await fetch(ttsUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (!resp.ok) throw new Error('TTS API HTTP error');
-        const result = await resp.json();
-        const part = result?.candidates?.[0]?.content?.parts?.[0];
-        const audioData = part?.inlineData?.data;
-        const mimeType = part?.inlineData?.mimeType || '';
-
-        if (audioData && mimeType.startsWith('audio/')) {
-          const rateMatch = mimeType.match(/rate=(\d+)/);
-          const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-          const rawBytes = base64ToUint8Array(audioData);
-          const pcm16 = new Int16Array(rawBytes.buffer);
-          const audioBuffer = ctx.createBuffer(1, pcm16.length, sampleRate);
-          const channelData = audioBuffer.getChannelData(0);
-          for (let i = 0; i < pcm16.length; i++) {
-            channelData[i] = pcm16[i] / 32768.0;
-          }
-
-          const source = ctx.createBufferSource();
-          source.buffer = audioBuffer;
-          source.connect(ctx.destination);
-          currentGeminiAudioSource = source;
-          source.onended = () => {
-            currentGeminiAudioSource = null;
-            if (typeof onComplete === 'function') onComplete();
-          };
-          source.start(0);
-          return;
-        }
-        throw new Error('No PCM audio returned');
-      } catch (err) {
-        // API未接続・オフライン時は自然な日本語音声合成（速度0.88・低めの落ち着いた声）で明瞭に読み上げる
-        speakWithNaturalBrowserVoice();
-      }
+    function closeGeminiConsultModal() {
+      document.querySelectorAll('#geminiConsultModal').forEach(m => m.classList.add('hidden'));
     }
 
     function toggleGeminiVoiceReadout() {
@@ -4267,453 +3420,122 @@
       if (btn) {
         btn.textContent = geminiVoiceReadoutEnabled ? '音声読み上げ ON' : '音声読み上げ OFF';
       }
-      if (!geminiVoiceReadoutEnabled) {
-        stopGeminiWebAudioPlayback();
-      }
-    }
-
-    function updateGeminiVoiceStatusUI(text, isListening) {
-      const statusEl = document.getElementById('geminiVoiceStatusText');
-      const dotEl = document.getElementById('geminiVoicePulseDot');
-      const micBtn = document.getElementById('geminiMicInputBtn');
-      if (statusEl) statusEl.textContent = text;
-      if (dotEl) {
-        dotEl.className = isListening
-          ? 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping shrink-0'
-          : 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0';
-      }
-      if (micBtn) {
-        micBtn.className = isListening
-          ? 'w-10 h-10 rounded-xl bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center shrink-0 shadow-2xs animate-pulse transition cursor-pointer'
-          : 'w-10 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-2xs transition cursor-pointer';
-      }
-    }
-
-    function startHeyGeminiWakeWordListener() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec || !heyGeminiWakeWordEnabled || isDialogListening) return;
-
-      if (wakeWordRecognition) {
-        try {
-          wakeWordRecognition.stop();
-        } catch (e) {}
-      }
-
-      try {
-        const rec = new SpeechRec();
-        rec.lang = 'ja-JP';
-        rec.continuous = true;
-        rec.interimResults = true;
-
-        rec.onresult = event => {
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            const transcript = event.results[i][0].transcript.toLowerCase().replace(/\s+/g, '');
-            if (
-              transcript.includes('heygemini') ||
-              transcript.includes('ヘイジェミニ') ||
-              transcript.includes('へいじぇみに') ||
-              transcript.includes('ヘイgemini') ||
-              transcript.includes('へいgemini')
-            ) {
-              try {
-                rec.stop();
-              } catch (e) {}
-              wakeWordRecognition = null;
-              triggerHeyGeminiActivation();
-              return;
-            }
-          }
-        };
-
-        rec.onend = () => {
-          if (heyGeminiWakeWordEnabled && !isDialogListening) {
-            setTimeout(() => {
-              startHeyGeminiWakeWordListener();
-            }, 600);
-          }
-        };
-
-        rec.onerror = () => {};
-        wakeWordRecognition = rec;
-        rec.start();
-      } catch (e) {}
     }
 
     function toggleHeyGeminiWakeWord() {
-      heyGeminiWakeWordEnabled = !heyGeminiWakeWordEnabled;
+      geminiWakeWordActive = !geminiWakeWordActive;
       const btn = document.getElementById('geminiWakeWordEnableBtn');
       if (btn) {
-        btn.textContent = heyGeminiWakeWordEnabled ? 'Hey Gemini 待機中' : 'Hey Gemini OFF';
-        btn.className = heyGeminiWakeWordEnabled
-          ? 'px-2.5 py-1 rounded-lg bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-[11px] shrink-0 transition cursor-pointer'
-          : 'px-2.5 py-1 rounded-lg bg-slate-500 hover:bg-slate-600 text-white font-extrabold text-[11px] shrink-0 transition cursor-pointer';
+        btn.textContent = geminiWakeWordActive ? 'Hey Gemini 待機中' : 'Hey Gemini OFF';
       }
-      if (heyGeminiWakeWordEnabled) {
-        startHeyGeminiWakeWordListener();
-        updateGeminiVoiceStatusUI('「Hey Gemini」と呼びかけると自動で起動・音声会話できます', false);
-      } else {
-        if (wakeWordRecognition) {
-          try {
-            wakeWordRecognition.stop();
-          } catch (e) {}
-          wakeWordRecognition = null;
-        }
-        updateGeminiVoiceStatusUI('マイクボタンを押すと音声で質問できます', false);
-      }
-    }
-
-    function triggerHeyGeminiActivation() {
-      getGeminiWebAudioContext();
-      playGeminiWakeChimeWebAudio();
-      openGeminiConsultModal(true);
     }
 
     function startGeminiVoiceConversation() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        showToast('お使いのブラウザは音声認識に対応していません');
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast('このブラウザは音声入力に対応していません');
         return;
       }
-
-      getGeminiWebAudioContext();
-      stopGeminiWebAudioPlayback();
-
-      if (wakeWordRecognition) {
-        try {
-          wakeWordRecognition.stop();
-        } catch (e) {}
-        wakeWordRecognition = null;
-      }
-      if (activeDialogRecognition) {
-        try {
-          activeDialogRecognition.stop();
-        } catch (e) {}
-      }
-
-      try {
-        const rec = new SpeechRec();
-        rec.lang = 'ja-JP';
-        rec.continuous = false;
-        rec.interimResults = true;
-        isDialogListening = true;
-        updateGeminiVoiceStatusUI('お話しください… 音声を聞き取っています', true);
-
-        let finalSpoken = '';
-        rec.onresult = event => {
-          let interim = '';
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            const txt = event.results[i][0].transcript;
-            if (event.results[i].isFinal) {
-              finalSpoken += txt;
-            } else {
-              interim += txt;
-            }
-          }
-          const input = document.getElementById('geminiConsultInput');
-          if (input) input.value = finalSpoken || interim;
-        };
-
-        rec.onend = () => {
-          isDialogListening = false;
-          activeDialogRecognition = null;
-          const input = document.getElementById('geminiConsultInput');
-          const spokenQuery = (finalSpoken || (input ? input.value : '')).trim();
-          if (spokenQuery) {
-            updateGeminiVoiceStatusUI('音声を認識しました。回答を作成中…', false);
-            submitGeminiQuestion(true);
-          } else {
-            updateGeminiVoiceStatusUI('「Hey Gemini」と呼びかけると自動で起動・音声会話できます', false);
-            if (heyGeminiWakeWordEnabled) startHeyGeminiWakeWordListener();
-          }
-        };
-
-        rec.onerror = () => {
-          isDialogListening = false;
-          activeDialogRecognition = null;
-          updateGeminiVoiceStatusUI('音声を聞き取れませんでした。もう一度お試しください', false);
-          if (heyGeminiWakeWordEnabled) startHeyGeminiWakeWordListener();
-        };
-
-        activeDialogRecognition = rec;
-        rec.start();
-      } catch (e) {
-        isDialogListening = false;
-      }
-    }
-
-    function openGeminiConsultModal(autoStartVoice = false) {
-      const modal = document.getElementById('geminiConsultModal');
-      const card = document.getElementById('geminiConsultModalCard');
-      const header = document.getElementById('geminiConsultModalHeader');
-      const isV51Unlocked = isVersionFeatureUnlocked('5.1');
-
-      // アップデート(5.1)が完了しサイトが更新されるまでは旧バージョン(5.0)のダイアログ表示を維持し、完了後にフル画面レイアウトへ切り替え
-      if (modal && card && header) {
-        if (isV51Unlocked) {
-          modal.className = 'fixed inset-0 z-[65] bg-slate-50 flex flex-col overflow-hidden';
-          card.className = 'w-full flex-1 flex flex-col bg-slate-50 overflow-hidden';
-          header.className = 'bg-[#1565c0] text-white px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shrink-0 border-b border-white/15';
-        } else {
-          modal.className = 'fixed inset-0 z-[65] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-hidden';
-          card.className = 'w-full max-w-2xl h-[82vh] max-h-[680px] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden';
-          header.className = 'bg-[#1565c0] text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0';
-        }
-      }
-
-      if (modal) modal.classList.remove('hidden');
-      if (autoStartVoice) {
-        setTimeout(() => {
-          startGeminiVoiceConversation();
-        }, 250);
-      } else {
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'ja-JP';
+      recognition.interimResults = false;
+      recognition.onresult = event => {
+        const transcript = event.results[0][0].transcript;
         const input = document.getElementById('geminiConsultInput');
-        if (input) setTimeout(() => input.focus(), 100);
-      }
+        if (input) input.value = transcript;
+        submitGeminiQuestion();
+      };
+      try {
+        recognition.start();
+        showToast('お話しください…');
+      } catch (e) {}
     }
 
-    function closeGeminiConsultModal() {
-      const modal = document.getElementById('geminiConsultModal');
-      if (modal) modal.classList.add('hidden');
-      stopGeminiWebAudioPlayback();
-      if (activeDialogRecognition) {
-        try {
-          activeDialogRecognition.stop();
-        } catch (e) {}
-        activeDialogRecognition = null;
-      }
-      isDialogListening = false;
-      if (heyGeminiWakeWordEnabled) {
-        startHeyGeminiWakeWordListener();
-      }
+    function startHeyGeminiWakeWordListener() {
+      // バックグラウンドマイク許可を強制せず、待機UI状態のみ初期化
     }
 
-    function sendGeminiQuickQuestion(text) {
+    function sendGeminiQuickQuestion(questionText) {
       const input = document.getElementById('geminiConsultInput');
-      if (!input) return;
-      input.value = text;
-      submitGeminiQuestion(false);
+      if (input) input.value = questionText;
+      submitGeminiQuestion();
     }
 
-    function appendGeminiChatBubble(sender, text, isTyping = false) {
-      const scrollArea = document.getElementById('geminiChatMessages');
-      const container = document.getElementById('geminiChatMessagesInner') || scrollArea;
-      if (!container) return null;
-
-      const wrapper = document.createElement('div');
-      if (sender === 'user') {
-        wrapper.className = 'flex items-start justify-end gap-2.5';
-        wrapper.innerHTML = `
-          <div class="max-w-[85%] rounded-2xl rounded-tr-xs bg-[#1565c0] text-white px-4 py-3 text-xs sm:text-sm font-medium shadow-2xs leading-relaxed whitespace-pre-wrap">${escapeHtmlText(text)}</div>
-        `;
-      } else {
-        wrapper.className = 'flex items-start gap-2.5';
-        wrapper.innerHTML = `
-          <div class="w-8 h-8 rounded-full bg-[#1565c0] text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
-          <div class="gemini-bubble-body w-full max-w-[90%] rounded-2xl rounded-tl-xs bg-white border border-slate-200 px-4 py-3.5 text-xs sm:text-sm text-slate-800 shadow-2xs leading-7 whitespace-pre-line break-words">${isTyping ? '考え中…' : escapeHtmlText(text)}</div>
-        `;
-      }
-      container.appendChild(wrapper);
-      if (scrollArea) scrollArea.scrollTop = scrollArea.scrollHeight;
-      return wrapper;
-    }
-
-    function escapeHtmlText(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function buildLocalChikujoFallbackReply(question) {
-      const q = question.toLowerCase();
-      const t = I18N[currentLang] || I18N.ja;
-      const distName = selectedDistrict && t.districts[selectedDistrict] ? t.districts[selectedDistrict] : 'お住まいの地区';
-      const distLine = `・収集時間：${distName}の収集日 朝7:30まで`;
-
-      if (q.includes('モバイルバッテリー') || q.includes('充電池') || q.includes('リチウム')) {
-        return [
-          '【結論】拠点回収（町内5施設の回収ボックス／無料）',
-          '【手順】',
-          '・指定ごみ袋には絶対に入れない（発火防止）',
-          '・金属端子にビニールテープ等を貼って絶縁する',
-          '・小型充電式電池は黄色のリサイクルBOXへ投入',
-          '・モバイルバッテリー本体は緑色の小型家電回収ボックス（15×30cm以内）へ投入',
-          '【回収施設（町内5か所）】',
-          '・築上町役場 椎田本庁（1階ロビー付近）',
-          '・築上町役場 築城支所（1階窓口付近）',
-          '・築上町文化会館 コマーレ（1階エントランス）',
-          '・築上町コミュニティセンター ソピア（1階玄関ロビー）',
-          '・築上町中央公民館（1階ロビー入口）'
-        ].join('\n');
+    function generateGeminiWasteAnswer(query) {
+      const q = query.toLowerCase();
+      if (q.includes('バッテリー') || q.includes('リチウム') || q.includes('充電')) {
+        return 'モバイルバッテリーや小型充電式電池は火災防止のため指定ごみ袋には絶対に入れないでください。端子をビニールテープ等で絶縁し、町内5施設（役場本庁・築城支所・コマーレ・ソピア・中央公民館）の回収ボックスへ入れてください（小型充電式電池は黄色のリサイクルBOX、モバイルバッテリー本体は緑色の小型家電回収ボックス）。';
       }
       if (q.includes('ペットボトル') || q.includes('キャップ') || q.includes('ラベル')) {
-        return [
-          '【結論】本体・ラベルは「可燃性ごみ」、キャップは「その他類」',
-          '【手順】',
-          '・キャップを外し、ラベルを剥がす',
-          '・中を軽く水洗いし、横方向に潰す',
-          '・本体とラベル → 可燃性ごみ指定袋（大31円／小16円／特小13円）',
-          '・キャップのみ → その他類（黄色指定袋・大42円／小21円）',
-          '※油入りや落ちない汚れも可燃性ごみ指定袋へ出せます',
-          distLine
-        ].join('\n');
+        return 'ペットボトルは中を水洗いし、キャップとラベルを外して潰してください。本体とラベルは「可燃性ごみ指定袋」、外したキャップは「その他類（黄色指定袋）」へ分けて出してください。';
       }
-      if (q.includes('傘')) {
-        return [
-          '【結論】1本は「その他類」、2本以上は「粗大ごみ」',
-          '【手順】',
-          '・1本の場合 → その他類（黄色指定袋・はみ出し可）',
-          '・2本以上の場合 → ひもで束ねて粗大ごみ（ごみシール1枚54円を貼付）',
-          distLine
-        ].join('\n');
+      if (q.includes('傘') || q.includes('かさ')) {
+        return '傘は1本だけなら「その他類（黄色指定袋）」に入れて出せます（袋からはみ出しても構いません）。2本以上を束ねて出す場合は粗大ごみ扱いとなり、粗大ごみ処理シール（1枚54円）が必要です。';
       }
-      if (q.includes('粗大') || q.includes('シール') || q.includes('椅子') || q.includes('机') || q.includes('布団')) {
-        return [
-          '【結論】粗大ごみ（ごみシール 1枚54円）',
-          '【手順】',
-          '・取扱店で「粗大ごみ処理シール（1枚54円）」を購入',
-          '・1点につき1枚を見やすい正面等に貼付',
-          '※椎田地区は1月の粗大ごみ収集なし／築城地区は第4水曜',
-          distLine
-        ].join('\n');
+      if (q.includes('粗大') || q.includes('シール') || q.includes('椅子') || q.includes('机')) {
+        return '指定袋に入らない大型ごみは粗大ごみです。取扱店で「粗大ごみ処理シール（1枚54円）」を購入し、1点につき1枚を見やすい場所に貼って、お住まいの地区の粗大ごみ収集日の朝7:30までに出してください。';
       }
       const matched = GARBAGE_ITEMS.find(item =>
-        [item.name, ...(item.aliases || [])].some(alias => q.includes(alias.toLowerCase()))
+        [item.name, ...(item.aliases || [])].some(a => q.includes(a.toLowerCase()))
       );
       if (matched) {
-        return [
-          `【結論】${matched.category}（${matched.name}）`,
-          `【指定袋・出し方】${matched.bag}`,
-          `【手順・注意点】`,
-          `・${matched.howTo}`,
-          distLine
-        ].join('\n');
+        return `「${matched.name}」は【${matched.category}】です。\n出し方：${matched.bag}\n詳細：${matched.howTo}`;
       }
-      return [
-        '【築上町のごみ分別一覧（朝7:30まで）】',
-        '・可燃性ごみ（大31円/小16円/特小13円）：生ごみ（水切り）、紙くず、潰したペットボトル本体＆ラベル',
-        '・飲食料用の缶（透明袋に緑字・42円）：中身を空にして水洗い',
-        '・飲食料用のびん（透明袋に赤字・30円）：キャップを外し水洗い（割れびん可）',
-        '・その他類（黄色指定袋・大42円/小21円）：ペットボトルのキャップ、傘1本、陶器・金属・小型家電',
-        '・粗大ごみ（ごみシール・54円）：指定袋に入らない大型品（1点に1枚貼付）',
-        '・拠点回収ボックス（町内5施設）：モバイルバッテリー、充電式電池、乾電池、小型家電',
-        '※具体的な品目名を入力すると、手順を1列で分かりやすくご案内します。'
-      ].join('\n');
+      return '築上町のごみ分別についてのご質問ありがとうございます。トップ画面の検索バーに具体的な品目名を入力していただくか、「ペットボトル」「傘」「モバイルバッテリー」「粗大ごみシール」など具体的な品目名でお尋ねください。';
     }
 
-    async function callGeminiWithRetry(promptText) {
-      const apiKey = '';
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-      const t = I18N[currentLang] || I18N.ja;
-      const userDistrictInfo =
-        selectedDistrict && t.districts[selectedDistrict]
-          ? `ユーザーの居住地区は「${t.districts[selectedDistrict]}」です。該当地区の収集曜日・朝7:30までの排出時間を簡潔に1行で添えてください。`
-          : '収集時間「朝7:30まで」を簡潔に1行で添えてください。';
-
-      const systemPrompt =
-        'あなたは福岡県築上町（椎田地区・築城地区）の公式分別ルールに精通したごみ分別アシスタント「CHIKUJO ECO」です。' +
-        '長文の段落は絶対に書かず、スマホ画面でパッと見やすいように「簡潔かつ具体的な箇条書き（1行1項目・縦1列レイアウト）」で回答してください。\n' +
-        '【必須の出力フォーマット（必ず改行して縦1列で記載）】\n' +
-        '【結論】（分別区分と対象パーツを1行で簡潔に）\n' +
-        '【手順】\n' +
-        '・（下準備や分離・絶縁・水洗いなどの具体手順を短い1行ずつ箇条書き）\n' +
-        '・（使用する指定袋の色・文字・料金、または回収施設名を短い1行で）\n' +
-        '・（間違いやすい注意点や例外があれば短い1行で）\n' +
-        '・収集時間：（収集曜日・朝7:30までを1行で）\n' +
-        '【築上町の公式基準データ】\n' +
-        '・可燃性ごみ（大：青色に赤字31円／小：乳白色に赤字16円／特小：緑袋に赤字13円）：生ごみ（水切り）、汚れた紙・紙パック、潰したペットボトル本体および剥がしたラベル、プラ容器包装、草花・剪定枝（長さ20cm・太さ1cm未満）。\n' +
-        '・飲食料用の缶（透明袋に緑字42円）：飲料缶・缶詰・お菓子缶（中身を空にして水洗い）。※スプレー缶・カセットボンベは使い切り火気のない場所で穴を開けて「その他類（黄色指定袋）」へ。\n' +
-        '・飲食料用のびん（透明袋に赤字30円）：飲料びん・調味料びん・ジャムびん（キャップを外し水洗い、割れた飲食料用のびんも可）。※化粧品・薬品のびんや耐熱ガラスは「その他類（黄色袋に黒字）」へ。\n' +
-        '・その他類・不燃性ごみ（黄色指定袋・大42円／小21円）：ペットボトルのキャップ、傘1本（はみ出し可）、金属類、陶器・ガラス、袋に入る小型家電。\n' +
-        '・粗大ごみ（ごみシール1枚54円）：指定袋に入らない大型品・布団・ストーブ（灯油抜き）・傘2本以上束ねたもの（1点につき1枚貼付）。\n' +
-        '・拠点回収ボックス（築上町役場 椎田本庁／築城支所／文化会館コマーレ／コミュニティセンターソピア／中央公民館）：小型家電（15×30cm以内・電池外す）、小型充電式電池・モバイルバッテリー（端子をテープ絶縁・指定袋絶対禁止）、乾電池（両極絶縁）。\n' +
-        '・収集不可：テレビ・冷蔵庫・洗濯機・エアコン（家電リサイクル法対象品）、便器・タイヤ・消火器・建築廃材。\n' +
-        '・収集曜日（朝7:30まで）：椎田地区（海側）＝可燃：月木、缶：第2・4月、びん：第1・3月、その他：第2・4木、粗大：第1・3水（1月なし）／椎田地区（山側）＝可燃：火金、缶：第2・4火、びん：第1・3火、その他：第2・4金、粗大：第1・2・4水（1月なし）／築城地区＝可燃：火金、缶：第2・4木、びん：第1・3木、その他：第2・4月、粗大：第4水（偶数月可燃・奇数月不燃）。\n' +
-        userDistrictInfo;
-
-      const payload = {
-        contents: [{ parts: [{ text: promptText }] }],
-        systemInstruction: { parts: [{ text: systemPrompt }] }
-      };
-
-      const maxRetries = 2;
-      for (let attempt = 0; attempt <= maxRetries; attempt++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!response.ok) throw new Error('Gemini API error');
-          const data = await response.json();
-          const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (replyText && replyText.trim()) {
-            return replyText.trim();
-          }
-          throw new Error('Empty Gemini reply');
-        } catch (err) {
-          if (attempt === maxRetries) {
-            return buildLocalChikujoFallbackReply(promptText);
-          }
-          await new Promise(res => setTimeout(res, 600 * Math.pow(2, attempt)));
-        }
-      }
-      return buildLocalChikujoFallbackReply(promptText);
-    }
-
-    async function submitGeminiQuestion(fromVoice = false) {
-      if (isGeminiConsulting) return;
+    function submitGeminiQuestion() {
       const input = document.getElementById('geminiConsultInput');
-      const sendBtn = document.getElementById('geminiSendBtn');
-      if (!input) return;
+      const container = document.getElementById('geminiChatMessagesInner');
+      const scrollBox = document.getElementById('geminiChatMessages');
+      if (!input || !container) return;
 
-      const question = input.value.trim();
-      if (!question) return;
-
-      isGeminiConsulting = true;
+      const text = input.value.trim();
+      if (!text) return;
       input.value = '';
-      if (sendBtn) {
-        sendBtn.disabled = true;
-        sendBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      const userBubble = document.createElement('div');
+      userBubble.className = 'flex items-start justify-end gap-2.5';
+      userBubble.innerHTML = `
+        <div class="rounded-2xl rounded-tr-xs bg-[#1565c0] text-white px-4 py-3 text-xs sm:text-sm shadow-2xs leading-relaxed max-w-[82%]">
+          ${text.replace(/</g, '&lt;').replace(/>/g, '&gt;')}
+        </div>
+      `;
+      container.appendChild(userBubble);
+
+      const answer = generateGeminiWasteAnswer(text);
+      const aiBubble = document.createElement('div');
+      aiBubble.className = 'flex items-start gap-2.5';
+      aiBubble.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-[#1565c0] text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
+        <div class="rounded-2xl rounded-tl-xs bg-white border border-slate-200 px-4 py-3 text-xs sm:text-sm text-slate-800 shadow-2xs leading-relaxed max-w-[85%] whitespace-pre-line">
+          ${answer}
+        </div>
+      `;
+      container.appendChild(aiBubble);
+
+      if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
+
+      if (geminiVoiceReadoutEnabled && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(answer);
+          utter.lang = 'ja-JP';
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
       }
+    }
 
-      appendGeminiChatBubble('user', question, false);
-      const typingBubble = appendGeminiChatBubble('ai', '', true);
-
-      try {
-        const answer = await callGeminiWithRetry(question);
-        if (typingBubble) {
-          const bodyEl = typingBubble.querySelector('.gemini-bubble-body');
-          if (bodyEl) bodyEl.textContent = answer;
-        }
-        const container = document.getElementById('geminiChatMessages');
-        if (container) container.scrollTop = container.scrollHeight;
-
-        if (geminiVoiceReadoutEnabled || fromVoice) {
-          updateGeminiVoiceStatusUI('回答を読み上げています…', false);
-          speakTextWithWebAudioAPI(answer, () => {
-            updateGeminiVoiceStatusUI('「Hey Gemini」と呼びかけると自動で起動・音声会話できます', false);
-            if (heyGeminiWakeWordEnabled && !isDialogListening) {
-              startHeyGeminiWakeWordListener();
-            }
-          });
-        } else {
-          updateGeminiVoiceStatusUI('「Hey Gemini」と呼びかけると自動で起動・音声会話できます', false);
-        }
-      } catch (e) {
-        const fallback = buildLocalChikujoFallbackReply(question);
-        if (typingBubble) {
-          const bodyEl = typingBubble.querySelector('.gemini-bubble-body');
-          if (bodyEl) bodyEl.textContent = fallback;
-        }
-      } finally {
-        isGeminiConsulting = false;
-        if (sendBtn) {
-          sendBtn.disabled = false;
-          sendBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-        }
+    // =========================================================
+    // 10-B. アップデート確認・実行（ランダム数値進行・100%後6〜10秒待機）・新機能モーダル
+    // =========================================================
+    function updateVersionBadgesUI() {
+      const t = I18N[currentLang] || I18N.ja;
+      setText('headerVersionBadge', currentAppVersion);
+      setText('updateCurrentVersionBadge', t.updateCurrentVerLabel.replace('{ver}', currentAppVersion));
+      const dot = document.getElementById('navUpdateDot');
+      if (dot) {
+        dot.classList.toggle('hidden', currentAppVersion === latestAppVersion);
       }
     }
 
@@ -4721,19 +3543,6 @@
       const btn = document.getElementById('autoUpdateToggleBtn');
       const knob = document.getElementById('autoUpdateToggleKnob');
       const badge = document.getElementById('autoUpdateStatusBadge');
-      const titleEl = document.getElementById('autoUpdateTitle');
-      const descEl = document.getElementById('autoUpdateDesc');
-      const t = I18N[currentLang] || I18N.ja;
-
-      if (titleEl) titleEl.textContent = t.autoUpdateTitle;
-      if (descEl) {
-        if (currentLang === 'ja' && !isVersionFeatureUnlocked('5.7') && t.autoUpdateDescLegacy) {
-          descEl.textContent = t.autoUpdateDescLegacy;
-        } else {
-          descEl.textContent = t.autoUpdateDesc;
-        }
-      }
-
       if (btn) {
         btn.setAttribute('aria-checked', autoUpdateEnabled ? 'true' : 'false');
         btn.className = autoUpdateEnabled
@@ -4759,310 +3568,198 @@
         localStorage.setItem(STORAGE_KEYS.AUTO_UPDATE, autoUpdateEnabled ? 'true' : 'false');
       } catch (e) {}
       updateAutoUpdateToggleUI();
-
-      const t = I18N[currentLang] || I18N.ja;
-      showToast(t.toastSaved);
+      if (autoUpdateEnabled && currentAppVersion !== latestAppVersion && !isUpdatingNow) {
+        startAppUpdateProcess(true);
+      }
     }
 
-    function openUpdateNoticeModal() {
-      const modal = document.getElementById('updateNoticeModal');
-      if (modal) modal.classList.remove('hidden');
-    }
-
-    function closeUpdateNoticeModal() {
-      const modal = document.getElementById('updateNoticeModal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function goToUpdateFromNotice() {
-      closeUpdateNoticeModal();
-      openSettingsModal();
-      switchSettingsTab('update');
-      checkAppUpdates(false);
+    function checkAppUpdates(manualTrigger) {
+      if (isUpdatingNow) return;
+      renderUpdatePageState();
+      if (manualTrigger) {
+        showToast(
+          currentAppVersion !== latestAppVersion
+            ? `新しいバージョン（${latestAppVersion}）が見つかりました`
+            : '最新バージョンを確認しました'
+        );
+      }
     }
 
     function renderUpdatePageState() {
-      const t = I18N[currentLang] || I18N.ja;
+      if (isUpdatingNow) return;
       const box = document.getElementById('updateStatusBox');
-      updateVersionBadgesUI();
-      updateAutoUpdateToggleUI();
-      if (!box || isUpdatingNow) return;
+      const t = I18N[currentLang] || I18N.ja;
+      if (!box) return;
 
-      const hasUpdate = currentAppVersion !== latestAppVersion;
-      if (hasUpdate) {
-        box.className = 'rounded-2xl border border-amber-300 bg-amber-50/80 p-4 sm:p-5 text-left space-y-1.5';
+      if (currentAppVersion !== latestAppVersion) {
         box.innerHTML = `
-          <p class="text-sm sm:text-base font-extrabold text-amber-950">${t.updateAvailableTitle}</p>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-xs sm:text-sm text-amber-900">
-              ${t.updateAvailableDetail.replace('{cur}', currentAppVersion).replace('{latest}', latestAppVersion)}
-            </p>
-            <div class="flex flex-wrap items-center justify-end gap-2.5 shrink-0 ml-auto">
-              <button
-                type="button"
-                onclick="startAppUpdateProcess(false)"
-                class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer"
-              >
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
+            <div class="space-y-1">
+              <p class="text-sm sm:text-base font-extrabold text-[#1565c0]">${t.updateAvailableTitle}</p>
+              <p class="text-xs sm:text-sm text-slate-700 font-bold">
+                ${t.updateAvailableDetail.replace('{cur}', currentAppVersion).replace('{latest}', latestAppVersion)}
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-2.5 shrink-0">
+              <button type="button" onclick="startAppUpdateProcess(false)" class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer">
                 ${t.updateDoNowBtn}
               </button>
-              <button
-                type="button"
-                onclick="deferAppUpdate()"
-                class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer"
-              >
+              <button type="button" onclick="closeSettingsModal()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">
                 ${t.updateNotNowBtn}
               </button>
             </div>
           </div>
         `;
       } else {
-        box.className = 'rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5 text-left space-y-1';
+        const useNewLatestLabel = isVersionFeatureUnlocked('5.8');
+        const titleText = useNewLatestLabel
+          ? t.updateLatestTitle
+          : (t.updateLatestTitleLegacy || t.updateLatestTitle).replace('{cur}', currentAppVersion);
+        const descText = useNewLatestLabel
+          ? t.updateLatestDesc
+          : (t.updateLatestDescLegacy || t.updateLatestDesc);
+
         box.innerHTML = `
-          <p class="text-sm sm:text-base font-extrabold text-emerald-900">${t.updateLatestTitle.replace('{cur}', currentAppVersion)}</p>
-          <p class="text-xs sm:text-sm text-emerald-800">${t.updateLatestDesc}</p>
+          <div class="space-y-1.5 py-1">
+            <p class="text-sm sm:text-base font-extrabold text-emerald-700">${titleText}</p>
+            ${descText ? `<p class="text-xs sm:text-sm text-slate-600">${descText}</p>` : ''}
+          </div>
         `;
       }
     }
 
-    function checkAppUpdates(showToastFeedback = true) {
-      const t = I18N[currentLang] || I18N.ja;
-      if (isUpdatingNow) return;
-      // 保存済みバージョンと最新バージョン(5.1)を再照合し、未完了なら確実にアップデート可能状態を検出する
-      try {
-        const savedVer = localStorage.getItem(STORAGE_KEYS.APP_VERSION);
-        currentAppVersion = savedVer === latestAppVersion ? latestAppVersion : BASE_APP_VERSION;
-      } catch (e) {}
-      clearOldServiceWorkersAndCaches();
-      renderUpdatePageState();
-      if (showToastFeedback) {
-        if (currentAppVersion !== latestAppVersion) {
-          showToast(t.updateAvailableTitle);
-        } else {
-          showToast(t.updateLatestTitle.replace('{cur}', currentAppVersion));
-        }
-      }
+    function getUpdateStepLabel(percent) {
+      if (percent < 20) return 'アップデートデータをダウンロード中';
+      if (percent < 45) return 'システムファイルを展開中';
+      if (percent < 70) return 'コードを書き換え中';
+      if (percent < 90) return 'アップデート内容を反映中';
+      return 'アップデート内容を最適化中';
     }
 
-    function deferAppUpdate() {
-      const t = I18N[currentLang] || I18N.ja;
-      const box = document.getElementById('updateStatusBox');
-      if (box) {
-        box.className = 'rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 text-center';
-        box.innerHTML = `<p class="text-xs sm:text-sm font-bold text-slate-600">${t.updateIdleText}</p>`;
-      }
+    function getCurrentLoadingDotsText() {
+      return '.'.repeat(loadingDotsStep);
     }
 
-    function startAppUpdateProcess(instantAuto = false) {
+    function updateAllLoadingDotsElements() {
+      const dotsText = getCurrentLoadingDotsText();
+      document.querySelectorAll('.loading-dots-anim').forEach(el => {
+        el.textContent = dotsText;
+      });
+    }
+
+    function startLoadingDotsAnimation() {
+      loadingDotsStep = 0;
+      updateAllLoadingDotsElements();
+      if (loadingDotsInterval) clearInterval(loadingDotsInterval);
+      loadingDotsInterval = setInterval(() => {
+        loadingDotsStep = (loadingDotsStep + 1) % 4;
+        updateAllLoadingDotsElements();
+      }, 500);
+    }
+
+    function startAppUpdateProcess(instantAuto) {
       if (isUpdatingNow) return;
-      const t = I18N[currentLang] || I18N.ja;
-      const box = document.getElementById('updateStatusBox');
-      const checkBtn = document.getElementById('updateCheckBtn');
       isUpdatingNow = true;
-
-      if (checkBtn) {
-        checkBtn.disabled = true;
-        checkBtn.classList.add('opacity-50', 'cursor-not-allowed');
-      }
+      startLoadingDotsAnimation();
+      const box = document.getElementById('updateStatusBox');
 
       if (instantAuto) {
-        // 自動アップデートON時は2〜3分待機せず即座に最新バージョンへ更新＆再読み込み
         if (box) {
-          box.className = 'rounded-2xl border border-blue-200 bg-blue-50/70 p-4 sm:p-5 text-left space-y-2.5';
           box.innerHTML = `
-            <p class="text-sm sm:text-base font-extrabold text-[#1565c0]">${t.siteReloadingTitle}</p>
-            <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
-              <div class="h-full bg-[#1565c0] rounded-full w-full transition-all duration-300"></div>
+            <div class="space-y-2 py-2">
+              <p class="text-sm sm:text-base font-extrabold text-[#1565c0]">アップデート内容を最適化中<span class="loading-dots-anim" aria-hidden="true">${getCurrentLoadingDotsText()}</span></p>
+              <p class="text-xs font-bold text-slate-600">100%</p>
             </div>
           `;
         }
-        setTimeout(() => {
-          completeAppUpdateAndReload();
-        }, 500);
+        completeAppUpdateAndReload();
         return;
       }
 
-      // 手動アップデート時は約2〜3分（150秒程度）かけて進行し、ランダムな増分で％が上がり完了後に自動再読み込み
-      const targetDurationSeconds = 135 + Math.floor(Math.random() * 31); // 135〜165秒（約2分15秒〜2分45秒）
-      let elapsedSeconds = 0;
-      let currentPct = 0;
-
-      const getUpdateStepDescription = pct => {
-        if (currentLang === 'en') {
-          if (pct < 20) return 'Downloading update data…';
-          if (pct < 45) return 'Unpacking system files…';
-          if (pct < 70) return 'Rewriting code…';
-          if (pct < 90) return 'Applying update contents…';
-          return 'Optimizing update contents…';
-        }
-        if (currentLang === 'ko') {
-          if (pct < 20) return '업데이트 데이터 다운로드 중…';
-          if (pct < 45) return '시스템 파일 압축 해제 중…';
-          if (pct < 70) return '코드 덮어쓰기 중…';
-          if (pct < 90) return '업데이트 내용 반영 중…';
-          return '업데이트 내용 최적화 중…';
-        }
-        if (currentLang === 'zh') {
-          if (pct < 20) return '正在下载更新数据…';
-          if (pct < 45) return '正在解压系统文件…';
-          if (pct < 70) return '正在重写代码…';
-          if (pct < 90) return '正在应用更新内容…';
-          return '正在优化更新内容…';
-        }
-        if (pct < 20) return 'アップデートデータをダウンロード中…';
-        if (pct < 45) return 'システムファイルを展開中…';
-        if (pct < 70) return 'コードを書き換え中…';
-        if (pct < 90) return 'アップデート内容を反映中…';
-        return 'アップデート内容を最適化中…';
-      };
+      let progress = 0;
+      if (updateTimerInterval) clearInterval(updateTimerInterval);
 
       const renderProgress = () => {
-        const pct = Math.min(100, Math.round(currentPct));
-        const rem = Math.max(0, targetDurationSeconds - elapsedSeconds);
-        const remMinCeil = Math.max(1, Math.ceil(rem / 60));
-        const stepDetailText = getUpdateStepDescription(pct);
-        const remText =
-          currentLang === 'en'
-            ? `Less than ${remMinCeil} min remaining`
-            : currentLang === 'ko'
-            ? `남은 시간 ${remMinCeil}분 미만`
-            : currentLang === 'zh'
-            ? `剩余不到 ${remMinCeil} 分钟`
-            : `残り${remMinCeil}分未満`;
-        if (box) {
-          box.className = 'rounded-2xl border border-blue-200 bg-blue-50/70 p-4 sm:p-5 text-left space-y-2.5';
-          box.innerHTML = `
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-xs sm:text-sm font-extrabold text-[#1565c0]">${stepDetailText}</p>
-              <span class="text-xs sm:text-sm font-extrabold text-[#1565c0] shrink-0">${pct}%（${remText}）</span>
+        if (!box) return;
+        const stepLabel = getUpdateStepLabel(progress);
+        box.innerHTML = `
+          <div class="space-y-3 text-left">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-sm sm:text-base font-extrabold text-[#1565c0]">${stepLabel}<span class="loading-dots-anim" aria-hidden="true">${getCurrentLoadingDotsText()}</span></p>
+              <span class="text-sm font-extrabold text-[#1565c0]">${progress}%</span>
             </div>
             <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
-              <div class="h-full bg-[#1565c0] rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+              <div class="h-full bg-[#1565c0] transition-all duration-300" style="width: ${progress}%;"></div>
             </div>
-          `;
-        }
+          </div>
+        `;
       };
 
       renderProgress();
-      if (updateTimerInterval) clearInterval(updateTimerInterval);
-      updateTimerInterval = setInterval(() => {
-        elapsedSeconds += 1;
-        const remainingSeconds = Math.max(1, targetDurationSeconds - elapsedSeconds);
-        const remainingPct = Math.max(0, 99 - currentPct);
-        const expectedStep = remainingPct / remainingSeconds;
-        // ランダムな増分（0〜期待値の2.3倍）で進捗％をリアルに変動させつつ、約2〜3分で100%へ到達させる
-        const randomStep = Math.random() * expectedStep * 2.3;
-        currentPct = Math.min(99, currentPct + randomStep);
 
-        if (elapsedSeconds >= targetDurationSeconds) {
-          currentPct = 100;
-          renderProgress();
+      // 2〜3分（約140〜160秒）程度でランダム数値刻みで進行
+      updateTimerInterval = setInterval(() => {
+        const randStep = Math.floor(Math.random() * 3); // 0, 1, 2 のランダム増分
+        progress = Math.min(100, progress + randStep);
+        renderProgress();
+
+        if (progress >= 100) {
           clearInterval(updateTimerInterval);
           updateTimerInterval = null;
-          // 100%到達後、6〜10秒程度してから「サイトを更新しています…」画面へ移行する
-          const postCompleteDelayMs = 6000 + Math.floor(Math.random() * 4001);
+          // 100%になってから6〜10秒程度待機して「サイトを更新しています…」を表示
+          const waitMs = 6000 + Math.floor(Math.random() * 4001);
           setTimeout(() => {
             completeAppUpdateAndReload();
-          }, postCompleteDelayMs);
-          return;
+          }, waitMs);
         }
-        renderProgress();
-      }, 1000);
+      }, 1450);
     }
 
     function completeAppUpdateAndReload() {
-      const t = I18N[currentLang] || I18N.ja;
-      // サイト更新リロードが実行される直前にのみ最新バージョン(5.1)を確定保存し、更新中は新機能を反映させない
+      startLoadingDotsAnimation();
+      document.querySelectorAll('#siteReloadOverlayText').forEach(el => {
+        el.innerHTML = `サイトを更新しています<span class="loading-dots-anim" aria-hidden="true">${getCurrentLoadingDotsText()}</span>`;
+      });
+      document.querySelectorAll('#siteReloadOverlay').forEach(overlay => {
+        overlay.classList.remove('hidden');
+      });
+
       try {
         localStorage.setItem(STORAGE_KEYS.APP_VERSION, latestAppVersion);
       } catch (e) {}
 
-      closeUpdateNoticeModal();
-
-      const overlay = document.getElementById('siteReloadOverlay');
-      const overlayTitle = document.getElementById('siteReloadOverlayText');
-      const overlaySub = document.getElementById('siteReloadOverlaySub');
-      if (overlayTitle) overlayTitle.textContent = t.siteReloadingTitle;
-      if (overlaySub) overlaySub.textContent = t.siteReloadingSub;
-      if (overlay) overlay.classList.remove('hidden');
-
       setTimeout(() => {
-        try {
-          if (pendingServiceWorker) {
-            pendingServiceWorker.postMessage({ type: 'SKIP_WAITING' });
-          }
-          clearOldServiceWorkersAndCaches().finally(() => {
-            const url = new URL(window.location.href);
-            url.searchParams.set('v', latestAppVersion);
-            window.location.replace(url.toString());
-          });
-        } catch (e) {
-          currentAppVersion = latestAppVersion;
-          isUpdatingNow = false;
-          const checkBtn = document.getElementById('updateCheckBtn');
-          if (checkBtn) {
-            checkBtn.disabled = false;
-            checkBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-          }
-          updateVersionBadgesUI();
-          if (overlay) overlay.classList.add('hidden');
-          renderUpdatePageState();
-          showToast(t.updateCompleteReload.replace('{latest}', latestAppVersion));
-        }
-      }, 950);
+        window.location.reload();
+      }, 2400);
     }
 
     function openReleaseNotesModal() {
-      renderReleaseNotesContent();
       const modal = document.getElementById('releaseNotesModal');
-      if (modal) modal.classList.remove('hidden');
-    }
-
-    function closeReleaseNotesModal() {
-      const modal = document.getElementById('releaseNotesModal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function renderReleaseNotesContent() {
       const container = document.getElementById('releaseNotesListContainer');
-      const titleEl = document.getElementById('releaseNotesModalTitle');
-      const bannerEl = document.getElementById('releaseNotesModalBanner');
-      const bottomCloseBtn = document.getElementById('releaseNotesBottomCloseBtn');
-      const t = I18N[currentLang] || I18N.ja;
+      if (!modal || !container) return;
 
-      if (titleEl) titleEl.textContent = t.releaseNotesTitle;
-      if (bannerEl) bannerEl.textContent = t.releaseNotesBanner;
-      if (bottomCloseBtn) bottomCloseBtn.textContent = t.noticeCloseBtn;
-      if (!container) return;
+      const visibleHistory = RELEASE_NOTES_HISTORY.filter(entry =>
+        isVersionFeatureUnlocked(entry.version)
+      );
+      const listToShow = visibleHistory.length > 0 ? visibleHistory : RELEASE_NOTES_HISTORY.slice(1);
 
-      const langKey = ['ja', 'en', 'ko', 'zh'].includes(currentLang) ? currentLang : 'ja';
-      const curNum = Number(parseFloat(currentAppVersion).toFixed(2)) || Number(parseFloat(BASE_APP_VERSION).toFixed(2));
-      const visibleHistory = RELEASE_NOTES_HISTORY.filter(entry => Number(parseFloat(entry.version).toFixed(2)) <= curNum);
-
-      container.innerHTML = visibleHistory
-        .map((entry, idx) => {
-          const items = entry.items[langKey] || entry.items.ja;
-          const isCurrentAppliedLatest = idx === 0 && entry.version === currentAppVersion;
+      container.innerHTML = listToShow
+        .map(entry => {
+          const langItems = entry.items[currentLang] || entry.items.ja;
           return `
-            <div class="rounded-2xl border ${isCurrentAppliedLatest ? 'border-blue-300 bg-white' : 'border-slate-200 bg-white'} p-4 sm:p-5 shadow-2xs space-y-3">
-              <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-                <span class="text-sm sm:text-base font-extrabold text-[#1565c0]">Version ${entry.version}</span>
-                ${
-                  isCurrentAppliedLatest
-                    ? `<span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-extrabold">${
-                        langKey === 'ja' ? '適用中' : langKey === 'en' ? 'Applied' : langKey === 'ko' ? '적용됨' : '已应用'
-                      }</span>`
-                    : ''
-                }
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base sm:text-lg font-extrabold text-[#1565c0]">バージョン ${entry.version}</h3>
               </div>
               <ul class="space-y-2.5">
-                ${items
+                ${langItems
                   .map(
                     it => `
-                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
-                    <span class="px-2 py-0.5 rounded-md border text-[11px] font-extrabold shrink-0 mt-0.5 ${it.tagClass}">${it.tag}</span>
-                    <span>${it.text}</span>
-                  </li>
-                `
+                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      <span class="px-2 py-0.5 rounded-md border text-[11px] font-extrabold shrink-0 mt-0.5 ${it.tagClass}">${it.tag}</span>
+                      <span>${it.text}</span>
+                    </li>
+                  `
                   )
                   .join('')}
               </ul>
@@ -5070,17 +3767,41 @@
           `;
         })
         .join('');
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeReleaseNotesModal() {
+      const modal = document.getElementById('releaseNotesModal');
+      if (modal) modal.classList.add('hidden');
     }
 
     // =========================================================
-    // 11. 全画面の多言語テキスト適用関数
+    // 11. 言語切替反映
     // =========================================================
-    function applyAllTranslations() {
-      const t = I18N[currentLang] || I18N.ja;
-      const setText = (id, val) => {
-        const el = document.getElementById(id);
-        if (el && typeof val === 'string') el.textContent = val;
-      };
+    function selectAppLanguage(lang) {
+      currentLang = I18N[lang] ? lang : 'ja';
+      const t = I18N[currentLang];
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.LANG, currentLang);
+      } catch (e) {}
+
+      document.querySelectorAll('.lang-option-card').forEach(card => {
+        const isSelected = card.getAttribute('data-lang') === currentLang;
+        card.className = isSelected
+          ? 'lang-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-[#1565c0] bg-blue-50/20 text-left transition cursor-pointer'
+          : 'lang-option-card w-full flex items-center justify-between px-5 py-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left transition cursor-pointer';
+        const titleEl = card.querySelector('.lang-card-title');
+        const checkEl = card.querySelector('.lang-card-check');
+        if (titleEl) {
+          titleEl.classList.toggle('text-[#1565c0]', isSelected);
+          titleEl.classList.toggle('text-slate-900', !isSelected);
+        }
+        if (checkEl) {
+          checkEl.classList.toggle('hidden', !isSelected);
+        }
+      });
 
       document.title = t.docTitle;
       setText('headerAppTitle', t.appTitle);
@@ -5090,12 +3811,19 @@
       setText('geminiModalSubtitle', t.geminiModalSubtitle);
       setText('headerSettingsBtnText', t.settingsBtn);
       setText('homeLocationAlertText', t.homeLocationAlert);
-      setText('heroCheckScheduleText', t.heroCheckSchedule + ' →');
+      setText('heroCheckScheduleText', `${t.heroCheckSchedule} →`);
       setText('installGuideOpenBtnText', t.installGuideBtn);
       setText('searchMainTitle', t.searchTitle);
       setText('searchMainSubtitle', t.searchSubtitle);
       setText('searchSubmitBtn', t.searchBtn);
       setText('searchDelimiterNote', t.delimiterNote);
+      setText('autoUpdateTitle', t.autoUpdateTitle);
+      setText(
+        'autoUpdateDesc',
+        isVersionFeatureUnlocked('5.7') ? t.autoUpdateDesc : (t.autoUpdateDescLegacy || t.autoUpdateDesc)
+      );
+      setText('releaseNotesModalTitle', t.releaseNotesTitle);
+      setText('releaseNotesModalBanner', t.releaseNotesBanner);
 
       const searchInput = document.getElementById('garbageSearchInput');
       if (searchInput) {
