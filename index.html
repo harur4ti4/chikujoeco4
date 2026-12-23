@@ -1301,7 +1301,7 @@
       }
     }
 
-    // インストール有無にかかわらず、未アップデート時は旧バージョン表示、アップデート完了後は最新版表示
+    // Canvasプレビュー・GitHub公開を問わず、未アップデート時は旧バージョン表示・アップデート完了後は最新版表示
     function isRunningLegacyPwaMode() {
       return !isLatestUpdateCompleted();
     }
@@ -2500,7 +2500,7 @@
       const navAnnouncementsDot = document.getElementById('navAnnouncementsDot');
       const legacy = isRunningLegacyPwaMode();
 
-      // PWA起動時かつ未アップデートの場合のみアップデート通知を表示
+      // Canvasプレビュー・GitHub公開・PWAを問わず、未アップデートであればアップデート通知を表示
       if (HAS_AVAILABLE_UPDATE && legacy) {
         if (navUpdateDot) navUpdateDot.classList.remove('hidden');
         if (navAnnouncementsDot) navAnnouncementsDot.classList.remove('hidden');
