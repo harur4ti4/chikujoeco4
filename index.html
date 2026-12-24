@@ -575,16 +575,22 @@
         </div>
       </section>
     </main>
+  </div>
 
-    <!-- フッター（免責事項） -->
-    <footer class="bg-white border-t border-slate-200 py-4 mt-4">
-      <div class="w-full px-2.5 sm:px-4 text-xs text-slate-500 leading-relaxed space-y-1">
-        <p id="footerDisclaimerTitle" class="font-bold text-slate-700">免責事項</p>
-        <p id="footerDisclaimerBody">
-          本アプリ（CHIKUJO ECO）は築上町公式の分別ルールや収集日程をもとに作成した非公式の案内ガイドです。掲載情報の正確性・最新性には十分配慮しておりますが、内容の完全性を保証するものではありません。本アプリの利用により生じた損害やトラブル等について一切の責任を負いかねますので、正確な収集日・分別方法については必ず築上町公式ホームページまたは町配布のごみ収集カレンダーをご確認ください。
-        </p>
+  <!-- フル画面メンテナンス画面（IS_SYSTEM_MAINTENANCE = true のときにボタンなしで全面表示） -->
+  <div id="systemMaintenanceFullscreenModal" class="hidden fixed inset-0 z-[9999] bg-white flex flex-col items-center justify-center p-4 sm:p-10 text-center">
+    <div class="w-full max-w-4xl space-y-6 sm:space-y-8">
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        ただいまメンテナンス中です
+      </h1>
+      <div class="inline-block max-w-full overflow-x-auto bg-[#b80000] text-white px-5 sm:px-8 py-3 sm:py-3.5 text-xs sm:text-base font-bold tracking-wide whitespace-nowrap">
+        <span id="maintenancePeriodText">【メンテナンス日時】2026年12月24日 2:00〜2026年12月24日 7:00</span>
       </div>
-    </footer>
+      <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+        ご利用の皆様にはご迷惑をおかけし、大変申し訳ございません。<br />
+        メンテナンス終了までしばらくお待ちください。
+      </p>
+    </div>
   </div>
 
   <!-- モーダル12：リリースノート（新機能確認・フル画面） -->
@@ -611,18 +617,16 @@
         </div>
         <div class="space-y-2 min-w-0">
           <h3 class="text-lg sm:text-2xl font-extrabold text-[#1565c0] tracking-tight">アップデートのお知らせ</h3>
-          <p class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed">
-            アップデートのお知らせ 新しいバージョンが利用可能です。<br />
-            <span class="whitespace-nowrap">下のボタンからアップデートを実行してください。</span>
-          </p>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line font-medium">新しいバージョンが利用可能です。
+下のボタンからアップデートを実行してください。</p>
         </div>
       </div>
-      <div class="flex flex-col sm:flex-row gap-3 pt-1">
-        <button type="button" onclick="openUpdateFromNoticeModal()" class="flex-1 py-3 px-5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-sm sm:text-base shadow-2xs transition cursor-pointer">
-          アップデート確認を開く
+      <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeUpdateNoticeModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer">
+          あとで
         </button>
-        <button type="button" onclick="closeUpdateNoticeModal()" class="py-3 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm sm:text-base transition cursor-pointer">
-          閉じる
+        <button type="button" onclick="openUpdateFromNoticeModal()" class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer">
+          アップデートを確認する
         </button>
       </div>
     </div>
@@ -730,20 +734,20 @@
         <div class="max-w-4xl mx-auto flex items-center gap-2">
           <button id="geminiMicInputBtn" type="button" onclick="startGeminiVoiceConversation()" aria-label="音声で話す" class="w-10 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-2xs transition cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
-            </svg>
-          </button>
-          <input
-            id="geminiConsultInput"
-            type="text"
-            placeholder="例：壊れた傘やドライヤーは何ごみですか？"
-            onkeydown="if (event.key === 'Enter') { submitGeminiQuestion(); }"
-            class="flex-1 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]"
-          />
-          <button id="geminiSendBtn" type="button" onclick="submitGeminiQuestion()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer shrink-0">
-            送信
-          </button>
+        <div class="space-y-2 min-w-0 flex-1">
+          <h3 class="text-lg sm:text-2xl font-extrabold text-[#1565c0] tracking-tight">アップデートのお知らせ</h3>
+          <div class="flex flex-wrap items-center gap-3">
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line font-medium">新しいバージョンが利用可能です。
+下のボタンからアップデートを実行してください。</p>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="openUpdateFromNoticeModal()" class="px-4 py-2 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer whitespace-nowrap">
+                アップデートを確認する
+              </button>
+              <button type="button" onclick="closeUpdateNoticeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer whitespace-nowrap">
+                閉じる
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -986,16 +990,24 @@
               <div class="flex flex-wrap items-center gap-2">
                 <div class="flex items-center gap-1.5">
                   <span class="text-xs font-bold text-slate-600">開始</span>
-                  <select id="themeScheduleStartHour" class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]"></select>
+                  <select id="themeScheduleStartHour" class="min-w-[4.25rem] rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]">
+                    <option value="00">00</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18" selected>18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option>
+                  </select>
                   <span class="text-xs font-bold text-slate-600">:</span>
-                  <select id="themeScheduleStartMin" class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]"></select>
+                  <select id="themeScheduleStartMin" class="min-w-[4.25rem] rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]">
+                    <option value="00" selected>00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option>
+                  </select>
                 </div>
                 <span class="text-xs sm:text-sm font-extrabold text-slate-500">〜</span>
                 <div class="flex items-center gap-1.5">
                   <span class="text-xs font-bold text-slate-600">終了</span>
-                  <select id="themeScheduleEndHour" class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]"></select>
+                  <select id="themeScheduleEndHour" class="min-w-[4.25rem] rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]">
+                    <option value="00">00</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06" selected>06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option>
+                  </select>
                   <span class="text-xs font-bold text-slate-600">:</span>
-                  <select id="themeScheduleEndMin" class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]"></select>
+                  <select id="themeScheduleEndMin" class="min-w-[4.25rem] rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]">
+                    <option value="00" selected>00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option>
+                  </select>
                 </div>
                 <select id="themeScheduleTargetTheme" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]">
                   <option value="dark">ダーク</option>
@@ -1058,7 +1070,7 @@
             <!-- 進捗バー＋％＋実行中タスク表示エリア（ボタン押下後に表示） -->
             <div id="updateInlineProgressArea" class="hidden pt-1 space-y-2 border-t border-slate-200/80">
               <div class="flex items-center gap-3 pt-2">
-                <div class="flex-1 h-3.5 bg-slate-200 rounded-none overflow-hidden">
+                <div class="flex-1 h-3.5 bg-slate-200 rounded-full overflow-hidden">
                   <div id="updateInlineProgressBar" class="h-full bg-[#1565c0] rounded-none transition-all duration-300" style="width: 0%;"></div>
                 </div>
                 <span id="updateInlineProgressPercent" class="text-sm sm:text-base font-extrabold text-[#1565c0] tabular-nums w-12 text-right shrink-0">0%</span>
@@ -1288,7 +1300,71 @@
     let geminiSpeechRecognition = null;
     let lastTriggeredNotifMinuteKey = '';
     let updateProgressIntervalId = null;
+    let maintenanceCheckIntervalId = null;
+    let lastMaintenanceActiveState = null;
     const HAS_AVAILABLE_UPDATE = true;
+    const IS_SYSTEM_MAINTENANCE = false; // 手動で強制的にメンテナンス画面にする場合のみ true
+    const MAINTENANCE_START_ISO = '2026-12-24T12:31:00+09:00';
+    const MAINTENANCE_END_ISO = '2026-12-24T12:37:00+09:00';
+    const MAINTENANCE_START_TEXT = '2026年12月24日 12:31';
+    const MAINTENANCE_END_TEXT = '2026年12月24日 12:37';
+
+    function isSystemMaintenanceActiveNow() {
+      if (IS_SYSTEM_MAINTENANCE) return true;
+      const now = Date.now();
+      const startMs = Date.parse(MAINTENANCE_START_ISO);
+      const endMs = Date.parse(MAINTENANCE_END_ISO);
+      if (!Number.isFinite(startMs) || !Number.isFinite(endMs)) return false;
+      return now >= startMs && now < endMs;
+    }
+
+    const DISTRICT_SCHEDULES = {
+      shiida_sea: {
+        title: '椎田地区（JR沿線・海側）',
+        rows: [
+          { category: '可燃性ごみ', days: '月曜日・木曜日' },
+          { category: '飲食料用のびん', days: '月曜日（隔週・第1/第3など地区カレンダー確認）' },
+          { category: '飲食料用の缶', days: '月曜日（隔週・第2/第4など地区カレンダー確認）' },
+          { category: 'その他類（不燃性・プラ等）', days: '木曜日（隔週）' },
+          { category: '資源ごみ', days: '木曜日（隔週）' }
+        ]
+      },
+      shiida_mountain: {
+        title: '椎田地区（JR沿線・山側）',
+        rows: [
+          { category: '可燃性ごみ', days: '火曜日・金曜日' },
+          { category: '飲食料用のびん', days: '火曜日（隔週）' },
+          { category: '飲食料用の缶', days: '火曜日（隔週）' },
+          { category: 'その他類（不燃性・プラ等）', days: '金曜日（隔週）' },
+          { category: '資源ごみ', days: '金曜日（隔週）' }
+        ]
+      },
+      tsuiki: {
+        title: '築城地区',
+        rows: [
+          { category: '可燃性ごみ', days: '火曜日・金曜日' },
+          { category: '飲食料用のびん', days: '水曜日（月1回・第3など）' },
+          { category: '飲食料用の缶', days: '木曜日（月2回）' },
+          { category: 'その他類（不燃性・プラ等）', days: '月曜日（隔週）' },
+          { category: '資源ごみ', days: '月曜日（隔週）' }
+        ]
+      }
+    };
+
+    const GARBAGE_ITEMS_DB = [
+      { key: 'petBottle', name: 'ペットボトル', aliases: ['pet', 'bottle', 'plastic bottle', '페트병', '塑料瓶', 'ぺっとぼとる'], category: '可燃性ごみ（キャップ・ラベルはその他類）', badgeClass: 'bg-blue-50 text-blue-700 border-blue-200', bag: '可燃性ごみ指定袋（青／乳白色）', howTo: 'キャップとラベルを外してその他類（黄色指定袋）へ。本体は水洗いしてつぶし、可燃性ごみ指定袋へ出してください。' },
+      { key: 'foodWaste', name: '生ごみ', aliases: ['food', 'garbage', '음식물', '厨余'], category: '可燃性ごみ', badgeClass: 'bg-blue-50 text-blue-700 border-blue-200', bag: '可燃性ごみ指定袋', howTo: '水気をよく切ってから指定袋に入れて、収集日の朝7:30までに出してください。' },
+      { key: 'paperWaste', name: '紙くず', aliases: ['paper', 'ティッシュ', '종이', '纸'], category: '可燃性ごみ', badgeClass: 'bg-blue-50 text-blue-700 border-blue-200', bag: '可燃性ごみ指定袋', howTo: 'リサイクルできない汚れた紙や感熱紙は可燃性ごみ指定袋に入れて出してください。' },
+      { key: 'can', name: '飲食料用の缶', aliases: ['飲料缶', '缶詰', 'can', '캔', '罐'], category: '飲食料用の缶', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200', bag: 'かん専用指定袋（透明に緑字）', howTo: '中身を空にして軽く水洗いし、かん専用指定袋に入れて出してください。' },
+      { key: 'bottle', name: '飲食料用のびん', aliases: ['飲料びん', 'ジャムびん', 'bottle', 'jar', '병', '瓶'], category: '飲食料用のびん', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200', bag: 'びん専用指定袋（透明に赤字）', howTo: 'キャップを外して中身を洗い、びん専用指定袋に入れて出してください。' },
+      { key: 'umbrella', name: '傘', aliases: ['かさ', 'umbrella', '우산', '雨伞'], category: 'その他類', badgeClass: 'bg-amber-50 text-amber-800 border-amber-200', bag: 'その他類指定袋（黄色）', howTo: '袋からはみ出しても構いませんので、指定袋に入れて口を結んで出してください。' },
+      { key: 'plasticWrap', name: 'プラ容器包装', aliases: ['プラスチック', 'トレイ', 'plastic', '플라스틱', '塑料'], category: 'その他類', badgeClass: 'bg-amber-50 text-amber-800 border-amber-200', bag: 'その他類指定袋（黄色）', howTo: '汚れを軽く落として、その他類の指定袋に入れて出してください。' },
+      { key: 'chair', name: '椅子', aliases: ['いす', 'イス', 'chair', '의자', '椅子'], category: '粗大ごみ', badgeClass: 'bg-purple-50 text-purple-700 border-purple-200', bag: '粗大ごみ処理シール（54円）', howTo: '1点につき54円の粗大ごみ処理シールを見やすい場所に貼って出してください。' },
+      { key: 'desk', name: '机', aliases: ['つくえ', 'テーブル', 'desk', 'table', '책상', '桌子'], category: '粗大ごみ', badgeClass: 'bg-purple-50 text-purple-700 border-purple-200', bag: '粗大ごみ処理シール（54円）', howTo: '1点につき54円の粗大ごみ処理シールを見やすい場所に貼って出してください。' },
+      { key: 'battery', name: '乾電池・モバイルバッテリー', aliases: ['電池', 'バッテリー', 'battery', '배터리', '电池'], category: '回収ボックス（有害ごみ）', badgeClass: 'bg-teal-50 text-teal-800 border-teal-200', bag: '拠点回収ボックス', howTo: '電極にテープを貼るなど絶縁して、町内の回収ボックス設置場所へお持ちください。', showBoxBtn: true },
+      { key: 'smartphone', name: 'スマホ・小型家電（Alexa等）', aliases: ['alexa', 'スマホ', 'スマートフォン', '携帯', 'phone', '전자제품'], category: '小型家電回収ボックス', badgeClass: 'bg-teal-50 text-teal-800 border-teal-200', bag: '小型家電回収ボックス', howTo: '個人情報を消去の上、町内の小型家電回収ボックスへ投入してください。', showBoxBtn: true },
+      { key: 'appliance4', name: 'テレビ・エアコン・冷蔵庫・洗濯機', aliases: ['tv', 'テレビ', 'エアコン', '冷蔵庫', '洗濯機', '냉장고', '冰箱'], category: '家電リサイクル法対象品', badgeClass: 'bg-slate-100 text-slate-800 border-slate-300', bag: '町では収集不可', howTo: '購入店または買い替え先の販売店へ引き取りを依頼するか、郵便局でリサイクル券を購入して指定引取場所へ持ち込んでください。' }
+    ];
 
     // PWA（ホーム画面から起動したスタンドアロンモード）かどうかを判定
     function isPwaStandaloneMode() {
@@ -1738,49 +1814,58 @@
           const transcript = event.results?.[0]?.[0]?.transcript || '';
           if (transcript) { document.getElementById('geminiConsultInput').value = transcript; submitGeminiQuestion(); }
         };
+        geminiSpeechRecognition.onerror = () => {
+          showToast('音声を認識できませんでした');
+        };
         geminiSpeechRecognition.start();
-      } catch (e) { showToast('音声入力を開始できませんでした'); }
-    }
-    function sendGeminiQuickQuestion(text) {
-      document.getElementById('geminiConsultInput').value = text;
-      submitGeminiQuestion();
-    }
-    function submitGeminiQuestion() {
-      const input = document.getElementById('geminiConsultInput');
-      const container = document.getElementById('geminiChatMessagesInner');
-      const scrollBox = document.getElementById('geminiChatMessages');
-      if (!input || !container) return;
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = '';
-      container.insertAdjacentHTML('beforeend', `<div class="flex justify-end"><div class="max-w-[82%] rounded-2xl rounded-tr-xs bg-[#1565c0] text-white px-4 py-3 text-xs sm:text-sm font-medium shadow-2xs leading-relaxed">${escapeHtml(text)}</div></div>`);
-      if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
-      setTimeout(() => {
-        const hits = findMatchingGarbageItems(text);
-        const reply = text.includes('キャップ') ? 'ペットボトルのキャップとラベルは外して【その他類（黄色指定袋）】へ、本体は水洗いしてつぶし【可燃性ごみ指定袋】へ出してください。'
-          : text.includes('シール') ? '築上町の粗大ごみ処理シールは【1枚 54円】です。1点につき1枚を見やすい場所に貼って朝7:30までに出してください。'
-          : hits.length > 0 ? hits.map(h => `【${h.name}】\n・分別区分：${h.category}\n・出し方：${h.bag}（${h.howTo}）`).join('\n\n')
-          : `「${text}」についてですね。生ごみ・紙くず・ペットボトル本体は【可燃性ごみ】、金属・陶器・プラ容器包装は【その他類】、大型家具等は【粗大ごみ（シール54円）】となります。`;
-        container.insertAdjacentHTML('beforeend', `<div class="flex items-start gap-2.5"><div class="w-8 h-8 rounded-full bg-[#1565c0] text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div><div class="max-w-[85%] rounded-2xl rounded-tl-xs bg-white border border-slate-200 px-4 py-3 text-xs sm:text-sm text-slate-800 shadow-2xs leading-relaxed whitespace-pre-line">${escapeHtml(reply)}</div></div>`);
-        if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
-        if (geminiVoiceReadoutEnabled && 'speechSynthesis' in window) {
-          try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(reply.replace(/[【】・]/g, ' ')); u.lang = 'ja-JP'; window.speechSynthesis.speak(u); } catch (e) {}
-        }
-      }, 450);
+      } catch (e) {
+        showToast('音声入力を開始できませんでした');
+      }
     }
 
-    function openInstallModal() { document.getElementById('installGuideModal')?.classList.remove('hidden'); }
+    function detectUserOS() {
+      const ua = navigator.userAgent || '';
+      const platform = navigator.platform || '';
+      const maxTouch = navigator.maxTouchPoints || 0;
+      if (/CrOS/i.test(ua)) return 'chromeos';
+      if (/iPad/i.test(ua) || (/Macintosh/i.test(ua) && maxTouch > 1)) return 'ipad';
+      if (/iPhone|iPod/i.test(ua)) return 'iphone';
+      if (/Android/i.test(ua)) return 'android';
+      if (/Win/i.test(platform) || /Windows/i.test(ua)) return 'windows';
+      if (/Mac/i.test(platform) || /Macintosh/i.test(ua)) return 'mac';
+      return 'windows';
+    }
+
+    function openInstallModal() {
+      const detectedOs = detectUserOS();
+      document.querySelectorAll('.install-os-btn').forEach(btn => {
+        const os = btn.getAttribute('data-os');
+        btn.classList.toggle('hidden', os !== 'all' && os !== detectedOs);
+      });
+      filterInstallOS(detectedOs);
+      document.getElementById('installGuideModal')?.classList.remove('hidden');
+    }
     function closeInstallModal() { document.getElementById('installGuideModal')?.classList.add('hidden'); }
     function filterInstallOS(os) {
+      const detectedOs = detectUserOS();
+      const targetOs = (os === 'all' || os === detectedOs) ? os : detectedOs;
       document.querySelectorAll('.install-os-btn').forEach(btn => {
-        const active = btn.getAttribute('data-os') === os;
-        btn.className = active ? 'install-os-btn px-4 py-1.5 rounded-full bg-chikujo-600 text-white font-bold text-xs sm:text-sm transition cursor-pointer' : 'install-os-btn px-4 py-1.5 rounded-full bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs sm:text-sm transition cursor-pointer';
+        const btnOs = btn.getAttribute('data-os');
+        if (btnOs !== 'all' && btnOs !== detectedOs) {
+          btn.classList.add('hidden');
+          return;
+        }
+        const active = btnOs === targetOs;
+        btn.className = active
+          ? 'install-os-btn px-4 py-1.5 rounded-full bg-chikujo-600 text-white font-bold text-xs sm:text-sm transition cursor-pointer'
+          : 'install-os-btn px-4 py-1.5 rounded-full bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs sm:text-sm transition cursor-pointer';
       });
-      renderInstallGuideCards(os);
+      renderInstallGuideCards(targetOs);
     }
     function renderInstallGuideCards(filterOs = 'all') {
       const container = document.getElementById('installCardsContainer');
       if (!container) return;
+      const detectedOs = detectUserOS();
       const guides = [
         { os: 'iphone', title: 'iPhone（Safari）', steps: ['Safariでこのページを開きます。', '画面下の「共有」アイコンをタップします。', '「ホーム画面に追加」を選択し「追加」をタップします。'] },
         { os: 'iphone', title: 'iPhone（Google Chrome）', steps: ['Google Chromeでこのページを開きます。', '画面右上のアドレスバーにある「共有」アイコン（四角から上矢印）をタップします。', 'メニューから「ホーム画面に追加」を選択し、「追加」をタップします。'] },
@@ -1790,7 +1875,7 @@
         { os: 'chromeos', title: 'ChromeOS（Chromebook）', steps: ['Chromeアドレスバー右端の「アプリをインストール」をクリックします。', 'シェルフに追加されます。'] },
         { os: 'android', title: 'Android（Chrome）', steps: ['Chromeでこのページを開きます。', '右上のメニュー（⋮）をタップします。', '「アプリをインストール」または「ホーム画面に追加」をタップします。'] }
       ];
-      const filtered = filterOs === 'all' ? guides : guides.filter(g => g.os === filterOs);
+      const filtered = guides.filter(g => g.os === detectedOs);
       container.innerHTML = filtered.map(g => `<div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2"><h3 class="text-sm sm:text-base font-extrabold text-[#1565c0]">${g.title}</h3><ol class="list-decimal list-inside text-xs sm:text-sm text-slate-700 space-y-1">${g.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>`).join('');
     }
 
@@ -1891,7 +1976,7 @@
       const grid = document.getElementById('scheduleCardsGrid');
       if (!grid) return;
       if (!selectedDistrict || !DISTRICT_SCHEDULES[selectedDistrict]) {
-        grid.innerHTML = `<div class="rounded-2xl border border-amber-300 bg-amber-50/90 p-5"><p class="text-xs sm:text-sm font-extrabold text-amber-950">位置情報が未設定です。上の「地域・住所設定」から設定してください。</p></div>`;
+        grid.innerHTML = `<div class="rounded-2xl border border-amber-300 bg-amber-50/90 p-5"><p class="text-xs sm:text-sm font-extrabold text-amber-950">位置情報を設定・取得できなかったため、表示できません。再度お試しいただくか、位置情報を取得してからやりなおしてください。</p></div>`;
         return;
       }
       const s = DISTRICT_SCHEDULES[selectedDistrict];
@@ -1950,8 +2035,12 @@
         }
       };
 
-      const activeKey = (selectedDistrict && NEW_YEAR_SCHEDULES[selectedDistrict]) ? selectedDistrict : 'shiida_mountain';
-      const activeSchedule = NEW_YEAR_SCHEDULES[activeKey];
+      if (!selectedDistrict || !NEW_YEAR_SCHEDULES[selectedDistrict]) {
+        container.innerHTML = `<div class="rounded-2xl border border-amber-300 bg-amber-50/90 p-5"><p class="text-xs sm:text-sm font-extrabold text-amber-950">位置情報を設定・取得できなかったため、表示できません。再度お試しいただくか、位置情報を取得してからやりなおしてください。</p></div>`;
+        return;
+      }
+
+      const activeSchedule = NEW_YEAR_SCHEDULES[selectedDistrict];
 
       container.innerHTML = `
         <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
@@ -1987,6 +2076,20 @@
       const container = document.getElementById('settingsAnnouncementsContainer');
       const navDot = document.getElementById('navAnnouncementsDot');
       const isUpdateCompleted = isLatestUpdateCompleted();
+
+      if (isSystemMaintenanceActiveNow()) {
+        if (navDot) navDot.classList.add('hidden');
+        if (container) {
+          container.innerHTML = `
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-6 sm:p-7 text-center">
+              <p class="text-xs sm:text-sm font-bold text-slate-700">
+                現在システムメンテナンス中のため、お知らせはプッシュ通知のみでお知らせしています。
+              </p>
+            </div>
+          `;
+        }
+        return;
+      }
 
       if (navDot) {
         navDot.classList.toggle('hidden', isUpdateCompleted || !HAS_AVAILABLE_UPDATE);
@@ -2055,7 +2158,12 @@
       const banner = document.getElementById('inAppPushBanner');
       const titleEl = document.getElementById('inAppPushTitle');
       const bodyEl = document.getElementById('inAppPushBody');
+      const timeEl = document.getElementById('inAppPushTime');
       if (banner && titleEl && bodyEl) {
+        if (timeEl) {
+          const now = new Date();
+          timeEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        }
         titleEl.textContent = title;
         bodyEl.textContent = body;
         banner.classList.remove('hidden');
@@ -2148,6 +2256,11 @@
 
     function sendTestPushNotification() {
       const banner = document.getElementById('inAppPushBanner');
+      const timeEl = document.getElementById('inAppPushTime');
+      if (timeEl) {
+        const now = new Date();
+        timeEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      }
       document.getElementById('inAppPushTitle').textContent = '【CHIKUJO ECO】明日のごみ出しリマインダー（テスト）';
       document.getElementById('inAppPushBody').textContent = '収集日の朝7:30までに収集区分を確認してごみステーションへお出しください。';
       banner?.classList.remove('hidden');
@@ -2260,10 +2373,10 @@
       const sm = document.getElementById('themeScheduleStartMin');
       const eh = document.getElementById('themeScheduleEndHour');
       const em = document.getElementById('themeScheduleEndMin');
-      if (sh && sh.options.length === 0) { sh.innerHTML = hourOptions; sh.value = '18'; }
-      if (sm && sm.options.length === 0) { sm.innerHTML = minOptions; sm.value = '00'; }
-      if (eh && eh.options.length === 0) { eh.innerHTML = hourOptions; eh.value = '06'; }
-      if (em && em.options.length === 0) { em.innerHTML = minOptions; em.value = '00'; }
+      if (sh && sh.options.length < 24) { sh.innerHTML = hourOptions; sh.value = '18'; }
+      if (sm && sm.options.length < 60) { sm.innerHTML = minOptions; sm.value = '00'; }
+      if (eh && eh.options.length < 24) { eh.innerHTML = hourOptions; eh.value = '06'; }
+      if (em && em.options.length < 60) { em.innerHTML = minOptions; em.value = '00'; }
     }
 
     function updateThemeScheduleToggleUI() {
@@ -2498,17 +2611,60 @@
     function showUpdateNoticeModalIfAvailable() {
       const navUpdateDot = document.getElementById('navUpdateDot');
       const navAnnouncementsDot = document.getElementById('navAnnouncementsDot');
-      const legacy = isRunningLegacyPwaMode();
+      const maintenanceModal = document.getElementById('systemMaintenanceFullscreenModal');
+      const maintenancePeriodText = document.getElementById('maintenancePeriodText');
+      const isMaintenanceNow = isSystemMaintenanceActiveNow();
 
-      // Canvasプレビュー・GitHub公開・PWAを問わず、未アップデートであればアップデート通知を表示
-      if (HAS_AVAILABLE_UPDATE && legacy) {
+      // メンテナンス状態が変わっていない場合は再通知しない
+      if (lastMaintenanceActiveState === isMaintenanceNow) return;
+      lastMaintenanceActiveState = isMaintenanceNow;
+
+      // システムメンテナンス中の場合は、フル画面のメンテナンス画面を表示（ボタン類なし）し、お知らせカードは出さずプッシュ通知のみ送信
+      if (isMaintenanceNow) {
+        if (navUpdateDot) navUpdateDot.classList.add('hidden');
+        if (navAnnouncementsDot) navAnnouncementsDot.classList.add('hidden');
+        document.getElementById('updateNoticeModal')?.classList.add('hidden');
+        document.getElementById('homeMainWrapper')?.classList.add('hidden');
+        if (maintenancePeriodText) {
+          maintenancePeriodText.textContent = `【メンテナンス日時】${MAINTENANCE_START_TEXT}〜${MAINTENANCE_END_TEXT}`;
+        }
+        if (maintenanceModal) {
+          maintenanceModal.classList.remove('hidden');
+          maintenanceModal.style.display = 'flex';
+        }
+        sendAnnouncementPushNotification('システムメンテナンスのお知らせ', `【メンテナンス日時】${MAINTENANCE_START_TEXT}〜${MAINTENANCE_END_TEXT}`);
+        renderSettingsAnnouncements();
+        return;
+      }
+
+      document.getElementById('homeMainWrapper')?.classList.remove('hidden');
+      if (maintenanceModal) {
+        maintenanceModal.classList.add('hidden');
+        maintenanceModal.style.display = '';
+      }
+      renderSettingsAnnouncements();
+
+      // GitHub公開時も含め、アップデート公開中かつ未完了であればカードとプッシュ通知を表示
+      if (HAS_AVAILABLE_UPDATE && !isLatestUpdateCompleted()) {
         if (navUpdateDot) navUpdateDot.classList.remove('hidden');
         if (navAnnouncementsDot) navAnnouncementsDot.classList.remove('hidden');
-        document.getElementById('updateNoticeModal')?.classList.remove('hidden');
+        const modal = document.getElementById('updateNoticeModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.style.display = 'flex';
+        }
         sendAnnouncementPushNotification('アップデートのお知らせ', LATEST_ANNOUNCEMENT_MESSAGE);
       } else {
         if (navUpdateDot) navUpdateDot.classList.add('hidden');
         if (navAnnouncementsDot) navAnnouncementsDot.classList.add('hidden');
+      }
+    }
+
+    function closeUpdateNoticeModal() {
+      const modal = document.getElementById('updateNoticeModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.style.display = '';
       }
     }
 
@@ -2531,6 +2687,19 @@
       if (!progressArea || !progressBar || !progressPercent || !taskText) return;
 
       if (updateProgressIntervalId) return; // 二重実行防止
+
+      // すでに最新バージョンへアップデート済み、または新しいアップデートが公開されていない場合
+      if (!HAS_AVAILABLE_UPDATE || isLatestUpdateCompleted()) {
+        progressArea.classList.add('hidden');
+        if (leadText) {
+          leadText.textContent = '現在アップデートは公開されていません。';
+          leadText.className = 'text-xs sm:text-sm font-bold text-slate-700';
+        }
+        if (showFeedback) {
+          showToast('現在アップデートは公開されていません。');
+        }
+        return;
+      }
 
       if (btn) {
         btn.disabled = true;
@@ -2634,7 +2803,7 @@
         if (savedTheme) currentTheme = savedTheme;
         themeScheduleEnabled = localStorage.getItem(STORAGE_KEYS.THEME_SCHEDULE_ENABLED) === 'true';
         const schedRaw = localStorage.getItem(STORAGE_KEYS.THEME_SCHEDULE_RULES);
-        themeScheduleRules = schedRaw ? JSON.parse(schedRaw) : [{ start: '18:00', end: '06:00', theme: 'dark' }];
+        themeScheduleRules = schedRaw ? JSON.parse(schedRaw) : [];
       } catch (e) {}
       renderQuickSearchTags();
       renderInstallGuideCards('all');
@@ -2658,9 +2827,15 @@
       if (themeScheduleIntervalId) clearInterval(themeScheduleIntervalId);
       // 1秒ごとにチェックし、指定時刻になった瞬間に即座に自動切り替えする
       themeScheduleIntervalId = setInterval(() => applyThemeBySchedule(true), 1000);
+      if (maintenanceCheckIntervalId) clearInterval(maintenanceCheckIntervalId);
+      // 1秒ごとにメンテナンス開始・終了日時をチェックし、自動で画面を切り替える
+      maintenanceCheckIntervalId = setInterval(() => showUpdateNoticeModalIfAvailable(), 1000);
       // タブ復帰時やウィンドウにフォーカスが戻った際にも即座に判定する
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && themeScheduleEnabled) applyThemeBySchedule(true);
+        if (!document.hidden) {
+          if (themeScheduleEnabled) applyThemeBySchedule(true);
+          showUpdateNoticeModalIfAvailable();
+        }
       });
       if (currentLang && currentLang !== 'ja') selectAppLanguage(currentLang);
       applyPwaVersionModeUI();
