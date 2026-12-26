@@ -1881,8 +1881,14 @@
           ctx.arcTo(0, 0, size, 0, r);
           ctx.closePath();
           ctx.fill();
-          // 緑の円＋白枠
+          // 緑の円＋白枠（スクリーンショットの丸い緑アイコン＋白枠を正確に描画）
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size * 0.36, 0, Math.PI * 2);
           ctx.fillStyle = '#059669';
+          ctx.fill();
+          ctx.lineWidth = Math.max(4, Math.round(size * 0.048));
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.stroke();
           // リサイクルマーク（少し上に配置して下にECO文字を入れる）
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = Math.max(3, Math.round(size * 0.045));
