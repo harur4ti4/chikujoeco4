@@ -3,67 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1565c0" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="CHIKUJO ECO" />
-  <meta name="description" content="福岡県築上町（椎田地区・築城地区）の非公式ごみ分別ガイドアプリ。ごみの名前から分別区分や収集曜日、指定ごみ袋の値段、回収ボックスの場所を簡単に検索できます。" />
   <title>CHIKUJO ECO | 築上町ごみ分別ガイド</title>
-  <!-- ファビコン（SVGインライン指定） -->
-  <link id="appFaviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Ccircle cx='64' cy='64' r='60' fill='%23059669' stroke='%23ffffff' stroke-width='6'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(28,16) scale(3)'%3E%3Cpath d='M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5'/%3E%3Cpath d='M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12'/%3E%3Cpath d='m14 16-3 3 3 3'/%3E%3Cpath d='M8.293 13.596 7.196 9.5 3.1 10.598'/%3E%3Cpath d='m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843'/%3E%3Cpath d='m13.378 9.633 4.096 1.098 1.097-4.096'/%3E%3C/g%3E%3Ctext x='64' y='108' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='22'%3EECO%3C/text%3E%3C/svg%3E" />
-  <!-- Google Fonts: Inter & Noto Sans JP -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <!-- Leaflet CSS（地図表示用・フォールバック付き） -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
-          },
           colors: {
             chikujo: {
               50: '#eff6ff',
               100: '#dbeafe',
-              500: '#2563eb',
-              600: '#1d4ed8',
-              700: '#1e40af',
+              500: '#1976d2',
+              600: '#1565c0',
+              700: '#0d47a1'
             }
           }
         }
       }
     };
   </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     body {
       font-family: 'Inter', 'Noto Sans JP', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-    }
-    .leaflet-container {
-      z-index: 10 !important;
-      font-family: 'Inter', 'Noto Sans JP', sans-serif;
-      background-color: #e2e8f0;
-    }
-    #chikujoMap {
-      width: 100%;
-      height: 420px;
-      min-height: 360px;
-    }
-    .hidden:not(.md\:block) {
-      display: none !important;
-      pointer-events: none !important;
-    }
-    @media (max-width: 767px) {
-      .hidden.md\:block {
-        display: none !important;
-        pointer-events: none !important;
-      }
     }
     button, a, select, input, [role="button"], [onclick] {
       touch-action: manipulation;
@@ -344,8 +312,9 @@
         <!-- カード上部の横幅いっぱいインストール案内ボタン -->
         <div>
           <button
+            id="pwaDirectInstallBtn"
             type="button"
-            onclick="openInstallModal()"
+            onclick="triggerOneClickPwaInstall()"
             class="w-full py-3 px-4 rounded-xl bg-blue-50/90 hover:bg-blue-100 border border-blue-300 text-[#1565c0] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer"
           >
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
@@ -353,7 +322,7 @@
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            <span id="installGuideOpenBtnText">アプリのインストールのしかた（iPhone・Android・Windows・Mac・iPad・ChromeOS対応）</span>
+            <span id="installGuideOpenBtnText">ページをアプリとしてインストール</span>
           </button>
         </div>
 
@@ -734,20 +703,11 @@
         <div class="max-w-4xl mx-auto flex items-center gap-2">
           <button id="geminiMicInputBtn" type="button" onclick="startGeminiVoiceConversation()" aria-label="音声で話す" class="w-10 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-2xs transition cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-        <div class="space-y-2 min-w-0 flex-1">
-          <h3 class="text-lg sm:text-2xl font-extrabold text-[#1565c0] tracking-tight">アップデートのお知らせ</h3>
-          <div class="flex flex-wrap items-center gap-3">
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line font-medium">新しいバージョンが利用可能です。
-下のボタンからアップデートを実行してください。</p>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="openUpdateFromNoticeModal()" class="px-4 py-2 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shadow-2xs transition cursor-pointer whitespace-nowrap">
-                アップデートを確認する
-              </button>
-              <button type="button" onclick="closeUpdateNoticeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer whitespace-nowrap">
-                閉じる
-              </button>
-            </div>
-          </div>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+            </svg>
+          </button>
+          <input id="geminiConsultInput" type="text" placeholder="ごみの名前や質問を入力..." onkeydown="if (event.key === 'Enter') { submitGeminiQuestion(); }" class="flex-1 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565c0]" />
+          <button type="button" onclick="submitGeminiQuestion()" class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm shrink-0 transition cursor-pointer">送信</button>
         </div>
       </div>
     </div>
@@ -1164,7 +1124,7 @@
         <div id="installCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </div>
-  </div>
+  <!-- モーダル10：アプリのインストールのしかた（廃止済み） -->
 
   <!-- モーダル11：小型家電・乾電池 回収ボックス設置場所一覧 -->
   <div id="collectionBoxModal" class="hidden fixed inset-0 z-[80] bg-slate-50 flex flex-col overflow-hidden">
@@ -1302,6 +1262,7 @@
     let updateProgressIntervalId = null;
     let maintenanceCheckIntervalId = null;
     let lastMaintenanceActiveState = null;
+    let deferredInstallPromptEvent = null;
     const HAS_AVAILABLE_UPDATE = true;
     const IS_SYSTEM_MAINTENANCE = false; // 手動で強制的にメンテナンス画面にする場合のみ true
     const MAINTENANCE_START_ISO = '2026-12-24T12:31:00+09:00';
@@ -1387,7 +1348,7 @@
         geminiBtnLine1: 'Gemini に', geminiBtnLine2: '相談', headerSettingsBtnText: '設定',
         homeLocationAlertText: '位置情報の設定が未設定です。設定から「地域･住所設定」を押して「現在地から地区と住所を取得する」ボタンを押してください。',
         heroCheckScheduleText: '収集曜日を確認する →',
-        installGuideOpenBtnText: 'アプリのインストールのしかた（iPhone・Android・Windows・Mac・iPad・ChromeOS対応）',
+        installGuideOpenBtnText: 'ページをアプリとしてインストール',
         searchMainTitle: 'ごみ・家電の名前から検索',
         searchMainSubtitle: '捨てたいごみの名前を入力してください。日本語・English・한국어・中文の検索に対応しています。',
         searchPlaceholder: '例：ペットボトル, TV, 냉장고, 塑料瓶, 便器, Alexa',
@@ -1444,7 +1405,7 @@
         geminiBtnLine1: 'Ask', geminiBtnLine2: 'Gemini', headerSettingsBtnText: 'Settings',
         homeLocationAlertText: 'Location is not set. Open Settings > Area & Address and tap "Detect District & Address from Current Location".',
         heroCheckScheduleText: 'Check Collection Schedule →',
-        installGuideOpenBtnText: 'How to Install App (iPhone, Android, Windows, Mac, iPad, ChromeOS)',
+        installGuideOpenBtnText: 'Install Page as App',
         searchMainTitle: 'Search by Garbage / Appliance Name',
         searchMainSubtitle: 'Enter the item you want to dispose of. Supports Japanese, English, Korean, and Chinese.',
         searchPlaceholder: 'e.g., PET bottle, TV, Umbrella, Chair, Alexa',
@@ -1501,7 +1462,7 @@
         geminiBtnLine1: 'Gemini에게', geminiBtnLine2: '질문하기', headerSettingsBtnText: '설정',
         homeLocationAlertText: '위치 정보가 설정되지 않았습니다. 설정 > 지역·주소 설정에서 "현재 위치로 지구 및 주소 가져오기" 버튼을 눌러주세요.',
         heroCheckScheduleText: '수거 요일 확인하기 →',
-        installGuideOpenBtnText: '앱 설치 방법 (iPhone, Android, Windows, Mac, iPad, ChromeOS 지원)',
+        installGuideOpenBtnText: '페이지를 앱으로 설치',
         searchMainTitle: '쓰레기·가전제품 이름으로 검색',
         searchMainSubtitle: '버릴 쓰레기 이름을 입력하세요. 일본어, 영어, 한국어, 중국어 검색을 지원합니다.',
         searchPlaceholder: '예: 페트병, TV, 냉장고, 우산, 의자, Alexa',
@@ -1558,7 +1519,7 @@
         geminiBtnLine1: '咨询', geminiBtnLine2: 'Gemini', headerSettingsBtnText: '设置',
         homeLocationAlertText: '尚未设置位置信息。请点击“设置”>“地区与地址设置”，然后点击“从当前位置获取地区和地址”。',
         heroCheckScheduleText: '查看收集星期 →',
-        installGuideOpenBtnText: '应用安装方法（支持 iPhone・Android・Windows・Mac・iPad・ChromeOS）',
+        installGuideOpenBtnText: '将页面安装为应用',
         searchMainTitle: '按垃圾・家电名称搜索',
         searchMainSubtitle: '请输入要丢弃的物品名称。支持日语、英语、韩语、中文搜索。',
         searchPlaceholder: '例：塑料瓶, TV, 冰箱, 雨伞, 椅子, Alexa',
@@ -1836,47 +1797,67 @@
       return 'windows';
     }
 
-    function openInstallModal() {
-      const detectedOs = detectUserOS();
-      document.querySelectorAll('.install-os-btn').forEach(btn => {
-        const os = btn.getAttribute('data-os');
-        btn.classList.toggle('hidden', os !== 'all' && os !== detectedOs);
-      });
-      filterInstallOS(detectedOs);
-      document.getElementById('installGuideModal')?.classList.remove('hidden');
+    function updateDirectInstallButtonLabel() {
+      const btnText = document.getElementById('installGuideOpenBtnText');
+      if (!btnText) return;
+      if (isPwaStandaloneMode()) {
+        const btn = document.getElementById('pwaDirectInstallBtn');
+        if (btn) btn.classList.add('hidden');
+        return;
+      }
+      const osLabels = {
+        iphone: 'iPhone',
+        ipad: 'iPad',
+        android: 'Android',
+        windows: 'Windows',
+        mac: 'Mac',
+        chromeos: 'ChromeOS'
+      };
+      const osName = osLabels[detectUserOS()] || '';
+      if (currentLang === 'ja') {
+        btnText.textContent = osName ? `ページをアプリとしてインストール（${osName}）` : 'ページをアプリとしてインストール';
+      }
     }
-    function closeInstallModal() { document.getElementById('installGuideModal')?.classList.add('hidden'); }
-    function filterInstallOS(os) {
-      const detectedOs = detectUserOS();
-      const targetOs = (os === 'all' || os === detectedOs) ? os : detectedOs;
-      document.querySelectorAll('.install-os-btn').forEach(btn => {
-        const btnOs = btn.getAttribute('data-os');
-        if (btnOs !== 'all' && btnOs !== detectedOs) {
-          btn.classList.add('hidden');
+
+    // ブラウザのインストールプロンプト（beforeinstallprompt）を捕捉してボタン一つで起動可能にする
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPromptEvent = e;
+      updateDirectInstallButtonLabel();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPromptEvent = null;
+      const btn = document.getElementById('pwaDirectInstallBtn');
+      if (btn) btn.classList.add('hidden');
+      showToast('アプリのインストールが完了しました！');
+    });
+
+    async function triggerOneClickPwaInstall() {
+      const os = detectUserOS();
+      if (deferredInstallPromptEvent) {
+        try {
+          deferredInstallPromptEvent.prompt();
+          const { outcome } = await deferredInstallPromptEvent.userChoice;
+          if (outcome === 'accepted') {
+            showToast('アプリのインストールを開始しました');
+          } else {
+            showToast('インストールがキャンセルされました');
+          }
+          deferredInstallPromptEvent = null;
           return;
+        } catch (err) {
+          deferredInstallPromptEvent = null;
         }
-        const active = btnOs === targetOs;
-        btn.className = active
-          ? 'install-os-btn px-4 py-1.5 rounded-full bg-chikujo-600 text-white font-bold text-xs sm:text-sm transition cursor-pointer'
-          : 'install-os-btn px-4 py-1.5 rounded-full bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-xs sm:text-sm transition cursor-pointer';
-      });
-      renderInstallGuideCards(targetOs);
-    }
-    function renderInstallGuideCards(filterOs = 'all') {
-      const container = document.getElementById('installCardsContainer');
-      if (!container) return;
-      const detectedOs = detectUserOS();
-      const guides = [
-        { os: 'iphone', title: 'iPhone（Safari）', steps: ['Safariでこのページを開きます。', '画面下の「共有」アイコンをタップします。', '「ホーム画面に追加」を選択し「追加」をタップします。'] },
-        { os: 'iphone', title: 'iPhone（Google Chrome）', steps: ['Google Chromeでこのページを開きます。', '画面右上のアドレスバーにある「共有」アイコン（四角から上矢印）をタップします。', 'メニューから「ホーム画面に追加」を選択し、「追加」をタップします。'] },
-        { os: 'ipad', title: 'iPad（Safari）', steps: ['Safariの「共有」ボタンをタップします。', '「ホーム画面に追加」をタップして完了です。'] },
-        { os: 'mac', title: 'Mac（Safari / Chrome）', steps: ['Safari：「ファイル」＞「Dockに追加」をクリックします。', 'Chrome：アドレスバー右端のインストールアイコンをクリックします。'] },
-        { os: 'windows', title: 'Windows（Edge / Chrome）', steps: ['アドレスバー右端の「インストール」アイコンをクリックします。', '確認画面で「インストール」をクリックします。'] },
-        { os: 'chromeos', title: 'ChromeOS（Chromebook）', steps: ['Chromeアドレスバー右端の「アプリをインストール」をクリックします。', 'シェルフに追加されます。'] },
-        { os: 'android', title: 'Android（Chrome）', steps: ['Chromeでこのページを開きます。', '右上のメニュー（⋮）をタップします。', '「アプリをインストール」または「ホーム画面に追加」をタップします。'] }
-      ];
-      const filtered = guides.filter(g => g.os === detectedOs);
-      container.innerHTML = filtered.map(g => `<div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2"><h3 class="text-sm sm:text-base font-extrabold text-[#1565c0]">${g.title}</h3><ol class="list-decimal list-inside text-xs sm:text-sm text-slate-700 space-y-1">${g.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>`).join('');
+      }
+      // iOSやbeforeinstallprompt非対応ブラウザ向けのワンライン案内
+      if (os === 'iphone' || os === 'ipad') {
+        showToast('共有ボタン →「ホーム画面に追加」をタップしてインストールしてください');
+      } else if (os === 'mac') {
+        showToast('Safariの「ファイル」→「Dockに追加」またはブラウザ右上のアイコンから追加できます');
+      } else {
+        showToast('ブラウザのアドレスバー右端またはメニューの「アプリをインストール」から追加できます');
+      }
     }
 
     function openCollectionBoxModal() { document.getElementById('collectionBoxModal')?.classList.remove('hidden'); }
@@ -2664,12 +2645,8 @@
       const modal = document.getElementById('updateNoticeModal');
       if (modal) {
         modal.classList.add('hidden');
-        modal.style.display = '';
+        modal.style.display = 'none';
       }
-    }
-
-    function closeUpdateNoticeModal() {
-      document.getElementById('updateNoticeModal')?.classList.add('hidden');
     }
 
     function openUpdateFromNoticeModal() {
@@ -2806,7 +2783,7 @@
         themeScheduleRules = schedRaw ? JSON.parse(schedRaw) : [];
       } catch (e) {}
       renderQuickSearchTags();
-      renderInstallGuideCards('all');
+      updateDirectInstallButtonLabel();
       renderCollectionBoxTable();
       renderLicenseCards();
       renderNotificationTimeSelects();
@@ -2839,7 +2816,7 @@
       });
       if (currentLang && currentLang !== 'ja') selectAppLanguage(currentLang);
       applyPwaVersionModeUI();
-      showUpdateNoticeModalIfAvailable();
+      showUpdateNoticeModalIfAvailable(true);
       initSettingsSwipeGestures();
     }
 
