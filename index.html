@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CHIKUJO ECO | 築上町ごみ分別ガイド</title>
+  <!-- Favicon / アプリアイコン（頭文字Cになるのを防止） -->
+  <link rel="icon" id="dynamicFavicon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%231565c0'/%3E%3Ccircle cx='96' cy='96' r='64' fill='%23059669' stroke='%23ffffff' stroke-width='10'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' transform='translate(48,48) scale(4)'%3E%3Cpath d='M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5'/%3E%3Cpath d='M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12'/%3E%3Cpath d='m14 16-3 3 3 3'/%3E%3Cpath d='M8.293 13.596 7.196 9.5 3.1 10.598'/%3E%3Cpath d='m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843'/%3E%3Cpath d='m13.378 9.633 4.096 1.098 1.097-4.096'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" id="dynamicAppleIcon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%231565c0'/%3E%3Ccircle cx='96' cy='96' r='64' fill='%23059669' stroke='%23ffffff' stroke-width='10'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' transform='translate(48,48) scale(4)'%3E%3Cpath d='M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5'/%3E%3Cpath d='M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12'/%3E%3Cpath d='m14 16-3 3 3 3'/%3E%3Cpath d='M8.293 13.596 7.196 9.5 3.1 10.598'/%3E%3Cpath d='m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843'/%3E%3Cpath d='m13.378 9.633 4.096 1.098 1.097-4.096'/%3E%3C/g%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#1565c0" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -246,7 +250,7 @@
             </svg>
           </div>
           <span id="headerAppTitle" class="text-sm sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">CHIKUJO ECO</span>
-          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">6.8</span>
+          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">6.7</span>
         </button>
 
         <!-- 右側ナビゲーション（Gemini に相談 丸形カード ＋ 設定ボタン） -->
@@ -358,7 +362,7 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
-            </button>
+            <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#1565c0] text-xs font-extrabold shrink-0">現在のバージョン：6.7</span>
           </div>
 
           <div>
@@ -1237,7 +1241,7 @@
       THEME: 'chikujo_eco_theme_v2',
       THEME_SCHEDULE_ENABLED: 'chikujo_eco_theme_sched_enabled_v1',
       THEME_SCHEDULE_RULES: 'chikujo_eco_theme_sched_rules_v1',
-      UPDATE_DONE_VERSION: 'chikujo_eco_update_done_version_v1'
+      UPDATE_DONE_VERSION: 'chikujo_eco_update_done_version_v2'
     };
 
     const APP_VERSION = '6.8';
@@ -1819,6 +1823,84 @@
       }
     }
 
+    // 単一ファイルでもChromeがアイコンとPWAインストール画面を認識できるよう、PNGアイコン＋manifest.jsonを動的生成して登録
+    function setupDynamicPwaManifestAndIcons() {
+      try {
+        const drawIconDataUrl = (size) => {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          // 青背景（角丸）
+          const r = Math.round(size * 0.22);
+          ctx.fillStyle = '#1565c0';
+          ctx.beginPath();
+          ctx.moveTo(r, 0);
+          ctx.arcTo(size, 0, size, size, r);
+          ctx.arcTo(size, size, 0, size, r);
+          ctx.arcTo(0, size, 0, 0, r);
+          ctx.arcTo(0, 0, size, 0, r);
+          ctx.closePath();
+          ctx.fill();
+          // 緑の円＋白枠
+          ctx.fillStyle = '#059669';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = Math.max(4, Math.round(size * 0.052));
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size * 0.34, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // リサイクルマーク（3本の矢印をシンプルに描画）
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = Math.max(3, Math.round(size * 0.045));
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.save();
+          ctx.translate(size * 0.25, size * 0.25);
+          ctx.scale((size * 0.5) / 24, (size * 0.5) / 24);
+          const p = (d) => ctx.stroke(new Path2D(d));
+          p('M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5');
+          p('M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12');
+          p('m14 16-3 3 3 3');
+          p('M8.293 13.596 7.196 9.5 3.1 10.598');
+          p('m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843');
+          p('m13.378 9.633 4.096 1.098 1.097-4.096');
+          ctx.restore();
+          return canvas.toDataURL('image/png');
+        };
+
+        const icon192 = drawIconDataUrl(192);
+        const icon512 = drawIconDataUrl(512);
+
+        const favicon = document.getElementById('dynamicFavicon');
+        if (favicon) { favicon.type = 'image/png'; favicon.href = icon192; }
+        const appleIcon = document.getElementById('dynamicAppleIcon');
+        if (appleIcon) { appleIcon.href = icon192; }
+
+        const manifestObj = {
+          name: 'CHIKUJO ECO | 築上町ごみ分別ガイド',
+          short_name: 'CHIKUJO ECO',
+          start_url: location.href.split('#')[0],
+          display: 'standalone',
+          background_color: '#f8fafc',
+          theme_color: '#1565c0',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        let manifestLink = document.querySelector('link[rel="manifest"]');
+        if (!manifestLink) {
+          manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          document.head.appendChild(manifestLink);
+        }
+        manifestLink.href = manifestUrl;
+      } catch (e) {}
+    }
+
     // ブラウザのインストールプロンプト（beforeinstallprompt）を捕捉してボタン一つで起動可能にする
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -1850,13 +1932,13 @@
           deferredInstallPromptEvent = null;
         }
       }
-      // iOSやbeforeinstallprompt非対応ブラウザ向けのワンライン案内
+      // ブラウザがボタンからの直接起動を許可していない場合の案内
       if (os === 'iphone' || os === 'ipad') {
         showToast('共有ボタン →「ホーム画面に追加」をタップしてインストールしてください');
       } else if (os === 'mac') {
-        showToast('Safariの「ファイル」→「Dockに追加」またはブラウザ右上のアイコンから追加できます');
+        showToast('Safariの「ファイル」→「Dockに追加」またはアドレスバー右端のアイコンからインストールしてください');
       } else {
-        showToast('ブラウザのアドレスバー右端またはメニューの「アプリをインストール」から追加できます');
+        showToast('ブラウザのアドレスバー右端（インストールアイコン）またはメニュー →「このページをアプリとしてインストール」をクリックしてください');
       }
     }
 
@@ -2782,6 +2864,7 @@
         const schedRaw = localStorage.getItem(STORAGE_KEYS.THEME_SCHEDULE_RULES);
         themeScheduleRules = schedRaw ? JSON.parse(schedRaw) : [];
       } catch (e) {}
+      setupDynamicPwaManifestAndIcons();
       renderQuickSearchTags();
       updateDirectInstallButtonLabel();
       renderCollectionBoxTable();
