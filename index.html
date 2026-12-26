@@ -1870,47 +1870,60 @@
           canvas.width = size;
           canvas.height = size;
           const ctx = canvas.getContext('2d');
-          // 青背景（角丸）
-          const r = Math.round(size * 0.22);
+          if (!ctx) return '';
+
+          // 1. 青背景（全面を確実に塗りつぶし）
           ctx.fillStyle = '#1565c0';
+          ctx.fillRect(0, 0, size, size);
+
+          // 2. 緑の円（塗りつぶし）
+          ctx.save();
           ctx.beginPath();
-          ctx.moveTo(r, 0);
-          ctx.arcTo(size, 0, size, size, r);
-          ctx.arcTo(size, size, 0, size, r);
-          ctx.arcTo(0, size, 0, 0, r);
-          ctx.arcTo(0, 0, size, 0, r);
-          ctx.closePath();
-          ctx.fill();
-          // 緑の円＋白枠（スクリーンショットの丸い緑アイコン＋白枠を正確に描画）
-          ctx.beginPath();
-          ctx.arc(size / 2, size / 2, size * 0.36, 0, Math.PI * 2);
+          ctx.arc(size / 2, size / 2, size * 0.40, 0, Math.PI * 2);
           ctx.fillStyle = '#059669';
           ctx.fill();
-          ctx.lineWidth = Math.max(4, Math.round(size * 0.048));
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-          ctx.stroke();
-          // リサイクルマーク（少し上に配置して下にECO文字を入れる）
+          ctx.restore();
+
+          // 3. 白い外枠（緑の円の縁取り）
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size * 0.40, 0, Math.PI * 2);
+          ctx.lineWidth = Math.max(3, Math.round(size * 0.04));
           ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = Math.max(3, Math.round(size * 0.045));
+          ctx.stroke();
+          ctx.restore();
+
+          // 4. 白いリサイクルマーク（中央より少し上）
+          ctx.save();
+          ctx.translate(size * 0.28, size * 0.18);
+          ctx.scale((size * 0.44) / 24, (size * 0.44) / 24);
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2.6;
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
-          ctx.save();
-          ctx.translate(size * 0.28, size * 0.19);
-          ctx.scale((size * 0.44) / 24, (size * 0.44) / 24);
-          const p = (d) => ctx.stroke(new Path2D(d));
-          p('M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5');
-          p('M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12');
-          p('m14 16-3 3 3 3');
-          p('M8.293 13.596 7.196 9.5 3.1 10.598');
-          p('m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843');
-          p('m13.378 9.633 4.096 1.098 1.097-4.096');
+          const paths = [
+            'M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5',
+            'M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12',
+            'm14 16-3 3 3 3',
+            'M8.293 13.596 7.196 9.5 3.1 10.598',
+            'm9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843',
+            'm13.378 9.633 4.096 1.098 1.097-4.096'
+          ];
+          paths.forEach((d) => {
+            ctx.beginPath();
+            ctx.stroke(new Path2D(d));
+          });
           ctx.restore();
-          // 白文字「ECO」
+
+          // 5. 白文字「ECO」
+          ctx.save();
           ctx.fillStyle = '#ffffff';
-          ctx.font = `800 ${Math.round(size * 0.145)}px Inter, Arial, sans-serif`;
+          ctx.font = `800 ${Math.round(size * 0.165)}px Inter, Arial, sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText('ECO', size / 2, size * 0.70);
+          ctx.fillText('ECO', size / 2, size * 0.72);
+          ctx.restore();
+
           return canvas.toDataURL('image/png');
         };
 
