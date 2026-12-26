@@ -271,7 +271,7 @@
             <span class="text-[8px] sm:text-[9px] font-extrabold tracking-tight text-white mt-0.5">ECO</span>
           </div>
           <span id="headerAppTitle" class="text-sm sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">CHIKUJO ECO</span>
-          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">6.7</span>
+          <span id="headerVersionBadge" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-[10px] sm:text-[11px] font-extrabold text-white whitespace-nowrap">6.8</span>
         </button>
 
         <!-- 右側ナビゲーション（Gemini に相談 丸形カード ＋ 設定ボタン） -->
@@ -383,17 +383,6 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
-            <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#1565c0] text-xs font-extrabold shrink-0">現在のバージョン：6.7</span>
-          </div>
-
-          <div>
-            <button
-              id="searchSubmitBtn"
-              type="button"
-              onclick="executeGarbageSearch()"
-              class="px-7 py-3 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-xs transition cursor-pointer"
-            >
-              検索する
             </button>
           </div>
         </div>
@@ -578,7 +567,7 @@
         ただいまメンテナンス中です
       </h1>
       <div class="inline-block max-w-full overflow-x-auto bg-[#b80000] text-white px-5 sm:px-8 py-3 sm:py-3.5 text-xs sm:text-base font-bold tracking-wide whitespace-nowrap">
-        <span id="maintenancePeriodText">【メンテナンス日時】2026年12月24日 2:00〜2026年12月24日 7:00</span>
+        <span id="maintenancePeriodText">【メンテナンス日時】未定（現在は通常稼働中です）</span>
       </div>
       <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
         ご利用の皆様にはご迷惑をおかけし、大変申し訳ございません。<br />
@@ -810,7 +799,7 @@
           <div id="manualCoordBox" class="hidden rounded-xl border border-blue-200 bg-blue-50/50 p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <input id="manualLatInput" type="number" step="any" placeholder="緯度（例: 33.65458）" class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-chikujo-500" />
             <input id="manualLngInput" type="number" step="any" placeholder="経度（例: 131.06065）" class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-chikujo-500" />
-            <button id="manualCoordApplyBtn" type="button" onclick="applyManualCoordinates()" class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer shrink-0">経度と経緯で取得する</button>
+            <button id="manualCoordApplyBtn" type="button" onclick="applyManualCoordinates()" class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer shrink-0">緯度と経度で取得する</button>
           </div>
           <div class="rounded-xl border border-slate-300 overflow-hidden bg-slate-100 relative z-0" style="height: 420px; min-height: 360px;">
             <div id="chikujoMap" style="width: 100%; height: 100%; min-height: 360px;"></div>
@@ -1268,7 +1257,7 @@
     };
 
     const APP_VERSION = '6.8';
-    const PWA_LEGACY_VERSION = '6.7';
+    const PWA_LEGACY_VERSION = '6.8';
     const LATEST_ANNOUNCEMENT_MESSAGE = 'アップデートのお知らせ 新しいバージョンが利用可能です。\n下のボタンからアップデートを実行してください。';
     let selectedDistrict = '';
     let selectedCoords = null;
@@ -1292,10 +1281,10 @@
     let deferredInstallPromptEvent = null;
     const HAS_AVAILABLE_UPDATE = true;
     const IS_SYSTEM_MAINTENANCE = false; // 手動で強制的にメンテナンス画面にする場合のみ true
-    const MAINTENANCE_START_ISO = '2026-12-24T12:31:00+09:00';
-    const MAINTENANCE_END_ISO = '2026-12-24T12:37:00+09:00';
-    const MAINTENANCE_START_TEXT = '2026年12月24日 12:31';
-    const MAINTENANCE_END_TEXT = '2026年12月24日 12:37';
+    const MAINTENANCE_START_ISO = '';
+    const MAINTENANCE_END_ISO = '';
+    const MAINTENANCE_START_TEXT = '';
+    const MAINTENANCE_END_TEXT = '';
 
     function isSystemMaintenanceActiveNow() {
       if (IS_SYSTEM_MAINTENANCE) return true;
@@ -1398,7 +1387,7 @@
         navResetContactLabel: '初期化・お問い合わせ', navUpdateLabel: 'アップデート確認',
         areaPageTitle: 'お住まいの収集区域を選択', areaPageSubtitle: '地区を選ぶか、現在地から自動判定できます。',
         areaGeolocateBtn: '現在地から地区と住所を取得する', geoTroubleContactBtn: '位置情報が取得ができない方へ',
-        manualCoordToggleBtn: '緯度・経度を手入力 ▾', manualCoordApplyBtn: '経度と経緯で取得する',
+        manualCoordToggleBtn: '緯度・経度を手入力 ▾', manualCoordApplyBtn: '緯度と経度で取得する',
         schedulePageTitle: '収集区分の曜日', schedulePageSubtitle: 'お住まいの地区（椎田海側・椎田山側・築城地区）の収集曜日一覧です。収集日の朝7:30までに出してください。',
         scheduleFootnote: '※祝日も原則として通常どおり収集を行います（年末年始の特別収集期間を除く）。収集日の朝7:30までに決められたごみステーションへ出してください。',
         bagPricesPageTitle: '築上町指定ごみ袋の値段', bagPricesPageSubtitle: '町内の指定ごみ袋取扱店（スーパー・コンビニ・商店など）で販売している指定袋の料金一覧です。',
