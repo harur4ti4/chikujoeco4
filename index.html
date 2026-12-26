@@ -49,6 +49,26 @@
     #settingsSidebar {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
       will-change: transform, opacity;
+      z-index: 50;
+    }
+    #settingsSidebar.sidebar-closing {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    #settingsSidebar.sidebar-open {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    #settingsSidebarBackdrop {
+      transition: opacity 0.28s ease;
+      z-index: 40;
+    }
+    /* Leaflet地図がサイドメニューやヘッダーより前面に出ないように制御 */
+    #chikujoMap,
+    #chikujoMap .leaflet-pane,
+    #chikujoMap .leaflet-top,
+    #chikujoMap .leaflet-bottom {
+      z-index: 10 !important;
     }
     #settingsSidebar.sidebar-closing {
       transform: translateX(-100%);
@@ -255,7 +275,7 @@
         </button>
 
         <!-- 右側ナビゲーション（Gemini に相談 丸形カード ＋ 設定ボタン） -->
-        <nav class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <nav class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <button
             id="headerGeminiBtn"
             type="button"
@@ -733,9 +753,9 @@
     </header>
 
     <div class="flex-1 flex relative overflow-hidden">
-      <div id="settingsSidebarBackdrop" onclick="closeSettingsSidebarMobile()" class="hidden md:hidden fixed inset-0 top-16 bg-slate-900/35 z-10"></div>
+      <div id="settingsSidebarBackdrop" onclick="closeSettingsSidebarMobile()" class="hidden md:hidden fixed inset-0 top-16 bg-slate-900/35 z-40"></div>
 
-      <aside id="settingsSidebar" class="hidden md:block w-64 sm:w-72 max-w-[82vw] h-full bg-white border-r border-slate-200 p-3.5 overflow-y-auto overscroll-contain shrink-0 z-20 shadow-lg md:shadow-none space-y-1.5">
+      <aside id="settingsSidebar" class="hidden md:block w-64 sm:w-72 max-w-[82vw] h-full bg-white border-r border-slate-200 p-3.5 overflow-y-auto overscroll-contain shrink-0 z-50 shadow-lg md:shadow-none space-y-1.5">
         <button type="button" data-tab="area" onclick="switchSettingsTab('area')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#1565c0] text-white font-extrabold text-xs sm:text-sm text-left shadow-2xs transition cursor-pointer"><span id="navAreaLabel">地域・住所設定</span></button>
         <button type="button" data-tab="schedule" onclick="switchSettingsTab('schedule')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer"><span id="navScheduleLabel">収集区分の曜日</span></button>
         <button type="button" data-tab="bagPrices" onclick="switchSettingsTab('bagPrices')" class="settings-nav-item w-full flex items-center justify-between px-4 py-3 rounded-xl hover:bg-blue-50 text-slate-700 font-bold text-xs sm:text-sm text-left transition cursor-pointer"><span id="navBagPricesLabel">築上町指定ごみ袋の値段</span></button>
@@ -792,7 +812,7 @@
             <input id="manualLngInput" type="number" step="any" placeholder="経度（例: 131.06065）" class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-chikujo-500" />
             <button id="manualCoordApplyBtn" type="button" onclick="applyManualCoordinates()" class="px-5 py-2.5 rounded-xl bg-[#1565c0] hover:bg-chikujo-700 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer shrink-0">経度と経緯で取得する</button>
           </div>
-          <div class="rounded-xl border border-slate-300 overflow-hidden bg-slate-100 relative" style="height: 420px; min-height: 360px;">
+          <div class="rounded-xl border border-slate-300 overflow-hidden bg-slate-100 relative z-0" style="height: 420px; min-height: 360px;">
             <div id="chikujoMap" style="width: 100%; height: 100%; min-height: 360px;"></div>
           </div>
         </section>
@@ -1632,6 +1652,7 @@
     }
 
     function scrollToTopHome() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
     function openSettingsModal(tabName) {
       document.getElementById('settingsModal')?.classList.remove('hidden');
       if (tabName) switchSettingsTab(tabName);
@@ -3007,10 +3028,11 @@
       const isDesktop = window.innerWidth >= 768;
       if (isDesktop) {
         if (sidebar.classList.contains('md:hidden')) {
-          sidebar.classList.remove('md:hidden');
+          sidebar.classList.remove('md:hidden', 'sidebar-open');
           sidebar.classList.add('md:block', 'sidebar-closing');
           sidebar.style.transform = '';
           sidebar.style.opacity = '';
+          void sidebar.offsetWidth; // 初期状態（左外・透明）を確実に描画してからスライドインさせる
           requestAnimationFrame(() => {
             sidebar.classList.remove('sidebar-closing');
             sidebar.classList.add('sidebar-open');
@@ -3020,7 +3042,7 @@
         }
       } else {
         if (sidebar.classList.contains('hidden')) {
-          sidebar.classList.remove('hidden');
+          sidebar.classList.remove('hidden', 'sidebar-open');
           sidebar.classList.add('fixed', 'top-16', 'bottom-0', 'left-0', 'sidebar-closing');
           sidebar.style.transform = '';
           sidebar.style.opacity = '';
@@ -3028,6 +3050,7 @@
             backdrop.classList.remove('hidden');
             backdrop.style.opacity = '0';
           }
+          void sidebar.offsetWidth; // 初期状態（左外・透明）を確実に描画してからスライドインさせる
           requestAnimationFrame(() => {
             sidebar.classList.remove('sidebar-closing');
             sidebar.classList.add('sidebar-open');
@@ -3093,29 +3116,21 @@
       }, { passive: true });
 
       settingsModal.addEventListener('touchmove', (e) => {
-        if (!touchActive || settingsModal.classList.contains('hidden') || !sidebar) return;
+        if (!touchActive || !sidebar || window.innerWidth >= 768) return;
         const touch = e.touches && e.touches[0];
         if (!touch) return;
-
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
         const now = performance.now();
-        const dt = Math.max(now - lastTouchTime, 1);
+        const dt = Math.max(1, now - lastTouchTime);
         touchVelocityX = (touch.clientX - lastTouchX) / dt; // px/ms
         lastTouchX = touch.clientX;
         lastTouchTime = now;
 
-        const diffX = touch.clientX - touchStartX;
-        const diffY = touch.clientY - touchStartY;
-        if (!isDraggingOpen && !isDraggingClose && Math.abs(diffY) > Math.abs(diffX) * 1.1) return;
-
-        const isMobile = window.innerWidth < 768;
-        if (!isMobile) return;
-
-        const sidebarWidth = sidebar.offsetWidth || 260;
         const isClosed = sidebar.classList.contains('hidden');
-
-        // ゆっくりでも速くても指の動きにそのまま追従（transition: none）
-        if (diffX > 6 && (isClosed || isDraggingOpen)) {
-          if (isClosed) {
+        if (!isDraggingOpen && !isDraggingClose) {
+          if (Math.abs(dy) > Math.abs(dx)) return;
+          if (isClosed && touchStartX <= 80 && dx > 8) {
             isDraggingOpen = true;
             sidebar.classList.remove('hidden', 'sidebar-closing', 'sidebar-open');
             sidebar.classList.add('fixed', 'top-16', 'bottom-0', 'left-0');
@@ -3124,117 +3139,112 @@
               backdrop.classList.remove('hidden');
               backdrop.style.transition = 'none';
             }
-          }
-          const progress = Math.min(Math.max(diffX / sidebarWidth, 0), 1);
-          sidebar.style.transform = `translateX(${-100 + progress * 100}%)`;
-          sidebar.style.opacity = String(Math.min(0.2 + progress * 0.8, 1));
-          if (backdrop) backdrop.style.opacity = String(progress);
-        } else if (diffX < -6 && (!isClosed || isDraggingClose)) {
-          if (!isDraggingClose) {
+          } else if (!isClosed && dx < -8) {
             isDraggingClose = true;
+            sidebar.classList.remove('sidebar-closing', 'sidebar-open');
             sidebar.style.transition = 'none';
             if (backdrop) backdrop.style.transition = 'none';
           }
-          const progress = Math.min(Math.max(Math.abs(diffX) / sidebarWidth, 0), 1);
-          sidebar.style.transform = `translateX(${-progress * 100}%)`;
-          sidebar.style.opacity = String(Math.max(1 - progress * 0.8, 0.2));
-          if (backdrop) backdrop.style.opacity = String(1 - progress);
+        }
+
+        const width = sidebar.offsetWidth || 280;
+        if (isDraggingOpen) {
+          const progress = Math.max(0, Math.min(1, dx / width));
+          const offset = (progress - 1) * width;
+          sidebar.style.transform = `translateX(${offset}px)`;
+          sidebar.style.opacity = `${0.35 + progress * 0.65}`;
+          if (backdrop) backdrop.style.opacity = `${progress}`;
+        } else if (isDraggingClose) {
+          const progress = Math.max(0, Math.min(1, 1 + dx / width));
+          const offset = (progress - 1) * width;
+          sidebar.style.transform = `translateX(${offset}px)`;
+          sidebar.style.opacity = `${0.35 + progress * 0.65}`;
+          if (backdrop) backdrop.style.opacity = `${progress}`;
         }
       }, { passive: true });
 
       settingsModal.addEventListener('touchend', (e) => {
-        if (!touchActive || settingsModal.classList.contains('hidden')) {
-          touchActive = false;
-          return;
-        }
+        if (!touchActive) return;
         touchActive = false;
         const touch = e.changedTouches && e.changedTouches[0];
-        if (!touch) return;
+        if (!touch || !sidebar) return;
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
 
-        const diffX = touch.clientX - touchStartX;
-        const diffY = touch.clientY - touchStartY;
-        const sidebarWidth = (sidebar && sidebar.offsetWidth) || 260;
+        if (isDraggingOpen || isDraggingClose) {
+          const width = sidebar.offsetWidth || 280;
+          const speed = Math.min(Math.abs(touchVelocityX), 2.5);
+          const duration = Math.round(Math.max(110, Math.min(280, 260 - speed * 90)));
+          sidebar.style.transition = `transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1), opacity ${duration}ms ease`;
+          if (backdrop) backdrop.style.transition = `opacity ${duration}ms ease`;
 
-        // 速くスワイプした場合は短いアニメーション時間で素早く追従
-        const absVel = Math.abs(touchVelocityX);
-        const snapDuration = absVel > 0.6 ? '0.16s' : '0.28s';
-        if (sidebar) sidebar.style.transition = `transform ${snapDuration} cubic-bezier(0.22, 1, 0.36, 1), opacity ${snapDuration} ease`;
-        if (backdrop) backdrop.style.transition = `opacity ${snapDuration} ease`;
+          const shouldOpen = isDraggingOpen
+            ? (dx > width * 0.28 || touchVelocityX > 0.35)
+            : !(dx < -width * 0.28 || touchVelocityX < -0.35);
 
-        const cleanupTransition = () => {
-          setTimeout(() => {
-            if (sidebar) sidebar.style.transition = '';
-            if (backdrop) backdrop.style.transition = '';
-          }, 300);
-        };
-
-        if (isDraggingOpen) {
-          sidebar.style.transform = '';
-          sidebar.style.opacity = '';
-          // 距離が一定以上 または 速く右にスワイプ（フリック）したら開く
-          if (diffX > sidebarWidth * 0.25 || touchVelocityX > 0.35) {
-            sidebar.classList.add('sidebar-open');
+          if (shouldOpen) {
+            sidebar.style.transform = 'translateX(0)';
+            sidebar.style.opacity = '1';
             if (backdrop) backdrop.style.opacity = '1';
+            document.getElementById('settingsHamburgerBtn')?.setAttribute('aria-expanded', 'true');
+            setTimeout(() => {
+              sidebar.style.transition = '';
+              sidebar.style.transform = '';
+              sidebar.style.opacity = '';
+              sidebar.classList.add('sidebar-open');
+              if (backdrop) { backdrop.style.transition = ''; backdrop.style.opacity = ''; }
+            }, duration);
           } else {
-            closeSettingsSidebarMobile();
+            sidebar.style.transform = 'translateX(-100%)';
+            sidebar.style.opacity = '0';
+            if (backdrop) backdrop.style.opacity = '0';
+            document.getElementById('settingsHamburgerBtn')?.setAttribute('aria-expanded', 'false');
+            setTimeout(() => {
+              sidebar.classList.add('hidden');
+              sidebar.classList.remove('fixed', 'top-16', 'bottom-0', 'left-0', 'sidebar-open', 'sidebar-closing');
+              sidebar.style.transition = '';
+              sidebar.style.transform = '';
+              sidebar.style.opacity = '';
+              if (backdrop) {
+                backdrop.classList.add('hidden');
+                backdrop.style.transition = '';
+                backdrop.style.opacity = '';
+              }
+            }, duration);
           }
           isDraggingOpen = false;
-          cleanupTransition();
-          return;
-        }
-
-        if (isDraggingClose) {
-          sidebar.style.transform = '';
-          sidebar.style.opacity = '';
-          // 距離が一定以上 または 速く左にスワイプ（フリック）したら閉じる
-          if (diffX < -sidebarWidth * 0.25 || touchVelocityX < -0.35) {
-            closeSettingsSidebarMobile();
-          } else {
-            sidebar.classList.add('sidebar-open');
-            if (backdrop) backdrop.style.opacity = '1';
-          }
           isDraggingClose = false;
-          cleanupTransition();
           return;
         }
 
-        // 素早い横フリックへのフォールバック
-        if ((Math.abs(diffX) > 30 || absVel > 0.4) && Math.abs(diffX) > Math.abs(diffY) * 1.1) {
-          if (diffX > 0 || touchVelocityX > 0.4) {
-            openSettingsSidebarOnly();
-          } else {
-            closeSettingsSidebarOnly();
-          }
-        }
-        cleanupTransition();
+        if (Math.abs(dx) < 55 || Math.abs(dy) > Math.abs(dx) * 0.85) return;
+        if (dx > 55) openSettingsSidebarOnly();
+        else if (dx < -55) closeSettingsSidebarOnly();
       }, { passive: true });
 
-      // タッチパッド：ゆっくりでも速くてもスワイプ量に追従して開閉
-      let wheelCooldown = false;
-      let wheelAccumX = 0;
-      let wheelResetTimer = null;
-      settingsModal.addEventListener('wheel', (e) => {
-        if (settingsModal.classList.contains('hidden') || wheelCooldown) return;
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.2) {
-          wheelAccumX += e.deltaX;
-          clearTimeout(wheelResetTimer);
-          wheelResetTimer = setTimeout(() => { wheelAccumX = 0; }, 120);
+      // PCマウス：設定画面内を右ドラッグで開く / 左ドラッグで閉じる
+      let mouseStartX = 0;
+      let mouseStartY = 0;
+      let mouseActive = false;
 
-          if (wheelAccumX > 24 || e.deltaX > 28) {
-            // 左→右にスワイプで開く
-            openSettingsSidebarOnly();
-            wheelAccumX = 0;
-            wheelCooldown = true;
-            setTimeout(() => { wheelCooldown = false; }, 260);
-          } else if (wheelAccumX < -24 || e.deltaX < -28) {
-            // 右→左にスワイプで閉じる
-            closeSettingsSidebarOnly();
-            wheelAccumX = 0;
-            wheelCooldown = true;
-            setTimeout(() => { wheelCooldown = false; }, 260);
-          }
-        }
-      }, { passive: true });
+      settingsModal.addEventListener('mousedown', (e) => {
+        if (settingsModal.classList.contains('hidden')) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.closest && e.target.closest('#chikujoMap'))) return;
+        mouseStartX = e.clientX;
+        mouseStartY = e.clientY;
+        mouseActive = true;
+      });
+
+      window.addEventListener('mouseup', (e) => {
+        if (!mouseActive) return;
+        mouseActive = false;
+        const dx = e.clientX - mouseStartX;
+        const dy = e.clientY - mouseStartY;
+        if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.85) return;
+        if (dx > 70) openSettingsSidebarOnly();
+        else if (dx < -70) closeSettingsSidebarOnly();
+      });
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initChikujoEcoApp);
